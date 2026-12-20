@@ -1,0 +1,7 @@
+649 budget vectors checked by exhaustive allocation
+pivot 37, satellite primes 41 to 173, 28 groups
+4321 distinct lifts, smallest modulus 12136
+old infimum > 1, 113074756 x 10^-8 (rounded down)
+new missed fraction > 17/592
+new balanced bound >= 2922700 x 10^-8 (rounded down)
+independent rounding bound >= 84015 x 10^-8 (rounded down)

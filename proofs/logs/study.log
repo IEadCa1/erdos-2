@@ -1,0 +1,28 @@
+Uniform comparison at K = 10001
+Primes, factorial and tail checks passed
+1-Q upper 0.1875062830258581
+Scalar upper bounds 1.6810193265697780 0.0011763539792438 0.0000424281387787
+Total before corrections 1.8697443917136585
+initial smooth terms 2309712
+DP states 90861726
+saving scaled 932812686825688519 of 1152921504606846976
+Uniform bound before the mod-4 correction 1.0606583584508969
+2-adic marginal floor and first layer 599838028453 355617676185 over 1000000000000
+Q and Q_odd lower 0.8124937169741419 0.9471973973342602
+Checked 269564 incompatible sets and 179107 pair / 163997 pressure capacities
+Credits by (pairs, pressure arcs) in units of 10^-17 [((1, 2), 80897899820635), ((1, 4), 25569785945484), ((3, 0), 2531157), ((3, 3), 6396912886441), ((3, 4), 6439196444623)]
+Mod-4 correction lower 0.0011930379762834
+Final upper 1.0594653204746135
+Diagnostic only. Exclusion requires a final upper strictly below one.
+Upper for early prime group x 10^9: 255955034
+Upper on weighted single-prime sum x 10^9: 25487492151
+Lower on weighted mean x 10^6: 601054831
+PASS: a putative cover requires at least 602 moduli with the same nontrivial 31-rough part.
+Complete price up to degree 3 x 10^12 upper 733416653025
+Exceptional rough parts: 72021
+Dual intercept x 10^12 upper 309730019359
+Excess weighted price x 10^12 upper 2147305039
+Sum of excess capacities x 10^12 upper 8602534758
+Distinct rough parts of degree >=4 required, at least 473561
+Upper for 10^7 rows of degree >=4 x 10^12: 802277579125
+PASS: more than 10^7 moduli have >=4 prime factors above 31, counted with multiplicity.

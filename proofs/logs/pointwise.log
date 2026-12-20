@@ -1,0 +1,7 @@
+Artificial nested comparison only. No noncoverage conclusion.
+Upper coefficient on h squared at 239999: 0.0000005660375472
+Raw contributions x 2^50 (up) 587447761227256 97172023578835 594209675776
+Pointwise cost units 685213994481867 / 1125899906842624
+Artificial upper 0.6085922827753150 Q lower 0.8124937169741419
+Transfer deficit required under coverage, at least 0.2039014341988269
+PASS for benchmark only. A separate defect estimate would be necessary.

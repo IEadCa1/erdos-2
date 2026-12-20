@@ -1,0 +1,308 @@
+% !TEX program = xelatex
+\documentclass[UTF8,12pt,a4paper,fontset=fandol,scheme=plain]{ctexart}
+\usepackage[left=23mm,right=23mm,top=25mm,bottom=24mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,booktabs,array,enumitem,xcolor}
+\usepackage[unicode,colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{152D3F}
+\definecolor{accent}{HTML}{006960}
+\definecolor{mist}{HTML}{ECF5F4}
+\definecolor{muted}{HTML}{42596A}
+\definecolor{brick}{HTML}{984529}
+\hypersetup{linkcolor=accent,urlcolor=accent,citecolor=accent,
+ pdftitle={按大素因子分组的覆盖系统规模下界},pdfsubject={有关 C90 的方法研究}}
+\setmainfont{texgyrepagella-regular.otf}[BoldFont=texgyrepagella-bold.otf,ItalicFont=texgyrepagella-italic.otf,BoldItalicFont=texgyrepagella-bolditalic.otf]
+\setsansfont{texgyreheros-regular.otf}[BoldFont=texgyreheros-bold.otf]
+\setmonofont{lmmono10-regular.otf}[Scale=.96]
+\setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.0pt}
+\setlist[itemize]{leftmargin=1.6em,itemsep=2pt,topsep=1.5pt}
+\setlist[enumerate]{leftmargin=1.8em,itemsep=2pt,topsep=1.5pt}
+\linespread{1.21}
+\raggedbottom
+\setlength{\emergencystretch}{3em}
+\newcommand{\Head}[2]{\phantomsection\pdfbookmark[1]{#2}{sec#1}{\Large\sffamily\bfseries\color{ink}#1\hspace{.75em}#2\par}\vspace{3pt}}
+\newcommand{\subt}[1]{\par\vspace{3pt}{\sffamily\bfseries\color{accent}#1}\par\nobreak\vspace{-3pt}}
+\newcommand{\notice}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\colorbox{mist}{\begin{minipage}{\dimexpr\linewidth-18pt\relax}#1\end{minipage}}\endgroup\par}
+\newcommand{\key}[1]{{\sffamily\bfseries\color{accent}#1}}
+\newcommand{\warn}[1]{{\sffamily\bfseries\color{brick}#1}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pz}{\mathcal P}
+\newcommand{\J}{\mathcal J}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\WT}{\widetilde{\mathbb E}}
+\newcommand{\SC}{\mathcal L}
+\newcommand{\ip}{\mathbf 1}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\pos}[1]{\left(#1\right)_{\!+}}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\ord}{\preccurlyeq}
+\newcommand{\newpg}{\newpage}
+\begin{document}
+\color{ink}
+\setlength{\abovedisplayskip}{5.5pt}
+\setlength{\belowdisplayskip}{5.5pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\newcommand{\rough}{\Omega_{>31}}
+\newcommand{\model}{\mathcal M}
+\newcommand{\smax}{\mathcal S}
+\phantomsection\pdfbookmark[1]{结果}{structure}
+{\sffamily\bfseries\color{accent}\small 离散数学\quad /\quad 研究札记\quad 03\qquad\textnormal{计算辅助证明草稿}}\par
+\vspace{5pt}
+{\fontsize{22}{30}\selectfont\sffamily\bfseries 按大素因子分组的覆盖系统规模下界\par}
+{\color{muted}\large 为什么一个假想反例需要超过一千万条特定类型的同余类}\par
+\vspace{5pt}
+给定正整数 $d$，唯一地写成 $d=am$，其中 $a$ 的每个素因子至多为 $31$，$m$ 的每个素因子大于 $31$。记 $m=m(d)$，称为 $d$ 的大素因子部分。记 $\rough(d)=\Omega(m)$，重数计入。例如 $37^2\cdot41^2$ 已经贡献四个素因子。
+
+\notice{\key{候选定理}\quad 如果存在一个有限模互异整数覆盖，所有模数都至少为 $10001$，则它同时满足
+\begin{enumerate}
+\item 存在一个固定的 $m>1$，至少 $602$ 个模数具有这同一个大素因子部分。
+\item 至少 $473561$ 个互不相同的大素因子部分满足 $\Omega(m)\ge4$。
+\item 仅统计 $\rough(d)\ge4$ 的模数，就有\textbf{超过 $10^7$ 个}。
+\end{enumerate}}
+
+因此，只要这类模数不超过一千万个，最小模数就至多为 $10000$。尤其，\key{任何至多一千万条同余类的有限模互异覆盖都满足这一上界。} 对一般系统，尚不能把规模限制移除。
+
+\subt{主要思路}
+在固定 $m$ 的组里，把小素因子部分向其允许的因子压缩。随后用两次乘积测度下的反向相关不等式，证明这一组只能取得完整比较费用的一定比例。这一比例只由组内可用的小素因子部分决定。按任意次序加入各组，就得到一族加权必要条件。
+
+再按 $\Omega(m)$ 分层。先证明只有至多三个大素因子的所有组加在一起，也不能提供所需的总费用。剩余每一组的边际贡献，均有一个随 $m$ 衰减的上界。将这些贡献折算成所需的原始同余类数，得到上述结论。
+
+{\small\color{muted}本稿以札记 02 的解析比较与 $K=10001$ 复算为基础。第 7 节给出只用标量比较的规模证明。与札记 01 关于方法局限的结论不同，本稿的必要条件直接约束假想覆盖。结论尚未经外部独立复核。}
+\newpg
+\Head{1}{在每个大素因子部分内压缩}
+令 $\Pz$ 为 $31$ 以内的素数集，$\smax$ 为所有 $31$-光滑正整数（含 $1$），按大小写作 $s_1<s_2<\dots$。定义
+\[
+       \eta=\prod_{p\in\Pz}(1-1/p),\qquad
+       H(k)=\eta\sum_{j=1}^k\frac1{s_j},\qquad H(0)=0 .
+\]
+$H$ 的相邻增量递减，极限为 $1$。必要时在相邻整数间作线性插值。
+
+固定 $K=10001$。记 $N_m$ 为覆盖中所有大素因子部分恰为 $m$ 的模数个数，$t_m=\#\{a\in\smax:am<K\}$。只给 $m>1$ 分组；初始行 $m=1$ 留在札记 02 的初始块中。
+
+\subt{压缩不改变每组的条数}
+如果使用了 $am$，而 $b\mid a$、$b<a$、$bm\ge K$ 且 $bm$ 未使用，就把这一行改为模 $bm$ 的同一余数。新行包含旧行，仍为覆盖；所有模数仍互异，仍至少为 $K$。每次替换均使模数之和严格下降，所以必定终止。注意整个过程不删行，也不改变 $m$。
+
+终止后记所用的 $a$ 为 $D_m$，则
+\[
+      S_m=D_m\cup\{a\in\smax:am<K\}
+\]
+对取因子封闭，$|S_m|=N_m+t_m$。对于没有用到的 $m$ 也作同样定义。
+
+\subt{初始随机整数}
+沿用札记 02 的 $W,Q$，本篇全部按 $K=10001$ 计算。令 $R$ 只含 $\Pz$ 中的素因子，指数相互独立，$\Pr(v_p(R)\ge j)=p^{-j}$。记
+$\WT f=\E[W(\supp R) f(R)]$。对任意 $m>1$，旧坐标嵌套以后，完整与实际列数分别为
+\[
+ u_m(n)=\#\{a\mid n:am\ge K\},\qquad
+ u'_m(n)=\#\{a\mid n:a\in D_m\}.
+\]
+在 $n$ 的因子中等概率取一个，各指数独立均匀。事件 $am\ge K$ 递增，而 $a\in S_m$ 递减。因此
+\[
+ u'_m(n)\le R_m(n)u_m(n),\qquad
+ R_m(n)=\frac{\#\{a\mid n:a\in S_m\}}{\tau(n)} .\tag{1}
+\]
+所用的负相关不等式可逐坐标由一维切比雪夫求和不等式归纳得到。
+\newpg
+\Head{2}{任意加列次序都给出必要条件}
+取有限个 $m>1$ 组成的清单 $\model$，包含所有实际的大素因子部分。允许加上未用的 $m$。用 $\Phi$ 表示从素数 $37$ 开始的联合比较函数，参数固定为札记 02 所用的公开表。由那里的初始比较，只保留实际列并舍弃所有额外扣量，覆盖要求
+\[
+                  Q\le\WT\Phi(u'(R)).
+\]
+这是对压缩后的覆盖应用判据。初始多项式仍按所有允许的初始行计算。
+
+以某个固定次序把清单里的各列加满。给定 $n$，把加入 $m$ 之前的向量记为 $x_m(n)$，它只含此前已经加满的列。记
+\[
+ b_m(n)=\Phi(x_m(n)+u_m(n)\mathbf e_m)-\Phi(x_m(n)),
+ \qquad P_m=\WT b_m,\qquad J=\sum_m P_m.
+\]
+$\mathbf e_m$ 是坐标单位向量。由于 $\Phi(0)=0$，$J$ 恰是这张清单全部加满后的费用。这里的加列次序不改变联合递推内部的素数次序。
+
+\notice{\key{分组不等式}\quad 对任意上述清单和加列次序，
+\[
+              Q\le\sum_m P_m\,\eta\sum_{a\in S_m}\frac1a
+                \le\sum_m P_m H(N_m+t_m). \tag{2}
+\]}
+
+\key{证明}\quad 由方向凸性，加入实际列的增量至多为在此前所有列均已加满时的增量。再由 (1) 和沿坐标的凸性，得到
+$\Phi(u'(n))\le\sum_m R_m(n)b_m(n)$。
+
+把 $R$ 的普通分布按 $\tau(R)$ 加权并归一化，记新律为 $\nu$。因 $\E\tau(R)=1/\eta$，新律仍是乘积律。$R_m(n)$ 随每个指数递减，而
+$W(\supp n)b_m(n)/\tau(n)$ 随每个指数递增。后一点中 $W$ 的单调性由全部 $2048$ 个支撑的有理数直接核验。至于 $b_m$，当旧指数之一加一，所有 $u_j(n)/\tau(n)$ 均不减，这是均匀因子的逐坐标随机占优。应用札记 01 引理 2 的增量缩放论证即可。
+
+第二次使用反向相关不等式，得到
+$\WT(R_m b_m)\le(\E_\nu R_m)P_m$。又
+$\E_\nu R_m=\eta\sum_{a\in S_m}\Pr(a\mid R)=\eta\sum_{a\in S_m}1/a$。这里最后一个概率按普通几何律计算。无界的非负函数可先截断再取极限。相同个数的项取最小的 $a$ 使和最大，故 (2) 成立。\hfill$\square$
+\newpg
+\Head{3}{同一组必须容纳多少条原始同余类}
+写 $U$ 为札记 02 的未扣模 $4$ 修正的上估计。对 $K=10001$，完整模型包括任意清单，故
+\[
+ Q\le J\le J_0=Q+U-1,\quad
+ U\le1.0606583584508969,\quad Q>0.81249371697414 .
+\]
+由 (2) 已知至少一组满足 $H(N_m+t_m)\ge Q/J_0>0.9305294$。检查 $s_{638}=1815$，$H(637)<0.930509$，且 $t_m\le173$。这先给出 $N_m\ge465$。下面利用加列次序加强这一条件。
+
+\subt{先加入单素数列}
+在清单开头放入所有 $37\le p\le1250$ 的单素数列。单素数列之间没有交叉项，故其边际贡献恰为
+\[
+ P_p=\frac{c_p}{p}\WT\big(\tau(R)-D_{\lfloor10000/p\rfloor}(R)-p\delta_p\big)_+.
+\]
+只有这些列才可能有 $t_m>7$，因为 $37^2>1250$。令 $G=\sum_{37\le p\le1250}(t_p-7)P_p$。用完整的 $\WT\tau$ 减掉
+$\WT\min\{\tau,D_{\lfloor10000/p\rfloor}+p\delta_p\}$ 的已保留部分，减项只取 $n\le10^8$，得到
+\[
+             G\le25.487492151,\qquad \sum_m P_m t_m\le7J+G.
+\]
+\subt{对整个分布取切线}
+取 $c_0=\eta/1815$。由离散凹性，对所有非负整数 $k$ 有
+$H(k)\le H(637)+c_0(k-637)$。应用 (2)，记 $\bar N=J^{-1}\sum_mP_m N_m$，则
+\[
+ \begin{aligned}
+  Q &\le J[H(637)+c_0(\bar N-630)]+c_0G,\\
+  \bar N &\ge 630+\frac{(Q-c_0G)/J_0-H(637)}{c_0}>601.05 .
+ \end{aligned}
+\]
+这里 $Q-c_0G>0$，所以用 $J_0$ 替换 $J$ 的方向正确。所有 $P_m$ 非负，$N_m$ 是整数，因此至少一个 $N_m\ge602$。压缩保留了各组的条数，故原覆盖同样满足该条件。
+\newpg
+\Head{4}{先估计大素因子不超过三个的各组}
+令清单再先加入全部 $\Omega(m)\le3$ 的列，其最大素因子不超过所取的有限终点。单素数列仍可放在最前。该初段的价格和记作 $J_3$。用札记 01 的标量算子上估联合算子。本节说明如何在计算过程中保留 $\Omega(m)\le3$ 的条件。
+
+固定初始整数 $n$，写 $t=\tau(n)$、$k=\lfloor 10000/p\rfloor$。到素数 $p$ 之前，令 $\ell$ 为已命中的大素数个数，$j$ 为其中指数至少为二的个数。它们取自标量模型的独立指数，满足
+\[
+ \Pr(T_r\ge1)=c_r/r,\qquad \Pr(T_r\ge2)=c_r/r^2 .
+\]
+给本层素数 $p$ 的指数预留一次后，先前的大素因子至多再取两次。可以选空积、一个素数、两个不同素数或一个平方。预留两次后至多再取一次，预留三次后只能取空积。令
+\[
+ V=1+\ell+\binom{\ell}{2}+j+\frac{1+\ell}{p}+\frac1{p^2},\qquad
+ C=D_k(n)+D_{\lfloor k/p\rfloor}(n)/p.
+\]
+由于三个大素数之积已大于 $10000$，将本层负载乘 $p$ 后恰为
+\[
+ tV-C-\Lambda,\qquad
+ \Lambda=\sum_{37\le r<p}\ip_{\{T_r\ge1\}}D_{\lfloor k/r\rfloor}(n), \tag{3}
+\]
+其中求和仅遍历素数。这里 $p^2$ 和早先素数的平方都已计入。
+
+\subt{分开计算，避免联合枚举所有命中素数}
+先忽略 $\Lambda$。所需正部可以写成 $tV-\min(tV,C+p\delta_p)$。第一项用完整矩的上端点。令 $x_r=c_r/r$，则
+\[
+ \E\ell=\sum_{r<p}x_r,\qquad
+ \E j=\sum_{r<p}x_r/r,\qquad
+ \E\binom{\ell}{2}=\sum_{37\le r<s<p}x_r x_s ,
+\]
+前两式中亦从 $37$ 起求和。第二项只需要 $(\ell,j)$ 的概率下端点。每加入 $r$，以概率 $1-x_r,\ x_r(1-1/r),\ x_r/r$ 分别增加 $(0,0),(1,0),(1,1)$，可直接在小表中完成。
+\newpg
+\Head{5}{交叉扣减与单个大素因子部分的上界}
+\subt{交叉扣减}
+恢复式 (3) 中的 $\Lambda$，正部可以再扣
+$\min(\Lambda,(tV-C-p\delta_p)_+)$。设
+\[
+ A=t(2+2/p+1/p^2)-C-p\delta_p .
+\]
+当 $\ell\ge1$ 时，$tV-C-p\delta_p\ge A+(\ell-1)t$。每个 $D_{\lfloor k/r\rfloor}(n)$ 至多为 $t$。因此将 $\ell$ 个数逐一与 $A_+$ 取小再相加，其和既不超过 $\Lambda$，也不超过该正部。对历史取期望后，可再扣去
+\[
+ \sum_{37\le r<p}x_r\min\{D_{\lfloor k/r\rfloor}(n),A_+\}.
+\]
+若 $\ell=0$，则取期望前相应的不等式两边都为零。最后把本层正部乘 $c_p/p$。
+
+\code{degree.py} 在扣量中只保留 $\ell\le17,\ j\le4$ 的概率；交叉扣减直接使用上述边际式。到 $1250$ 为止，减项只枚举 $n\le10^8$，之后忽略 $C$ 与 $\Lambda$，只需 $t$ 的分布。上述计算做到 $239999$，以后可用札记 02 不加次数限制的标量中段与尾项。按 $2^{-118}$ 为单位定向取整得
+\[
+                      J_3\le0.733416653025<0.74,\qquad J<0.874 . \tag{4}
+\]
+
+\subt{每组的价格上界}
+令 $\mu=\WT\tau(R)<6.13$。对实际清单中的任意 $m$ 有
+\[
+             P_m\le C_m:=6.13\prod_{r^a\parallel m}\frac{c_r}{r^a}. \tag{5}
+\]
+证明时固定旧整数 $n$。加入这一列，在最大素因子 $q$ 所在层只改变即时负载，式 (1)（札记 02）对负载的斜率至多 $c_q$。因此该层增加量至多是 $u_m(n)c_q/q^{v_q(m)}$ 乘以前面各个所需指数命中的指标。逆推途中的最大值之差至多为同一分支之差的最大值。对上述指标的期望在核参数取 $c_r$ 时最大，因为指标递增，故每个先前所需的素数给出一个 $c_r/r^a$。最后用 $u_m(n)\le\tau(n)$ 并取加权期望即得 (5)。
+\newpg
+\Head{6}{把剩余的费用折算为同余类条数}
+设 $B=6.13/34^5$。程序检验 $c_r/r\le1/34$ 且 $c_r\le41/20$。若 $\Omega(m)\ge5$，则式 (5) 给出 $C_m\le B$。若 $\Omega(m)=4$ 且最大素因子大于 $2500$，同样成立，因为 $(41/20)/2500<1/34^2$。故只有四个大素因子均不超过 $2500$ 的部分可能例外。
+
+将例外集写成 $\mathcal E=\{m:\Omega(m)=4,C_m>B\}$。按非降次序枚举四个素因子，同素数重复出现时只除以素数，不再乘 $c_r$。部分乘积乘以剩余各位的最大可用因子仍不超过 $B$ 时，可整段舍弃。程序检出 $72021$ 个例外，且
+\[
+ \sum_{m\in\mathcal E}(C_m-B)\le0.008602534758.
+\]
+由 (2)、(4)，若 $L$ 是实际出现且 $\Omega(m)\ge4$ 的不同 $m$ 的个数，则有
+$Q\le0.74+LB+\sum_{\mathcal E}(C_m-B)$。使用未舍入的有理数得 $L\ge473561$。
+
+\subt{对原始条数的统一定价}
+令 $\lambda=2^{-29}$，$b(w)=\max_{j\ge0}\{H(j)-\lambda j/w\}$。相邻增量递减，故只需求出有多少 $s_i\le\eta w/\lambda$。记 $b_0=b(B)$。由于 $b(w)$ 递增，对于 $\Omega(m)\ge4$，有 $t_m=0$ 且
+\[
+ P_m H(N_m)\le \lambda N_m+b_0P_m+C_m\big(b(C_m)-b_0\big)_+ .
+\]
+$P_m=0$ 时显然；否则先按 $b(P_m)$ 的定义，再用 $P_m\le C_m$。求和后，仅例外集在末项有贡献。程序以有理数检查
+\[
+ b_0\le0.309730019359,\qquad
+ \sum_{m\in\mathcal E} C_m(b(C_m)-b_0)\le0.002147305039 .
+\]
+若实际 $\Omega(m)\ge4$ 的模数总数 $N\le10^7$，则
+\[
+ \begin{aligned}
+ Q &\le (1-b_0)J_3+b_0J+\lambda N+0.002147305039\\
+   &<0.802278<0.81249<Q .
+ \end{aligned}
+\]
+这一矛盾证明所需的条数下界。它没有把“一千万”当作预先施加的域大小限制。\hfill$\square$
+\newpg
+\Head{7}{只用标量比较证明规模下界}
+只为证明不同大素因子部分的个数和总条数，不需要札记 02 的联合递推。执行 \code{python replay.py size} 即可。这个版本只用 Python 的标准库。
+
+\subt{从开头就可以采用标量模型}
+第 2 节的 $\Phi$ 可以直接换成标量比较。它是非负线性形式的递增凸函数在固定分布下取期望再求和，仍有方向凸性。第 4 至 6 节也成立。唯一需要替换的是第 3 节给出的完整费用上界。为此，把 $J<0.874$ 放宽到 $J<0.9$ 即可。
+
+\subt{完整标量费用中的两笔扣减}
+对第 4 节的历史记
+\[
+ Z=\prod_{37\le r<p}(1+T_r)\ge 2^{\ell-j}3^j .
+\]
+允许所有次数时，省略 $C,\Lambda$ 之前的本层负载乘 $p$ 恰为 $tZp/(p-1)$。这来自所有旧因子的个数以及 $p$ 的正整数次幂倒数之和。因 $37^3>K$，要排除的仍只有式 (3) 的 $C$ 和 $\Lambda$。令 $X=tZp/(p-1)-p\delta_p$，则有精确拆分
+\[
+ X_+-(X-C-\Lambda)_+=\min(C,X_+)+\min(\Lambda,(X-C)_+) .
+\]
+
+第一笔至少为 $\min\{C,(t\,2^{\ell-j}3^jp/(p-1)-p\delta_p)_+\}$。第二笔中，
+$Zp/(p-1)\ge V$，因为次数至多三的所有项都在完整计数中。因此在已经扣去 $C$ 后，仍然可以使用第 5 节的交叉扣减。两笔没有重复计数。都要乘 $c_p/p$ 再取加权期望。
+
+减项只取 $p\le1250$、$n\le10^8$。第一笔用第 4 节的 $(\ell,j)$ 概率下界，第二笔用第 5 节的边际式。忽略的所有扣减都非负。得
+\[
+ J\le 1.6822381086878004-0.7840641769254089 < 0.9 .
+\]
+\notice{把第 6 节的 $J$ 放宽到 $0.9$，在 $N=10^7$ 时得到的右端点至多为 $0.810330559628$，仍小于 $Q$。不同大素因子部分的个数估计不依赖 $J$ 的上界。本节不单独证明 $602$ 的结论。}
+
+{\small\color{muted}两个版本共用初始律、次数与容量计算以及中段和尾项代码。标量版本不使用联合递推的状态表，也不使用模四相容性修正。}
+\newpg
+\Head{8}{复算、使用与局限}
+在随附代码包内，执行 \code{python replay.py study}。该入口从原始参数文件重新计算札记 02 中 $K=10001$ 的上估计，随后调用本篇的三个模块。以未扣模 $4$ 修正的值计算 $J_0$，因为式 (2) 分配的是完整比较函数的边际费用。
+\begin{center}
+\renewcommand{\arraystretch}{1.17}
+\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}lr}
+\toprule
+程序或结果 & 核验内容或上端点\\
+\midrule
+\code{upper/fibres.py} & 权重单调性与单素数列\\
+$G$ & $25.487492151$\\
+\code{upper/degree.py} & $\Omega(m)\le3$ 的全部列\\
+$J_3$ & $0.733416653025$\\
+\code{upper/fourth.py} & 四个大素因子的例外集\\
+$N=10^7$ 时的必要条件右侧 & $0.802277579125$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\code{python replay.py tests} 还核查了 $120$ 个小型乘积模型中的式 (2)，并对 $2592$ 个含不同素数幂的历史直接枚举了式 (3) 和交叉扣减。它们可用于排查实现错误。
+
+\subt{最重要的可复用结论}
+式 (2) 利用两种排序。第一次在一个整数的约数中比较递增与递减事件，第二次在按约数个数加权的乘积律下比较列增量与可用约数比例。先后两次都不需要知道任何行的具体余数。比较时的加列次序可以按待研究的组别选择，从而控制一个组、若干组或大素因子的次数分布。
+
+对别的初始块重用此方法时，应先验证初始权重随支撑包含关系递增、列费用具有所需的方向凸性，以及新阈值下的小因子扣减公式。式 (3) 特别用了 $37^3>10001$。
+
+\subt{结论边界}
+这些是对所有假想反例的必要条件。仍有可能存在更多行、更大最小公倍数的反例，单独的条数下界不能解决无限制问题。一个待研究的问题是，能否把这些组内必须出现的旧因子与札记 01 的分支分配约束同时使用，量化不同组对同一批旧余数的竞争。
+
+{\color{muted}\small 理论背景和参数出处见札记 02，尤其是 Dai--Li--Li--Yi 的方向凸比较、Iqbal 的联合算子与 Sonny 的初始权重。本篇的三个模块及推导尚未经外部独立核验。}
+\end{document}
+

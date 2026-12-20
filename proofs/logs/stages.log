@@ -1,0 +1,12 @@
+Smooth roots 2309712, profiles used 122935, late count grid 2560
+Forward and backward gap units 71710 / 8796093022208
+Unchanged price units 7552967712610 / 8796093022208
+Reference lower 0.8586730146600984
+Max price and ratio upper 0.0196317699795828 1.0025958059636860
+All stages >30000, price upper 0.0057743957203271
+Two arbitrary earlier stages, coarse lower 0.8135541013842374
+Two arbitrary earlier stages, suffix lower 0.8138211665824015
+All stages >5000, lower 0.8226133908771693
+Q upper 0.8124937169741420
+PASS: arbitrary rate changes at any two primes through 30000,
+and all primes beyond 30000, do not suffice in the specified comparison.

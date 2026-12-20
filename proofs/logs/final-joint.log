@@ -1,0 +1,11 @@
+primes 3234, odd roots 58073, groups 68
+initial adjustment / S = -389826422500566818 / 1152921504606846976
+through 113 cumulative signed price / S = 83438172625966341 / 1152921504606846976
+through 353 cumulative signed price / S = 470847807215689144 / 1152921504606846976
+through 997 cumulative signed price / S = 718177168051856370 / 1152921504606846976
+through 4999 cumulative signed price / S = 892762709189458559 / 1152921504606846976
+through 9973 cumulative signed price / S = 923336324590103361 / 1152921504606846976
+through 29989 cumulative signed price / S = 946693483660546706 / 1152921504606846976
+Q upper numerator = 936741478657440474
+uniform lower numerator = 946693483660546706
+PASS: the fixed joint comparison cannot certify C90 <= 10000.

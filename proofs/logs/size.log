@@ -1,0 +1,11 @@
+Q lower 0.8124937169741419 mean upper 6.1209855746583865
+Scalar uncensored upper 1.6822381086878004
+Scalar refund lower 0.7840641769254089
+Scalar upper 0.8981739317623914 degree-three upper 0.7334166530243190
+Exceptional rough parts: 72021
+Dual intercept x 10^12 upper 309730019359
+Excess weighted price x 10^12 upper 2147305039
+Sum of excess capacities x 10^12 upper 8602534758
+Distinct rough parts of degree >=4 required, at least 473561
+Upper for 10^7 rows of degree >=4 x 10^12: 810330559628
+PASS: more than 10^7 moduli have >=4 prime factors above 31, counted with multiplicity.

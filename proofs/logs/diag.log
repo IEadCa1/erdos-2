@@ -1,0 +1,4 @@
+Q = 0.81249371697414, primes = 3234
+groups 68
+continuous arithmetic diagnostic at 65 samples per prime
+reference 0.835366310110  sampled dual 0.821771004636

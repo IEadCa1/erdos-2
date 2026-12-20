@@ -1,0 +1,246 @@
+% !TEX program = xelatex
+\documentclass[UTF8,12pt,a4paper,fontset=fandol,scheme=plain]{ctexart}
+\usepackage[left=23mm,right=23mm,top=25mm,bottom=24mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,booktabs,array,enumitem,xcolor}
+\usepackage[unicode,colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{152D3F}
+\definecolor{accent}{HTML}{006960}
+\definecolor{mist}{HTML}{ECF5F4}
+\definecolor{muted}{HTML}{42596A}
+\definecolor{brick}{HTML}{984529}
+\hypersetup{linkcolor=accent,urlcolor=accent,citecolor=accent,
+ pdftitle={一万门槛下的重排误差},pdfsubject={有关 C90 的方法研究}}
+\setmainfont{texgyrepagella-regular.otf}[BoldFont=texgyrepagella-bold.otf,ItalicFont=texgyrepagella-italic.otf,BoldItalicFont=texgyrepagella-bolditalic.otf]
+\setsansfont{texgyreheros-regular.otf}[BoldFont=texgyreheros-bold.otf]
+\setmonofont{lmmono10-regular.otf}[Scale=.96]
+\setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.0pt}
+\setlist[itemize]{leftmargin=1.6em,itemsep=2pt,topsep=1.5pt}
+\setlist[enumerate]{leftmargin=1.8em,itemsep=2pt,topsep=1.5pt}
+\linespread{1.21}
+\raggedbottom
+\setlength{\emergencystretch}{3em}
+\newcommand{\Head}[2]{\phantomsection\pdfbookmark[1]{#2}{sec#1}{\Large\sffamily\bfseries\color{ink}#1\hspace{.75em}#2\par}\vspace{3pt}}
+\newcommand{\subt}[1]{\par\vspace{3pt}{\sffamily\bfseries\color{accent}#1}\par\nobreak\vspace{-3pt}}
+\newcommand{\notice}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\colorbox{mist}{\begin{minipage}{\dimexpr\linewidth-18pt\relax}#1\end{minipage}}\endgroup\par}
+\newcommand{\key}[1]{{\sffamily\bfseries\color{accent}#1}}
+\newcommand{\warn}[1]{{\sffamily\bfseries\color{brick}#1}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pz}{\mathcal P}
+\newcommand{\J}{\mathcal J}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\WT}{\widetilde{\mathbb E}}
+\newcommand{\SC}{\mathcal L}
+\newcommand{\ip}{\mathbf 1}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\pos}[1]{\left(#1\right)_{\!+}}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\ord}{\preccurlyeq}
+\newcommand{\newpg}{\newpage}
+\begin{document}
+\color{ink}
+\setlength{\abovedisplayskip}{5.5pt}
+\setlength{\belowdisplayskip}{5.5pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\newcommand{\D}{\mathcal D}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\jmin}{J_{\min}}
+\phantomsection\pdfbookmark[1]{问题与主结论}{transfer}
+{\sffamily\bfseries\color{accent}\small 离散数学\quad /\quad 研究札记\quad 05\qquad\textnormal{方法研究与可复算归约}}\par
+\vspace{5pt}
+{\fontsize{22}{30}\selectfont\sffamily\bfseries 一万门槛下的重排误差\par}
+{\color{muted}\large 一个看似成功的估计、一个反例和仍需证明的不等式}\par
+\vspace{5pt}
+
+固定 $K=10001$。把此前各素数坐标上的余数条件都排成嵌套形式，再在每个状态选取两个费用中较小的一个，数值上能走到哪里？我们给出一次计算，也考察它与真实整数覆盖之间的差别。
+
+\notice{\key{归约}\quad 完整嵌套模型的费用 $\jmin$ 和初始量 $Q$ 满足
+\[
+      \jmin\le0.6085922827753150,\qquad Q>0.81249371697414 .
+\]
+若存在最小模数至少为 $10001$ 的有限模互异覆盖，则第 3 至 5 节定义的初始重排误差 $D_0$ 和沿真实坐标的一条路径上的有符号变化 $e_p$ 必须满足
+\[
+                   D_0+Q\sum_{\rm path}e_p>0.2039 .
+\]
+路径只需处理至 $239999$，更大的素数有独立的二阶矩保证。}
+
+\subt{为什么这一步还不能排除覆盖}
+取较小值可以破坏递增差分。在一个确实覆盖的投影中，重排前的费用恰为 $1$，重排后只剩 $607/1147$。第 2 节还证明，同类末层检验中所有这类价格的下确界为 $1/2$。因此即使运算完全精确，也不能直接用 $\jmin<Q$ 得出矛盾。
+
+\subt{最值得继续研究的量}
+式 (5) 将局部误差拆成原始重排差、当前已覆盖分支上的增量和其余分支上超过一的费用。后两项可从第一项扣去。式 (7) 保留了不同层之间可以抵消的符号。若对每个假想覆盖都能找到一条指定路径使左端至多 $0.2039$，就得到一般上界 $10000$。
+
+{\small\color{muted}本文给出必要条件和一个待证的充分条件。尚未得到上述误差上界。基础比较见札记 02，关于只看总负载的合法自适应比较见札记 01 第 19、20 节。}
+\newpg
+\Head{1}{先定义一个数值基准}
+给定覆盖，将模数的素因子分成 $31$ 以内的初始块、$37$ 到 $R=239999$ 的中间各层和大于 $R$ 的尾段。用中国剩余定理逐坐标投影。旧条件不满足的行舍去，其余行去除已固定的素数幂。投影允许出现重数。
+
+\subt{尾段有实际覆盖保证}
+设已处理至 $R$，剩余模数 $m>1$ 的重数为 $u_m$。令 $Z_{<q}$ 只含 $R<r<q$ 的素数，指数独立且 $\Pr(v_r(Z_{<q})\ge j)=2/r^j$，$j\ge1$。定义
+\[
+ U_{\rm end}(u)=\sum_{q>R}\E\left[
+   \left(\sum_{e\ge1}q^{-e}\sum_{a\mid Z_{<q}}u_{aq^e}\right)^2\right].
+\]
+实际行有限，所以该式可展开成行对的有限和。若一个此前未被盖住的前缀的所有延伸都由这些行覆盖，则 $U_{\rm end}\ge1$。这是因为可以在尾段取 $c=2$，作标量比较，再使用 $(2a-1)_+\le a^2$。这个平方函数递增且方向凸。
+
+\subt{中间各层逐状态取较小值}
+设本层是素数 $p$。只剩 $p$ 的幂的行，其纤维长度相加为 $a$。对于还涉及更晚素数的行，在本坐标按深度嵌套：命中深度为 $e$ 时留下所有要求深度不超过 $e$ 的行，其下一层费用记为 $V_e$。令
+\[
+                 B=\sum_{e\ge1}\frac{p-1}{p^{e+1}}(V_e-V_0).
+\]
+从尾段逆推，固定以下定义
+\[
+ \begin{aligned}
+ U_p&=V_0+\psi(a,B),\\
+ \psi(a,B)&=\min\left\{a+B,\ 
+       \begin{cases} B/(1-a)&a<1/2,\\ 2(a+B)-1&a\ge1/2 .\end{cases}\right\}.
+ \end{aligned}\tag{1}
+\]
+它是札记 02 两分支公式在 $c=1,2$ 时的逐点最小值。两个公式对后续输入都递增，也都随 $a$ 递增。取小后仍递增，故 $B\ge0$。固定 $a$，$\psi$ 对 $B$ 的斜率介于 $1$ 与 $2$。但递增差分未必保留。
+\newpg
+\Head{2}{一个能直接验算的错误排除}
+设 $r<p$ 是两个奇素数，$m=(p-1)/2$。在模 $r,p$ 的乘积上，先用 $m$ 条模 $p$ 的行盖住前 $m$ 个余数。对每个模 $r$ 的分支，用 $p-m$ 条模 $rp$ 的行各盖住一个剩余的模 $p$ 余数。这是一个分割，每一分支都有负载 $1$。
+
+最后一层的后续费用为零，式 (1) 取值 $h(a)=\min\{a,(2a-1)_+\}$。若先把模 $r$ 条件全对齐，便有 $r-1$ 个分支的负载为 $m/p$，一个分支为 $(m+r(p-m))/p$。重排后的平均费用为
+\[
+                  1-\frac mp+\frac{m}{rp}<1 .\tag{2}
+\]
+
+\subt{确实可以来自模互异整数覆盖}
+取 $r=31$、$p=37$，则 $m=18$，共 $607$ 条投影。给它们各自的模数乘上不同的 $2^e$，$e=9,\ldots,615$，并要求模 $2^e$ 的余数为零。用 $2^{j-1}\bmod 2^j$（$1\le j\le615$）覆盖其余旧分支。在 $2^{615}\mid x$ 的纤维上正好得到上述分割。所有模数互异，新增的 $607$ 条原模数都超过 $10000$。\warn{整个系统最小模数为 $2$。} 它用来否定局部重排规则。
+
+\subt{末层失败的极限}
+对任意这样的末层覆盖，真实平均负载至少为一，未加权的均匀重排保留平均负载。因 $h(a)\ge a-1/2$，重排后的费用至少为 $1/2$。让式 (2) 中的 $r,p$ 趋于无穷，即可任意逼近这个下界。
+\newpg
+\Head{3}{在真实纤维中选取一条路径}
+现在只保留实际行。给定此前未被盖住的一个真实前缀，在它的投影上按式 (1) 计算 $U=U_p$。若 $U\ge1$，路径立即停止。若 $U<1$，必有 $V_0<1$ 且 $a<1$。本层实际已覆盖的比例 $\alpha\le a$，故尚有未被盖住的分支。
+
+用 $x$ 表示本坐标的真实取值，$U'(x)$ 为它导致的实际子问题按同一递推算出的值。无论选择什么 $x$，都保留不涉及该坐标的列，故 $U'(x)\ge V_0$。记 $\cG$ 为本层未被盖住的部分，定义
+\[
+ b=\E_x\left[\ip_{\cG}\big(\min\{1,U'(x)\}-V_0\big)\right],
+ \qquad e_p=\frac b{1-\alpha}-\psi(a,B).\tag{3}
+\]
+期望采用本坐标的均匀分布。$e_p$ 是未覆盖部分的子问题截至一之后的平均费用减去当前费用，允许为负。
+
+\notice{\key{选路规则}\quad 每次在未覆盖部分选一个截至一后的费用不超过其条件平均值的子分支。取最小的子分支总是可行。当前缀的费用达到一时停止。}
+
+每走一步，截至一后的费用增量至多为 $e_p$。若原系统为覆盖，路径不能走完所有中间层而始终不到一，因为尾段的真实覆盖保证 $U_{\rm end}\ge1$。故
+\[
+                     1\le U_{\rm start}+\sum_{\rm path}e_p .
+\]
+初始费用已达一时，和为空。
+
+\subt{局部误差上界}
+有 $0\le b\le(1-\alpha)(1-V_0)\le1-\alpha$。直接代入式 (1)，可得 $b/(1-\alpha)\le\psi(\alpha,b)$。在 $\alpha\ge1/2$ 时，第二个候选值减去该分式恰为 $(2\alpha-1)(1-b/(1-\alpha))\ge0$。由单调性和斜率上界，
+\[
+                 e_p\le\psi(a,b)-\psi(a,B)\le2(b-B)_+ . \tag{4}
+\]
+\newpg
+\Head{4}{什么时候会出现正误差}
+把式 (3) 的 $b$ 展开，得到等式
+\[
+ \begin{aligned}
+ b-B={}&\underbrace{\E_x U'(x)-(V_0+B)}_{\text{真实平均值减去嵌套平均值}}\\
+       &-\underbrace{\E_x\!\left[\ip_{\cG^c}(U'(x)-V_0)\right]}_{\text{已盖住分支上的后续增量}}\\
+       &-\underbrace{\E_x\!\left[\ip_{\cG}(U'(x)-1)_+\right]}_{\text{其余分支上超过一的费用}} .
+ \end{aligned}\tag{5}
+\]
+第二、三项是两个不相交部分的非负量。若第一项不超过二者之和，则式 (4) 保证 $e_p\le0$。因此只需关注第一项为正，且大到足以超过这两笔扣减的情形。
+
+\subt{第一项如何由余数相容性决定}
+把依赖当前坐标的后续列按照要求的深度从小到大排为 $1,2,\dots$。记深度为 $d_i$。把不依赖本坐标的列固定为基底，$F(S)$ 表示在基底上再加入 $S$ 中的列所得的后续值。记
+\[
+       \partial_i F(S)=F(S\cup\{i\})-F(S),\qquad I_i=\{1,\dots,i-1\}.
+\]
+一旦列 $i$ 命中，所有更早列是否命中已经确定，因为它们的前缀不更长。令 $C_i$ 为这些列中与列 $i$ 前缀相容的集合。均匀坐标下，真实平均值与嵌套平均值的差恰为
+\[
+                \sum_i p^{-d_i}\big(\partial_i F(C_i)-\partial_i F(I_i)\big).
+\]
+这是沿列顺序求和得到的恒等式。如果有递增差分，每一项都非正。式 (1) 不再自动保证这一点。上式明确给出了需要同时控制的相容性和增量。
+
+\subt{保留符号的好处}
+一旦某些层的 $e_p$ 为负，它们会抵消后续层的正误差。将每一层都单独取正部，或者抹去式 (5) 中的任一扣减，都会丢失可能有用的信息。
+\newpg
+\Head{5}{初始块也要计入重排误差}
+沿用札记 02 的初始素数集 $P$、避开事件 $R_J$、概率 $s_J$ 和权重 $W$。记 $Q=Q_P$、$\gamma=Q/s_P$。已知 $s_P\ge Q>0$。在初始未覆盖集 $R_P$ 内，选择使实际 $U_{37}$ 最小的点，作为第 3 节的起点。只需比较有限个相关余数。
+
+从大到小替换初始坐标。处理 $j$ 时，固定尚未替换的其余实际坐标，以及已经嵌套的较大素数坐标。设后者的正指数支撑为 $T$，令 $J=P\setminus T$，$q$ 为给定其余实际坐标后 $R_J$ 的条件概率，$q'=\ip_{R_{J\setminus\{j\}}}$。用 $F(x_j)$、$F_{\rm nest}$ 表示当前坐标真实和嵌套时的费用，$F_0$ 表示去掉依赖该坐标的列后的值。定义带符号的误差
+\[
+ D_0=\gamma\sum_{j\in P}\E_{\rm hybrid}
+ \left[q'\left(\E_{x_j}F(x_j)-\E_{\rm geom} F_{\rm nest}\right)\right].\tag{6}
+\]
+外层平均对更小的实际坐标用均匀分布，对更大的已替换坐标用独立几何分布。括号中的差可以用前页的边际公式计算。
+
+因为 $F(x_j)\ge F_0$ 且 $\ip_{R_J}\le q'$，条件限制下的费用上界为
+\[
+ qF_0+q'(\E_{\rm geom}F_{\rm nest}-F_0)
+     +q'(\E_{x_j}F-\E_{\rm geom}F_{\rm nest}) .
+\]
+前两项对应札记 02 的初始替换，仍可扣去 $(q'-q)F_0/j$ 所产生的下界。后续望远镜求和的系数非负只需用到单调性。于是按同一比例比较，得到 $Q U_{\rm start}\le\jmin+D_0$。这里先用条件平均控制最小值，再由单调性将实际嵌套列表扩大到全体允许列表。
+
+\notice{\key{有符号的必要条件}\quad 结合第 3 节及下两页的计算，若存在所讨论的覆盖，则每条符合规则的路径都满足
+\[
+             D_0+Q\sum_{\rm path}e_p\ge Q-\jmin>0.2039 .\tag{7}
+\]}
+这给出了一个有限素数范围内的研究目标。本文没有证明左边具有所需的上界。
+\newpg
+\Head{6}{计算数值基准的尾段}
+记 $\jmin=\WT U_{37}$，其中所有未来允许模数均已加入，初始整数只含 $31$ 以内的素因子并按札记 02 的几何律加权。完全嵌套后，若旧整数的约数个数为 $h$，每个剩余模数的投影数目至多为 $h$。
+
+\subt{二阶矩终值}
+终值至多为 $K_2 h^2$。在 $c=2$ 下，约数乘数的二阶矩为
+\[
+                  1+\frac{2(3p-1)}{(p-1)^2}.
+\]
+对 $p>10^7$，该值至多为 $1+6.001/p$。由札记 02 的素数下界，记 $N=664579$，对 $j>N$ 有 $p_j-1>13j$。因此从 $10^7$ 以后可用
+\[
+ \sum_{j>N}\frac{(j/N)^{6.001/13}}{(p_j-1)^2}
+        \le\frac1{13(13-6.001)N}.
+\]
+从 $10^7$ 逆推至 $239999$，逐个素数按 $2^{-90}$ 向上取整，更新
+\[
+ K_2\ \leftarrow\ K_2+\frac{1+2K_2(3p-1)}{(p-1)^2}.
+\]
+得到终值系数 $K_2\le0.0000005660375472$。
+
+\subt{大状态的统一处理}
+从 $L=0,Z=K_2$ 开始，向前一层取允许的 $c=1$，便得到上界 $Lh+Zh^2$。按 $2^{-60}$ 向上取整更新
+\[
+ L\leftarrow L+\frac{1+L}{p-1},\qquad
+ Z\leftarrow Z\left(1+\frac{3p-1}{(p-1)^2}\right).
+\]
+在一次正命中条件下，乘数 $d\ge2$ 的概率为 $(p-1)/p^{d-1}$。若再给定 $d\ge r$，则前两阶矩为
+\[
+ r+\frac1{p-1},\qquad r^2+\frac{2r}{p-1}+\frac{p+1}{(p-1)^2}.
+\]
+代入上述二次式即可整段处理余下深度。
+\newpg
+\Head{7}{有限段核验与下一步}
+在 $500<p\le239999$ 忽略所有小因子扣减，取 $a=h/(p-1)$。由单调性，把后续 $h$ 向上取至网格。小于 $2048$ 时用整数点，以后每到二的幂就把步长加倍，最后一点为 $262144$。更大的状态以及 $d\ge5$ 的余项采用第 6 节的二次上界。
+
+到 $499$ 为止，在大素数部分保留至多九个乘数 $2$ 和两个乘数 $3$，越界或 $d\ge4$ 时用二次上界。在每个状态用后续值的上界代入式 (1) 并向上取整。若命中平均上界减去未命中上界为负，可再换为零。这相当于抬高命中项。
+
+\subt{初始整数}
+对 $n\le10^7$，早期负载中保留扣减
+\[
+                  D_{\lfloor10000/p\rfloor}(n)/p
+                     + D_{\lfloor10000/p^2\rfloor}(n)/p^2 .
+\]
+省略交叉项只会增大上界。对 $10^7<n\le10^{12}$ 忽略扣减，按约数个数分组。剩余初始质量用完整的一、二阶矩减去已保留的矩下界，再按二次式计费。初始素数 $p$ 出现的条件下，约数乘数的两阶矩分别为 $(2p-1)/(p-1)$ 和 $(4p^2-3p+1)/(p-1)^2$。
+
+\subt{复算}
+运行 \code{python replay.py pointwise}。初始质量单位为 $2^{-50}$，后续值按 $2^{-30}$ 向上取整。三部分的上界分子在分母 $2^{50}$ 下分别为
+\[
+ 587447761227256,\qquad 97172023578835,\qquad 594209675776 .
+\]
+故 $\jmin\le685213994481867/2^{50}$，与 $Q$ 之差严格大于 $0.2039$。运行 \code{python replay.py local} 可直接检验第 2 节的 $1147$ 个余数点，以及 $50$ 个小型完整覆盖投影上的路径等式和不等式。
+
+\notice{\warn{不能把这个数当作排除证书。}\quad 计算给出嵌套模型的上界。要得到真实覆盖的矛盾，还必须控制式 (7) 左端。第 2 节说明，若忽略互异原模数在投影前的分配，单层误差就可能超过整个可用差额。}
+{\small\color{muted}本文为计算辅助研究草稿，尚待独立数学复核。相关背景、固定权重和初始比例比较的来源见札记 02 与英文材料 TRANSFER.md。}
+\end{document}

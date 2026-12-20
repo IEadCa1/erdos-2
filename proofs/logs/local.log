@@ -1,0 +1,24 @@
+649 budget vectors checked by exhaustive allocation
+pivot 37, satellite primes 41 to 173, 28 groups
+4321 distinct lifts, smallest modulus 12136
+old infimum > 1, 113074756 x 10^-8 (rounded down)
+new missed fraction > 17/592
+new balanced bound >= 2922700 x 10^-8 (rounded down)
+independent rounding bound >= 84015 x 10^-8 (rounded down)
+Full missed mass ceiling x 10^-16: 10488937477
+Conditional tail ceiling for multiplicity one x 10^-16: 392659
+At most 57 parts per million of old fibres can have the specified profile.
+Such a fibre needs more than 256 compatible lifts at some tail modulus.
+At 37 fixed 73/144 adaptive 2623/5328
+At 41 fixed 41/81 adaptive 544/1107
+Two-layer projected prices 1313/1296 and 644677/655344 distinct lifts 118
+Monotonicity and increasing differences on 28561 rational grid points
+70 finite mixtures checked at 44 rational loads per control
+Prime 37 LP optimum 55421/111888 base 1681/1512 coefficients (Fraction(925, 756), 0)
+Prime 41 LP optimum 113294/229149 base 2059/1863 coefficients (Fraction(2255, 1863), 0)
+Combined affine price 939848363/949593456 primal, dual and vertex calculation agree
+540 two-branch comparisons checked against the LP formula
+Actual projected incidence exactly 1 on all 1147 points
+Projection rows 607 dyadic prefix length 615 nested value 607/1147
+6561 checks of endpoint selection, and local defect tests passed
+50 complete CRT projections passed the signed path test; 38 start below 1

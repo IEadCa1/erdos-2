@@ -1,0 +1,16 @@
+Initial weights and telescoping verified at 10001
+Initial weights and telescoping verified at 13000
+Five invalid graph witnesses rejected
+1000 exact Bellman algebra tests passed
+Cubic piecewise extremum and missing mass check passed
+64 exact CRT tests of the parity inequality, positive first-layer term in 64
+120 weighted divisor-ideal tests passed
+2592 degree-three profiles with repeated prime factors checked
+128 max-flow prices verified by enumerating all row subsets
+40 exact threshold decompositions, each compared to all 120 orders
+Example full 8 flow 7 best subset (0, 1) paid [[3, 0], [2, 0], [0, 2]]
+Checked 19580 source bounds over 356 primes and 119 bands
+Two damaged source and history prices rejected
+460 cofactor aggregations checked against full divisor enumeration
+768 exceptional-stage choices verified by rational recursion
+Three corrupted divisor transports rejected

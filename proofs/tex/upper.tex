@@ -1,0 +1,497 @@
+% !TEX program = xelatex
+\documentclass[UTF8,12pt,a4paper,fontset=fandol,scheme=plain]{ctexart}
+\usepackage[left=26mm,right=26mm,top=25mm,bottom=24mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,booktabs,array,enumitem,xcolor}
+\usepackage[unicode,colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{152D3F}
+\definecolor{accent}{HTML}{006960}
+\definecolor{mist}{HTML}{ECF5F4}
+\definecolor{muted}{HTML}{42596A}
+\definecolor{brick}{HTML}{984529}
+\hypersetup{linkcolor=accent,urlcolor=accent,citecolor=accent,
+ pdftitle={保留模四余数相容性的最小模数上界},pdfsubject={有关 C90 的方法研究}}
+\setmainfont{texgyrepagella-regular.otf}[BoldFont=texgyrepagella-bold.otf,ItalicFont=texgyrepagella-italic.otf,BoldItalicFont=texgyrepagella-bolditalic.otf]
+\setsansfont{texgyreheros-regular.otf}[BoldFont=texgyreheros-bold.otf]
+\setmonofont{lmmono10-regular.otf}[Scale=.96]
+\setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.0pt}
+\setlist[itemize]{leftmargin=1.6em,itemsep=2pt,topsep=1.5pt}
+\setlist[enumerate]{leftmargin=1.8em,itemsep=2pt,topsep=1.5pt}
+\linespread{1.25}
+\raggedbottom
+\setlength{\emergencystretch}{3em}
+\newcommand{\Head}[2]{\phantomsection\pdfbookmark[1]{#2}{sec#1}{\Large\sffamily\bfseries\color{ink}#1\hspace{.75em}#2\par}\vspace{3pt}}
+\newcommand{\subt}[1]{\par\vspace{3pt}{\sffamily\bfseries\color{accent}#1}\par\nobreak\vspace{-3pt}}
+\newcommand{\notice}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\colorbox{mist}{\begin{minipage}{\dimexpr\linewidth-18pt\relax}#1\end{minipage}}\endgroup\par}
+\newcommand{\key}[1]{{\sffamily\bfseries\color{accent}#1}}
+\newcommand{\warn}[1]{{\sffamily\bfseries\color{brick}#1}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pz}{\mathcal P}
+\newcommand{\J}{\mathcal J}
+\newcommand{\SC}{\mathcal L}
+\newcommand{\ip}{\mathbf 1}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\pos}[1]{\left(#1\right)_{\!+}}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\ord}{\preccurlyeq}
+\newcommand{\newpg}{\newpage}
+\begin{document}
+\color{ink}
+\setlength{\abovedisplayskip}{5.5pt}
+\setlength{\belowdisplayskip}{5.5pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\WT}{\widetilde{\mathbb E}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\ind}{\mathbf 1}
+\phantomsection\pdfbookmark[1]{结果}{upper}
+{\sffamily\bfseries\color{accent}\small 离散数学\quad /\quad 研究札记\quad 02\qquad\textnormal{计算辅助证明草稿}}\par
+\vspace{5pt}
+{\fontsize{22}{30}\selectfont\sffamily\bfseries 保留模四余数相容性的最小模数上界\par}
+{\color{muted}\large 一个针对所有允许模数的整体排除判据}\par
+\vspace{5pt}
+\notice{\key{候选定理}\quad 设 $\bigcup_{i=1}^m(a_i+d_i\Z)=\Z$，其中 $1<d_1<\cdots<d_m$。则 $d_1\le12999$。允许同余类相交，模数可含任意素数幂。}
+
+本文给出反证与配套的整数程序，直接假设全部模数至少为 $K=13000$。所用扭曲参数表取自 Sonny 的公开附件 [4]，原表中的门槛及数值结论不参与证明。本文重新计算整个允许集合的费用。结果尚待独立的数学审查。
+
+\subt{为什么要保留余数信息}
+若所有偶模数都只按素因子支撑合并，初始筛选看不到它们指定的是哪个二进分支。把初始偶模数分成三类后，出现两种可以共同计价的限制。
+\begin{itemize}
+\item 当两条初始约束在模 $4$ 上可以同时满足，且其余坐标支撑不交时，按条件独立多项式估计，可以增加未覆盖量的下界。
+\item 若初始约束分布在两个奇偶分支上，后续只指定第一位的约束就无法同时避开两侧的删除。由此可以降低后续覆盖费用的上界。
+\end{itemize}
+第 4--8 页证明如何防止这两项重复计入，再把二者化为一个非负权重的有限分配问题。第 9--12 页给出不需要逐个处理新模数的整体递推。
+
+\subt{证书的数值}
+\begin{center}
+\renewcommand{\arraystretch}{1.19}
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}lr}
+\toprule
+量 & 定向取整后的结果\\ \midrule
+未计入模 $4$ 信息的整体上估计 & $\le 1.0008322393141962$\\
+可扣减的相容性损失 & $\ge 0.0008997469469963$\\
+按未舍入的有理数合并 & $\le 0.9999324923671998$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+覆盖会要求最后一行至少为 $1$。对 $K=10001$ 原样运行相同程序，上估计为 $1.059466$，不足以得到矛盾。札记 01 从另一方向给出仅改变扭曲参数所面临的障碍。本篇只对框中结论提出证明。
+\newpg
+
+\Head{1}{从整数覆盖到联合递推}
+用中国剩余定理把模所有模数的最小公倍数的均匀分布写成各素数坐标的乘积。模 $p^e$ 的条件指定一条深度 $e$ 的柱，质量为 $p^{-e}$。允许补入无关素数与更深的独立数位。记一行的素因子集为它的支撑。初始块为 $\Pz=\{2,3,5,7,11,13,17,19,23,29,31\}$，其余素数从 $37$ 起按递增顺序处理。只含初始块素数的模数稍后单独处理，其余各行归到其最大素因子。以下以 $A+j$ 和 $A-j$ 表示在集合 $A$ 中加入和删除元素 $j$。
+
+\subt{真实纤维上的扭曲}
+固定旧坐标，本层新覆盖的比例为 $\alpha$。取 $c=(1-\delta)^{-1}<p$，$\delta\ge0$，好点的密度为 $\kappa_c(\alpha)=1/(1-\min(\alpha,\delta))$。其余质量均匀放在坏点上；全好或全坏时用均匀律。坏点总质量为
+$g_c(\alpha)=(1+c(\alpha-1))_+$，密度处处不超过 $\kappa_c(\alpha)$。各步保持旧坐标的边际分布。因此在每一个初始漏点，若原系统覆盖，后段坏点质量之和必至少为 $1$。
+
+\subt{嵌套比较 [1--4]}
+把后续各列旧投影的活动指标作为变量。对某个输入向量 $u=(u_m)_{m>1}$，下标只含未处理的素数。同下标的列可相加。本层负载上界为 $a=\sum_{j\ge1}u_{p^j}p^{-j}$。令 $A_e=(\sum_{j=0}^e u_{mp^j})_{m>1}$，其下标 $m$ 仅含更晚的素数。记 $V_e=\Phi_{\rm next}(A_e)$，并定义
+\[
+ B=\sum_{e\ge1}\frac{p-1}{p^{e+1}}(V_e-V_0),
+ \qquad K_\rho V=V_0+\rho B.
+\]
+从零终值反推
+\[
+ \Phi_p(u)=
+ \max\{g_c(a)+K_{\kappa_c(a)}V,\quad 1+c(a-1)+K_c V\}. \tag{1}
+\]
+各层函数递增、非负、方向凸，即非负方向的增量随基点逐项递增。证明如下。$B$ 随输入递增，因为每个 $A_e-A_0$ 和 $A_0$ 都是非负线性映射。固定 $a$ 时两支均为非负权平均加常数，第二支减第一支随 $B$ 递增。故取大后仍方向凸：若在两个不同增量处取到不同分支，就用第二支的较大增量代替第一支的增量。固定 $B$ 时，扣除 $V_0$ 后在 $a<\delta$ 取 $B/(1-a)$ 与 $1+c(a-1+B)$ 的较大者，在 $a\ge\delta$ 只取仿射支。切换线是 $B=1-a$，在 $a=\delta$ 处左斜率至多 $c$，关于 $B$ 的斜率随 $a$ 递增，给出所需的混合差分。
+\newpg
+
+\Head{2}{为何式 (1) 适用，以及初始漏量}
+\subt{单坐标的重排}
+固定旧点。将涉及本坐标的列按深度由浅到深排序，依次把活动列加到不涉及本坐标的基点上。若某列命中，它的增量不超过所有排在它前面的列都命中时的增量。这是方向凸性。取期望后，每个深度 $e$ 的柱只需乘边际上界 $\kappa_c(\alpha)p^{-e}$，分部求和便得到 $K_{\kappa_c(\alpha)}V$。加上本步坏点质量后，式 (1) 第一支已够用；再把 $\alpha$ 增至 $a$。最大值保证下一次重排需要的方向凸性。
+
+以下取任意有限素数范围，上限至少为 $10^7$ 且包含全部实际素因子。为取得上界，在后续各层把所有缺少的允许模数补齐，余数可任取，初始块内的实际行不变。可先截断各深度再单调取极限。每个完整指数向量至多有一行，完全嵌套以后，若旧整数为 $n$，则 $u_m=\#\{d\mid n:dm\ge K\}$。对非负整数 $k$ 写 $D_k(n)=\#\{d\mid n:d\le k\}$，$h=\tau(n)$。于是
+\[
+ a_p(n)=\frac{h}{p-1}-C_p(n),\qquad
+ C_p(n)=\frac{D_{\lfloor(K-1)/p\rfloor}(n)}p+
+          \frac{D_{\lfloor(K-1)/p^2\rfloor}(n)}{p^2}. \tag{2}
+\]
+这里 $37^3>K$。令 $F(n)$ 为从 $37$ 开始的完全嵌套费用。有限性由第 11--12 页的标量上界保证。
+
+\subt{初始块的独立多项式}
+对 $U\subseteq\Pz$，令 $R_U$ 为没有被支撑完全包含在 $U$ 的初始行覆盖的事件，$s_U=\Pr(R_U)$。对每个非空支撑 $A$，
+\[
+ w_A=\prod_{p\in A}(p-1)^{-1}
+       -\sum_{\substack{d<K\\\supp d=A}}\frac1d,\quad
+ Q_U=Q_{U\setminus\{j\}}-\sum_{j\in A\subseteq U}w_A Q_{U\setminus A},\quad Q_\varnothing=1 .
+\]
+$Q_U$ 是对两两不交的支撑族求 $\prod(-w_A)$ 之和，与 $j\in U$ 的选择无关。程序以有理数检验全部 $Q_U>0$。由独立性和并集界，$s$ 满足同一递推式的 $\ge$ 版本。除以 $s_{U\setminus\{j\}}$，对较小集合的比值沿删除链归纳可得
+\[
+ s_U/s_I\ge Q_U/Q_I>0\qquad(I\subseteq U).
+\]
+记 $Q=Q_{\Pz}$，$r=Q/s_{\Pz}$，$\rho_I=Q_I-rs_I$。若 $I\subseteq U$，则
+$\rho_I\ge (Q_I/Q_U)\rho_U\ge\rho_U\ge0$。
+\newpg
+
+\Head{3}{在初始比较中保留奇偶分支}
+对 $q\in\Pz$ 取独立 $T_q$，满足 $\Pr(T_q\ge e)=q^{-e}$，$R=\prod q^{T_q}$。令
+$W(T)$ 为札记 01 式 (1) 的权重，这里重新列出。设 $U=\Pz\setminus T$，$\min\varnothing=\infty$，
+\[
+ W(T)=Q_U-\sum_{\substack{j\in\Pz\\ j<\min T}}
+ \frac{Q_{U\setminus\{j\}}-Q_U}{j\prod_{q\in\Pz,\,q\le j}(1-1/q)},
+ \qquad \WT F=\E[W(\supp R)F(R)] . \tag{3}
+\]
+程序检验 $W(T)>0$。定义 $\OO=\Pz\setminus\{2\}$。对 $T\subseteq\OO$ 令
+\[
+ D_{T,b}=\Pr\bigl(R_{\OO\setminus T}\setminus R_{\Pz\setminus T},\,x_2\equiv b\bmod 2\bigr).
+\]
+取 $N=\prod_{q\in\OO}q^{T_q}$。令
+\[
+ f_T=\E[\ind_{\supp N=T}(F(2N)-F(N))],\qquad
+ \alpha_*=\E\sum_{e\ge1}2^{-e-1}(F(2^e N)-F(N)).
+\]
+\notice{\key{初始比较引理}\quad 若存在覆盖，则
+\[
+        \WT F-Q\ \ge\ \alpha_*\,\rho_{\OO}
+                 +r\sum_{T\subseteq\OO} f_T\min_b D_{T,b}. \tag{4}
+\]}
+
+\key{证明}\quad 从大到小重排初始坐标。处理 $j$ 时，已重排的较大素数给出整数 $n$，其支撑为 $T$。记 $J=\Pz\setminus T$。尚未重排的坐标仍用真实余数。设 $\Phi_e$ 是把 $j$ 的命中深度设为 $e$ 后的费用。令 $h$ 为固定其余坐标后 $R_J$ 的条件概率，$h'=\ind_{R_{J\setminus\{j\}}}$。在权 $\ind_{R_J}$ 下，各深度柱质量不超过 $h'j^{-e}$。同前重排，所得上界为
+\[
+ h\Phi_0+h'\sum_{e\ge1}j^{-e}(\Phi_e-\Phi_{e-1}).
+\]
+按 $T_j$ 取值，若指数为零保留 $R_J$，否则改用 $R_{J\setminus\{j\}}$。上述上界等于这一步新的混合期望减去 $(h'-h)\Phi_0/j$。由 $h'\ge h$ 及 $\Phi_0\ge F(n)$，可至少扣去 $(h'-h)F(n)/j$。
+
+最后重排 $2$ 时，$\Phi_e=F(2^en)$ 已与真实点无关。对深度恰为一的每个柱，先对其余坐标积分后，质量上界可从 $s_{\OO\setminus T}/2$ 降至 $s_{\OO\setminus T}/2-\min_b D_{T,b}$。这正给出式 (4) 的第二项。
+\newpg
+\Head{4}{把两种损失放在同一尺度上}
+\subt{收集系数}
+对任意集合函数 $s$，上述混合期望减去各步的基本扣量，可写作
+\[
+ s_\Pz F(1)+\sum_{\varnothing\ne V\subseteq\Pz} b_V s_{\Pz\setminus V},
+\quad b_V=\E\!\left[\ind_{\supp n=V\setminus\{j\}}
+   \sum_{e\ge1}\frac{j-1}{j^{e+1}}(F(nj^e)-F(n))\right],
+\]
+其中 $j=\min V$，$n=\prod_{q\in\Pz,\,q>j}q^{T_q}$。事实上，最后的混合期望为 $\E[s_{\Pz\setminus\supp R}F(R)]$；在第 $j$ 个基本扣量中令所有 $q\le j$ 的指数为零，再除以该事件概率，得到 (3) 中对应的减项，只需将 $Q$ 换成 $s$。将同一 $s_{\Pz\setminus V}$ 的项合并，正系数的乘子由
+$1+\sum_{q<j}(1/q)/\prod_{r\le q}(1-1/r)=1/\prod_{q<j}(1-1/q)$
+得出，唯一的负项来自 $j=\min V$，即得 $b_V$。它们均非负，且 $\sum_{2\in V}b_V=\alpha_*$。用 $Q$ 代替 $s$ 恢复 $\WT F$。覆盖使得原初始积分至少为 $s_\Pz$；乘以 $r$ 再相减，利用 $\rho_{\Pz\setminus V}\ge\rho_\OO$（$2\in V$），式 (4) 得证。\hfill$\square$
+
+\subt{给每个被删除的点指定一行}
+把 $R_\OO\setminus R_\Pz$ 中的点任意分给包含它的一条偶模数初始行。记分给模 $d$ 的概率为 $p_d$，其奇素数支撑为 $S_d$。对允许而未用的偶模数置 $p_d=0$ 并任取余数。独立性与初始比值界给出
+\[
+ \ell_d=\frac{Q_{\OO\setminus S_d}}d-rp_d\ge0,
+ \qquad \sum_d\ell_d=\rho_\OO .
+\]
+前式利用 $p_d\le s_{\OO\setminus S_d}/d$；后式来自 $Q$ 在素数 $2$ 上的递推。
+
+将行按奇支撑 $S_i$ 与 $v_2(d)=1,=2,\ge3$ 分为顶点 $i$，三种类型分别记为 $A,B,C$。记 $u_i=\sum_{d\in i}1/d$，$q_i=u_i Q_{\OO\setminus S_i}$。独立地从各顶点按 $1/d$ 比例抽取一行并取其模 $4$ 信息。$A$ 只记录奇偶性，$B,C$ 记录完整两位。零质量顶点可忽略。
+\newpg
+
+\Head{5}{第一位的代价与条件独立多项式}
+\subt{奇偶分支}
+对每个 $T$，选使 $D_{T,b}$ 最小的 $b$，令 $y_T=1-b$。给 $i,T$ 之间的边分配非负权重 $e_{iT}$，要求
+\[
+ S_i\cap T=\varnothing,\qquad e_{iT}\le f_T q_i,\qquad
+ \sum_T e_{iT}\le \beta q_i,\qquad \beta=0.08. \tag{5}
+\]
+不满足首项的边不得使用。若 $S_i\cap T=\varnothing$，分给 $i$ 中任一行的点都在 $R_{\OO\setminus T}\setminus R_{\Pz\setminus T}$ 中。故可以把式 (4) 中第 $T$ 项的一部分，按各行所属顶点分别用 $e_{iT}/q_i\le f_T$ 作系数。代入 $rp_d=Q_{\OO\setminus S_i}/d-\ell_d$，由 (5) 得
+\[
+ \WT F-Q\ \ge\ (\alpha_*-\beta)\rho_\OO
+ +\sum_{i,T} e_{iT}\Pr(\text{顶点 }i\text{ 的奇偶性}\ne y_T). \tag{6}
+\]
+所有顶点的 $\ell_d$ 损失合计至多为 $\beta\rho_\OO$。这解释了为何不能把两项改进不加限制地相加。
+
+\subt{条件于模 $4$}
+固定初始坐标 $x_2\bmod4=b$。保留原来的奇模数事件。每个偶顶点的条件质量上界 $u_i(b)$ 等于 $u_i$ 乘以它命中该 $b$ 的概率，再乘 $2$（$A$ 型）或 $4$（$B,C$ 型）。$A,B$ 的条件支撑为 $S_i$；$C$ 的支撑为 $S_i$ 加一枚公共标记 $*$，表示其余二进位。故两个 $C$ 顶点不能视为独立。
+
+令 $H_b(t)$ 是在这组支撑上，把每个偶顶点的条件权重乘以 $t$ 后的交替独立多项式。权重总和的统一上界
+\[
+ \sum_{S\subseteq\OO}w_S+2\sum_{A}u_i+4\sum_{B,C}u_i<1
+\]
+由有理数检验，其中 $w_\varnothing=0$。删一顶点的递推说明任意诱导子族的多项式介于 $1-$ 权重和与 $1$ 之间。再用第 3 页相同的比值归纳，从全部奇事件出发逐个加入偶顶点，得 $s_\Pz/s_\OO\ge\sum_{b=0}^3 H_b(1)/(4Q_\OO)$。即便支撑重复，按相交连边后该归纳仍成立。
+\newpg
+
+\Head{6}{用不相容的余数要求给出统一扣量}
+对每个分支，$H_b(0)=Q_\OO$。平均 $H_b(0)+H_b'(0)$ 恰为 $Q$，因为未条件化时每个独立族至多有一个含 $2$ 的顶点。对两次导数作积分余项展开，得
+\[
+ H_b(1)-H_b(0)-H_b'(0)=
+ \sum_{\{i,j\}}u_i(b)u_j(b)\int_0^1 2(1-t)H_{b,ij}(t)\,dt .
+\]
+仅对条件支撑不交的偶顶点对求和。$H_{b,ij}$ 只保留与两顶点都不冲突的顶点。设 $U=\OO\setminus(S_i\cup S_j)$，$W_U$ 为支撑包含在 $U$ 中的奇权重和，$A_U,B_U,C_U$ 为相应各型的 $u_i$ 之和。积分至少为
+\[
+ L_{ij}=1-W_U-\tfrac13(2A_U+4B_U+4\epsilon C_U),\qquad
+ \epsilon=\ind_{\{i,j\}\text{ 不含 }C\text{ 型}}.
+\]
+对两顶点取到的余数，若有一个为 $A$ 型，以奇偶性相同为相容，否则以模 $4$ 相等为相容。由抽取独立性，平均二次余项至少为
+\[
+ \Delta=\sum_{\{i,j\}} m_{ij}u_iu_j L_{ij}\Pr(i,j\text{ 相容}),
+ \qquad m_{ij}=\begin{cases}2,&\text{含 }A,\\4,&\text{否则}.\end{cases}
+\]
+从而 $\rho_\OO\ge Q_\OO\Delta/(Q+\Delta)$。
+
+\subt{有限分配检验}
+若 $\Delta\ge0.01$，单是 (6) 第一项就足以支付全部扣量，程序直接核对。否则由
+$(\alpha_*-\beta)Q_\OO/(Q+0.01)\ge0.54$，可给每个相容对分配容量 $0.54\,m_{ij}u_iu_jL_{ij}$。另一种边的容量由 (5) 给出。
+
+找若干小约束组，使每组在任一余数选择下至少有一条边产生代价。给每组一个非负数，用去其中每条边同样多的容量。比如两个顶点都要与同一个 $y_T$ 奇偶相同，但两者含有一个 $A$ 型且要求奇偶不同，三个要求不可能同时满足。又如两个 $B$ 与一个 $C$ 被迫同奇偶，而三者两两要求模 $4$ 不同，同样不可能。逐组相加再取期望，分配量之和即为 (6) 的下界。
+\newpg
+
+\Head{7}{计算二进增量的下界}
+$\alpha_*$ 与 $f_T$ 取决于真实的比较函数 $F$，不能直接使用它的上界来相减。以下控制两个嵌套状态的差。
+
+\subt{沿较小状态选择分支}
+给输入增加若干列，在两状态共同的先前命中历史下，令当前负载从 $a$ 增至 $a+b$。在较大状态中使用较小状态的最优分支。若原来取第一支，核的参数只会变大；第二支的即时增量为 $cb$。两种情形都至少获得
+\[
+       g_c(a+b)-g_c(a)=c\big(b-(\delta-a)_+\big)_+ ,
+\]
+并按较小状态所选核继续传播后续差。该核的命中概率至少为 $\kappa_c(a)/p$。把共同历史中的正指数都减至 $1$，再以更小概率取命中，通过共用均匀随机数可逐步耦合。式中 $a,b$ 都随命中集合增大，故所得仍是下界。
+
+\subt{只保留有限项}
+取奇数 $n\le 9000000$，$\supp n\subseteq\OO$，以及 $37\le p\le7000$。若已有 $\ell$ 个较大素数命中，对附加的旧乘数 $2^j$ 定义
+\[
+ Z_j=\left(\frac{\tau(n)2^\ell}{p-1}
+ -\frac{D_{k_j}(n)+\ell D_{\lfloor k_j/37\rfloor}(n)}p
+ -\frac{D_{\lfloor k_j/p\rfloor}(n)}{p^2}\right)_+,\qquad
+ k_j=\left\lfloor\frac{K-1}{2^j p}\right\rfloor .
+\]
+它给出了二进指数恰为 $j$ 的行所贡献负载的下界。$Z_0$ 对应旧基点，各个 $Z_j$ 对应互异的新增列。令 $v_j$ 是在 $Z_1,\ldots,Z_j$ 依次填完缺口 $(\delta-Z_0)_+$ 时，第 $j$ 项超出缺口的部分。则 $c v_1$ 给出 $f_T$ 本层的下界，$c\sum_{j=1}^{12}2^{-j}v_j$ 给出 $\alpha_*$ 本层的下界，因 $\sum_{e\ge j}2^{-e-1}=2^{-j}$。
+
+由 $\ell=0$ 出发，用 $\kappa_c(Z_0)/p$ 的下端近似作伯努利转移，舍弃 $\ell\ge16$ 的状态及更晚各层。以 $\prod_{q\in\OO}(1-1/q)/n$ 对各 $n$ 加权。\code{binary.cpp} 给出
+\[
+ \alpha_*\ge 0.568953759401,\qquad \sum_T f_T\ge 0.334762388028 .
+\]
+程序对每个 $T$ 分别使用下界，不能只用第二个总和。每一步舍弃的量都非负。
+
+\subt{为何较小状态的历史足够}
+较小状态选择第一支，而较大状态跨过阈值时，仍可使用较大状态的第一支作为下界。若较小状态已选择仿射支，就在两边都用仿射支。因而只需追踪一个反向选择所诱导的前向历史分布。简化的伯努利历史只用于下估当步增量，无需声称两条完整历史的差本身对指数单调。
+\newpg
+\Head{8}{用三个量拆开联合比较}
+以下上界控制式 (4) 左端，不依赖第 5--8 页的修正。对每个正在处理的素数 $p$，仍记 $h=\tau(n)$、$x=h/(p-1)$、$C=C_p(n)$、$z=x-C$。沿标量转移 $K_{c_q}$，每个后续乘数 $d$ 取 $1$ 的概率为 $1-c_q/q$，取 $d\ge2$ 的概率为 $c_q(q-1)/q^d$。
+
+\subt{消去线性项}
+$M_p(h)$ 是忽略全部 $C$，将每步费用取为 $g_c(x)$ 并使用 $K_c$ 时，从 $p$ 起的标量总期望。$E_p(n)$ 表示用同一组核对 $\sum_{q\ge p}c_q C_q$ 取期望。以 $V_p$ 表示联合值 (1)，定义有符号的余项
+\[
+              X_p=V_p-M_p+E_p .
+\]
+直接比较式 (1) 与标量递推有 $V_p\le M_p$，故 $X_p\le E_p$。以下撇号表示下一步，$B_p(f)=\sum_{d\ge2}(p-1)p^{-d}(f_d-f_1)$，其中 $f_d$ 表示本层乘数为 $d$ 时的值。写 $L=B_p(M')-B_p(E')$、$\kappa=\kappa_c(z)$。代入 $V'=M'-E'+X'$，得到恒等式
+\[
+ \boxed{\begin{aligned}
+ X_p=\max\big\{\;&K_c X'-c(\delta-x)_+,\\
+ &K_\kappa X'+c\min\{C,(\delta-z)_+\}-(c-\kappa)L\big\}.
+ \end{aligned}} \tag{7}
+\]
+注意 $g_c(z)-g_c(x)+cC=c\min\{C,(\delta-z)_+\}$。两支中后续 $X'$ 的系数均非负。当 $z\ge\delta$，两支都只剩 $K_c X'$，本步不需要知道 $C$ 的具体值。若 $z<\delta$，只需求 $L$ 的下界。
+
+\subt{交叉项有多短}
+$B_p(E')$ 衡量本次命中对后续线性扣减的影响。因为 $37^3>K$，被剔除的项中至多出现两个大素因子且此时各一次。故
+\[
+ B_p(E')=\sum_{\substack{q>p\\pq<K}}\frac{c_q}{pq}\,D_{\lfloor(K-1)/(pq)\rfloor}(n). \tag{8}
+\]
+它只取决于极小的因子。这里及下文对 $p,q$ 的求和均只遍历素数。此分离避免了对每个可能新增的模数单独计算扰动代价。
+
+具体地，在 $q$ 步新增的被扣除因子必须形如 $pd$，其中 $d$ 是旧整数的约数。第二个大素数或更高的 $p$ 次幂均不可能再出现在 $pdq<K$ 的乘积中。因此这一增量对命中深度无关，乘以核中未放大的正深度总概率 $1/p$ 就得到式 (8)。
+\newpg
+
+\Head{9}{哪些旧素数幂可以忘掉}
+\subt{按约数个数缩小状态}
+给定 $h$，设 $b_h(k)$ 是 $\tau(n)=h$ 时 $D_k(n)$ 的上界。若 $h\le400$，可枚举 $h=\prod_i(e_i+1)$ 的乘法分拆，令 $e_i$ 降序排列并配给最小的连续素数，取各分拆的最大值。把素数移小不会减少小因子数；若 $p<q$，把较大指数从 $q$ 换给 $p$，在两个指数都不超过较小指数的部分不变，其余因子可逐个交换两指数得到更小因子。故此上界有效。较大的 $h$ 直接取 $b_h(k)=k$。
+
+令 $k_p=\lfloor(K-1)/p\rfloor$，$A(h)$ 为 $1$ 及以下所有 $k_p$ 的最大值：存在 $h'\ge h$ 使
+\[
+      \frac{h'}{p-1}-\frac{b_{h'}(k_p)}p
+          -\frac{b_{h'}(\lfloor k_p/p\rfloor)}{p^2}<\delta_p .
+\]
+对 $h'\ge12000$，程序用平凡上界检验所有 $p<K$ 都不再可能满足此式。只记录 $q<p$、$q^e\le\min(k_p,A(h))$ 的整除位。若 $k_p>A(h)$，本层必为式 (7) 的线性情形。否则这些位给出 (2)、(8) 所需的全部小因子。以后 $p$ 变大，$h$ 不减，旧位只会减少；命中时按新指数补入 $p$ 的位即可。这也解释了反推时为什么可以合并状态。以 $K=13000$ 的计算为例，
+\[
+\begin{array}{c|rrrrrrrr}
+ h&1&32&64&100&140&200&400&800\\\hline
+ A(h)&351&302&94&51&35&24&12&6
+\end{array}
+\]
+
+\subt{标量差分表}
+设 $J_p(h)=M_p(h+1)-M_p(h)$。标量值是非负权的折线凸函数之和，所以 $J_p$ 非负且随 $h$ 递增。为下估 $B_p(M')$，先把在 $239999$ 以后的费用舍掉，这些费用的增量非负。有限段内有
+\[
+ J_p(h)=g_c((h+1)/(p-1))-g_c(h/(p-1))
+       +\E_{K_c}\sum_{a=0}^{d-1}J'(dh+a).
+\]
+把 $d$ 截至 $5$，并把每个下标向下移至网格点，仍是下界。网格在 $512$ 以内步长为 $1$，以后每当横坐标翻倍，步长也翻倍。超过最后一个点时取末点。于是
+\[
+ B_p(M')=\sum_{j\ge1}p^{-j}\sum_{v=jh}^{(j+1)h-1} J'(v)
+\]
+可安全截断。程序在 $p<200$、$200\le p<2000$、$p\ge2000$ 时分别保留前 $5,3,2$ 项。
+\newpg
+
+\Head{10}{从有限表恢复整体上估计}
+\subt{边界和初始平均}
+$p>50000$ 时再无小因子扣减，故 $X_p\le0$。当 $h>12000$ 时，直到 $p\ge K$，式 (7) 始终处在线性情形，也有 $X_p\le0$。其余位置的命中期望算到 $d=7$，对 $d\ge8$ 用
+\[
+  X'\le E'\le2K\sum_{q\ge37}(q^{-2}+q^{-4})<1024
+\]
+代替；此处甚至可对所有整数求和。表格以 $2^{-43}$ 为单位，式 (7) 上取整。虽然用到了差分，$K_c,K_\kappa$ 仍按非负权平均的方向传播。对 $c-\kappa$ 乘的量，先对 $B_p(M')$ 下取整，对 $B_p(E')$ 上取整。
+
+初始 $31$-光滑整数 $n$ 的线性量可直接求和。设 $\eta=\prod_{p\in\Pz}(1-1/p)$，则
+\[
+ \begin{aligned}
+ E_{37}(n)&=\sum_{d\mid n}\left(
+ \sum_{dp<K}\frac{c_p}p+\sum_{dp^2<K}\frac{c_p}{p^2}
+       +\sum_{\substack{37\le p<q\\dpq<K}}\frac{c_pc_q}{pq}\right),\\
+ \WT F&\le\WT M_{37}-
+ \sum_{\substack{n\le10^{12}\\\supp n\subseteq\Pz}}
+ \frac{\eta W(\supp n)}{n}\big(E_{37}(n)-X^+_{37}(n)\big)_+ .
+ \end{aligned} \tag{9}
+\]
+前两个和式也从 $37$ 起。最后一项以 $2^{-60}$ 为单位对权重向下取整，枚举 $2309712$ 个整数。舍去的初始状态只用了 $V\le M$。
+
+\subt{标量正部的上界}
+在独立核下，$Y=\tau(R)\prod_{37\le r<p}d_r$。计算每个 $\WT (Y-\theta)_+$ 时用
+$\WT Y-\WT\min(Y,\theta)$。第一项按完整一阶矩向上递推，第二项只计已经向下取整的概率质量。从 $37$ 到 $239999$，概率下界表只保留乘数 $d\le6$。以后到 $10^7$，另起一个乘积，仅保留乘数 $2$ 至多 $15$ 次、乘数 $3$ 至多一次及任意次 $1$。分布均用整数表示，单位为 $2^{-118}$。所需一阶、三阶矩乘子为
+\[
+                   1+\frac{c_p}{p-1},\qquad
+                   1+c_p\frac{7p^2-2p+1}{(p-1)^3}.
+\]
+\newpg
+
+\Head{11}{无穷尾项的自足估计}
+\subt{把正部的三阶上界先对分布平均}
+设 $Y$ 为截至 $10^7$ 的乘积（包括初始因子），定义
+\[
+ \mathcal B(Y)=\sup_{t\ge0}\frac{27}4 t^2\WT(Y-t)_+ .
+\]
+有 $\mathcal B(Y)\le\WT Y^3$。若 $Z$ 独立且非负，先固定 $Z$ 再缩放 $t$ 可得 $\mathcal B(YZ)\le\mathcal B(Y)\E Z^3$。因此不必对每个 $Y$ 分别使用最坏三阶不等式。
+
+在第 11 页的概率下界表相邻原子间，待极大化的量形如 $(27/4)t^2(L-tP)$，检查端点和落在区间内的 $2L/(3P)$ 即可。把完整三阶矩的上界减掉已保留的三阶矩，作为未计入部分的费用。此处三阶矩只按完整分布递推一次。
+
+\subt{所需素数估计}
+设 $N=\pi(10^7)=664579$。以下给出 $j>N$ 时 $p_j-1>13j$ 的初等证明。取
+\[
+ A(x)=\sum_{b=1,2,3,5,30}\epsilon_b\log\!\big(\lfloor x/b\rfloor!\big),
+ \qquad (\epsilon_b)=(1,-1,-1,-1,1).
+\]
+把阶乘按素数幂展开，系数 $\sum_b\epsilon_b\lfloor t/b\rfloor$ 以 $30$ 为周期，非负且在 $1\le t<6$ 为 $1$。故 $\psi(x)-\psi(x/6)\le A(x)$，其中 $\psi(x)=\sum_{p^a\le x}\log p$。由积分比较，$\log(\lfloor u\rfloor!)$ 与 $u\log u-u$ 之差的绝对值至多 $1+\log x$（$x\ge1,0<u\le x$）。主项系数
+$\log 2/2+\log 3/3+\log 5/5-\log 30/30<0.923$。逐次缩放得 $x\ge10^7$ 时
+$\psi(x)\le (6/5)0.923x+5(1+\log x)^2<1.11x$。
+筛法给出 $\sum_{p\le10^7}\lfloor\log_2 p\rfloor=14094680$，故 $\psi(p_j)\ge\sum_{i\le j}\log p_i>14.6j$，结论随之成立。
+
+\subt{求和}
+尾部取 $\delta=511/1000$、$c=1/(1-\delta)$。当 $q>10^7$，三阶矩乘子至多 $1+7.001c/q$。以 $\lambda=7.001c/13<2$ 记指数。到第 $j$ 个素数之前的尾部乘子积至多 $(j/N)^\lambda$。将 $\sum_{j>N}j^{\lambda-3}$ 与积分比较，得到
+\[
+             L_{\rm tail}\le
+             \frac{4c\mathcal B(Y)}
+             {27\delta^2\,169(26-7.001c)N^2}.
+\]
+\newpg
+\Head{12}{合并计算与检验范围}
+程序只借用 [4] 附件 \code{cert_90a_ub.json} 中的素数参数表及其分段定义。$37\le p\le239999$ 共 $21210$ 项，分母 $10^6$。至 $10^7$ 的四段以上端 $500000,1500000,4000000,10^7$ 分界，参数分别为 $4500,4288,4713,4388$ 除以 $10^4$。附件中的 $K$ 标签不是本程序使用的门槛。主程序以 $K=13000$ 从头生成所有权重与负载。
+
+\subt{整体排除}
+令 $U=1-Q+\WT F$。若有覆盖，式 (6) 和第 7 页的分配检验要求 $U\ge1+\Gamma$，其中 $\Gamma$ 是分配量之和。各项的计算结果如下。
+\begin{center}
+\renewcommand{\arraystretch}{1.17}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lr}
+\toprule
+项目 & 结果\\ \midrule
+$1-Q$ 上界 & $0.1632946636477786$\\
+$M$ 的有限段上界，止于 $239999$ & $1.6856841443116314$\\
+$M$ 的中段上界，止于 $10^7$ & $0.0011776351668445$\\
+$M$ 的无穷尾项上界 & $0.0000424602554151$\\
+式 (9) 的扣量下界 & $979253092299569627/2^{60}$\\
+$U$ 的上界 & $1.0008322393141962$\\ \midrule
+$\Gamma$ 的下界 & $89974694699633/10^{17}$\\
+$U-\Gamma$ 的上界 & $\mathbf{0.9999324923671998}$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+程序先按有理数合并，再作显示用的定向舍入。即使采用表中分别舍入后的上端点和下端点，相加减仍严格小于 $1$。因此推出矛盾。\hfill$\square$
+
+\subt{在目标 $K=10001$ 上发生什么}
+同一套计算给出 $U\le1.0606583584508969$。模 $4$ 的修正可扣去至少 $0.0011930379762834$，合并得到的上估计为 $1.0594653204746135$。这不足以证明覆盖不可能。札记 01 还说明，即便改变全部参数，在其中定义的固定比较模型下也必须引入超过 $0.00863198$ 的独立改进，才有机会跨过阈值。此处的模 $4$ 修正只是在当前参数下取得的下界；它没有给出所有相容性方法的极限。
+\newpg
+\Head{13}{程序与独立核对}
+\subt{复算入口}
+在代码包的 \code{upper} 目录运行 \code{python verify.py}。需 Python 3.10 或更新版本和支持有符号 $128$ 位整数的 64 位 GCC。无第三方 Python 依赖，不需网络。加 \code{--study} 可复算 $K=10001$。请保留原始 JSON 文件的换行；程序核对其 SHA-256。
+
+\begin{itemize}
+\item \code{scalar.py} 生成初始权重、有限段与中段的概率下界表和三阶上包络。只把非负的已保留概率用于扣减，所有未保留的尾部由完整矩支付。
+\item \code{residual.cpp} 生成式 (7) 的余项表。主计算共有 $152171535$ 个状态。当 $h<140$ 时，按指数加一的乘积整除 $h$ 的条件生成整除位；$h\ge140$ 枚举其余小因子掩码的全部指数前缀。只读下一层的状态，按 $h$ 递增的顺序原位更新。
+\item \code{binary.cpp} 枚举 $11575$ 个奇数部分、$889$ 个素数。概率下界以 $10^{-12}$ 为单位。每轮用同一个伯努利率的下端近似，再把命中与未命中质量分别向下取整。
+\item \code{generator.py} 只提出分配。\code{audit.py} 另行计算权重，逐组枚举真正的模 $4$ 选择，消去只要求奇偶相等的标签，验证每组均有至少一条边产生代价。再独立核对所有边及顶点总预算。共检查 $269218$ 组、$182347$ 条相容边和 $163876$ 条奇偶约束边。
+\end{itemize}
+
+\subt{分配的交叉检查}
+按每组中的相容边数与奇偶约束边数分类，所得分配总量如下，单位 $10^{-17}$。
+\[
+\begin{array}{c|r@{\qquad}c|r}
+ (1,2)&61107656649400 &(1,4)&19082728607682\\
+ (3,0)&289013 &(3,3)&4928476748673\\
+ (3,4)&4855832404865 &\text{总计}&89974694699633
+\end{array}
+\]
+分配顺序只影响能找到多少可用扣量。核对程序不需要假设贪心过程达到最优。各个容量都由实际权重或其下端点算出，分配过程不能自行扩大容量。
+\newpg
+\Head{14}{第二条有限段计算路线}
+运行 \code{python verify.py --alternate}。它与主路线共用初始权重、模 $4$ 证书、中段和尾项，有限段由另一个 C++ 程序重算。此处先把联合递推截在 $239999$。附加的后续费用至多增加同一段标量费用：若未来多出一个关于 $h$ 递增的上界 $L(h)$，任一分支的增量都至多为 $K_c L$，因为 $\kappa\le c$。从后向前归纳即可。
+
+\subt{直接保留非负值函数}
+改用 $Y=V+E$，由式 (1) 有
+\[
+ \begin{aligned}
+ Y=\max\big\{\;& c(x-\delta)+K_cY',\\
+ &g_c(z)+cC+K_\kappa Y'+(c-\kappa)B_p(E')\big\}.
+ \end{aligned}
+\]
+主路线需要 $M$ 的斜率下界；本路线只在边界用 $M$ 的值上界。两者都在 $p>50000$ 或 $h>12000$ 时使用 $Y\le M$。第二条路线将小因子掩码还原成截断后的整数并试除，使用二分查找，并按素数递推小因子数的上界：若第一枚可用素数为 $r$，从 $\tau(n)=t$ 中划出一个因子 $b>1$，则相应上界不超过后续上界在 $(t/b,\lfloor k/r^j\rfloor)$ 上对 $0\le j<b$ 求和，再对 $b$ 取最大。首枚实际素数大于 $r$ 时，把它移到 $r$ 只会增加小因子的数量。
+
+\subt{凸插值与初始平均}
+有限段标量 $M$ 递增且凸，故用相邻网格点的弦作上界。$h<2048$ 时逐整数，之后每倍增一段，步长也倍增。$h\ge262144$ 时各项都在仿射段，可直接计算斜率与截距。以 $\Lambda h$ 为忽略所有阈值的标量上界，其中 $\Lambda=\prod(1+c_p/(p-1))-1$。在算 $M$ 的核时自 $d=7$ 起、在算 $Y$ 的核时自 $d=9$ 起，分别用 $\Lambda hd$ 和 $\Lambda hd+1024$ 控制剩余项并对几何尾精确求和。
+
+该路线使用 $10^{-11}$ 为单位。对 $n\le10^{15}$ 的 $13723431$ 个初始整数，从 $\Lambda^+\WT\tau$ 扣除已证实的 $\Lambda^+\tau-Y^++E^-$ 的正部，得到有限段上界 $0.8362984693396780$。合并其余各项后为 \key{$0.9999134814627197$}。两条路线均严格通过；下一页继续检查共用部分。
+\newpg
+
+\Head{15}{用矩加权的分布再查中段与尾项}
+代码包根目录的 \code{python replay.py cross} 还会重算初始权重、二进增量、中段与无穷尾项。它使用同一张扭曲参数表、第 15 页的有限段程序和同一套相容性检验。以下说明与主程序不同的计算。
+
+\subt{中段的第一矩加权}
+对正随机变量 $Z$，记 $\Pr^*(Z=z)=z\Pr(Z=z)/\E Z$。独立因子的乘积在这种加权后仍可逐因子生成。对第 $p$ 层约数个数乘积 $Y_p$，在归一化的第一矩加权下有
+\[
+ \WT (Y_p-t)_+ = (\WT Y_p)\,\E^*(1-t/Y_p)_+ .
+\]
+中段按参数不变且末素数不超过首素数的 $1.001$ 倍分组。把一组中的阈值 $t=\delta_p(p-1)$ 降至组首阈值，乘数过程延伸至组末且包括组末素数。所有乘数至少为一，故给出上界。首因子 $\WT Y_p$ 连同 $c_p/(p-1)$ 在组内逐项上取整。计算归一化的折线期望时，只用已保留质量去扣减 $\min(1,t/Y_p)$；未保留部分按 $1$ 支付。
+
+\subt{尾项的第三矩加权}
+改按 $Z^3$ 加权，初始块单独用三阶矩支付。对 $37$ 起的乘数积 $Y$，计算
+\[
+ \sup_{t\ge0}\frac{27}{4}\E^{(3)}
+       \left[(t/Y)^2(1-t/Y)_+\right].
+\]
+至 $2000$ 保留乘数 $1$ 至 $4$，再到 $10^7$ 只保留乘数 $1,2$ 以及至多 $42$ 次翻倍。子分布的缺量全部按 $1$ 支付，保留部分按相邻原子间的三次多项式极值计算。这样中段和尾项的上界分别为 $0.0011789266514513$ 与 $0.0000513192673037$。
+
+\subt{二进增量}
+另一程序逐个试除奇数部分，分别计算最小的 $\ell$ 个后续素数所引起的交叉扣减。按二进深度直接累积正部差，保留 $e=1,\ldots,12$ 的贡献，其余全部舍弃。新的两个分子为 $567059530547$、$335239692338$，分母为 $10^{12}$。共用的检查程序重新计算每一条边的可用额度，并重新检验给出的分配。合并得到的上端点为 \key{$0.9999227252804424$}。
+\newpg
+\Head{16}{资料来源和后续问题}
+\begin{enumerate}[label={[\arabic*]},leftmargin=2.2em,itemsep=7pt]
+\item P. Balister, B. Bollobás, R. Morris, J. Sahasrabudhe, M. Tiba，
+\href{https://doi.org/10.1007/s00222-021-01087-5}{\emph{On the Erdős covering problem: the density of the uncovered set}}，
+Inventiones Mathematicae 228 (2022), 377--414。扭曲测度与最小模数问题。
+\item X. Dai, H. Li, J. Li, S. Yi，
+\href{https://arxiv.org/abs/2611.15110v1}{\emph{On the moduli of distinct covering systems}}，
+第 2、3、6 节。嵌套方向凸比较、初始块条件化与后续各层的联合估计。
+\item R. Iqbal，
+\href{https://github.com/abdulrahimiqbal/verified-world-records/blob/00d4e4acac99c86358b61959a5b7b0019b10a453/examples/covering_90a/PROOF.md}{关于 $C_{90}\le13199$ 的札记}，版本 \code{00d4e4a}，定理 2、3。式 (1) 及标量与联合递推的差值方法。
+\item Sonny，
+\href{https://github.com/SonnyChecksIn/erdos-covering-90a-ub/tree/1114c5b51b0cd78d1145a5005fed5047445457e1}{关于 $C_{90}\le13099$ 的札记和参数数据}，定理 1++ 与第 4、5 节。初始权重式 (3) 及正部的矩估计。代码包保留原始 JSON 和 MIT 许可证。
+\item C. Zhao，
+\href{https://github.com/Naszt/covering-system-papers/tree/main/papers/polynomial-ring-nonexistence}{\emph{No Distinct Covering Systems over $\mathbb F_q[x]$ for $q\ge9$}}，
+第 4 节，尤其是未覆盖集上的保留量和首位重合给出的损失。这启发了式 (4)--(6) 对整数情形的处理。
+\item A. Arifuddin，
+\href{https://github.com/Foundation-0/math0/tree/294c8ffe1aa0f28273e8b3b142148710b0cdf4ae/teorth_c90a}{关于排除最小模数 $13082$ 的札记}；
+N. Tiruviluamala，
+\href{https://github.com/theslyprofessor/opt-certs-2026-12/tree/37fefb9d74fdf6e0aec6a3221414418ed44addce/C_90a_v1}{关于排除 $13081$ 的证书}。第 12 页的尾项处理借鉴了先平均再取三阶上界的思路。
+\item D. Davis, P. Ivanisvili, T. Tao 等，
+\href{https://teorth.github.io/optimizationproblems/constants/90a.html}{Optimization Constants in Mathematics，第 90 项}。该表的星号表示相关数值结果还应独立核查。
+\end{enumerate}
+
+\subt{尚未完成的任务}
+式 (6) 只保留初始块中的一条二进轴。札记 01 的第 15 节给出这一类配对方法在目标 $10000$ 上的障碍。能否把互素分组的整数分支约束传回此前的真实坐标，同时控制带有多个分组的混合行，值得继续研究。
+
+{\small\color{muted}本稿由 AI 辅助推导和计算，尚未经外部审稿或形式化验证。配套程序复算数值不等式，不能替代对解析推导的审查。}
+\end{document}

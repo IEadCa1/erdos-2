@@ -1,0 +1,281 @@
+% !TEX program = xelatex
+\documentclass[UTF8,12pt,a4paper,fontset=fandol,scheme=plain]{ctexart}
+\usepackage[left=23mm,right=23mm,top=25mm,bottom=24mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,booktabs,array,enumitem,xcolor}
+\usepackage[unicode,colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{152D3F}
+\definecolor{accent}{HTML}{006960}
+\definecolor{mist}{HTML}{ECF5F4}
+\definecolor{muted}{HTML}{42596A}
+\definecolor{brick}{HTML}{984529}
+\hypersetup{linkcolor=accent,urlcolor=accent,citecolor=accent,
+ pdftitle={用网络流估计覆盖系统的模数倒数和},pdfsubject={有关 C90 的方法研究}}
+\setmainfont{texgyrepagella-regular.otf}[BoldFont=texgyrepagella-bold.otf,ItalicFont=texgyrepagella-italic.otf,BoldItalicFont=texgyrepagella-bolditalic.otf]
+\setsansfont{texgyreheros-regular.otf}[BoldFont=texgyreheros-bold.otf]
+\setmonofont{lmmono10-regular.otf}[Scale=.96]
+\setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.0pt}
+\setlist[itemize]{leftmargin=1.6em,itemsep=2pt,topsep=1.5pt}
+\setlist[enumerate]{leftmargin=1.8em,itemsep=2pt,topsep=1.5pt}
+\linespread{1.21}
+\raggedbottom
+\setlength{\emergencystretch}{3em}
+\newcommand{\Head}[2]{\phantomsection\pdfbookmark[1]{#2}{sec#1}{\Large\sffamily\bfseries\color{ink}#1\hspace{.75em}#2\par}\vspace{3pt}}
+\newcommand{\subt}[1]{\par\vspace{3pt}{\sffamily\bfseries\color{accent}#1}\par\nobreak\vspace{-3pt}}
+\newcommand{\notice}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\colorbox{mist}{\begin{minipage}{\dimexpr\linewidth-18pt\relax}#1\end{minipage}}\endgroup\par}
+\newcommand{\key}[1]{{\sffamily\bfseries\color{accent}#1}}
+\newcommand{\warn}[1]{{\sffamily\bfseries\color{brick}#1}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pz}{\mathcal P}
+\newcommand{\J}{\mathcal J}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\WT}{\widetilde{\mathbb E}}
+\newcommand{\SC}{\mathcal L}
+\newcommand{\ip}{\mathbf 1}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\pos}[1]{\left(#1\right)_{\!+}}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\ord}{\preccurlyeq}
+\newcommand{\newpg}{\newpage}
+\begin{document}
+\color{ink}
+\setlength{\abovedisplayskip}{5.5pt}
+\setlength{\belowdisplayskip}{5.5pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\WW}{\mathcal W}
+\newcommand{\bin}[2]{\binom{#1}{#2}}
+\phantomsection\pdfbookmark[1]{结果}{flow}
+{\sffamily\bfseries\color{accent}\small 离散数学\quad /\quad 研究札记\quad 04\qquad\textnormal{计算辅助证明草稿}}\par
+\vspace{5pt}
+{\fontsize{22}{30}\selectfont\sffamily\bfseries 用网络流估计覆盖系统的模数倒数和\par}
+{\color{muted}\large 从加列次序到线性上界，再用互补因子构造可行流}\par
+\vspace{5pt}
+
+设 $\A$ 是一个有限模互异整数覆盖的模数集合。用 $P^+(d)$ 表示 $d$ 的最大素因子。我们只统计下列一部分原始模数
+\[
+ \B=\{d\ge10001:37\le P^+(d)\le30000,\ v_{P^+(d)}(d)=1\}.
+\]
+
+\notice{\key{候选定理}\quad 若 $\min\A\ge10001$，则
+\[
+       D_{\B}(\A):=\sum_{d\in\A\cap\B}\frac1d>2.15 .
+\]
+特别地，\textbf{任一模数倒数和至多为 $2.15$ 的有限模互异覆盖，最小模数都至多为 $10000$。} 这里对行数没有任何限制。}
+
+倒数和等于在一个公共周期内，每个点平均落入多少条同余类。落入多条时按条数计。上述推论要求的是原始模数的倒数和，所以证明始终保留原模数。它还适用于从此系统中抽出的任意子覆盖。
+
+\subt{这条推论怎样得到}
+先把实际使用了哪些模数作为变量。比较函数有一个关键性质：其余列越多，加入同一列产生的增量越大。因此可以用不同顺序的边际费用对列计价。对固定的每列价格，最小可用截距有精确的变分公式。在标量比较中，一次最小割可以算出有限模型的最小截距。
+
+原问题允许任意大的素数幂，完整网络的规模没有预设上限。我们利用独立几何指数的条件分布，在一整类边上同时指定流量。实际核验只需检查每一类的容量，并给出汇点收到的总流量下界。
+
+{\small\color{muted}本篇依赖札记 02 的基础比较与札记 03 第 7 节的标量上界。用到的组合优化原理是已有定理，本文关注它们在覆盖比较中的用法及互补因子构造。结果尚待独立复核。}
+\newpg
+\Head{1}{所有加列顺序的共同表达式}
+先考虑有限集合 $E$，其元素可以是后续模数，也可以是不相交的模数组。固定初始块与各素数的比较参数。记 $F(S)$ 为仅保留 $S\subseteq E$ 的列时的费用。由输入的非负可加性和方向凸性，$F(\varnothing)=0$，$F$ 递增且\key{超模}。也就是说，当 $A\subseteq B$，$i\notin B$ 时，
+\[
+ F(A\cup\{i\})-F(A)\le F(B\cup\{i\})-F(B).
+\]
+取非负加权平均后这个性质仍然成立，故同时适用于札记 02 的联合比较和本篇的标量比较。
+
+按排列 $\pi$ 逐列加入，令 $w^\pi_i$ 为轮到 $i$ 时的增量。用 $w(S)=\sum_{i\in S}w_i$，记 $\WW$ 为所有边际向量 $w^\pi$ 的凸包。若只把属于 $S$ 的列按原次序加入，各项增量都不会变大。因此 $F(S)\le w^\pi(S)$，当 $S$ 是该顺序的初段时取等。
+
+\subt{一个次序同时解决所有阈值}
+给定 $x\in[0,1]^E$，令 $S_t=\{i:x_i\ge t\}$。有
+\[
+             \min_{w\in\WW} w\cdot x=\int_0^1F(S_t)\,dt . \tag{1}
+\]
+对任意 $w$，将 $F(S_t)\le w(S_t)$ 积分即得一个方向。按 $x_i$ 从大到小排列，所有 $S_t$ 都是同一个顺序的初段，故等号同时成立。这就是超模函数的 Lovász 扩展。
+
+\notice{\key{与札记 03 的联系}\quad 取 $x_m=\eta\sum_{a\in S_m}1/a$，其中 $S_m$ 是第 $m$ 组取因子封闭的集合。札记 03 的式 (2) 对每个加列次序都成立，故覆盖要求
+\[
+                  Q\le\int_0^1 F(\{m:x_m\ge t\})\,dt.
+\]
+只需按组内倒数和排序就能同时使用所有次序的约束。}
+
+这里加列的次序是对同一个固定函数作分解。函数内部按何种顺序处理素数，始终不变。
+\newpg
+\Head{2}{给定每列价格，最佳截距是多少}
+给定非负向量 $v$，希望求出使 $F(S)\le b+v(S)$ 对所有集合成立的最小 $b$。有
+\[
+ \begin{aligned}
+ b_*(v)&=\max_{S\subseteq E}\big(F(S)-v(S)\big)\\
+       &=\min_{w\in\WW}\sum_i(w_i-v_i)_+\\
+       &=F(E)-\max_{w\in\WW}\sum_i\min(w_i,v_i).
+ \end{aligned}\tag{2}
+\]
+\key{证明}\quad 第一行等于在 $x\in[0,1]^E$ 中最大化式 (1) 右端减去 $v\cdot x$。这是因为对阈值集合取平均不可能超过最佳集合，且任一集合都可取其示性向量。代入左端后，对 $(w-v)\cdot x$ 应用有限极小极大定理，再对 $x$ 的每一维分别取最大值得到第二行。第三行利用了 $\sum_i w_i=F(E)$。\hfill$\square$
+
+\subt{为什么需要混合不同次序}
+设有两列，只有两列同时出现时费用为 $1$，其余情形均为 $0$。两列价格各为 $1/2$。两个顺序产生 $(1,0)$ 和 $(0,1)$。若只准选一个顺序，第二行给出 $1/2$。等概率混合两种次序后得到 $(1/2,1/2)$，恰好给出最小截距 $0$。
+
+\subt{整个线性估计方法的适用范围}
+对任意非空的允许集合族 $\A_0$，令 $X$ 为其示性向量的凸包。所有非负线性估计能给出的最佳结果满足
+\[
+ \inf_{v\ge0}\{b_*(v)+\max_{S\in\A_0} v(S)\}
+      =\max_{x\in X}\int_0^1 F(S_t)\,dt .\tag{3}
+\]
+任意线性估计在阈值集合上积分后，都给出右端的上界。反向则对 $w\cdot x$ 在 $\WW$ 与 $X$ 上交换极小极大，选取使 $\max_{x\in X}w\cdot x$ 最小的 $w$ 作为 $v$。此时截距为零，再代入式 (1) 即可。
+
+这给出一个检验方法。若能构造 $x\in X$ 使阈值积分已不小于 $Q$，则只凭这些线性估计不能排除覆盖。该 $x$ 自身无需来自任何真实覆盖。
+\newpg
+\Head{3}{标量比较的有限网络}
+若有若干历史 $h$，单列贡献 $a_{hi}\ge0$ 和阈值 $t_h\ge0$ 已含历史权重，写
+\[
+ F(S)=\sum_h\pos{\sum_{i\in S}a_{hi}-t_h},\qquad
+ b_h=\pos{\sum_{i\in E}a_{hi}-t_h}.
+\]
+构造网络，源点到列 $i$ 的容量为 $v_i$，列 $i$ 到历史 $h$ 的容量为 $a_{hi}$，历史 $h$ 到汇点的容量为 $b_h$。固定汇点一侧的列集合为 $S$，各个历史可独立放在使割容量更小的一侧。对应的最小割容量为
+\[
+ v(S)+\sum_h\min\left(b_h,\sum_{i\notin S}a_{hi}\right)
+      =v(S)+F(E)-F(S).
+\]
+由最大流最小割定理，\key{最大流恰为 $F(E)-b_*(v)$}。此处用到了正部之和的结构，第 1、2 节对一般联合比较也成立。
+
+\subt{只给出可行流也能使用}
+即使列和历史可数，只要 $F(E)$ 有限，也可给各条边指定不超过容量的流量。每列的流出量至多为其价格。每个历史仅接收流入量和 $b_h$ 的较小者，多余部分可以按比例退回。设总接收量为 $L$。则
+\[
+                         F(S)\le F(E)-L+v(S). \tag{4}
+\]
+确实，来自未选列的接收量至多为 $F(E)-F(S)$，来自所选列的接收量至多为 $v(S)$。这一步只用非负级数求和，不需要无限网络的最小割定理。
+
+\subt{三列两段历史的例子}
+取列价格 $(3,2,4)$。两段历史的阈值与贡献向量依次是 $(4,(5,5,0))$ 和 $(3,(0,2,3))$。完整费用为 $8$。选前两列时费用为 $6$、价格为 $5$，故截距至少是 $1$。下图给出流量 $7$，所以截距等于 $1$。
+\newpg
+\Head{4}{将原始模数放入网络}
+现在回到 $K=10001$。参数表与札记 02 一致。对于素数 $p\ge37$，随机整数 $R$ 只含比 $p$ 小的素数。各指数独立，满足
+\[
+ \Pr(v_r(R)\ge j)=c_r/r^j\quad (j\ge1),\qquad
+ c_r=\begin{cases}1&r\le31,\\ (1-\delta_r)^{-1}&r\ge37.\end{cases}
+\]
+初始权重 $W$ 取决于 $R$ 在 $31$ 以内的素因子支撑，满足 $0<W\le1$。设
+\[
+ \begin{aligned}
+ X_p(R)&=\sum_{e\ge1}p^{-e}\#\{a\mid R:ap^e\ge K\},\\
+ Y_p(R)&=\sum_{e\ge1}p^{-e}\#\{a\mid R:ap^e\in\A\}.
+ \end{aligned}
+\]
+这分别表示加满所有允许模数时的负载和仅取实际模数时的负载。注意 $a\mid R$ 保证 $p$ 是 $ap^e$ 的最大素因子，互异性保证每一项至多用一次。
+
+由札记 02 的基础比较及札记 03 的标量估计，覆盖要求
+\[
+ Q\le F(\A)=\sum_{p\ge37}c_p\E[W(Y_p-\delta_p)_+]
+   \le J=\sum_{p\ge37}c_p\E[W(X_p-\delta_p)_+] .
+\]
+其中 $F$ 只读取 $\A$ 的后续行。终点以后的素数可继续加入，已有各层的标量分布不变。札记 03 第 7 节给出
+\[
+        Q>0.81249371697414,\qquad J\le0.8981739317623914. \tag{5}
+\]
+
+\subt{容量与价格}
+对每个历史 $h=(p,R)$，记 $\mu_h=c_p W\Pr(R)$。阈值为 $\mu_h\delta_p$。若 $a\mid R$，列 $ap^e$ 向该历史的边容量为 $\mu_h/p^e$，否则为零。给每个 $d\in\B$ 的列定价 $1/(10d)$，其余列价格为零。由式 (4)，只需构造足够大的可行流 $L$，即可推出
+\[
+                      D_{\B}(\A)\ge10(Q+L-J).
+\]
+\newpg
+\Head{5}{互补因子如何控制每列的流出量}
+对于 $d=ap\in\B$，记 $C(a)=\prod_{r\mid a,\,r>31} c_r$，其中每个不同素数只出现一次。另取一份与 $R$ 同律的随机整数 $R'$。选取递增函数 $f_{p,a}:\mathbb N\to[0,1]$，满足
+\[
+                 c_p C(a)\,\E f_{p,a}(\tau(R'))\le 1/10 . \tag{6}
+\]
+允许取零函数。对 $a\mid R$，沿相应的边给出流量
+\[
+                  (\mu_h/p)\, f_{p,a}\big(\tau(R/a)\big).
+\]
+
+\notice{\key{关键性质}\quad 已知 $a\mid R$ 时，互补因子 $R/a$ 的指数向量可与 $R'$ 耦合，使得 $R/a\mid R'$。这把关于每个具体模数的容量检查变成对一份公共分布的检查。}
+
+\key{证明}\quad 有 $\Pr(a\mid R)=C(a)/a$。给定 $a\mid R$ 后，各指数仍然独立。若 $r^b\parallel a$，其中 $b\ge1$，则
+\[
+ \Pr\left(v_r(R/a)\ge j\mid a\mid R\right)
+       =\frac{c_r/r^{b+j}}{c_r/r^b}=r^{-j}\qquad(j\ge1).
+\]
+其余指数的尾概率不变。这些概率均不超过 $R'$ 的相应尾概率。逐坐标使用同一个均匀随机数便得到耦合。由 $W\le1$ 和式 (6)，列 $ap$ 总共给出的流量至多为
+\[
+      \frac{c_p}{p}\frac{C(a)}a\,\E f_{p,a}(\tau(R'))\le\frac1{10ap}.
+\]
+这也解释了为何 $a$ 中的重复素因子不需要额外乘 $c_r$。\hfill$\square$
+
+令 $H_p(R)=\sum_{a\mid R,\,ap\ge K}f_{p,a}(\tau(R/a))$，则各段历史收到的总量为
+\[
+ L=\sum_{37\le p\le30000}\frac{c_p}{p}\E\left[
+       W\min\{H_p(R),p(X_p(R)-\delta_p)_+\}\right].\tag{7}
+\]
+两个取小的对象都随 $R$ 的整除关系递增。求流量下界时，可以把大于 $31$ 的素因子指数压到至多一次。检验源点容量的式 (6) 仍使用完整指数分布。
+\newpg
+\Head{6}{用两类计数覆盖所有源点约束}
+把 $37\le r<p$ 的素数按 $\delta_r\le1/5$ 和 $\delta_r>1/5$ 分为两类。令 $i,j$ 为 $a$ 中分属这两类的不同素因子个数，两类中已出现的最大 $c_r$ 分别记为 $c_0^*,c_1^*$（空类取 $1$）。在式 (6) 中以 $(c_0^*)^i(c_1^*)^j$ 代替 $C(a)$。只对 $i+j\le9$ 的组给出非零流量。每个 $p$ 共有 $55$ 种需要检验的类型。
+
+\subt{只在互补因子的约数较多时给出流量}
+采用阶梯函数，低于 $v$ 时取零，等于 $v$ 时取 $z/2^{24}$，高于 $v$ 时取一。若无法核验则用恒零函数。设 $P_s$ 是 $\Pr(\tau(R')=s)$ 的下界，只保留 $s\le512$。对保留以外的质量一律按流量比例一计算。只需保证
+\[
+ 1-\sum_{s\le v}P_s+\frac{z}{2^{24}}P_v
+      \le\frac1{10 c_p (c_0^*)^i(c_1^*)^j}.
+\]
+这允许保守地选取高分位点。约数个数的分布通过独立乘积递推得到。加入素数 $r$ 时，乘数等于 $1$ 的概率为 $1-c_r/r$，等于 $e+1$ 的概率为 $c_r(r-1)/r^{e+1}$，其中 $e\ge1$。
+
+\subt{按区间统一，而不改变原来的比较参数}
+从下一个未处理素数 $p_0$ 开始，把不超过 $\min(1.02p_0,30000)$ 的连续素数分为一组，末素数记作 $p_1$。共 $239$ 组。对每一类型取组内所有阶梯函数逐点的最小值，记为 $f_{ij}$。从源点看，流量只会变小。
+
+给出候选阶梯函数时使用 $2^{-118}$ 为单位的概率表。复核程序从整数 $1$ 开始，将含初始十一素数在内的所有素数逐个卷积，以 $2^{-144}$ 为单位另算式 (6)。两个程序都只在概率下界上向下取整。对 $3234$ 个素数的 $177870$ 个源点约束全部通过。
+
+\subt{历史计数}
+令 $u,w$ 是两类中指数为正的素数个数，$\ell=u+w$。各命中独立，概率为 $c_r/r$。用伯努利递推求 $\ell\le9$ 的概率下界，其余历史不计流量。区间中逐素数累加 $(c_p/p)\Pr(u,w)$，以 $2^{-60}$ 为单位向下取整，并用第二份表复核。
+\newpg
+\Head{7}{如何算汇点收到的总量}
+记 $n$ 为初始的 $31$-光滑部分，$t=\tau(n)$，$k=\lfloor10000/p_0\rfloor$，$D_b(n)$ 是 $n$ 的不超过 $b$ 的约数个数。在较大的素因子指数均已压到至多一次后，有
+\[
+ \begin{aligned}
+ p(X_p-\delta_p)\ \ge{}&
+ t2^\ell\frac{p_1}{p_1-1}-p_1\max_{p_0\le r\le p_1}\delta_r\\
+ &-D_k(n)-D_{\lfloor k/p_0\rfloor}(n)/p_0
+           -\ell D_{\lfloor k/37\rfloor}(n).
+ \end{aligned}\tag{8}
+\]
+原因是 $37^3>10000$。扣除不合格的旧因子时，至多需考虑一个更早的大素数，每次均按最小的 $37$ 计。
+
+\subt{将互补因子的计数分开}
+先不限制 $ap\ge K$，则下式给出流入量除以边容量后的计数
+\[
+ \sum_{d\mid n}\ \sum_{i=0}^{u}\sum_{j=0}^{w}
+      \bin ui\bin wj f_{ij}\big(2^{\ell-i-j}\tau(n/d)\big). \tag{9}
+\]
+对 $a$ 的初始部分 $d$，可在两类中分别选 $i,j$ 个不同素数，每个未选中的素数都使互补因子的约数个数加倍。对于 $d\le k$，删去 $i=j=0$ 的项。对于 $37d\le k$，再删去 $i+j=1$ 的全部项，允许多删。至少选中两个大素数时已自动满足 $ap\ge K$。式 (9) 删减后与式 (8) 取小，再取非负部分。
+
+\subt{把同型整数合并}
+初始权重为 $\eta W(\supp n)/n$，其中 $\eta=\prod_{r\le31}(1-1/r)$，乘积遍历素数。只保留 $n\le10^{12}$ 的 $2309712$ 个整数。删减前的式 (9) 仅依赖排序后的指数列，总共 $4357$ 种。对 $n\le10^8$ 直接计算小约数。更大的 $n$ 在 $k>1$ 时，每个需删去的项按最多一单位扣除，$D_b$ 取相同指数在最小素数上从大到小安放时的上界。指数交换的证明见札记 02。若 $k=0,1$，两种情形都能直接计算。
+
+式 (8)、(9) 以 $2^{-24}$ 为单位，正项向下、扣量向上。初始质量按 $2^{-60}$ 向下取整，合计后先按 $2^{-24}$ 向下取整，再乘历史质量。各区间总量按 $2^{-60}$ 向下取整。
+\newpg
+\Head{8}{数值证书、检验和局限}
+在随附复算包内运行 \code{python replay.py density}。这个入口先从参数重新得到式 (5)，随后生成并核对所有式 (6) 的分组不等式，最后用 \code{upper/cofactor.cpp} 计算式 (7) 的下界。结果为
+\[
+ L\ge \frac{347048717915257285}{2^{60}}>0.301016779137.
+\]
+由式 (4)、(5)、(7)，在显示前使用未舍入的有理数可得
+\[
+   D_{\B}(\A)\ge10(Q+L-J)\ge2.1533656434937532>2.15 .
+\]
+这证明了首页的必要条件。\hfill$\square$
+
+\subt{交叉检验}
+运行 \code{python replay.py tests}。其中 \code{flow.py} 在 $128$ 个小型网络上枚举全部列子集，与最大流及最小割的答案比较。另有 $40$ 个阈值积分实例，每个都与全部 $120$ 种次序核对。该程序的函数 \code{certificate} 可以直接用于其他有理数小网络，返回完整费用、最大流、最优集合与具体的流量矩阵。
+
+\code{check_flow.py} 检验了两类故意损坏的容量数据均会被拒绝。另以 $460$ 个含重复素数幂的具体历史，枚举全部约数，对照第 7 节各项放缩。小例子用于查错，一般性由前面的解析论证给出。
+
+\subt{如何复用}
+若其他问题能对原始模数加权和给出上界，可以直接将这些权重用作源点容量。式 (3) 还可用于预先判断单靠这批线性约束能否达到所需精度。没有附加限制时，完整列集本身也被允许，线性计价不能独自排除这个极端情形。因此本篇没有证明无限制的 $C_{90}\le10000$。
+
+\subt{依据与相关工作}
+{\small
+组合优化背景可参看 \href{https://arxiv.org/abs/1111.6453}{Bach 关于次模函数与凸优化的综述}、\href{https://doi.org/10.1287/mnsc.22.11.1268}{Picard 关于最大闭包的论文}。第 1 至 3 节给出了本篇所需的推导。
+
+互补因子与倒数和问题分别参考了 Chunyin Zhao 的\href{https://github.com/Naszt/covering-system-papers/tree/main/papers/minimum-modulus-gap}{模数间隔论文}和\href{https://github.com/Naszt/covering-system-papers/tree/main/papers/minimum-modulus-6-density-lower-bound}{倒数和论文}。本篇采用更高的最小模数门槛。比较模型与固定参数的来源见札记 02。程序和论证尚未经外部独立复核。}
+\end{document}

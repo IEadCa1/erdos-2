@@ -1,0 +1,7 @@
+smooth integers 581272, primes 2251
+scale 4611686018427387904
+Q upper numerator 3746965914629752798
+reference mass numerator 4022703783561802416
+negative log2 penalty times 10^9 (rounded up) 56969906 (magnitude)
+uniform scalar cost > 838510/1000000
+PASS: scalar comparison cannot certify C90 <= 10000.

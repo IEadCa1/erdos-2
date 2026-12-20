@@ -1,0 +1,9 @@
+V B indicator active units 838954765146633959 75182043792214502 94814893828655245 32140035232538549 / 1152921504606846976
+Smooth roots 2309712 compressed to 110090
+Divisor vertices 151812 network arcs 705161
+Positive internal transfers 187387
+Negative mass funded x 10^15 35127296198652
+Residual total x 10^15 1247644652029
+Miss, increment and active-load lower values 0.7276772631912373 0.0652100281691354 0.0278770368183031
+Increasing-rate lower bound 0.8207643281786759 Q upper 0.8124937169741420
+PASS: for the specified future, no increasing first-stage rate reaches the threshold.
