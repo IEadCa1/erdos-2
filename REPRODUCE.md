@@ -63,10 +63,10 @@ See [the full task list](proofs/README.md) for the auxiliary scripts. The size t
 
 ## Typesetting the paper
 
-The mathematical sources are in [paper/mod-four.tex](paper/mod-four.tex). Run XeLaTeX twice with TeX Gyre Pagella, TeX Gyre Heros and Latin Modern Mono available. To reproduce the decorated version, install ReportLab and pypdf for the build environment and run
+The mathematical sources are in [paper/mod-four.tex](paper/mod-four.tex). Run XeLaTeX twice with TeX Gyre Pagella, TeX Gyre Heros, Latin Modern Mono and Fandol Hei available. To reproduce the decorated version, install ReportLab and pypdf for the build environment and run
 
 ~~~sh
 python paper/build.py
 ~~~
 
-This build adds running heads and the witness diagram. The numerical verifiers do not depend on any PDF package. The project was developed with assistance from OpenAI Codex. The artefacts have not been formally verified or independently reviewed.
+This build adds running heads and the witness diagram. For the Chinese notes, use the original build in [proofs/tex/](proofs/tex/) and then [notes/byline.py](notes/byline.py) on the resulting PDFs to add the author line and Codex credit. The archived replay files retain their original bytes. The numerical verifiers do not depend on any PDF package. The project was developed with assistance from OpenAI Codex. The artefacts have not been formally verified or independently reviewed.

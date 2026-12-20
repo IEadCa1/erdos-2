@@ -1,6 +1,6 @@
 # A mod-four correction for distinct covering systems
 
-**IEadCa1 · Research draft · 20 December 2026**
+**Taiheng Zhou (周泰亨)** · [IEadCa1](https://github.com/IEadCa1) · Research draft · 20 December 2026
 
 [English paper (PDF)](paper/mod-four.pdf) · [Full proof](proofs/UPPER.md) · [Replay guide](REPRODUCE.md) · [Research notes in Chinese](notes/) · [中文复算说明](proofs/README.md)
 
@@ -42,10 +42,10 @@ The unrestricted target **10000 remains open in this work**. The numerical bench
 | The 10000 bound for reciprocal sum at most 2.15 | [Linear pricing](proofs/FLOW.md) | [04 · 网络流与倒数和](notes/C90-04-flow.pdf) |
 | Signed rearrangement errors and an explicit counterexample to naive transfer | [Transfer](proofs/TRANSFER.md) | [05 · 重排误差](notes/C90-05-transfer.pdf) |
 
-The original [prepublication replay archive](archive/initial-replay.zip) is preserved byte for byte. Its extracted contents are in [proofs/](proofs/). The historical README inside that snapshot describes the status when it was assembled.
+The five PDF notes in the notes directory carry Taiheng Zhou’s byline. The original [prepublication replay archive](archive/initial-replay.zip) is preserved byte for byte. Its extracted contents are in [proofs/](proofs/). The historical README inside that snapshot describes the status when it was assembled.
 
 ## Attribution
 
-This project was completed with assistance from **OpenAI Codex** in the derivations, implementation, computational checks, writing and preparation of the research materials. IEadCa1 is the public contributor handle. The tree includes Sonny's [frozen parameter table](https://github.com/SonnyChecksIn/erdos-covering-90a-ub/tree/1114c5b51b0cd78d1145a5005fed5047445457e1) with its [MIT notice](proofs/upper/SONNY-LICENSE.txt). The earlier numerical conclusion of that project is not used as an input.
+This project was completed with assistance from **OpenAI Codex** in the derivations, implementation, computational checks, writing and preparation of the research materials. The tree includes Sonny's [frozen parameter table](https://github.com/SonnyChecksIn/erdos-covering-90a-ub/tree/1114c5b51b0cd78d1145a5005fed5047445457e1) with its [MIT notice](proofs/upper/SONNY-LICENSE.txt). The earlier numerical conclusion of that project is not used as an input.
 
 The method builds on the work cited in the paper, including the distortion method, the joint comparison of Iqbal, Sonny's weighted initial block and [Zhao's first-digit overlap argument](https://github.com/Naszt/covering-system-papers/tree/a400a251241c12bc09172419343730076f8cb58a/papers/polynomial-ring-nonexistence). See the paper and proof supplement for individual attributions and pinned sources.
