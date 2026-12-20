@@ -1,6 +1,6 @@
 # A mod-four correction for distinct covering systems
 
-**Taiheng Zhou (周泰亨)** · [IEadCa1](https://github.com/IEadCa1) · Research draft · 20 December 2026
+**Taiheng Zhou** · [IEadCa1](https://github.com/IEadCa1) · Research draft · 20 December 2026
 
 [English paper (PDF)](paper/mod-four.pdf) · [Full proof](proofs/UPPER.md) · [Replay guide](REPRODUCE.md) · [Research notes in Chinese](notes/) · [中文复算说明](proofs/README.md)
 
