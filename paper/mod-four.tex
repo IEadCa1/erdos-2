@@ -1,0 +1,269 @@
+% XeLaTeX twice. The mathematical text is complete without the optional running heads and illustration.
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=27mm,right=27mm,top=25mm,bottom=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,fontspec,xcolor}
+\usepackage[unicode,colorlinks=true]{hyperref}
+\setmainfont{texgyrepagella-regular.otf}[BoldFont=texgyrepagella-bold.otf,ItalicFont=texgyrepagella-italic.otf,BoldItalicFont=texgyrepagella-bolditalic.otf]
+\setsansfont{texgyreheros-regular.otf}[BoldFont=texgyreheros-bold.otf]
+\setmonofont{lmmono10-regular.otf}[Scale=.94]
+\definecolor{ink}{HTML}{172F42}
+\definecolor{sea}{HTML}{00665F}
+\definecolor{muted}{HTML}{496173}
+\hypersetup{linkcolor=sea,urlcolor=sea,citecolor=sea,pdftitle={A mod-four correction for distinct covering systems},pdfauthor={IEadCa1},pdfsubject={A proposed computer-assisted bound for the minimum modulus}}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.5pt}
+\setlength{\emergencystretch}{1.5em}
+\linespread{1.09}
+\raggedbottom
+\newcommand{\head}[2]{\phantomsection\pdfbookmark[1]{#1. #2}{sec#1}{\Large\sffamily\bfseries\color{ink}#1\quad #2\par}\vspace{3pt}}
+\newcommand{\sub}[1]{\par\vspace{3pt}{\sffamily\bfseries\color{sea}#1}\par\nobreak\vspace{-3pt}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\EW}{\widetilde{\mathbb E}}
+\newcommand{\Pz}{\mathbb P}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\pos}[1]{\left(#1\right)_{\!+}}
+\newcommand{\fl}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\note}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\colorbox{sea!6!white}{\begin{minipage}{\dimexpr\linewidth-18pt\relax}#1\end{minipage}}\endgroup\par}
+\newcommand{\repo}{\href{https://github.com/IEadCa1/covering-systems-c90/tree/7b919280025a0b1f23c7a2614328135f41f2344b}{\textsf{companion repository}}}
+\begin{document}
+\color{ink}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{3pt}
+\phantomsection\pdfbookmark[1]{The bound and the argument}{start}
+{\sffamily\bfseries\small\color{sea}NUMBER THEORY\qquad RESEARCH NOTE\quad / \quad 20 DECEMBER 2026}\par
+\vspace{9pt}
+{\fontsize{24}{28}\selectfont\sffamily\bfseries A mod-four correction for\\distinct covering systems\par}
+\vspace{6pt}
+{\sffamily \href{https://github.com/IEadCa1}{IEadCa1}\quad\textcolor{muted}{\textperiodcentered\quad Computer-assisted proof draft}}\par
+\vspace{9pt}
+\textbf{Abstract.} We propose a computer-assisted proof that every finite distinct covering system of the integers has a modulus at most $12999$. The argument retains a loss at the first binary digit and couples it to pairwise compatibility modulo four. Small families of incompatible constraints certify a uniform deduction. A second ingredient is a signed residual recursion that removes the linear cost of excluded divisors. The integer calculation uses a single cutoff and a publicly archived parameter table.
+\sub{1\quad The result}
+A distinct covering system is a finite collection of congruences whose union is $\mathbb Z$ and whose moduli are pairwise distinct integers greater than one. The congruences may overlap. Hough [1] proved that their least modulus is uniformly bounded. Write $C_{90}$ for the largest attainable least modulus [8].
+\note{\textbf{Theorem (proposed).} If $\bigcup_{i=1}^s(a_i+d_i\mathbb Z)=\mathbb Z$ and $1<d_1<\cdots<d_s$, then $d_1\le12999$.}
+Assume throughout that every modulus is at least $K=13000$. Zhao [6, Section 4] uses first-digit overlaps for coverings of polynomial rings. Here we use the first two binary digits of integer residues to sharpen the distortion comparison [2--5]. Denote the initial survival estimate by $Q$, and the weighted comparison for subsequent primes by $J$. The two numerical ingredients are
+\[
+   1-Q+J\ \le\ 1.0008322393141962,\qquad
+   J-Q\ \ge\ \Gamma=\frac{89974694699633}{10^{17}}.
+\]
+The first inequality is an upper calculation on the completed list of allowable moduli. The second uses the actual initial congruences of a putative cover. Together they imply
+\[
+   1\le 1-Q+J-\Gamma
+       < 0.9999324923672 < 1 ,
+\]
+with margin exceeding $0.0000675$. The input schedule is that of Sonny [5]. No bound for a preceding cutoff enters the calculation. A recent computational note [7] reports $13080$. Sections 2--5 prove the strengthened necessary inequality and Sections 6--7 describe the upper calculation. Section 8 records the replay and its limitations.
+
+{\small\color{muted}\textbf{Disclosure.} This project was completed with assistance from OpenAI Codex in mathematical derivations, software, computation, testing and writing. This draft has not undergone independent mathematical review or formal verification.}
+\newpage
+\head{2}{Comparison on a product of prime powers}
+Work on the Chinese remainder product of the least common multiple, enlarged by independent digits and unused primes as needed. First take a finite prime horizon containing the actual primes and extending to at least $10^7$. Set
+\[
+ P=\{2,3,5,7,11,13,17,19,23,29,31\},\qquad O=P\setminus\{2\}.
+\]
+A row is one congruence, and its support is the set of prime divisors of its modulus. Keep the rows supported on $P$ as the initial block. Assign every other row to its largest prime. At each such prime a row is active if all its earlier residue conditions hold. At a later prime $p$, use $0\le\delta_p<1$ and put $c=c_p=(1-\delta_p)^{-1}<p$ and
+\[
+ g_c(a)=\pos{1+c(a-1)},\qquad \kappa_c(a)=(1-\min(a,\delta_p))^{-1}.
+\]
+On a fibre of covered fraction $a\in[0,1]$, give the good part density $\kappa_c(a)$ and put the remaining mass $g_c(a)$ uniformly on the covered part. This preserves the old marginal and bounds both densities by $\kappa_c(a)$. Empty and full fibres use the uniform law. Given an initially uncovered point, the sum of subsequent bad probabilities must be at least one.
+
+\sub{Nested comparison}
+Let $u_m$ count active projections of remaining modulus $m>1$. The load bound is $a=\sum_{j\ge1}u_{p^j}/p^j$, possibly above one. Put $A_e=(\sum_{j=0}^e u_{mp^j})_m$, now indexing $m>1$ only by later primes. For $V_e=\Phi_{\rm next}(A_e)$ define
+\[
+ B_p(V)=\sum_{e\ge1}\frac{p-1}{p^{e+1}}(V_e-V_0),
+ \qquad K_\rho V=V_0+\rho B_p(V).
+\]
+Equivalently, $K_\rho$ averages the depth $T_p$ with $\Pz(T_p\ge j)=\rho p^{-j}$ for $j\ge1$. Starting with zero terminal value, use the joint comparison of [4]
+\begin{equation}
+ \Phi_p(u)=\max\{g_c(a)+K_{\kappa_c(a)}V,\ 1+c(a-1)+K_cV\}.
+ \label{joint}
+\end{equation}
+The functions are increasing and directionally convex, meaning increments in nonnegative directions increase with the base point. Indeed $B_p$ increases with the future inputs since $A_0$ and $A_e-A_0$ both increase. At fixed $a$ the two branches are positive combinations plus constants, and the second minus the first increases with $B_p$. To check the maximum at $x+h$ and $x+k$, the only mixed case has the first branch realizing $x+h$ and the second realizing $x+k$. The first-branch increment along $h$ at $x$ is bounded by the second-branch increment there, hence also by that increment at $x+k$. At fixed $B=B_p(V)$ the excess over $V_0$ below $\delta_p$ is the maximum of $B/(1-a)$ and $1+c(a+B-1)$. The switch occurs at $B=1-a$. The left slope at $\delta_p$ is at most $c$, and the slope in $B$ increases with $a$. These facts also give the mixed differences.
+
+Sort future columns by increasing depth required at $p$. On a hit their increment is largest with all earlier columns active. The marginal upper bounds $\kappa_c(a)p^{-e}$ telescope to $K_{\kappa_c(a)}V$. This proves the comparison, also for a restricted measure with prescribed marginal upper bounds. Complete every missing allowable future modulus with one arbitrary row. Truncate depths first and use monotone convergence, justified by the scalar majorant in Section 7.
+\newpage
+\head{3}{The marginal at the first binary digit}
+For $U\subseteq P$, let $R_U$ be the event of avoiding the initial rows supported in $U$ and $s_U=\Pz(R_U)$. Define $Q_\varnothing=1$, $w_\varnothing=0$ and, for $j\in U$,
+\[
+ w_A=\sum_{\substack{d\ge K\\ \supp d=A}}\frac1d\quad(A\ne\varnothing),\qquad
+ Q_U=Q_{U-j}-\sum_{j\in A\subseteq U} w_A Q_{U\setminus A}.
+\]
+Here $U-j=U\setminus\{j\}$. This is the independence polynomial on disjoint supports. All $Q_U$ are positive by rational evaluation. The union bound and independence outside a support give the same recursion with $\ge$ for $s$. Dividing by $s_{U-j}$ and using induction on smaller sets yields $s_U/s_I\ge Q_U/Q_I$ for $I\subseteq U$. Put
+\[
+ Q=Q_P,\qquad r=Q/s_P,\qquad \rho_I=Q_I-rs_I .
+\]
+Then $\rho_I\ge(Q_I/Q_U)\rho_U\ge\rho_U\ge0$ for $I\subseteq U$.
+
+Let $N$ have independent geometric exponents on $O$ with $\Pz(v_p(N)\ge j)=p^{-j}$. Let $F(n)$ be \eqref{joint} starting at 37 with completed inputs $u_m(n)=\#\{d\mid n:dm\ge K\}$. Define
+\[
+ \begin{aligned}
+ D_{T,b}&=\Pz(R_{O\setminus T}\setminus R_{P\setminus T},\ x_2=b\bmod 2),\\
+ f_T&=\E[\ind_{\supp N=T}(F(2N)-F(N))],\\
+ \alpha&=\E\sum_{e\ge1}2^{-e-1}(F(2^eN)-F(N)).
+ \end{aligned}
+\]
+For nonempty $A\subseteq P$, write $j=\min A$ and form $n$ from the independent geometric exponents of primes in $P$ larger than $j$. Put
+\[
+ b_A=\frac1j\E\!\left[\ind_{\supp n=A-j}
+    \sum_{t\ge1}\frac{j-1}{j^t}\{F(nj^t)-F(n)\}\right],
+ \quad J=QF(1)+\sum_{A\ne\varnothing}b_A Q_{P\setminus A}.
+\]
+\textbf{Lemma.} A covering requires
+\begin{equation}
+ J-Q\ge \alpha\rho_O+r\sum_{T\subseteq O} f_T\min_b D_{T,b}.
+ \label{marginal}
+\end{equation}
+\textit{Proof.} Replace the initial coordinates in descending order. At $j$, let $T$ be the already nested support, $L=P\setminus T$, $q$ the conditional probability of $R_L$ and $q'=\ind_{R_{L-j}}$ on the other actual coordinates. Write $\Phi_e$ for the value with the $j$-coordinate nested to depth $e$. The restricted expectation is at most $q\Phi_0+q'\sum_{e\ge1}j^{-e}(\Phi_e-\Phi_{e-1})$. Relative to the geometric replacement, this saves $(q'-q)\Phi_0/j\ge(q'-q)F(n)/j$. In the subtraction one sets all depths through $j$ to zero and compensates for their probability. The surviving coefficient for a support with least hit $j$ thus acquires the factor $\prod_{i\in P,\,i<j}(1-1/i)^{-1}$. Collecting the positive and negative terms gives $s_P F(1)+\sum b_A s_{P\setminus A}$ as in [5].
+At $j=2$ all other coordinates have already been nested. The first-digit marginal is at most $s_{O\setminus T}/2-\min_b D_{T,b}$. Its extra saving is therefore $f_T\min_b D_{T,b}$ after averaging for this $T$. Multiply the covering inequality by $r$ and subtract it from $J$. Since $b_A\ge0$, $\sum_{2\in A}b_A=\alpha$ and $\rho_{P\setminus A}\ge\rho_O$ when $2\in A$, this proves \eqref{marginal}. \hfill$\square$
+
+\newpage
+\head{4}{A joint charge for parity and overlap}
+\sub{Using the same loss only once}
+Assign every point of $R_O\setminus R_P$ to one even initial row containing it. Write $p_d$ for its assigned mass, zero for absent rows, and $S_d$ for its odd support. Then $\ell_d=Q_{O\setminus S_d}/d-rp_d\ge0$, since $p_d\le s_{O\setminus S_d}/d$, and $\sum_d\ell_d=\rho_O$ by the recursion at 2.
+
+Group even rows into vertices $i$ by odd support $S_i$ and binary exponent $1,2,\ge3$ (types A, B, C). Put $u_i=\sum_{d\in i}1/d$, $q_i=u_iQ_{O\setminus S_i}$. Sample one row at each nonzero vertex independently in proportion to $1/d$, giving absent rows arbitrary labels. A records parity, B and C a residue modulo four. Write $\pi_i$ for its parity and let $y_T$ be opposite to a minimizing parity in \eqref{marginal}. Choose nonnegative charges only for $S_i\cap T=\varnothing$, subject to
+\[
+        e_{iT}\le f_Tq_i,\qquad \sum_T e_{iT}\le\beta q_i,\qquad\beta=0.08 .
+\]
+For such an arc every point assigned to a row $d$ in $i$ whose parity differs from $y_T$ is counted by $D_{T,1-y_T}$. The assigned sets are disjoint. Charging their masses at rate $e_{iT}/q_i$ after multiplication by $r$ uses at most $rf_T\min_b D_{T,b}$. Replacing $rp_d$ by $Q_{O\setminus S_d}/d$ costs at most $\beta\sum_d\ell_d$ across all arcs and gives precisely the sampled-label probabilities. Hence
+\begin{equation}
+ J-Q\ge(\alpha-\beta)\rho_O+\sum_{i,T}e_{iT}\Pz(\pi_i\ne y_T).
+ \label{charge}
+\end{equation}
+
+\sub{Conditioning modulo four}
+Fix the binary residue $b\bmod4$. Give each even vertex the conditional mass bound $u_i(b)$ obtained by multiplying $u_i$ by the probability its label admits $b$, and by 2 for A or 4 for B and C. Odd vertices retain weights $w_S$. The conditional supports of A and B are their odd supports. Each C vertex additionally uses the common coordinate of all higher binary digits. Thus two C vertices cannot form a disjoint pair, even when their odd supports are disjoint. Let $H_b(t)$ be the alternating sum of products of weights over sets of vertices with pairwise disjoint conditional supports, including the empty product. Scale each even weight by $t$. Every subfamily polynomial for $0\le t\le1$ lies between one minus its total weight and one, by deletion, since the worst total is below $0.454$. The ratio induction in Section 3 applied to the conditional graph, starting with all odd vertices, gives
+\[
+ \frac{s_P}{s_O}\ge\frac{1}{4Q_O}\sum_{b=0}^3 H_b(1).
+\]
+Averaging $H_b(0)+H_b'(0)$ yields $Q$. Indeed each first derivative inserts one even vertex, leaving exactly the odd supports disjoint from it. The resulting linear term is the deletion at 2 in the recurrence for $Q$. The second-order term will detect collisions invisible to this linear calculation.
+\newpage
+\head{5}{Packing incompatible constraints}
+For a pair of even vertices $i,j$ with disjoint conditional supports put $U=O\setminus(S_i\cup S_j)$. Let $W_U,A_U,B_U,C_U$ be the sums of the odd, A, B and C weights with odd support in $U$. Put $\epsilon=0$ if a C vertex occurs in the pair and 1 otherwise. The coefficient in the second-order Taylor remainder of $H_b$ is
+\[
+  2\int_0^1(1-t)H_{b,ij}(t)\,dt
+  \ \ge\ L_{ij}=1-W_U-(2A_U+4B_U+4\epsilon C_U)/3 ,
+\]
+where $H_{b,ij}$ keeps vertices disjoint from both endpoints. This follows from the lower bound by one minus the weight sum. The product $u_i(b)u_j(b)$ averages to $m_{ij}u_i u_j$ times the probability of compatible labels. If A occurs, compatibility means equal parity and $m_{ij}=2$. Otherwise it means equal residues modulo four and $m_{ij}=4$. With the sum over unordered pairs, we obtain
+\[
+  \Delta=\sum_{i,j}m_{ij}u_i u_j L_{ij}\Pz(\text{compatible}),
+  \quad \frac{s_P}{s_O}\ge\frac{Q+\Delta}{Q_O},
+  \quad \rho_O\ge\frac{Q_O\Delta}{Q+\Delta}.
+\]
+The rational checks give $Q_O\ge0.9546112711480238$ and $Q\le0.836706$. For $\Delta\ge0.01$, the first term of \eqref{charge} already exceeds $\Gamma$. Otherwise $(\alpha-\beta)Q_O/(Q+0.01)\ge0.54$ by the bounds below. Give pair $i,j$ capacity $0.54\,m_{ij}u_i u_j L_{ij}$, and give arc $(i,T)$ capacity $e_{iT}$.
+
+\sub{A certificate valid for every labelling}
+Each witness lists compatibility events and events $\pi_i\ne y_T$ such that at least one occurs for every labelling. For instance, if two vertices including one of type A both match a given parity label, they are compatible. Charge the weight of each witness to \emph{every} capacity it lists. No capacity may be exceeded. Summing over true events and then taking expectations proves a deduction equal to the total witness weight. The program generates a packing, then a separate verifier enumerates the local label choices for each of its $269218$ witnesses and checks all capacity sums. It obtains the $\Gamma$ in Section 1.
+
+\sub{Bounding the marginal weights}
+For each odd root $n\le9\cdot10^6$, retain primes $37\le p\le7000$ and at most 15 earlier hits, each reduced to depth one. At $\ell$ hits put $k_j=\fl{(K-1)/(2^jp)}$ and $D_k(n)=\#\{d\mid n:d\le k\}$. A lower load from binary exponent exactly $j$ is
+\[
+ Z_j=\pos{\frac{\tau(n)2^\ell}{p-1}
+      -\frac{D_{k_j}(n)+\ell D_{\fl{k_j/37}}(n)}{p}
+      -\frac{D_{\fl{k_j/p}}(n)}{p^2}} .
+\]
+Indeed $37^3>K$, so at most one earlier large prime occurs in an exclusion.
+\vfill
+% The vector illustration is added by build.py.
+\newpage
+\head{6}{The signed residual}
+To justify the marginal calculation, compare a smaller and a larger input in \eqref{joint}. Use a maximizing branch for the smaller at both. If the old load is $a$ and the increment is $b$, the gain at this step is at least $c(b-(\delta_p-a)_+)_+$. Any increase in the first kernel parameter can only help. The smaller kernel permits thinning a hit to probability $\kappa_c(Z_0)/p$ by a common uniform variable. Retained histories divide the true ones, so both loads used in the lower reward can only decrease.
+
+Fill the deficit $(\delta_p-Z_0)_+$ successively from $Z_1,\ldots,Z_{12}$ and write $v_j$ for what remains of $Z_j$. The respective rewards for $f_T$ and $\alpha$ are at least $cv_1$ and $c\sum_{j=1}^{12}2^{-j}v_j$, using $\sum_{e\ge j}2^{-e-1}=2^{-j}$. Downward summation with odd root mass $\prod_{q\in O}(1-1/q)/n$ gives
+\[
+       \alpha\ge0.568953759401,\qquad
+       \sum_T f_T\ge0.334762388028 .
+\]
+The packing uses the individual lower bounds for $f_T$. The check enumerates $11575$ odd roots, retaining a lower subdistribution of the hit counts at each step. Discarding a path is valid since all of these marginal rewards are nonnegative.
+
+\sub{Separating the cost of small divisors}
+On a completed history $n$, put $h=\tau(n)$, $k=\fl{(K-1)/p}$. The full load is $z=x-C$, with
+\[
+ x=\frac{h}{p-1},\qquad C=C_p(n)=D_k(n)/p+D_{\fl{k/p}}(n)/p^2.
+\]
+Let $M_p(h)$ be the remaining scalar sum of $g_c(x)$ with all transitions $K_c$, and $E_p(n)$ the remaining sum of $c C_p(n)$ under the same transitions. For the joint value $V_p$ put $X_p=V_p-M_p+E_p$. Primes on functions denote the next layer. If $\rho=\kappa_c(z)$ and $L=B_p(M')-B_p(E')$, substitution gives
+\begin{equation}
+ X_p=\max\left\{
+ \begin{aligned}
+ &K_c X'-c(\delta_p-x)_+,\\
+ &K_\rho X'+c\min(C,(\delta_p-z)_+)-(c-\rho)L
+ \end{aligned}\right\}.
+ \label{residual}
+\end{equation}
+Here $g_c(z)-g_c(x)+cC=c\min(C,(\delta_p-z)_+)$. Only a lower bound on $L$ is needed. In particular
+\[
+ B_p(E')=\sum_{\substack{q>p\\pq<K}}\frac{c_q}{pq}D_{\fl{(K-1)/(pq)}}(n),
+\]
+since no excluded divisor contains three later prime factors. Whenever $z\ge\delta_p$ both branches reduce to $K_cX'$. This allows the recursion to forget any divisor test that can never again affect a non-affine layer.
+
+For the initial roots the linear expectation can be subtracted explicitly. With all prime sums starting at 37, it is
+\[
+ E_{37}(n)=\sum_{b\mid n}\left(
+   \sum_{bp<K}\frac{c_p}p+
+   \sum_{bp^2<K}\frac{c_p}{p^2}+
+   \sum_{\substack{p<q\\bpq<K}}\frac{c_pc_q}{pq}\right).
+\]
+These are the only possible exponent patterns outside the initial block for a modulus below $K$.
+\newpage
+\head{7}{Finite calculation and the prime tail}
+For a $31$-smooth initial integer $n$, let $\eta=\prod_{p\in P}(1-1/p)$. Regrouping the coefficients of $J$ from Section 3 gives $J=\EW F$, where
+\[
+ \EW f=\sum_{n\ {\rm smooth}}\frac{\eta W(\supp n)}n f(n),\quad
+ W(T)=Q_U-\sum_{\substack{j\in P\\j<\min T}}
+ \frac{Q_{U-j}-Q_U}{j\prod_{i\in P,\ i\le j}(1-1/i)},\quad U=P\setminus T .
+\]
+Use $\min\varnothing=\infty$. Here $W(T)$ is the initial weight, unrelated to the odd-weight sum $W_U$ of Section 5. All weights are positive. This is the telescoping form of [5]. Since $V\le M$, it suffices to subtract from $\EW M_{37}$ the retained portion of $\EW(E_{37}-X_{37}^+)_+$, with $X^+$ an upper bound from \eqref{residual}.
+
+\sub{Finite verification}
+The verifier stores $h$ and divisibility by old prime powers at most $k$. At a fixed divisor count an upper bound on small-divisor counts is obtained by putting the largest exponents on the smallest primes. For an inverted pair, interchange the unmatched divisor exponents to inject the old divisors into no larger new ones. Take the maximum over exponent partitions for $h\le400$ and use $D_k\le k$ thereafter. Discard a bit only when all future non-affine tests at counts at least $h$ lie below it. At $h>12000$ all layers with exclusions are affine. At $p>50000$ there are no further exclusions. In both cases $X\le0$ is valid. For the omitted multipliers $1+T_p\ge8$ use $X\le E<1024$.
+
+Convexity of $M$ makes its first differences increasing. Rounding their arguments down and restricting their sum to primes through $239999$ supplies a lower bound for $B_p(M')$. Upper arithmetic on $X$ uses units $2^{-43}$. Across $152171535$ states and $2309712$ initial roots through $10^{12}$, the deduction is at least $979253092299569627/2^{60}$. The supplement specifies the grid and every truncation.
+
+\sub{Scalar sum}
+The frozen table [5] specifies $21210$ values of $\delta_p$ through $239999$. The four subsequent bands have common denominator $10000$, numerators $4500$, $4288$, $4713$, $4388$ and right endpoints $500000$, $1500000$, $4000000$, $10^7$, respectively. Thereafter $\delta=511/1000$. Compute $E(Y-t)_+=EY-E\min(Y,t)$ by retaining a lower probability table only in the subtraction, at scale $2^{118}$. For the final divisor product $Y$, use $\mathcal B(Y)=\sup_{t\ge0}(27/4)t^2\EW(Y-t)_+$. Following the averaging idea in [7], optimize a cubic on each gap of the retained support. Charge missing mass its full third moment. For an independent multiplier $Z$, $\mathcal B(YZ)\le\mathcal B(Y)EZ^3$. Writing $p_j$ for the $j$th prime, using $p_j-1>13j$ for $j>N=\pi(10^7)$ and the third-moment factor at most $1+7.001c/p$ gives a tail at most
+\[
+              \frac{4c\mathcal B(Y)}{27\delta^2\cdot169(26-7.001c)N^2}
+                    \le0.0000424602554151.
+\]
+The elementary prime estimate and integration are proved in the supplement.
+\newpage
+\head{8}{Reproduction and scope}
+The \repo{} contains the programs and input. The English proof supplement is \code{proofs/UPPER.md} at revision \code{7b91928}. From the repository root, run
+\begin{center}
+ \code{python proofs/replay.py hashes}\qquad\code{python proofs/replay.py main}
+\end{center}
+The upper-bound verification uses Python integer and rational arithmetic and C++17 signed 128-bit integers with checked narrowing and overflow traps. No saved result is an input to the numerical comparison. The sole external numerical input is the JSON file of [5]. Its SHA-256 digest is
+\begin{center}
+ {\footnotesize\code{5d5b71771a6b115f152cc7798a1fefd3faf9951d9c733213e4e5c11049bfe707}}
+\end{center}
+For the main route the three scalar terms before the residual deduction are bounded above by $1.6856841443116314$, $0.0011776351668445$ and $0.0000424602554151$. Also $1-Q\le0.1632946636477786$. The result after the deduction in Section 7 and the charge in Section 5 agrees with Section 1.
+\begin{center}
+\renewcommand{\arraystretch}{1.11}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llr@{}}
+\toprule
+Replay & Principal calculation & Upper endpoint\\
+\midrule
+\code{main} & Signed residual & $0.9999324923671998$\\
+\code{alternate} & Direct upper recursion for $V+E$ & $0.9999134814627197$\\
+\code{cross} & Alternative initial law, tails and marginals & $0.9999227252804424$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+The three routes share the parameter file and the logical packing audit. The companion studies of $K=10001$ concern restricted families and limitations of the comparison. They do not prove $C_{90}\le10000$.
+
+\sub{References and computational sources}
+\begingroup\small\setlength{\parskip}{3pt}
+\newcommand{\bibline}[2]{\par\hangindent=1.85em\hangafter=1\makebox[1.85em][l]{[#1]}#2}
+\bibline{1}{B. Hough, \href{https://doi.org/10.4007/annals.2015.181.1.6}{Solution of the minimum modulus problem for covering systems}, \emph{Ann. of Math.} \textbf{181} (2015), 361--382.}
+\bibline{2}{P. Balister, B. Bollobás, R. Morris, J. Sahasrabudhe and M. Tiba, \href{https://doi.org/10.1007/s00222-021-01087-5}{On the Erdős covering problem: the density of the uncovered set}, \emph{Invent. Math.} \textbf{228} (2022), 377--414.}
+\bibline{3}{X. Dai, H. Li, J. Li and S. Yi, \href{https://arxiv.org/abs/2611.15110v1}{On the moduli of distinct covering systems}, arXiv:2611.15110v1 (2026), Sections 2, 3 and 6.}
+\bibline{4}{R. Iqbal, \href{https://github.com/abdulrahimiqbal/verified-world-records/blob/00d4e4acac99c86358b61959a5b7b0019b10a453/examples/covering_90a/PROOF.md}{Erdős distinct covering systems minimum modulus}, Theorem 2, GitHub revision \code{00d4e4a} (2026).}
+\bibline{5}{Sonny, \href{https://github.com/SonnyChecksIn/erdos-covering-90a-ub/tree/1114c5b51b0cd78d1145a5005fed5047445457e1}{Certified upper bound $C_{90}\le13099$}, Theorem 1++ and parameter file, GitHub revision \code{1114c5b} (2026).}
+\bibline{6}{C. Zhao, \href{https://github.com/Naszt/covering-system-papers/tree/a400a251241c12bc09172419343730076f8cb58a/papers/polynomial-ring-nonexistence}{No distinct covering systems over $\mathbb F_q[x]$ for $q\ge9$}, Section 4, GitHub revision \code{a400a25} (2026).}
+\bibline{7}{A. Arifuddin, \href{https://github.com/Foundation-0/math0/tree/294c8ffe1aa0f28273e8b3b142148710b0cdf4ae/teorth_c90a}{Excluding minimum modulus 13082}, and N. Tiruviluamala, \href{https://github.com/theslyprofessor/opt-certs-2026-12/tree/37fefb9d74fdf6e0aec6a3221414418ed44addce/C_90a_v1}{Excluding minimum modulus 13081}, computational notes on cubic tail estimates (2026).}
+\bibline{8}{D. Davis, P. Ivanisvili, T. Tao and contributors, \href{https://teorth.github.io/optimizationproblems/constants/90a.html}{Optimization Constants in Mathematics}, entry 90a.}
+\endgroup
+\end{document}

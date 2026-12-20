@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "Please cite the paper and identify the exact Git revision used for the numerical replay."
+title: "A mod-four correction for distinct covering systems"
+type: software
+authors:
+  - name: "IEadCa1"
+    website: "https://github.com/IEadCa1"
+repository-code: "https://github.com/IEadCa1/covering-systems-c90"
+abstract: "Computer-assisted proof draft and reproducibility materials for a proposed upper bound of 12999 on the least modulus of a distinct covering system. Prepared with assistance from OpenAI Codex."
+keywords:
+  - covering systems
+  - number theory
+  - computer-assisted proof
