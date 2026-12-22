@@ -1,0 +1,425 @@
+% XeLaTeX twice. The argument is complete without the optional vector diagram and running heads.
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=27mm,right=27mm,top=25mm,bottom=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,fontspec,xcolor}
+\usepackage[unicode,colorlinks=true]{hyperref}
+\setmainfont{texgyrepagella-regular.otf}[BoldFont=texgyrepagella-bold.otf,ItalicFont=texgyrepagella-italic.otf,BoldItalicFont=texgyrepagella-bolditalic.otf]
+\setsansfont{texgyreheros-regular.otf}[BoldFont=texgyreheros-bold.otf]
+\setmonofont{lmmono10-regular.otf}[Scale=.94]
+\newfontfamily\bylinezh{FandolHei-Regular.otf}
+\definecolor{ink}{HTML}{172F42}
+\definecolor{sea}{HTML}{00665F}
+\definecolor{muted}{HTML}{496173}
+\hypersetup{linkcolor=sea,urlcolor=sea,citecolor=sea,pdftitle={An integral obstruction to the additive binary comparison},pdfauthor={Taiheng Zhou (周泰亨)},pdfsubject={Companion to Dyadic balance in distinct covering systems}}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.0pt}
+\setlength{\emergencystretch}{1.5em}
+\linespread{1.105}
+\raggedbottom
+\newcommand{\head}[2]{\phantomsection\pdfbookmark[1]{#1. #2}{sec#1}{\Large\sffamily\bfseries\color{ink}#1\quad #2\par}\vspace{3pt}}
+\newcommand{\sub}[1]{\par\vspace{3pt}{\sffamily\bfseries\color{sea}#1}\par\nobreak\vspace{-3pt}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\EW}{\widetilde{\mathbb E}}
+\newcommand{\Pz}{\mathbb P}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\pos}[1]{\left(#1\right)_{\!+}}
+\newcommand{\fl}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\note}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\colorbox{sea!6!white}{\begin{minipage}{\dimexpr\linewidth-18pt\relax}#1\end{minipage}}\endgroup\par}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\odd}{\mathrm{o}}
+\begin{document}
+\color{ink}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{3pt}
+\phantomsection\pdfbookmark[1]{Scope of the obstruction}{start}
+{\sffamily\bfseries\small\color{sea}NUMBER THEORY\qquad COMPANION NOTE\quad / \quad 22 DECEMBER 2026}\par
+\vspace{10pt}
+{\fontsize{23}{28}\selectfont\sffamily\bfseries An integral obstruction to the\\additive binary comparison\par}
+\vspace{7pt}
+{\sffamily \href{https://github.com/IEadCa1}{Taiheng Zhou\enspace{\bylinezh 周泰亨}}\quad\textcolor{muted}{\textperiodcentered\quad Research draft}}\par
+\vspace{12pt}
+\textbf{Abstract.} At cutoff $10001$ we exhibit by the probabilistic method a single-residue assignment passing all depths of a specified family of necessary conditions. This strengthens the fractional example of Section 13 of \emph{Dyadic balance in distinct covering systems}. We keep the row labels integral and the old first-hit allocations genuine. A second-moment calculation controls the worst binary subset at once. A separate concentration estimate ensures enough actual rows for a tree allocation. Sections 7--12 give a second obstruction with the true conditional scalar price and show how changing the prime detects it. Sections 13--15 derive divisibility conditions, including a forced divisor of the least common multiple.
+
+\sub{1\quad Precisely which test?}
+Use the notation of the companion paper. Fix its initial primes, finite horizon $L=239999$, comparison (1), schedule and odd-axis order. Fix in advance the binary column pricing rule of Section 16, including the order of the remaining moduli. Thus each completed future column $r$ of positive binary depth $e_r$ has nonnegative prices $w_{rT}$ on odd supports $T$ with
+\[
+ w_r=\sum_T w_{rT},\qquad
+ \sum_{r:e_r=e}w_{rT}=2^{-e}W_T f_{T,e},\qquad
+ V=\sum_r w_r=J-J_\odd .
+\]
+The prices are independent of the binary residues chosen for the columns. A single column must use the same residue in every term. As usual the comparison completes the possible moduli through $L$, whether or not a row occurs.
+
+\note{\textbf{Proposition.} At $K=10001$ there are a finite family of distinct moduli at least $K$ with actual residues, and a completion of its labels, passing (5) of the paper for every union of binary cylinders. They also satisfy the first-hit and label restrictions (6) and (14), and the actual-row budget tests of Sections 14--15 and the companion extension note. The same construction passes the stronger test (A) below even with zero allowance for primes above $L$.}
+
+The claim concerns only these tests. The constructed finite family can be taken to contain only even moduli with unrestricted choice of the odd components for the later rows. The proof does not establish simultaneous feasibility for different insertion orders chosen after seeing the labels, nor does it retain the exact restricted continuation on each branch. No existence result for a covering is asserted.
+
+\newpage
+\head{2}{One score for every binary subset}
+Use normalized Haar measure $db$ on the binary coordinate. Write $S(b)=Q_O-X(b)$ for the density of $\lambda s_P^B$, so $X,Y$ now also denote densities. Use $E(b)$ for the density of the exposure $\mathcal E$ in (4) of the paper. Put
+\[
+     \eta=1-M,\quad c_0=1-J_\odd/Q,\quad G_0=J-Q .
+\]
+The test with zero prime-tail allowance is
+\[
+  \mathcal A=c_0h+\int\max\{E(b),\,Y(b)-\eta S(b)\}\,db
+                          \ \le\ G_0. \tag{A}
+\]
+Indeed, for a covering, the nonnegative discrepancy measure $Z+Y+t-\lambda s_P$ of Section 5 dominates both $\mathcal E$ and $Y-\eta\lambda s_P$. Its total is at most $G-c_*h$. Thus coverage implies (A) with $G,c_*$ in place of $G_0,c_0$. The version (A) is more demanding since $c_*\le c_0$ and $G_0\le G$. It implies the two inequalities in (5) for all $B$ simultaneously. Decreasing $Y$ and the corresponding exposure preserves these inequalities.
+
+\sub{The probability space}
+Fix any finite collection of odd old rows, possibly empty. Include the even old rows up to a sufficiently large auxiliary cutoff. Give each a uniform residue independently. Use the actual assignments, averaged over tie orders as in Section 5. Independently give each completed later column a single uniform binary residue of its specified depth. All remaining coordinates for those columns may be arbitrary. Countably many choices are allowed for the completed comparison. Its integrals follow by monotone convergence and the square bounds below.
+
+Let $x_i(b)$ be the scaled conditional mass of points assigned to old row $i$ on the binary fibre $b$. In particular $X(b)=\sum_i x_i(b)\le Q_O$. The conditional exposure for column $r$ has coefficient
+\[
+  \epsilon_r(b)=\sum_T\frac{w_{rT}}{W_T}
+             \sum_{i:S_i\cap T=\varnothing}x_i(b).
+\]
+Since $W_T\ge Q_O$, we have $0\le\epsilon_r(b)\le w_r$. Write $L_r(b)$ for $2^{e_r}$ times the indicator that the label of $r$ matches $b$. Then
+\[
+             Y(b)=\sum_r w_r L_r(b),\qquad
+             E(b)=\sum_r \epsilon_r(b)L_r(b).
+\]
+For fixed $b$ the variables $L_r(b)$ are independent with mean one and variance $2^{e_r}-1$. We never assume independence between different binary fibres.
+
+\newpage
+\head{3}{Conditional variance and the integral bound}
+Fix $b$. By translation invariance the distribution of the random quantities below is independent of $b$. Put $R=Y-\eta S$ and $\bar S=\E S$. Write $u=\sum_i m_i^{-1}$ and $u_2=\sum_i m_i^{-2}$ over \emph{all} allowed even old moduli. For the finite old system $\bar S=Q_O\prod_{i\ {\rm included}}(1-1/m_i)$. For sufficiently large auxiliary cutoff,
+\[
+ Q_O(1-u+(u^2-u_2)/2-u^3/6)
+ \le\bar S\le Q_O\left(\sum_{j=0}^5u^j/j!\right)^{-1}.
+\]
+The lower bound follows by three-term inclusion-exclusion on the whole product. The upper bound follows in the limit from $\prod_i(1-1/m_i)\le e^{-u}$ and the strict truncation of the exponential. Also $\E h=\bar S-Q$.
+
+Set $\alpha_i=\sum_{T:S_i\cap T=\varnothing}\sum_e2^{-e}f_{T,e}$. The check gives $0\le\alpha_i\le0.752165<\eta$. Taking expectation over later labels first gives
+\[
+ \E E\le\sum_i q_i\alpha_i,\qquad
+ \E R=V-\eta\bar S,\qquad
+ \E[R-E\mid{\rm old}]=V-\eta Q_O+\sum_i(\eta-\alpha_i)x_i(b).
+\]
+For the first assertion integrate in $b$ and use $x_i\le q_i$. Conditional variance of $R-E$ given the old rows is at most $\sum_r(2^{e_r}-1)w_r^2$ by Section 2.
+
+Compare the last conditional mean with the value when one old even row $i$ is deleted, preserving the relative order of the others. Only points in the row can change first assignment. The mark, zero for no assignment and $\eta-\alpha_i$ otherwise, lies in $[0,\eta]$. For $m_i=2^{d_i}a$, the magnitude of the change is at most $\eta/a$ when the binary label agrees and zero otherwise. This holds after averaging over tie orders by restricting a uniform order to the remaining rows.
+
+Variance tensorization for independent variables bounds the variance by the sum of the mean squared deletion differences. Indeed each conditional variance is bounded by the squared error from any predictor omitting that variable, and the sum of the conditional variances in expectation dominates total variance by the martingale difference decomposition. Consequently
+\[
+ \operatorname{Var}(R-E)\le D=
+ \sum_r(2^{e_r}-1)w_r^2+
+ \eta^2\sum_{i\ {\rm old\ even}}\frac{2^{d_i}}{m_i^2}. \tag{B}
+\]
+Cauchy--Schwarz applied to $\max(E,R)=(E+R+|E-R|)/2$ now gives
+\[
+ \E\mathcal A\le c_0(\bar S-Q)+
+ \tfrac12\left(A+B+\sqrt{(A-B)^2+D}\right),
+ \quad A\ge\E E,\quad B\ge\E R.
+\]
+The right side increases in each of $A,B$ separately.
+
+\newpage
+\head{4}{Checking the two moments}
+Use $\pi(m)$ of Section 14 of the main paper to bound $w_r$. Every later column with binary exponent $e$ and modulus $m$ has at least one prime factor above $31$. Hence $w_r\le B_e'$ where $B_e'$ is the largest of
+\[
+ \frac{8}{2^e37^3},\qquad \max_p\frac{c_p}{\max(K,2^e p)},\qquad
+ \max_{p<q}\frac{c_pc_q}{\max(K,2^epq)},\qquad 31<p,q\le L .
+\]
+The first term bounds all products with three or more such primes. The code explicitly checks the single-prime terms. For a pair with $q\ge1000$ it uses $4/(2^e37\cdot1000)$. Use $(2^e-1) B'_e v_e$ to bound the contribution to (B) at $1\le e\le8$, where $v_e$ is the depth total. At $e\ge9$ use $2^ew_r\le0.03$, immediate from $c_p/p\le0.03$ and the product bound. The depth totals through $28$ use the difference between the upper sum at $e$ and the lower sum at $e-1$. For the omitted tail retain only the positive terms in the telescoped expansion, bounding $F$ by its linear majorant.
+
+For the old sums start from $H_2=\prod_{p\in O}(1-p^{-2})^{-1}$. Without the lower cutoff the first sum of squares $u_2$ is $H_2/3$ and the old sum in (B) before its coefficient is $H_2$. Subtract even smooth moduli below $K$ exactly. The checked bounds are
+\[
+\begin{array}{lr}
+\toprule
+\text{Quantity}&\text{Enclosure}\\
+\midrule
+\bar S &[0.8264686948333158,\,0.8264842115407442]\\
+c_0 &\le0.8449002255768521\\
+\E E &\le0.0204539945927756\\
+\E R &\le0.0265320470119741\\
+\text{Later variance term}&\le0.0018890117083333\\
+D&\le0.0022330984579371\\
+\midrule
+\E\mathcal A &\le0.0591360673907477\\
+G_0 &\ge0.0593264341464833\\
+\bottomrule
+\end{array}
+\]
+Here $\E E$ uses $\sum_i q_i\alpha_i$, evaluated by subset sums, and $\E R$ uses $J^+-J_\odd^--(1-M^+)\bar S^-$. All displayed bounds are rounded outwards.
+
+Since $\mathcal A\ge0$, Markov's inequality already gives positive probability that (A) holds strictly. The next section preserves that strict inequality while imposing additional conditions on the same actual rows.
+
+\newpage
+\head{5}{Simultaneous tests on actual residues}
+For $1\le e\le6$ take the eligible moduli $m=2^e a pqr$ with $a$ odd and $P$-smooth and $31<p<q<r\le L$ prime. All exceed $10000$. Write $C_{e,b}$ for the sum of their prices $\pi(m)$ at binary residue $b\bmod 2^e$. Let $H=\prod_{p\in O}p/(p-1)$ and $L_j=\sum_{31<p\le L}(c_p/p)^j$. Independence across labels gives
+\[
+ \E C_{e,b}\ \ge\ \frac{\rho}{4^e},\qquad
+ \operatorname{Var}(C_{e,b})\ \le\ \frac{\xi}{8^e},
+ \quad
+ \rho=\frac{H}{6}(L_1^3-3L_1L_2),\quad
+ \xi=\frac{H_2}{6}L_2^3.
+\]
+For the mean expand the third elementary symmetric sum and drop the positive $2L_3$ term in its numerator. For variance use the sum of squared prices times $2^{-e}$. We obtain $\rho>3.2540$ and $\xi<1.476\cdot10^{-7}$. By Chebyshev and a union bound,
+\[
+ \Pr\big(\exists e,b:\ C_{e,b}\le 2.5/4^e\big)
+ \le\frac{\xi\sum_{e=1}^6 4^e}{(\rho-2.5)^2}<0.001417.
+\]
+Combining this with Section 4 gives probability greater than $0.00179$ for (A) and all these strict lower bounds together. Since there are only $126$ nodes, on any successful outcome a finite subset of these moduli still satisfies all the lower bounds.
+
+For the budgets in \code{EXTENSIONS.md}, the checker verifies
+\[
+ 2^e(q_e+v_e)\le2.5\ \ (1\le e\le6),\qquad
+ \sum_{e=1}^6(q_e+v_e)>0.82623>Q_O-M .
+\]
+Assign $(q_e+v_e)/2^e$ uniformly to the nodes at each of the first six depths and zero beyond. This fits the actual price capacities above. Truncate by aggregating descendants if the tree ends earlier. The resulting supply meets the demand at every leaf. All supplying rows are eligible, so the transversal tests hold too. The first-hit inequalities and the monotonicity inequalities follow from the actual assignments and the fixed pricing rule.
+
+Take the chosen finite even old subsystem and the finite set of later triples just found. Retain the sampled labels on the completion. Give every later row residue zero on all its primes above $31$. An uncovered old point exists since $s_P\ge Q>0$. Extending that point by residue one at every larger prime misses every later row. This explicitly explains why passing the stated tests need not imply coverage.
+
+\newpage
+\head{6}{Implications and checks}
+\sub{The order of the quantifiers}
+For any \emph{fixed} label-independent pricing order as in the main paper, the calculation gives at least one passing assignment. It does not give a single assignment passing every order. The distinction matters because a different order can expose lost interactions between columns.
+
+All subfamilies in the proof have genuinely distinct moduli. The probability argument uses a finite set of old rows, and the actual capacity test uses only a finite set of later rows. As in the main bound, the comparison price is defined using the full list of allowed columns. An omitted column has a fixed fictitious residue in that comparison. Since the total price $V$ is finite and the inequality is strict, one can also include an arbitrarily large finite fraction of its price in the actual list.
+
+\sub{An unpriced difference}
+Fix a root and one depth. Let $U$ contain the lower depths, and split the columns at the new depth between input increments $A$ and $B$ according to parity. The nonnegative difference
+\[
+ \Delta=\Phi(U+A+B)+\Phi(U)-\Phi(U+A)-\Phi(U+B)
+\]
+is lost when the two branches are each priced with the other branch available. It is zero for additive continuations. For the joint continuation it need not vanish. One can retain it by evaluating each branch with only its own columns active at this depth. The present obstruction neither bounds that extra saving from above nor establishes that it is large enough for $10000$.
+
+\sub{Reproduction}
+Run \code{python proofs/replay.py --study --profile} in the companion archive. The section headed \emph{Integral-label obstruction} comes from \code{proofs/integral.py}. It uses rational arithmetic, integer square roots rounded outwards and the same bidirectional finite continuation as the main paper. The calculation does not require a pseudorandom sample. Its success probability is a rigorous bound within the argument.
+
+\sub{Source}
+T. Zhou, \emph{Dyadic balance in distinct covering systems}, Sections 2--16, 22 December 2026, in the same archive. The earlier \href{https://github.com/IEadCa1/covering-systems-c90/tree/0b278c19dd8651c9c7f03477550ddcc59ac0fc71}{mod-four calculation} gives the background for the fixed-order comparison.
+
+\vfill
+\note{OpenAI Codex assisted with the derivations, implementation, numerical checks and writing. This companion note is a computer-assisted research draft. It concerns a family of proof methods, with no claim that a covering of minimum modulus $10001$ exists.}
+
+\newpage
+\head{7}{An obstruction with a genuine scalar price}
+The preceding construction tests additive prices. We next consider a different comparison, retaining the actual binary coordinate throughout a scalar calculation. As in the earlier sections take $K=10001$. This is the fixed scalar kernel, with no joint continuation and no branch-dependent change of prime schedule.
+
+For a true binary point $b$, write $S_b$ for the probability over all other old coordinates of avoiding the old rows. For the finite family below define
+\[
+ F_b=\E_{x_{\rm odd}}\ind_{R_P}(b,x_{\rm odd})
+          \sum_{37\le p\le239999}\E_Z g_{c_p}(A_p(b,x_{\rm odd},Z)).
+\]
+Here $Z$ consists of the independent rough depths before $p$, with $\Pr(T_q\ge j)=c_q/q^j$ for $j\ge1$. A row with largest prime $p$ contributes $p^{-l}$ to $A_p$ when $v_p(m)=l$, its true old projections match, and the earlier rough powers of the modulus divide $Z$. By Section 2 of the main paper a covering with largest prime at most $239999$ must satisfy $F_b\ge S_b$ at every $b$. This test has the real old restrictions, the actual later rows and the actual nonlinear hinge on each binary fibre.
+
+\note{\textbf{Proposition.} There is a finite distinct noncover with all moduli at least $10001$ and largest prime at most $239999$ satisfying $F_b\ge S_b$ on every binary fibre. It can be detected by separating the first digit at $3$ instead. This assertion concerns the stated scalar test only.}
+
+\sub{The old subsystem}
+Include $2^d a\ge10001$ for $0\le d\le6$ and odd $31$-smooth $a\le10^9$, giving $404800$ rows. At each depth $d$, in increasing order of $a$, assign the row to the residue modulo $2^d$ with the least sum of previously assigned weights at this depth. Use weights $\lfloor2^{60}/a\rfloor$ and break ties by increasing residue. For $d=0$ there is one choice.
+
+Process depths in increasing order. Choose the odd residue of each row among units modulo $a$ to maximize the mass it removes from the remaining points inside its binary cylinder. A tie can be resolved arbitrarily. This rule specifies a finite choice without enumerating the old product in the checker. At that moment every earlier binary condition is constant on the current cylinder. Hence the same removal estimate holds for every binary descendant. The next page gives bounds valid for every choice made by this rule.
+
+\newpage
+\head{8}{Two bounds from the unit residues}
+Fix $b\bmod64$ and let $I_b$ consist of old rows containing $b$ on the binary axis. For $i\in I_b$ denote the odd part by $a_i$, its support by $S_i$, and Euler's totient by $\varphi$. Let $N$ encode the valuations of the odd old coordinates at the zero residue, with independent tails $q^{-j}$ at $q\in O$. For $T=\supp N$ put
+\[
+ u_{T,b}=\sum_{\substack{i\in I_b\\ S_i\cap T=\varnothing}}\frac1{\varphi(a_i)} .
+\]
+Conditionally on $N$, a specified odd unit class has probability $1/\varphi(a_i)$ if $S_i$ is disjoint from $T$ and zero otherwise. Thus
+\[
+       \Pr(R_P\mid b,N)\ge 1-u_{T,b}.
+\]
+All these lower weights are positive. The checker uses them for the future prices.
+
+\sub{The other direction}
+For old row $i$, temporarily draw its unit residue uniformly. Its mean newly removed mass is at least its original probability $1/a_i$ minus the sum of its mean intersections with earlier rows in $I_b$. The intersection with $j$ has mean
+\[
+       \frac1{a_i a_j}\prod_{q\in S_i\cap S_j}\frac q{q-1}.
+\]
+Indeed conditional on the earlier row, the probability of being a unit at every prime in $S_i$ is $\prod_{q\in S_i\setminus S_j}(1-1/q)$. Divide by $\varphi(a_i)$. The maximizing residue removes at least the average. Summing over $i$ and adding the nonnegative diagonal of the intersection expression gives
+\[
+      S_b\le 1-\sum_{i\in I_b}\frac1{a_i}+\frac12\E_T u_{T,b}^2 . \tag{C}
+\]
+The identity follows by expanding the square and using $\Pr(T\cap(S_i\cup S_j)=\varnothing)$. We obtain an upper bound at most $0.8452221306988076$ for every $b$. We also have $S_b>0$ from the lower weights.
+
+For later ordinary rows choose the earlier odd residues to be zero. Their compatibility is a function of $N$ alone. Consequently the lower weight $1-u_{T,b}$ can be multiplied directly into the scalar expectation without any rearrangement of the old coordinates. The calculation keeps the two sides of (C) and the full support dependence of the lower weights separate.
+
+\newpage
+\head{9}{Balancing prices with binary prefixes}
+For each prime $37\le p\le239999$ the file \code{centres.txt} specifies a depth $k_p\in\{5,6\}$ and a centre $0\le s_p<2^{k_p}$. A centre allocates the large contributions at this prime to one branch. Different primes can use different branches.
+
+Take $a$ odd with prime factors below $p$, $31$-smooth part at most $10^{10}$, at most nineteen distinct larger prime factors, each of exponent at most three. Include ordinary later moduli $2^d ap^l$ for $1\le l\le6$ as follows. Put $H=2376$.
+\begin{itemize}
+\item For $0\le d\le k_p$ include the modulus if $2^d ap^l\ge K$, with label $s_p\bmod2^d$.
+\item For $k_p<d\le H$ include it if $2^{k_p+1}ap^l\ge K$, with label $s_p+2^{d-1}\bmod2^d$.
+\end{itemize}
+Set the odd residue to zero, including at $p$. All moduli are distinct by factorization. For a binary value differing from $s_p$ through depth $k_p$, the active exponent levels are precisely those up to the number of agreeing bits, subject to admissibility. On the matching cylinder, all levels through $k_p$ agree. Exactly one deeper level is then active, at the first different bit, unless the point agrees with $s_p$ through depth $H$. Since the deeper list always uses the same admission test, its contribution equals that of one extra level $k_p+1$.
+
+\sub{A finite repair}
+For $r=0,\ldots,63$ use the $37$ moduli $37\cdot2^d$ with $9+37r\le d\le45+37r$. Give these the binary residue $r$ and distinct residues modulo $37$. They are admissible. They are also disjoint as a list of moduli from the ordinary rows since $37\cdot 2^{k_{37}+1}<K$. These rows cover the exceptional cylinders $r\bmod2^H$ and give the scalar test at least one there. Their other contributions can be ignored for a lower estimate.
+
+Everywhere else the ordinary part is constant on the indicated depth-six prefixes as far as the scalar price is concerned. For $b\bmod64$ the depth used at $p$ is
+\[
+ j_p(b)=
+ \begin{cases}
+ v_2(b-s_p),&b\not\equiv s_p\bmod2^{k_p},\\
+ k_p+1,&b\equiv s_p\bmod2^{k_p}.
+ \end{cases}
+\]
+Here and below the $2$-adic valuation in the first case is well defined on the prefix. Only $64$ sums of prices need to be checked.
+
+\newpage
+\head{10}{A simultaneous lower table}
+The validation uses \code{proofs/realbranches.py} and \code{realbranches.cpp}. For every $p$ and each $e=0,\ldots,8$ evaluate the lower scalar charge with binary depth $e$ and odd root $N$. Use the sublaw from Section 5 of \emph{Binary concentration in divisor boxes}. These $116780$ odd roots and the retained rough histories use only factors admitted on page 9. Allow all final powers of $p$ initially and pay for those above six at the end.
+
+With $n=N\prod_{q<p,\,q>31}q^{T_q}$ put $h=\tau(n)$ and $k=\lfloor10000/p\rfloor$. For $D_v(N)=\#\{a\mid N:a\le v\}$ the load is
+\[
+ \frac{(e+1)h}{p-1}
+ -\sum_{i=0}^e\left(\frac{D_{\lfloor k/2^i\rfloor}(N)}p+
+ \frac{D_{\lfloor k/(2^ip)\rfloor}(N)}{p^2}
+ +\sum_{\substack{31<q<p\\q\le k}}\frac{\ind_{T_q>0}D_{\lfloor k/(2^i q)\rfloor}(N)}p\right).
+\]
+Group retained histories by the two powers in the rough divisor multiplier $2^i3^j$. Within a group take the positive part \emph{after} averaging the signed expression in the hinge. Convexity makes this a lower bound. For the positive part of the charge before cross exclusions use a lower group mass. Subtract each cross exclusion with an upper group mass marked by a hit at $q$. The program propagates the marked sublaws separately. A nonpositive initial signed expression contributes the lower bound zero. The scale for the probabilities and the final prices is $2^{60}$.
+
+The largest needed $e$ is seven. Omitting final powers above six loses at most
+\[
+  16\prod_{q\in O}\frac q{q-1}
+   \prod_{37\le q\le239999}\left(1+\frac{c_q}{q-1}\right)
+   \frac1{6\cdot35^6}
+    \ \le\ 0.0000000293410453.
+\]
+This uses $c_p<2$, the first moments of the divisor counts and $\sum_{p\ge37}p^{-6}/(p-1)\le\int_{35}^{\infty}x^{-7}\,dx$. The minimum excess over the branch-specific survival bound in (C), after this deduction, is at least $0.0079848150114381$.
+
+For an actual missed point take binary residue $64$ modulo $2^H$, choose an old odd point avoiding the old rows and set all primes above $31$ to residue one. No finite repair row matches this binary residue. All ordinary later rows miss the point. Thus the scalar estimate can pass on every binary branch even with true old survival and a finite family of rows.
+
+\newpage
+\head{11}{Testing another coordinate}
+Condition the old uniform point on being a unit modulo three. All later ordinary rows involving three are now absent. The finite repairs have moduli prime to three. Drop the old avoidance restriction on the upper price and complete all remaining later moduli coprime to three. The scalar upper bound is the same as the full scalar average with weights $3/2$ on supports omitting $3$ and zero otherwise. The checker gives at most $0.2831202341997428$. The conditional old survival is at least $(3Q-1)/2>0.71874$ because $\Pr(R_P)\ge Q$. This identifies the failure on a second coordinate without inspecting the explicitly missed point.
+
+\sub{A rule for all the initial primes}
+Return to a hypothetical cover at $K=10001$. Let $r\in P$, $U=P\setminus\{r\}$ and $\lambda_r=Q_U/s_U$. Write $J_{-r}$ for the finite joint price completing all later columns coprime to $r$ on the old block $U$. Its weights are computed by the formula in Section 3 of the main paper on $U$ with the inherited order. Equivalently multiply those weights by $r/(r-1)$ on the original supports omitting $r$, and use zero elsewhere. The finite price function on these roots is unchanged because their $r$-exponent is zero.
+
+Take any set $A$ of $z$ first digits modulo $r$. Its normalized initial mass before the $r$-dependent rows is $z Q_U/r$. Subtract the old $r$-dependent rows in those digits, assigning points disjointly as in the main paper. Their total removal $X_A$ satisfies
+\[
+  X_A\le\min\left\{\sum_{i\ {\rm old},\ r\mid m_i,\ r_i\bmod r\in A}\frac1{m_i},
+                    \ Q_U-Q\right\}.
+\]
+The second bound follows from $\lambda_r s_P\ge Q$. For later rows with largest prime through $239999$, pay the price $\pi(m)$ of Section 14 of the main paper for each $r$-dependent row in $A$. Indeed its incremental cost is bounded by the coordinate slope and hit factors there, and the uniform old probability is at most the reciprocal of the old part. The remaining columns are independent of the $r$-coordinate. Enlarging their survival event to $R_U$ gives the upper bound $zJ_{-r}/r$. The later prime tail costs at most $\lambda_r s_P U_\infty/Q\le Q_U U_\infty/Q$.
+
+Let $\mathcal L_A$ denote the actual later rows through $239999$ with $r\mid m_i$ and $r_i\bmod r\in A$. We have proved
+\[
+    X_A+\sum_{i\in\mathcal L_A}\pi(m_i)
+      \ge \frac z r(Q_U-J_{-r})-\frac{Q_U}{Q}U_\infty . \tag{D}
+\]
+The scalar comparison is also valid with its own finite baseline.
+
+\newpage
+\head{12}{Residue counts at eleven primes}
+Use the eligibility restriction of the main paper. All prime factors must be at most $239999$ and at most nine distinct ones may exceed $31$. Rows involving ten or more distinct primes above $31$ cost, in total, at most $0.000893/r$ when $r$ divides the modulus. Indeed summing the powers of $r$ starting with its first power gives exactly the fraction $1/r$ of the unrestricted smooth sum. Section 15 of the main paper bounds the other factors. Let $B_r$ be the per-row price bound there with $r$ replacing $2^d$.
+
+To count all eligible rows in one digit, take $z=1$ and use the first upper bound for $X_A$. To count only eligible \emph{later} rows use $X_A\le Q_U-Q$. Subtract the high-support allowance in either case and divide by $B_r$, rounding up. If (D) forces a positive later count on every $z$-set, at least $r-z+1$ residues must be occupied by eligible later rows. Here are the resulting lower bounds using the joint comparison.
+\begin{center}\small
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+Prime & Rows per digit & Later rows per digit & Later digits occupied\\
+\midrule
+2 & 2411 & 1614 & 2\\
+3 & 1292 & 628 & 3\\
+5 & 540 & 18 & 5\\
+7 & 291 & 0 & 6\\
+11 & 120 & 0 & 9\\
+13 & 84 & 0 & 10\\
+17 & 45 & 0 & 12\\
+19 & 34 & 0 & 13\\
+23 & 19 & 0 & 14\\
+29 & 8 & 0 & 15\\
+31 & 5 & 0 & 15\\
+\bottomrule
+\end{tabular}
+\end{center}
+For instance, for each residue modulo $3$ at least $628$ eligible rows must specify that residue and have largest prime above $31$. The construction on pages 7--10 fails this test. More generally a cover whose least common multiple omits even one of the first eleven primes has least modulus at most $10000$, conditional on the verified comparison.
+
+\sub{Reproduction and scope}
+Run \code{python proofs/axes.py}. The program evaluates both the scalar and the joint prices, with their respective deleted-coordinate weights. The counts are separate requirements on the same hypothetical cover and cannot be summed as if they counted disjoint sets. The obstruction on pages 7--10 concerns only the fixed scalar kernel on the binary coordinate, so it does not imply failure of the joint comparison with the same labels. All computations and the additional writing were assisted by OpenAI Codex.
+
+
+\newpage
+\head{13}{Forcing multiples of a composite integer}
+This section returns to the joint continuation $F$ of the main paper. It gives a restriction on the moduli alone. The same family may have to satisfy many of these restrictions.
+
+\note{\textbf{Proposed divisibility condition.} If every modulus in a distinct covering is at least $10001$, each integer $2\le t\le36$ divides at least $207$ of its eligible later moduli. Each $31$-smooth $2\le t\le64$ divides at least three. In particular the least common multiple of all moduli is divisible by
+\[
+                  2\,021\,649\,740\,510\,400.
+\]
+Here an eligible later modulus has largest prime in $[37,239999]$ and at most nine distinct prime factors greater than $31$.}
+
+\sub{Filtering the columns}
+Let $t$ be $31$-smooth. In the finite comparison remove every later column whose full modulus is divisible by $t$, retaining the old subsystem. Write $F_{-t}$ for the filtered continuation, $J_{-t}$ for its weighted average and $\Delta_t=J-J_{-t}$. Let $\gamma_t$ be the sum of $\pi(m)$ over the actual later multiples of $t$ with largest prime through $239999$, including those with many distinct primes. As in (D), the coordinate slope bound pays for adding back the actual deleted columns. The first $11$ primes and their old weights are unchanged. Applying the ordinary comparison to the rest gives
+\[
+                G_t=J_{-t}+U_\infty-Q+\gamma_t\ge0 .
+\]
+
+\sub{One pivot price}
+Write $t=r^\alpha u$ with $r$ prime and $r\nmid u$. For a $31$-smooth $n$ divisible by $t$, let $n_0$ be $n$ with its $r$-exponent reduced to $\alpha-1$, and set $\beta(n)=\tau(n/u)/\tau(n)$. If $A(n)$ denotes the full vector of counts at rough moduli, then
+\[
+       A_{-t}(n)\le (1-\beta(n))A(n)+\beta(n)A(n_0).
+\]
+Indeed the difference $A(n)-A(n_0)$ uses just divisors with $r$-exponent at least $\alpha$. Under the uniform law on these divisors all other exponents are independent and uniform. The additional requirement $u\mid a$ holds with probability $\beta(n)$. Imposing the increasing size condition $am\ge K$ can only increase this fraction by positive correlation on a product of chains. The correlation inequality follows by conditioning on one coordinate at a time and applying the one-dimensional rearrangement inequality. The chosen columns disappear from $A_{-t}$ since $m$ has no prime in $P$.
+
+\newpage
+\head{14}{A shared computation for the filters}
+The two vectors on the right of the preceding inequality are comparable. Convexity along their nonnegative difference and positivity of the weights give
+\[
+ \Delta_t\ge \E\!\left[\mathcal W(\supp R)\ind_{t\mid R}\,
+          \beta(R)\big(F(R)-F(R_0)\big)\right]. \tag{E}
+\]
+Here $R$ is the full smooth root and $R_0$ is its clipped value. The right side can be evaluated for every prime pivot and then maximized. No specific candidate minimum modulus is removed.
+
+The implementation uses the complementary recurrence described in \code{CROSSCHECK.md}. It visits all $31$-smooth integers $n\le 10^{13}$ in a single traversal, for each of two directions of rounding. Put $\rho=\prod_{p\in P}(1-1/p)$. For the positive part of (E) use lower prices at $n$ with the weights $\rho\mathcal W(\supp n)/n$. The entire integrand in (E) is nonnegative, so terms outside the cutoff may be omitted. For the subtraction, use an upper price at $m=n_0$. If $v_r(m)=\alpha-1$ and $u\mid m$, every preimage is $n=mr^j$, $j\ge1$. Their $\beta$ values coincide with $\tau(m/u)/\tau(m)$, and their total weight, even without enforcing the cutoff on $n$, is
+\[
+         \frac{\rho\,\mathcal W(\supp m\cup\{r\})}{m(r-1)} .
+\]
+Both sums therefore use the same grid. This yields the certified upper bound $G\le0.0606546628165868$ for the unfiltered comparison in this calculation.
+
+\sub{Retaining the binary test after a deletion}
+When $t$ is even and divisible by $29$ or $31$, $F_{-t}(N)=F(N)$ on odd roots. Moreover all binary increments at supports $T$ containing neither $29$ nor $31$ are unchanged. Use just these supports in (4) and (10) of the main paper. The price for restoring the actual deleted rows is a nonnegative measure of total at most $\gamma_t$ and can be included alongside the tail. To see additivity, charge each restored row its coordinate Lipschitz bound times its old projection indicator before the old rearrangement. Thus (5) of the paper holds with $G_t$ replacing $G$ and $Y$ computed on the filtered list.
+
+If $G_t>0.003$ take this lower bound. Otherwise use $G_t^+=0.003$ in (10) with $c=0.838$, $\eta=0.871$ and $\tau=1/64$. The common first-bit certificate on the retained supports yields $G_t\ge0.0021590102302163$. This argument uses no prices from the deleted supports. It recovers a positive binary credit even when the filter already accounts for much of the comparison.
+
+\newpage
+\head{15}{From divisor prices to a structural restriction}
+Use the common binary lower bound of Section 14 for $t$ even and divisible by $29$ or $31$, and zero otherwise. Denote the selected bound by $g_t$. From the definition of $G_t$,
+\[
+             \gamma_t\ge \Delta_t+g_t-G^+ .
+\]
+The total contribution of multiples of $t$ with ten or more distinct prime factors above $31$ is less than $0.000893/t$, by the same smooth geometric series as on page 12. The factor $1/t$ appears because the smooth part must be a multiple of $t$. For a single remaining row use the maximum of
+\[
+   \frac8{37^3 t},\qquad
+   \max_p\frac{c_p}{\max(K,tp)},\qquad
+   \max_{p<q}\frac{c_pc_q}{\max(K,tpq)}
+\]
+over $31<p,q\le239999$. The verifier uses the same upper estimate for large pairs as the main paper. Taking a ceiling gives the counts. The table gives selected entries. The complete set is recorded in \code{logs/multiples.log}.
+\begin{center}\small
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$t$ & Pivot & Lower bound on $\Delta_t$ & Eligible later multiples\\
+\midrule
+2 & 2 & 0.74563976 & 4052\\
+4 & 2 & 0.52928557 & 2844\\
+6 & 3 & 0.40076918 & 2094\\
+8 & 2 & 0.34330060 & 1768\\
+16 & 2 & 0.21106954 & 984\\
+25 & 5 & 0.13630934 & 508\\
+27 & 3 & 0.13655492 & 509\\
+31 & 31 & 0.09078020 & 207\\
+32 & 2 & 0.12473816 & 442\\
+36 & 3 & 0.12118476 & 418\\
+49 & 7 & 0.07657016 & 115\\
+62 & 31 & 0.05883496 & 3\\
+64 & 2 & 0.07180876 & 85\\
+\bottomrule
+\end{tabular}
+\end{center}
+At $t=62$ the price from (E) alone does not exceed the available excess. This illustrates the role of the retained binary credit. The least common multiple assertion follows by taking $64,27,25,49,11,13,17,19,23,29,31$. The row sets for different values of $t$ may overlap.
+
+Run \code{python proofs/multiples.py} and \code{python proofs/filter_tests.py}. All estimates are conditional consequences of the assumed cover. They do not by themselves rule out every covering with minimum modulus greater than $10000$.
+
+\end{document}

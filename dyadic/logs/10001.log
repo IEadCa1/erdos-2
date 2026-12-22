@@ -1,0 +1,74 @@
+Uniform cutoff 10001
+Prime bounds and scalar tail checked
+Odd roots 2098581 upper slope 5.1832485636700000
+Q lower 0.8124937169741419 Q_odd lower 0.9471973973342602
+Finite interval 0.8718201511206253 0.8718244240444645
+Odd interval 0.1296992977000000 0.1297011135374691
+Tail upper 0.0012187821180224 odd baseline upper 0.1260193504125065
+Available coefficient lower 0.8433980105047652
+Future weight lower 0.7458024623824751
+Gap upper 0.0605494891883450
+Dyadic transversals at 10001, at most nine distinct primes above 31
+L upper 1.8264082637584700 large-support charge before binary factor 0.0004464443462878 tail 0.0013265250950803
+level 1 v upper 0.2163755921251204 total upper 0.2553072329576469
+level 2 v upper 0.1860069237002754 total upper 0.2147819714249338
+level 3 v upper 0.1322517734543596 total upper 0.1528988609931640
+level 4 v upper 0.0863500322005230 total upper 0.1009958895917877
+level 5 v upper 0.0529456959907169 total upper 0.0635484045097695
+level 6 v upper 0.0314631034723995 total upper 0.0387057480915253
+d 1 j 0 net lower 0.4069751724570275 price upper 0.0001689685315334 sum of minima >= 2409 per lift >= 2409 disjoint odd parts per lift >= 1204
+d 2 j 0 net lower 0.0751707072021502 price upper 0.0001647238310027 sum of minima >= 457 per lift >= 457 disjoint odd parts per lift >= 228
+d 2 j 1 net lower 0.2795447781513480 price upper 0.0001647238310027 sum of minima >= 1698 per lift >= 849 disjoint odd parts per lift >= 424
+d 3 j 1 net lower 0.0317181408156669 price upper 0.0001598441060383 sum of minima >= 199 per lift >= 100 disjoint odd parts per lift >= 49
+d 3 j 2 net lower 0.1722654035254530 price upper 0.0001598441060383 sum of minima >= 1078 per lift >= 270 disjoint odd parts per lift >= 134
+d 4 j 2 net lower 0.0090200087186043 price upper 0.0001529081465373 sum of minima >= 59 per lift >= 15 disjoint odd parts per lift >= 7
+d 4 j 3 net lower 0.0958717785721570 price upper 0.0001529081465373 sum of minima >= 627 per lift >= 79 disjoint odd parts per lift >= 39
+d 5 j 4 net lower 0.0454017365479061 price upper 0.0001449361506906 sum of minima >= 314 per lift >= 20 disjoint odd parts per lift >= 9
+d 6 j 5 net lower 0.0136414856788429 price upper 0.0001320748001177 sum of minima >= 104 per lift >= 4 disjoint odd parts per lift >= 1
+Integral-label obstruction at 10001, no tail subsidy
+Mean survival bounds 0.8264686948333158 0.8264842115407442 coefficient upper 0.8449002255768521
+Marks upper 0.7521640391505595 old variance factor 0.0004542859243436
+Two mean upper bounds 0.0204539945927756 0.0265320470119741
+Conditional variance upper 0.0018890117083333 total variance upper 0.0022330984579371
+Expected test upper 0.0591360673907477 available excess lower 0.0593264341464833
+Triples, scaled mean lower 3.2540203951835172 square upper 0.0000001475329056
+Six-level supply lower 0.8262331532914408 demand upper 0.8174980996342603
+Tree failure upper 0.0014168221966052 common success lower 0.0017919793852606
+Fractional relaxation only
+Old deficit upper 0.0050554194009512 required upper 0.7115947683008811
+Net future supply lower 0.7250207316088319 surplus lower 0.0134259633079508
+Maximum witness depth 1
+constant 0.0096478625755654 diagonal 0.0064101826517171 mass charge 0.0000000000000000
+imbalance ceiling 0.0829785434787066 rank term 0.0001075849793414
+credit lower, pending PSD 0.0031300949445070
+positive integer lower pivots 7168, smallest 173274414, border removed at 2519, entries 2990242763
+Conditional credit at least 0.0031300949445070
+Upper endpoint 1.0574193942438379
+Study only. Upper estimate for the remaining gap 0.0574193942438379
+depth 2 paths 85614 weight 0.0002924851773647 cycle edges 109977 loss 0.0001462425886824
+Maximum witness depth 2
+constant 0.0097209838698230 diagonal 0.0062836951567619 mass charge 0.0000000000000000
+imbalance ceiling 0.0829785434787066 rank term 0.0001075849793414
+credit lower, pending PSD 0.0033297037337198
+positive integer lower pivots 7168, smallest 173274226, border removed at 2707, entries 3365045690
+Conditional credit at least 0.0033297037337198
+Upper endpoint 1.0572197854546252
+Study only. Upper estimate for the remaining gap 0.0572197854546252
+depth 3 paths 72510 weight 0.0000911436215785 cycle edges 118133 loss 0.0001355673228693
+Maximum witness depth 3
+constant 0.0096987720190878 diagonal 0.0062247549875908 mass charge 0.0000000000000000
+imbalance ceiling 0.0829785434787066 rank term 0.0001075849793414
+credit lower, pending PSD 0.0033664320521557
+positive integer lower pivots 7168, smallest 172920612, border removed at 2707, entries 6992541377
+Conditional credit at least 0.0033664320521557
+Upper endpoint 1.0571830571361892
+Study only. Upper estimate for the remaining gap 0.0571830571361892
+depth 4 paths 22481 weight 0.0000120802565592 cycle edges 48089 loss 0.0000413741175007
+Maximum witness depth 4
+constant 0.0096841250885806 diagonal 0.0062075867279589 mass charge 0.0000000000000000
+imbalance ceiling 0.0829785434787066 rank term 0.0001075849793414
+credit lower, pending PSD 0.0033689533812804
+positive integer lower pivots 7168, smallest 172919637, border removed at 2707, entries 7269657552
+Conditional credit at least 0.0033689533812804
+Upper endpoint 1.0571805358070645
+Study only. Upper estimate for the remaining gap 0.0571805358070645

@@ -1,0 +1,49 @@
+Scalar deleted-axis prices
+Large-support total upper 0.0008928886925756
+prime 2 base upper 0.1330828985057500 price lower 0.4051899605420458 max row upper 0.0001689685315334 rows per residue >= 2399
+  later rows in each residue >= 1601 and occupied residues >= 2
+prime 3 base upper 0.2812577960289808 price lower 0.2122081839013960 max row upper 0.0001664882306025 rows per residue >= 1275
+  later rows in each residue >= 612 and occupied residues >= 3
+prime 5 base upper 0.4614391605591597 price lower 0.0857679520780422 max row upper 0.0001634699659293 rows per residue >= 525
+  later rows in each residue >= 3 and occupied residues >= 5
+prime 7 base upper 0.5602715347450392 price lower 0.0448392407958407 max row upper 0.0001612502677021 rows per residue >= 279
+  later rows in each residue >= 0 and occupied residues >= 6
+prime 11 base upper 0.6637787969289463 price lower 0.0172744488498594 max row upper 0.0001565648752287 rows per residue >= 111
+  later rows in each residue >= 0 and occupied residues >= 8
+prime 13 base upper 0.6941941686636250 price lower 0.0117033343837101 max row upper 0.0001549473451765 rows per residue >= 76
+  later rows in each residue >= 0 and occupied residues >= 9
+prime 17 base upper 0.7357048463322072 price lower 0.0058082955083048 max row upper 0.0001523594473064 rows per residue >= 39
+  later rows in each residue >= 0 and occupied residues >= 11
+prime 19 base upper 0.7504873674553728 price lower 0.0041502475520598 max row upper 0.0001510224502217 rows per residue >= 28
+  later rows in each residue >= 0 and occupied residues >= 12
+prime 23 base upper 0.7728726707565409 price lower 0.0020580903427502 max row upper 0.0001491401968548 rows per residue >= 14
+  later rows in each residue >= 0 and occupied residues >= 12
+prime 29 base upper 0.7955039935660278 price lower 0.0004344651270636 max row upper 0.0001487499308243 rows per residue >= 3
+  later rows in each residue >= 0 and occupied residues >= 10
+prime 31 base upper 0.8012034043777429 price lower 0.0001030633008143 max row upper 0.0001454861337849 rows per residue >= 1
+  later rows in each residue >= 0 and occupied residues >= 8
+Unit trits, unrestricted old average of the scalar price upper 0.2831202341997428 old survival lower 0.7187405754612129
+Joint deleted-axis prices
+Large-support total upper 0.0008928886925756
+prime 2 base upper 0.1288737437402457 price lower 0.4072945379247979 max row upper 0.0001689685315334 rows per residue >= 2411
+  later rows in each residue >= 1614 and occupied residues >= 2
+prime 3 base upper 0.2729456948144420 price lower 0.2149788843062422 max row upper 0.0001664882306025 rows per residue >= 1292
+  later rows in each residue >= 628 and occupied residues >= 3
+prime 5 base upper 0.4489296891297017 price lower 0.0882698463639338 max row upper 0.0001634699659293 rows per residue >= 540
+  later rows in each residue >= 18 and occupied residues >= 5
+prime 7 base upper 0.5458609440847953 price lower 0.0468978966044470 max row upper 0.0001612502677021 rows per residue >= 291
+  later rows in each residue >= 0 and occupied residues >= 6
+prime 11 base upper 0.6476853737923104 price lower 0.0187374873168263 max row upper 0.0001565648752287 rows per residue >= 120
+  later rows in each residue >= 0 and occupied residues >= 9
+prime 13 base upper 0.6776642978249998 price lower 0.0129748629097582 max row upper 0.0001549473451765 rows per residue >= 84
+  later rows in each residue >= 0 and occupied residues >= 10
+prime 17 base upper 0.7186452169660293 price lower 0.0068118031180800 max row upper 0.0001523594473064 rows per residue >= 45
+  later rows in each residue >= 0 and occupied residues >= 12
+prime 19 base upper 0.7332521232819589 price lower 0.0050573656664500 max row upper 0.0001510224502217 rows per residue >= 34
+  later rows in each residue >= 0 and occupied residues >= 13
+prime 23 base upper 0.7553919385228727 price lower 0.0028181221789967 max row upper 0.0001491401968548 rows per residue >= 19
+  later rows in each residue >= 0 and occupied residues >= 14
+prime 29 base upper 0.7777898155028952 price lower 0.0010452988533785 max row upper 0.0001487499308243 rows per residue >= 8
+  later rows in each residue >= 0 and occupied residues >= 15
+prime 31 base upper 0.7834313736568819 price lower 0.0006763546143904 max row upper 0.0001454861337849 rows per residue >= 5
+  later rows in each residue >= 0 and occupied residues >= 15

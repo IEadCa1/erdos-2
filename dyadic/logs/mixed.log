@@ -1,0 +1,9 @@
+positions 56
+roots coprime to 6 32567
+Mixed test, finite plus tail upper 0.8965106179266305 gap upper 0.0840169009524885
+Lines only, credit lower 0.0649684657806601
+Best of lines or interpolation, credit lower 0.0919741011506205
+Upper endpoint without a mixed exceptional prime 0.9920427998018680
+Credit after allowing 7 exceptional primes 0.0847743921797275
+Endpoint with 7 exceptional primes at most 0.9992425087727610
+Required mixed exceptional primes at least 8

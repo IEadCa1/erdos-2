@@ -1,0 +1,19 @@
+odd roots 116780
+odd roots 116780
+Parity test
+Fixed K = 10001, primes = 3234
+Q lower 0.8124937169741419 full scalar upper 0.8914451143116826
+Gap upper 0.0789513973375407 split credit lower 0.1012744954027100
+Endpoint with no exceptional prime 0.9776769019348307
+Credit after allowing 22 exceptional primes 0.0795014220604374
+Endpoint with 22 exceptional primes at most 0.9994499752771032
+Required exceptional primes at least 23
+Binary word test
+Fixed K = 10001, primes = 3234
+Q lower 0.8124937169741419 full scalar upper 0.8914451143116826
+Gap upper 0.0789513973375407 split credit lower 0.0796707368945134
+Endpoint with no exceptional prime 0.9992806604430272
+Credit after allowing 0 exceptional primes 0.0796707368945134
+Endpoint with 0 exceptional primes at most 0.9992806604430272
+Required exceptional primes at least 1
+Triple construction, fraction at most 11/20

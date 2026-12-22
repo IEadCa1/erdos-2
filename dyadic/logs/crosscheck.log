@@ -1,0 +1,12 @@
+Full smooth roots 4326835 finite states 103917041
+Finite upper 0.8375070424770623 odd price upper 0.1228118883948071 odd lower 0.1227790284374350
+Prime tail upper 0.0012302382230756
+Gap upper 0.0025652125859668 coefficient lower 0.8516547833298996
+Unweighted binary marginal lower 0.7224318440860000
+constant 0.0078412117606231 diagonal 0.0051651903468361 mass charge 0.0000000000000000
+imbalance ceiling 0.0218437559104404 rank term 0.0000298218545172
+credit lower, pending PSD 0.0026461995592699
+positive integer lower pivots 4096, smallest 75917672
+Conditional credit at least 0.0026461995592699
+Upper endpoint 0.9999190130266968
+PASS, conditional on the analytic proof, C90 <= 12899

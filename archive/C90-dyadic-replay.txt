@@ -1,0 +1,352 @@
+Taiheng Zhou | Dyadic balance in distinct covering systems
+Full replay from a new temporary directory
+Archive SHA-256  e340f9be0ac6c14cc4b4fdb40488f577a7288d196f22862c06bf1b1550398d97
+Command  python -B verify_all.py
+
+
+Checking check_files.py
+Verified 82 distributed files
+
+Checking proofs/tests.py
+Direct enumeration 131336 common-parity assignments and 29511 cycles
+CRT checks 1488 dyadic cylinders over 48 label systems
+Two positive and two negative matrix controls passed
+
+Checking proofs/tree.py
+Exact single-level tests 3645
+Prime-power helper checks through alphabet size eight
+Low-bit ordering and transversal factors passed
+
+Checking proofs/split_tests.py
+22410 integer cases passed, including missing rows
+
+Checking proofs/mixed_tests.py
+5460 configurations, 218400 mixed interpolation checks passed
+
+Checking proofs/filter_tests.py
+Divisibility inequalities checked 21400
+Finite binary labels checked 196608
+Unit intersections checked 64
+
+Uniform cutoff 12900
+Odd roots 2098581 upper slope 5.1832485636700000
+Q lower 0.8361720681141710 Q_odd lower 0.9545341194348862
+Finite interval 0.8373974199251664 0.8374017154988023
+Odd interval 0.1227935862800000 0.1227954138974691
+Tail upper 0.0012200878057502 odd baseline upper 0.1198741470228391
+Available coefficient lower 0.8551802440594620
+Future weight lower 0.7175249368031796
+Gap upper 0.0024497351903813
+Short certificate
+constant 0.0078446708596791 diagonal 0.0051651903468361 mass charge 0.0000000000000000
+imbalance ceiling 0.0215336093818300 rank term 0.0000289810208131
+credit lower, pending PSD 0.0026504994920300
+positive integer lower pivots 4096, smallest 92689580, border removed at 1211, entries 545784333
+Conditional credit at least 0.0026504994920300
+Upper endpoint 0.9997992356983513
+PASS, conditional on the analytic proof, C90 <= 12899
+Maximum witness depth 1
+constant 0.0078062044445140 diagonal 0.0050930861571666 mass charge 0.0000000000000000
+imbalance ceiling 0.0215336093818393 rank term 0.0000289810208132
+credit lower, pending PSD 0.0026841372665343
+positive integer lower pivots 7168, smallest 173274918, border removed at 2015, entries 2782551705
+Conditional credit at least 0.0026841372665343
+Upper endpoint 0.9997655979238469
+PASS, conditional on the analytic proof, C90 <= 12899
+depth 2 paths 82721 weight 0.0002133729292923 cycle edges 107922 loss 0.0001066864646462
+Maximum witness depth 2
+constant 0.0078595476767556 diagonal 0.0050002210353216 mass charge 0.0000000000000000
+imbalance ceiling 0.0215336093818393 rank term 0.0000289810208132
+credit lower, pending PSD 0.0028303456206209
+positive integer lower pivots 7168, smallest 173274813, border removed at 2120, entries 2790484445
+Conditional credit at least 0.0028303456206209
+Upper endpoint 0.9996193895697603
+PASS, conditional on the analytic proof, C90 <= 12899
+depth 3 paths 75817 weight 0.0000752272137394 cycle edges 123567 loss 0.0001122655166810
+Maximum witness depth 3
+constant 0.0078410285251912 diagonal 0.0049500929110054 mass charge 0.0000000000000000
+imbalance ceiling 0.0215336093818393 rank term 0.0000289810208132
+credit lower, pending PSD 0.0028619545933727
+positive integer lower pivots 7168, smallest 172252155, border removed at 2120, entries 6940066948
+Conditional credit at least 0.0028619545933727
+Upper endpoint 0.9995877805970086
+PASS, conditional on the analytic proof, C90 <= 12899
+depth 4 paths 21196 weight 0.0000090822809445 cycle edges 46329 loss 0.0000308324375447
+Maximum witness depth 4
+constant 0.0078301534468559 diagonal 0.0049372833309985 mass charge 0.0000000000000000
+imbalance ceiling 0.0215336093818393 rank term 0.0000289810208132
+credit lower, pending PSD 0.0028638890950443
+positive integer lower pivots 7168, smallest 172252020, border removed at 2120, entries 7217503307
+Conditional credit at least 0.0028638890950443
+Upper endpoint 0.9995858460953369
+PASS, conditional on the analytic proof, C90 <= 12899
+Linked labels
+Label comparisons 10240 nonzero multipliers 4855
+Total diagonal 0.0029079873426168 shortfall charge 0.0000000000000000 monotonicity charge 0.0018403918729146
+positive integer lower pivots 7168, smallest 138524224, border removed at 1756, entries 8100565233
+Conditional credit at least 0.0030527932105116
+Upper endpoint 0.9993969419798697
+PASS, conditional on the analytic proof, C90 <= 12899
+
+Uniform cutoff 10001
+Odd roots 2098581 upper slope 5.1832485636700000
+Q lower 0.8124937169741419 Q_odd lower 0.9471973973342602
+Finite interval 0.8718201511206253 0.8718244240444645
+Odd interval 0.1296992977000000 0.1297011135374691
+Tail upper 0.0012187821180224 odd baseline upper 0.1260193504125065
+Available coefficient lower 0.8433980105047652
+Future weight lower 0.7458024623824751
+Gap upper 0.0605494891883450
+Dyadic transversals at 10001, at most nine distinct primes above 31
+L upper 1.8264082637584700 large-support charge before binary factor 0.0004464443462878 tail 0.0013265250950803
+level 1 v upper 0.2163755921251204 total upper 0.2553072329576469
+level 2 v upper 0.1860069237002754 total upper 0.2147819714249338
+level 3 v upper 0.1322517734543596 total upper 0.1528988609931640
+level 4 v upper 0.0863500322005230 total upper 0.1009958895917877
+level 5 v upper 0.0529456959907169 total upper 0.0635484045097695
+level 6 v upper 0.0314631034723995 total upper 0.0387057480915253
+d 1 j 0 net lower 0.4069751724570275 price upper 0.0001689685315334 sum of minima >= 2409 per lift >= 2409 disjoint odd parts per lift >= 1204
+d 2 j 0 net lower 0.0751707072021502 price upper 0.0001647238310027 sum of minima >= 457 per lift >= 457 disjoint odd parts per lift >= 228
+d 2 j 1 net lower 0.2795447781513480 price upper 0.0001647238310027 sum of minima >= 1698 per lift >= 849 disjoint odd parts per lift >= 424
+d 3 j 1 net lower 0.0317181408156669 price upper 0.0001598441060383 sum of minima >= 199 per lift >= 100 disjoint odd parts per lift >= 49
+d 3 j 2 net lower 0.1722654035254530 price upper 0.0001598441060383 sum of minima >= 1078 per lift >= 270 disjoint odd parts per lift >= 134
+d 4 j 2 net lower 0.0090200087186043 price upper 0.0001529081465373 sum of minima >= 59 per lift >= 15 disjoint odd parts per lift >= 7
+d 4 j 3 net lower 0.0958717785721570 price upper 0.0001529081465373 sum of minima >= 627 per lift >= 79 disjoint odd parts per lift >= 39
+d 5 j 4 net lower 0.0454017365479061 price upper 0.0001449361506906 sum of minima >= 314 per lift >= 20 disjoint odd parts per lift >= 9
+d 6 j 5 net lower 0.0136414856788429 price upper 0.0001320748001177 sum of minima >= 104 per lift >= 4 disjoint odd parts per lift >= 1
+Integral-label obstruction at 10001, no tail subsidy
+Mean survival bounds 0.8264686948333158 0.8264842115407442 coefficient upper 0.8449002255768521
+Marks upper 0.7521640391505595 old variance factor 0.0004542859243436
+Two mean upper bounds 0.0204539945927756 0.0265320470119741
+Conditional variance upper 0.0018890117083333 total variance upper 0.0022330984579371
+Expected test upper 0.0591360673907477 available excess lower 0.0593264341464833
+Triples, scaled mean lower 3.2540203951835172 square upper 0.0000001475329056
+Six-level supply lower 0.8262331532914408 demand upper 0.8174980996342603
+Tree failure upper 0.0014168221966052 common success lower 0.0017919793852606
+Fractional relaxation only
+Old deficit upper 0.0050554194009512 required upper 0.7115947683008811
+Net future supply lower 0.7250207316088319 surplus lower 0.0134259633079508
+Short certificate
+constant 0.0097070470180641 diagonal 0.0064479990694754 mass charge 0.0000000000000000
+imbalance ceiling 0.0829785434786972 rank term 0.0001075849793414
+credit lower, pending PSD 0.0031514629692473
+positive integer lower pivots 4096, smallest 92689244, border removed at 1547, entries 628657169
+Conditional credit at least 0.0031514629692473
+Upper endpoint 1.0573980262190976
+Study only. Upper estimate for the remaining gap 0.0573980262190976
+Maximum witness depth 1
+constant 0.0096478625755654 diagonal 0.0064101826517171 mass charge 0.0000000000000000
+imbalance ceiling 0.0829785434787066 rank term 0.0001075849793414
+credit lower, pending PSD 0.0031300949445070
+positive integer lower pivots 7168, smallest 173274414, border removed at 2519, entries 2990242763
+Conditional credit at least 0.0031300949445070
+Upper endpoint 1.0574193942438379
+Study only. Upper estimate for the remaining gap 0.0574193942438379
+depth 2 paths 85614 weight 0.0002924851773647 cycle edges 109977 loss 0.0001462425886824
+Maximum witness depth 2
+constant 0.0097209838698230 diagonal 0.0062836951567619 mass charge 0.0000000000000000
+imbalance ceiling 0.0829785434787066 rank term 0.0001075849793414
+credit lower, pending PSD 0.0033297037337198
+positive integer lower pivots 7168, smallest 173274226, border removed at 2707, entries 3365045690
+Conditional credit at least 0.0033297037337198
+Upper endpoint 1.0572197854546252
+Study only. Upper estimate for the remaining gap 0.0572197854546252
+depth 3 paths 72510 weight 0.0000911436215785 cycle edges 118133 loss 0.0001355673228693
+Maximum witness depth 3
+constant 0.0096987720190878 diagonal 0.0062247549875908 mass charge 0.0000000000000000
+imbalance ceiling 0.0829785434787066 rank term 0.0001075849793414
+credit lower, pending PSD 0.0033664320521557
+positive integer lower pivots 7168, smallest 172920612, border removed at 2707, entries 6992541377
+Conditional credit at least 0.0033664320521557
+Upper endpoint 1.0571830571361892
+Study only. Upper estimate for the remaining gap 0.0571830571361892
+depth 4 paths 22481 weight 0.0000120802565592 cycle edges 48089 loss 0.0000413741175007
+Maximum witness depth 4
+constant 0.0096841250885806 diagonal 0.0062075867279589 mass charge 0.0000000000000000
+imbalance ceiling 0.0829785434787066 rank term 0.0001075849793414
+credit lower, pending PSD 0.0033689533812804
+positive integer lower pivots 7168, smallest 172919637, border removed at 2707, entries 7269657552
+Conditional credit at least 0.0033689533812804
+Upper endpoint 1.0571805358070645
+Study only. Upper estimate for the remaining gap 0.0571805358070645
+Linked labels
+Label comparisons 10240 nonzero multipliers 4544
+Total diagonal 0.0038076975615091 shortfall charge 0.0000000000000000 monotonicity charge 0.0021776915402811
+positive integer lower pivots 7168, smallest 138514505, border removed at 2190, entries 7934475051
+Conditional credit at least 0.0035911510074491
+Upper endpoint 1.0569583381808958
+Study only. Upper estimate for the remaining gap 0.0569583381808958
+Computing mixed
+positions 56
+Computing plain
+Computing words
+odd roots 116780
+Computing difference
+odd roots 116780
+roots coprime to 6 32567
+Parity test
+Fixed K = 10001, primes = 3234
+Q lower 0.8124937169741419 full scalar upper 0.8914451143116826
+Gap upper 0.0789513973375407 split credit lower 0.1012744954027100
+Endpoint with no exceptional prime 0.9776769019348307
+Credit after allowing 22 exceptional primes 0.0795014220604374
+Endpoint with 22 exceptional primes at most 0.9994499752771032
+Required exceptional primes at least 23
+Binary word test
+Fixed K = 10001, primes = 3234
+Q lower 0.8124937169741419 full scalar upper 0.8914451143116826
+Gap upper 0.0789513973375407 split credit lower 0.0796707368945134
+Endpoint with no exceptional prime 0.9992806604430272
+Credit after allowing 0 exceptional primes 0.0796707368945134
+Endpoint with 0 exceptional primes at most 0.9992806604430272
+Required exceptional primes at least 1
+Mixed test, finite plus tail upper 0.8965106179266305 gap upper 0.0840169009524885
+Lines only, credit lower 0.0649684657806601
+Best of lines or interpolation, credit lower 0.0919741011506205
+Upper endpoint without a mixed exceptional prime 0.9920427998018680
+Credit after allowing 7 exceptional primes 0.0847743921797275
+Endpoint with 7 exceptional primes at most 0.9992425087727610
+Required mixed exceptional primes at least 8
+Scalar deleted-axis prices
+Large-support total upper 0.0008928886925756
+prime 2 base upper 0.1330828985057500 price lower 0.4051899605420458 max row upper 0.0001689685315334 rows per residue >= 2399
+  later rows in each residue >= 1601 and occupied residues >= 2
+prime 3 base upper 0.2812577960289808 price lower 0.2122081839013960 max row upper 0.0001664882306025 rows per residue >= 1275
+  later rows in each residue >= 612 and occupied residues >= 3
+prime 5 base upper 0.4614391605591597 price lower 0.0857679520780422 max row upper 0.0001634699659293 rows per residue >= 525
+  later rows in each residue >= 3 and occupied residues >= 5
+prime 7 base upper 0.5602715347450392 price lower 0.0448392407958407 max row upper 0.0001612502677021 rows per residue >= 279
+  later rows in each residue >= 0 and occupied residues >= 6
+prime 11 base upper 0.6637787969289463 price lower 0.0172744488498594 max row upper 0.0001565648752287 rows per residue >= 111
+  later rows in each residue >= 0 and occupied residues >= 8
+prime 13 base upper 0.6941941686636250 price lower 0.0117033343837101 max row upper 0.0001549473451765 rows per residue >= 76
+  later rows in each residue >= 0 and occupied residues >= 9
+prime 17 base upper 0.7357048463322072 price lower 0.0058082955083048 max row upper 0.0001523594473064 rows per residue >= 39
+  later rows in each residue >= 0 and occupied residues >= 11
+prime 19 base upper 0.7504873674553728 price lower 0.0041502475520598 max row upper 0.0001510224502217 rows per residue >= 28
+  later rows in each residue >= 0 and occupied residues >= 12
+prime 23 base upper 0.7728726707565409 price lower 0.0020580903427502 max row upper 0.0001491401968548 rows per residue >= 14
+  later rows in each residue >= 0 and occupied residues >= 12
+prime 29 base upper 0.7955039935660278 price lower 0.0004344651270636 max row upper 0.0001487499308243 rows per residue >= 3
+  later rows in each residue >= 0 and occupied residues >= 10
+prime 31 base upper 0.8012034043777429 price lower 0.0001030633008143 max row upper 0.0001454861337849 rows per residue >= 1
+  later rows in each residue >= 0 and occupied residues >= 8
+Unit trits, unrestricted old average of the scalar price upper 0.2831202341997428 old survival lower 0.7187405754612129
+Joint deleted-axis prices
+Large-support total upper 0.0008928886925756
+prime 2 base upper 0.1288737437402457 price lower 0.4072945379247979 max row upper 0.0001689685315334 rows per residue >= 2411
+  later rows in each residue >= 1614 and occupied residues >= 2
+prime 3 base upper 0.2729456948144420 price lower 0.2149788843062422 max row upper 0.0001664882306025 rows per residue >= 1292
+  later rows in each residue >= 628 and occupied residues >= 3
+prime 5 base upper 0.4489296891297017 price lower 0.0882698463639338 max row upper 0.0001634699659293 rows per residue >= 540
+  later rows in each residue >= 18 and occupied residues >= 5
+prime 7 base upper 0.5458609440847953 price lower 0.0468978966044470 max row upper 0.0001612502677021 rows per residue >= 291
+  later rows in each residue >= 0 and occupied residues >= 6
+prime 11 base upper 0.6476853737923104 price lower 0.0187374873168263 max row upper 0.0001565648752287 rows per residue >= 120
+  later rows in each residue >= 0 and occupied residues >= 9
+prime 13 base upper 0.6776642978249998 price lower 0.0129748629097582 max row upper 0.0001549473451765 rows per residue >= 84
+  later rows in each residue >= 0 and occupied residues >= 10
+prime 17 base upper 0.7186452169660293 price lower 0.0068118031180800 max row upper 0.0001523594473064 rows per residue >= 45
+  later rows in each residue >= 0 and occupied residues >= 12
+prime 19 base upper 0.7332521232819589 price lower 0.0050573656664500 max row upper 0.0001510224502217 rows per residue >= 34
+  later rows in each residue >= 0 and occupied residues >= 13
+prime 23 base upper 0.7553919385228727 price lower 0.0028181221789967 max row upper 0.0001491401968548 rows per residue >= 19
+  later rows in each residue >= 0 and occupied residues >= 14
+prime 29 base upper 0.7777898155028952 price lower 0.0010452988533785 max row upper 0.0001487499308243 rows per residue >= 8
+  later rows in each residue >= 0 and occupied residues >= 15
+prime 31 base upper 0.7834313736568819 price lower 0.0006763546143904 max row upper 0.0001454861337849 rows per residue >= 5
+  later rows in each residue >= 0 and occupied residues >= 15
+
+Checking proofs/crosscheck.py
+Full smooth roots 4326835 finite states 103917041
+Finite upper 0.8375070424770623 odd price upper 0.1228118883948071 odd lower 0.1227790284374350
+Prime tail upper 0.0012302382230756
+Gap upper 0.0025652125859668 coefficient lower 0.8516547833298996
+Unweighted binary marginal lower 0.7224318440860000
+constant 0.0078412117606231 diagonal 0.0051651903468361 mass charge 0.0000000000000000
+imbalance ceiling 0.0218437559104404 rank term 0.0000298218545172
+credit lower, pending PSD 0.0026461995592699
+positive integer lower pivots 4096, smallest 75917672
+Conditional credit at least 0.0026461995592699
+Upper endpoint 0.9999190130266968
+PASS, conditional on the analytic proof, C90 <= 12899
+
+Checking proofs/multiples.py
+Full smooth roots 4326835 finite states 44013726
+Finite upper 0.8719295976727064 odd price upper 0.1297175819993016 odd lower 0.1296847235189488
+Prime tail upper 0.0012187821180224
+Gap upper 0.0606546628165868 coefficient lower 0.8388463056613506
+Unweighted binary marginal lower 0.7520811486370000
+constant 0.0075321040516764 diagonal 0.0050068695184786 mass charge 0.0000000000000000
+imbalance ceiling 0.1530959025931507 rank term 0.0003662243029815
+credit lower, pending PSD 0.0021590102302163
+positive integer lower pivots 4096, smallest 92689904, border removed at 887, entries 208746210
+Protected binary credit lower 0.0021590102302163
+factor 2 pivot 2 loss lower 0.7456397612695582 net lower 0.6845386541066836 rows >= 4052
+factor 3 pivot 3 loss lower 0.6014055867708520 net lower 0.5404532943900734 rows >= 3247
+factor 4 pivot 2 loss lower 0.5292855788684391 net lower 0.4684076938787085 rows >= 2844
+factor 5 pivot 5 loss lower 0.4258008828492165 net lower 0.3649676422941146 rows >= 2233
+factor 6 pivot 3 loss lower 0.4007691852493735 net lower 0.3399657076506908 rows >= 2094
+factor 7 pivot 7 loss lower 0.3288818695928057 net lower 0.2680996512487081 rows >= 1663
+factor 8 pivot 2 loss lower 0.3433006087489047 net lower 0.2825343348457460 rows >= 1768
+factor 9 pivot 3 loss lower 0.3055695272105367 net lower 0.2448156545392193 rows >= 1544
+factor 10 pivot 5 loss lower 0.2812205010668549 net lower 0.2204765493810105 rows >= 1400
+factor 11 pivot 11 loss lower 0.2268658114317076 net lower 0.1661299769157958 rows >= 1062
+factor 12 pivot 2 loss lower 0.2607143419972999 net lower 0.1999852717896651 rows >= 1285
+factor 13 pivot 13 loss lower 0.1968537348293466 net lower 0.1361303882671771 rows >= 879
+factor 14 pivot 7 loss lower 0.2161630933242122 net lower 0.1554446527438700 rows >= 1009
+factor 15 pivot 5 loss lower 0.2083347214556852 net lower 0.1476205327262600 rows >= 962
+factor 16 pivot 2 loss lower 0.2110695445790042 net lower 0.1503590762191315 rows >= 984
+factor 17 pivot 17 loss lower 0.1557594892728957 net lower 0.0950523035920397 rows >= 624
+factor 18 pivot 3 loss lower 0.1996646389470697 net lower 0.1389603712031176 rows >= 917
+factor 19 pivot 19 loss lower 0.1411904702963511 net lower 0.0804888133380498 rows >= 533
+factor 20 pivot 5 loss lower 0.1725763514295977 net lower 0.1118770441783821 rows >= 744
+factor 21 pivot 7 loss lower 0.1596622069937438 net lower 0.0989650256679868 rows >= 661
+factor 22 pivot 11 loss lower 0.1482844846850639 net lower 0.0875892360188146 rows >= 587
+factor 23 pivot 23 loss lower 0.1189240711337333 net lower 0.0582305870696433 rows >= 391
+factor 24 pivot 2 loss lower 0.1655941510780394 net lower 0.1049022845659286 rows >= 704
+factor 25 pivot 5 loss lower 0.1363093402815138 net lower 0.0756189619172240 rows >= 508
+factor 26 pivot 13 loss lower 0.1284383375368634 net lower 0.0677493328474852 rows >= 455
+factor 27 pivot 3 loss lower 0.1365549272741191 net lower 0.0758671945059554 rows >= 509
+factor 28 pivot 7 loss lower 0.1319907173019601 net lower 0.0713041656034956 rows >= 479
+factor 29 pivot 29 loss lower 0.0963939910816407 net lower 0.0357085389997926 rows >= 241
+factor 30 pivot 5 loss lower 0.1350379108262131 net lower 0.0743534850532072 rows >= 505
+factor 31 pivot 31 loss lower 0.0907802084675495 net lower 0.0300967427899119 rows >= 207
+factor 32 pivot 2 loss lower 0.1247381686134758 net lower 0.0640556030252460 rows >= 442
+factor 33 pivot 11 loss lower 0.1091223042967612 net lower 0.0484405842470661 rows >= 335
+factor 34 pivot 17 loss lower 0.1014028792760655 net lower 0.0407219550273441 rows >= 281
+factor 35 pivot 7 loss lower 0.1048347702271712 net lower 0.0441545963050822 rows >= 305
+factor 36 pivot 3 loss lower 0.1211847680151549 net lower 0.0605053027348855 rows >= 418
+factor 38 pivot 19 loss lower 0.0918156418429134 net lower 0.0311374819554694 rows >= 215
+factor 39 pivot 13 loss lower 0.0944257963165000 net lower 0.0337482389180523 rows >= 234
+factor 40 pivot 2 loss lower 0.1084162922143150 net lower 0.0477393071804138 rows >= 333
+factor 42 pivot 7 loss lower 0.1029490365253877 net lower 0.0422731144542158 rows >= 303
+factor 44 pivot 11 loss lower 0.0900290729805419 net lower 0.0293541172391239 rows >= 213
+factor 45 pivot 3 loss lower 0.0960086335289815 net lower 0.0353341287414486 rows >= 256
+factor 46 pivot 23 loss lower 0.0772384943375072 net lower 0.0165644208971688 rows >= 120
+factor 48 pivot 2 loss lower 0.0998254631613235 net lower 0.0391521984969747 rows >= 283
+factor 49 pivot 7 loss lower 0.0765701614236604 net lower 0.0158972763888578 rows >= 115
+factor 50 pivot 5 loss lower 0.0877471157746185 net lower 0.0270745951841802 rows >= 196
+factor 51 pivot 17 loss lower 0.0744045241299318 net lower 0.0137323536919219 rows >= 100
+factor 52 pivot 13 loss lower 0.0778332491809123 net lower 0.0171614154279299 rows >= 125
+factor 54 pivot 3 loss lower 0.0876646136948693 net lower 0.0269934159024941 rows >= 197
+factor 55 pivot 11 loss lower 0.0713949882374436 net lower 0.0107240910809918 rows >= 79
+factor 56 pivot 2 loss lower 0.0806939840804261 net lower 0.0200233768229005 rows >= 148
+factor 57 pivot 19 loss lower 0.0673425861459691 net lower 0.0066722586154774 rows >= 50
+factor 58 pivot 29 loss lower 0.0624972159257595 net lower 0.0039861687067585 rows >= 30
+factor 60 pivot 5 loss lower 0.0814060803641041 net lower 0.0207365360693077 rows >= 156
+factor 62 pivot 31 loss lower 0.0588349657245998 net lower 0.0003249117077040 rows >= 3
+factor 63 pivot 3 loss lower 0.0714361151622142 net lower 0.0107672795092373 rows >= 82
+factor 64 pivot 2 loss lower 0.0718087623627070 net lower 0.0111401481602987 rows >= 85
+Least count through 36 207
+Least count through 64 among smooth factors 3
+Required LCM divisor 2021649740510400
+
+Checking proofs/realbranches.py
+Finite power loss at most 0.0000000293410453
+old rows 404800 survival 0.8444810990511874 0.8452221306988076
+Scalar excess before finite truncation, lower 0.0079848443524833
+Excess on all ordinary branches, lower 0.0079848150114381
+PASS, all ordinary branches. Exceptional fibres are covered by the 37-row guards.
+The system is a noncover. This checks only the scope of the scalar comparison.
+All certificate checks passed. Analytic arguments require separate review.

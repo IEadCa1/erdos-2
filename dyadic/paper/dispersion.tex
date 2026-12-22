@@ -1,0 +1,289 @@
+% XeLaTeX twice. The argument is complete without the optional vector diagram and running heads.
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=27mm,right=27mm,top=25mm,bottom=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,fontspec,xcolor}
+\usepackage[unicode,colorlinks=true]{hyperref}
+\setmainfont{texgyrepagella-regular.otf}[BoldFont=texgyrepagella-bold.otf,ItalicFont=texgyrepagella-italic.otf,BoldItalicFont=texgyrepagella-bolditalic.otf]
+\setsansfont{texgyreheros-regular.otf}[BoldFont=texgyreheros-bold.otf]
+\setmonofont{lmmono10-regular.otf}[Scale=.94]
+\newfontfamily\bylinezh{FandolHei-Regular.otf}
+\definecolor{ink}{HTML}{172F42}
+\definecolor{sea}{HTML}{00665F}
+\definecolor{muted}{HTML}{496173}
+\hypersetup{linkcolor=sea,urlcolor=sea,citecolor=sea,pdftitle={Binary concentration in divisor boxes},pdfauthor={Taiheng Zhou (周泰亨)},pdfsubject={Companion to Dyadic balance in distinct covering systems}}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.0pt}
+\setlength{\emergencystretch}{1.5em}
+\linespread{1.105}
+\raggedbottom
+\newcommand{\head}[2]{\phantomsection\pdfbookmark[1]{#1. #2}{sec#1}{\Large\sffamily\bfseries\color{ink}#1\quad #2\par}\vspace{3pt}}
+\newcommand{\sub}[1]{\par\vspace{3pt}{\sffamily\bfseries\color{sea}#1}\par\nobreak\vspace{-3pt}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\EW}{\widetilde{\mathbb E}}
+\newcommand{\Pz}{\mathbb P}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\pos}[1]{\left(#1\right)_{\!+}}
+\newcommand{\fl}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\note}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\colorbox{sea!6!white}{\begin{minipage}{\dimexpr\linewidth-18pt\relax}#1\end{minipage}}\endgroup\par}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\odd}{\mathrm{o}}
+\begin{document}
+\color{ink}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{3pt}
+\phantomsection\pdfbookmark[1]{Binary and mixed concentration}{start}
+{\sffamily\bfseries\small\color{sea}NUMBER THEORY\qquad COMPANION NOTE\quad / \quad 22 DECEMBER 2026}\par
+\vspace{10pt}
+{\fontsize{23}{28}\selectfont\sffamily\bfseries Binary concentration in divisor boxes\par}
+\vspace{7pt}
+{\sffamily \href{https://github.com/IEadCa1}{Taiheng Zhou\enspace{\bylinezh 周泰亨}}\quad\textcolor{muted}{\textperiodcentered\quad Research draft}}\par
+\vspace{12pt}
+\textbf{Abstract.} We retain a nonlinear loss from the actual placement of columns on binary branches. A hypothetical distinct covering system of minimum modulus at least $10001$ would have to exhibit strong parity concentration at $23$ or more different largest prime factors. There must also be a set of candidate moduli on which more than five eighths actually occur with compatible binary residues. A two-coordinate interpolation gives a third condition, on simultaneous binary and ternary residues at eight primes. These are conditional results at $10000$. A system passing the additive tests of the companion obstruction note is excluded by both binary comparisons.
+
+\sub{1\quad Binary and mixed concentration}
+For $37\le p\le30000$ prime, let $n$ be odd with all prime factors below $p$. For $j\ge1$ put
+\[
+ \mathcal D(p,n,j)=\{2^e ap: 1\le e\le j,\ a\mid n,\ 2^e ap\ge10001\},
+ \qquad k_j=\card{\mathcal D(p,n,j)}.
+\]
+Call this a divisor box. It is a list of candidate moduli, determined independently of any choice of residues. In both results require $k_j\ge32$. A missing modulus stays in the denominator. The residue of a present modulus $m$ is denoted by $r_m$.
+
+\note{\textbf{Theorem A (proposed).} In any distinct covering with least modulus at least $10001$, at least $23$ different primes $p$ have a box with $1\le j\le13$ in which more than $4k_j/5$ moduli occur with residues of one parity.}
+\vspace{5pt}
+\note{\textbf{Theorem B (proposed).} In the same setting there exist $p,n$ and $2\le j\le13$ and one residue $b\bmod 2^j$ such that more than $5k_j/8$ moduli $m$ of the box occur and satisfy $r_m\equiv b\bmod 2^{v_2(m)}$.}
+
+In both cases $n$ can be chosen with $31$-smooth part at most $10^{10}$, at most $19$ distinct prime factors above $31$ and no exponent above $3$ on those larger primes. The choices may differ between the two statements. Theorem A implies the upper bound $10000$ for any system with at most $22$ exceptional primes in this sense. Theorem B gives the same bound if the specified binary concentration never occurs.
+
+\newpage
+\head{2}{The scalar comparison with real labels}
+Use $K=10001$ and the data of \emph{Dyadic balance in distinct covering systems}, Sections 2--5 and 11. For the present argument use the larger kernel $K_{c_p}$ at all later stages. The remaining comparison is a sum of positive parts, one per prime. Let $J_s$ be its completed weighted price, using the prime-tail upper estimate after $239999$. The supplied integer calculation gives
+\[
+              J_s-Q\le0.0789513973375407. \tag{1}
+\]
+Here $Q$ is the old avoidance polynomial. The joint and scalar prices have different baselines. The deductions below are used only against (1).
+
+\sub{One history}
+For a given $p$, take the odd old root $N$ of the main paper and independent depths $T_q$ at $37\le q<p$ with $\Pr(T_q\ge a)=c_q/q^a$ for $a\ge1$. Put $n=N\prod_{37\le q<p}q^{T_q}$, $T=\supp N$ and $W_T=Q_{O\setminus T}$. At this history write
+\[
+ z_e=\sum_{l\ge1}p^{-l}\#\{a\mid n:2^e ap^l\ge K\},\qquad
+ X_j=\sum_{e=0}^j z_e,\quad \delta=\delta_p,\quad c=c_p .
+\]
+The completed price with the binary columns nested, divided by $c$, is
+\[
+    H_*=\sum_{j\ge0}2^{-j-1}(X_j-\delta)_+ .
+\]
+For a uniform binary point $x$ let $L_e(x)$ be the sum of $p^{-l}$ over the terms of $z_e$ whose moduli actually occur with their prescribed binary residue containing $x$. Keep the odd part completed. The corresponding true-label upper price divided by $c$ is
+\[
+                 H=\E_x\left(z_0+\sum_{e\ge1}L_e(x)-\delta\right)_+ .
+\]
+Only the binary residues are retained. All other earlier coordinates have been nested.
+
+\sub{The comparison inequality}
+For a cover one must have
+\[
+        J_s-Q\ \ge\ \sum_{37\le p\le30000} c_p\E[W_T(H_*-H)]. \tag{2}
+\]
+To see this, use the scalar kernels on the earlier large primes. Apply the descending odd-axis rearrangement of the main paper to each resulting hinge. Complete odd columns, so every base subtraction is still available. At the binary axis split off the odd base. Bound the nonnegative increment using the restriction $R_{O\setminus T}$, which is independent of $x$. After scaling by $Q/s_P$ the coefficient is at most $W_T$. Replacing the true-label price by the nested one would now recover the completed comparison. The difference is exactly the retained term. Convex rearrangement gives $H\le H_*$, so all omitted histories may be discarded.
+
+\newpage
+\head{3}{A defect for the first digit}
+Fix the history of Section 2. For $b=0,1$ let $Z_{j,b}$ be the total of the weights in $z_1,\ldots,z_j$ whose moduli occur with parity $b$. Their sum is at most $X_j-X_0$. Condition first on parity and arrange the remaining bits by nested hits. The conditional probability of reaching exponent $e\ge1$ is $2^{1-e}$. The scalar hinge has increasing differences, hence
+\[
+ H\le\sum_{j\ge1}2^{-j-1}\sum_{b=0,1}(X_0+Z_{j,b}-\delta)_+ .
+\]
+For each $j$ the nested benchmark in this sum is $(X_0-\delta)_++(X_j-\delta)_+$. The coefficients of the first term sum to $1/2$.
+
+For $X_0<\delta<X_j$, put $G=\delta-X_0$, $D=X_j-X_0$. The difference of the indicated two-term prices is at least
+\[
+          \min\{G,D-G,D-\max_b Z_{j,b}\}.
+\]
+If both branches cross the threshold, the loss is at least $G$. If neither crosses, the loss is $D-G$. If exactly one crosses, subtract its load to get the third expression. Outside the crossing range convexity gives a nonnegative loss.
+
+\sub{The contribution from a nonexceptional prime}
+Suppose a prime $p$ has no box as in Theorem A. In a box with $k_j\ge32$, the first powers of $p$ alone guarantee $D-\max_b Z_{j,b}\ge k_j/(5p)$. All higher powers may be given to the larger branch for this estimate. It follows that
+\[
+ H_*-H\ \ge\sum_{\substack{1\le j\le13\\k_j\ge32}}
+ \frac1{2^{j+1}}
+ \min\left\{(\delta-X_0)_+,(X_j-\delta)_+,\frac{k_j}{5p}\right\}. \tag{3}
+\]
+The lower sum only uses the histories specified in Section 1.
+
+\sub{The full tree identity}
+If all columns are present, let $U_t$ be the average price divided by $c$ with $t$ true bits and all remaining bits nested. At each depth-$(t-1)$ parent let $B$ be its active load from exponents below $t$. For $j\ge t$, let $P_0,P_1$ be the weights with exponents from $t$ through $j$ assigned to the two children. The contribution to $U_{t-1}-U_t$ is
+\[
+ 2^{-j-1}\left((B-\delta)_++(B+P_0+P_1-\delta)_+
+          -(B+P_0-\delta)_+-(B+P_1-\delta)_+\right).
+\]
+Sum over parents and $j$. This follows by conditioning the same geometric depth for the suffix. Each term is nonnegative. The next argument uses a different bound on the same total loss and must be applied separately.
+
+\newpage
+\head{4}{A whole-word constraint}
+The proof of Theorem B uses a common activating set for every depth of a history. Let $A$ be the event that the argument of the true-label hinge is positive, and let $u=\Pr_x(A)$. Assume there is no box as in Theorem B. For $0\le j\le13$ put
+\[
+ b_j=\begin{cases}
+      \lceil 3 k_j/8\rceil & j\ge2,\ k_j\ge32,\\
+      0&\text{otherwise}.
+     \end{cases}
+\]
+Every binary point then misses at least $b_j$ candidate first powers in the box through $j$. For each larger depth $e$ the integral of $L_e(x)$ over $A$ is at most $2^{-e}z_e$. This gives the simultaneous bounds
+\[
+          H\le u(X_j-\delta-b_j/p)+\sum_{e>j}2^{-e}z_e. \tag{4}
+\]
+In the nested benchmark, keep the terms for depths below $j$ and use the affine lower bound to the positive part at all depths from $j$ onwards. Telescoping yields
+\[
+ H_* \ge \sum_{i<j}2^{-i-1}(X_i-\delta)_+
+         +2^{-j}(X_j-\delta)+\sum_{e>j}2^{-e}z_e .
+\]
+The tails cancel exactly. Consequently $c(H_*-H)$ dominates all the lines
+\[
+ B_j+u A_j,\qquad
+ \begin{aligned}
+ B_j&=c\left(\sum_{i<j}2^{-i-1}(X_i-\delta)_+
+                    +2^{-j}(X_j-\delta)\right),\\
+ A_j&=c(\delta-X_j+b_j/p).
+ \end{aligned} \tag{5}
+\]
+
+\sub{Removing the unknown $u$}
+If $A_i\ge0>A_j$, take the convex combination of the two lines with zero slope. It gives the certified lower bound
+\[
+                        \frac{B_jA_i-B_iA_j}{A_i-A_j}.
+\]
+When $A_i\ge0$ one can also keep $B_i$ itself. The maximum of all retained lower bounds and zero is valid. Selecting only the most recent nonnegative slope for each negative slope suffices. We do not assume that the slopes are ordered.
+
+Equations (4)--(5) use one residue for each candidate, tested only through its own binary exponent. This retains consistency of the entire prefix, even if the most favorable word differs for two choices of $j$. The same argument works with other lower bounds for the number of missed rows on a path.
+
+\newpage
+\head{5}{Certified sums of the defects}
+The two calculations use exactly the schedule of the main paper. First compute the complete scalar upper estimate by setting the finite recursion of Section 9 there to
+\[
+               Y_p=K_{c_p}Y'+\max\{c_p(x-\delta_p),c_p C\}.
+\]
+Indeed the scalar charge is $c_p(x-C-\delta_p)_+$, and $Y_p$ includes the linear exclusions. The no-exclusion grid also uses the scalar kernel throughout. All rounding is upward, with the same allowance for the tail. We obtain $J_s\le0.8914451143116826$ and $Q\ge0.8124937169741419$.
+
+\sub{A lower sublaw}
+For (2), enumerate the $116780$ odd $31$-smooth roots $N\le10^{10}$ with weights $\Pr(N)W_{\supp N}$ rounded down at scale $2^{60}$. At primes before $p$ and above $31$, retain multipliers $d=1,2,3,4$ of the divisor count. Their probabilities are $1-c_q/q$ at $d=1$ and $c_q(q-1)/q^d$ otherwise. Track $2^i3^h$ with $i\le16$, $h\le3$. A multiplier $4$ adds two to $i$. Discard overflow and round all masses down. At most $i+h$ distinct rough primes are present.
+
+Let $t=\tau(N)2^i3^h$, $k=\lfloor10000/p\rfloor$ and $k_e=\lfloor k/2^e\rfloor$ in this paragraph only. Write $D_v$ for the number of divisors of $N$ at most $v$. The actual excluded count of divisors of $n$ at most $k_e$ lies between
+\[
+                D_{k_e}\quad\text{and}\quad
+                D_{k_e}+(i+h)D_{\lfloor k_e/37\rfloor}.
+\]
+No product of two primes above $31$ can enter such a small divisor. The exclusion for a second power of $p$ uses exactly $D_{\lfloor k_e/p\rfloor}$. Thus subtract these upper or lower counts, divided by $p$ and $p^2$ respectively, from $t/(p-1)$ to bound $z_e$. The lower first-power count is clamped at zero when bounding the size of the divisor box. Grouping roots by these count vectors leaves the estimates unchanged.
+
+For (3) use the upper $X_0$ and lower $X_j$ and box size. In (5) round $B_j$ down with the lower $X_i$ and $A_j$ down with the upper $X_j$ and lower box size. This first gives lower lines on $u\ge0$. The convex combination is then formed from the rounded lines. Its validity does not require the true slopes to have opposite signs. Rounding units are $10^{-11}$ in the parity calculation and $2^{-38}$ for the lines. Nonnegative terms at omitted histories can be dropped.
+
+\newpage
+\head{6}{Separation and scope}
+For each of the $3234$ primes $37\le p\le30000$ let $d_p$ be its computed lower contribution conditional on being nonexceptional for Theorem A. If at most $22$ primes are exceptional, dropping the $22$ largest $d_p$ is valid. No knowledge of the candidate moduli of the covering enters the choice of discarded terms.
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Restriction & Defect lower bound & Upper endpoint\\
+\midrule
+No exceptional parity prime & $0.1012744954027100$ & $0.9776769019348307$\\
+At most 22 parity primes & $0.0795014220604374$ & $0.9994499752771032$\\
+No concentrated word & $0.0796707368945134$ & $0.9992806604430272$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The endpoints are $1+J_s-Q$ less the respective defect, computed before decimal display. Each is below one. This proves the two proposed necessary conditions, subject to the numerical checks. They do not exclude a cover which satisfies both concentration requirements.
+
+\sub{Why this passes beyond the additive obstruction}
+Take the finite construction of \emph{An integral obstruction to the additive binary comparison}, Section 5, with only the indicated finite set of later triples. A later modulus in a box must contain exactly two distinct earlier prime factors above $31$, both to the first power. Suppose $n$ has $\ell$ such distinct prime factors, counted irrespective of exponent, and write $t_0$ for the divisor count of its $31$-smooth part. At most $jt_0\binom{\ell}{2}$ candidates can be present. If $\ell\ge2$, then $p\ge43$. Looking just at nonempty squarefree subsets of those earlier primes gives
+\[
+                   k_j\ge jt_0(2^\ell-1)-3\ell .
+\]
+A subset of size at least two always qualifies. A singleton can lose the cofactors $1,3$ at binary exponent one and $1$ at exponent two. This follows from $2\cdot37\cdot43=3182$ and the oddness of every cofactor. For $k_j\ge32$ the fraction present is therefore at most
+\[
+             \frac{\binom{\ell}{2}}{2^\ell-1}
+                 \left(1+\frac{3\ell}{32}\right)\le\frac{11}{20}
+                  \qquad(2\le\ell\le19).
+\]
+With fewer than two factors the fraction is zero. Thus even before looking at the parities, the construction fails both necessary conditions. The new tests retain a loss missed by the additive comparison.
+
+\sub{Reproduction}
+Run \code{python proofs/dispersion.py}. The code checks the scalar baseline and the two defects by integer arithmetic. The supporting files are \code{tower.cpp}, \code{difference.cpp} and \code{words.cpp}. OpenAI Codex assisted with the derivations, implementation, checks and writing. The analytic proof remains open to independent review.
+
+\newpage
+\head{7}{A joint word at the primes 2 and 3}
+A product of prefix trees is only partially ordered. The following argument allows incomparable cylinder lengths to appear in a single test. It also gives a necessary condition involving both primes for the \emph{same} largest prime factor $p$.
+
+Let $\mathcal S=\{2^a3^b:a,b\ge0\}$. Take $37\le p\le30000$ prime and $n$ coprime to $6$ with prime factors below $p$. The restrictions on the smooth part and earlier large primes in Section 1 still apply. For $l\in\mathcal S$, $6\le l\le4096$, put
+\[
+  \mathcal D_l=\{s a p: s\in\mathcal S,\ 1<s\le l,\ a\mid n,\ sap\ge10001\}.
+\]
+Write $k_l=\card{\mathcal D_l}$ and let $k_{l,2},k_{l,3}$ count the candidates divisible by $2,3$ respectively. A word is one residue $x$ modulo the least common multiple of the $s\le l$ in $\mathcal S$. It captures a candidate $sap$ when that modulus occurs and $r_{sap}\equiv x\bmod s$.
+
+\note{\textbf{Theorem C (proposed).} Every distinct covering of minimum modulus at least $10001$ has at least eight different primes $p$ with the following property. Some $\mathcal D_l$ has $k_l\ge32$ and admits a single word capturing strictly more than half the candidates. Among the captures, at least one modulus is even and at least one is divisible by three. The same modulus may serve both requirements.}
+
+\sub{A separate scalar baseline}
+For each $p$ now leave the actual $2$- and $3$-coordinates unaltered while rearranging the others. Take $N$ on the nine primes from $5$ through $31$ and append the geometric earlier rough part as before to get $n$. The old comparison, scaled by $Q/s_P$, may drop the odd-axis subtractions. If $T=\supp N$, discard also the old restrictions involving either $2$ or $3$ to give the weight $W'_T=Q_{P\setminus(T\cup\{2,3\})}$. This follows from the same survival ratio and independence off the two coordinates. After nesting both coordinates, use this weight on all terms through $239999$, including the base. The earlier tail calculation is separate and unchanged.
+
+The new scalar upper bound is $0.8965106179266305$. The available excess over $Q$ is at most $0.0840169009524885$. As in (2), it must pay the weighted deficits between the fully nested price and the price that keeps the two real coordinates. We bound each such deficit twice and take the larger bound at each history.
+
+\newpage
+\head{8}{Interpolating before rearrangement}
+Fix a history $p,n$. For $s\in\mathcal S$ define
+\[
+ z_s=\sum_{t\ge1}p^{-t}\#\{a\mid n:sap^t\ge K\}.
+\]
+Let $L_s(x)$ be the corresponding actual load at the binary and ternary point $x$. Write $L(x)=\sum_s L_s(x)$. The nested value on a state $v=2^i3^j$ is $X_v=\sum_{s\mid v}z_s$, and the probability of this state is $1/(3v)$. These probabilities sum to one. Write $F(y)=c_p(y-\delta_p)_+$. The deficit to be bounded is $\E_v F(X_v)-\E_x F(L(x))$.
+
+If $p$ is nonexceptional for Theorem C, set
+\[
+ b_l=\min\{\lceil k_l/2\rceil,k_{l,2},k_{l,3}\}
+\]
+when $l\ge6$ and $k_l\ge32$, and set it to zero otherwise. Indeed at every $x$ either at most half are captured, or one of the two divisibility types is completely absent from the captures. First powers of $p$ therefore imply
+\[
+         \sum_{s\le l}L_s(x)\le U_l=\sum_{s\le l}z_s-b_l/p. \tag{6}
+\]
+Given $0\le\lambda\le1$, replace this part of the load by $(1-\lambda)\sum_{s\le l}L_s(x)+\lambda U_l$. The load increases pointwise. All coefficients of the remaining actual columns are nonnegative, so the convex hinge can be rearranged at $2$ and $3$ successively. Hence
+\[
+ \boxed{\ \E_x F(L(x))\ \le\
+ \E_v F\left(X_v+\lambda\left(\sum_{\substack{s\le l\\s\nmid v}} z_s-b_l/p\right)\right).\ } \tag{7}
+\]
+A constant interpolated upper load is thereby transferred back through both rearrangements. The argument works with any finite collection of prime axes and any bundle on which the true load has a uniform upper bound. More generally one can combine several such bounds with nonnegative coefficients if their sum on each single column is at most one.
+
+\sub{The other estimate}
+For $u=\Pr_x(L(x)>\delta_p)$, (6) gives $\E_x F(L(x))/c_p\le u(U_l-\delta_p)+\sum_{s>l}z_s/s$. Subtract from the nested average, writing that average as a first moment less an expected minimum. The deficit thus dominates the lines
+\[
+ c_p\left(\sum_{s\le l}z_s/s-\E_v\min(X_v,\delta_p)
+                      +u(\delta_p-U_l)\right).
+\]
+Use the zero-slope combinations of Section 4. Taking a maximum with the lower bound from (7) preserves validity. None of the two-coordinate credits is added to a binary credit.
+
+\newpage
+\head{9}{Verification of the mixed comparison}
+Use the rough sublaw of Section 5 and the $32567$ roots coprime to six with smooth part at most $10^{10}$. The table now groups by the counts needed at each $s\in\mathcal S$ up to $4096$. There are $56$ such values. For $k=\lfloor10000/p\rfloor$ use the small-divisor arguments $\lfloor k/s\rfloor$, $\lfloor k/(ps)\rfloor$ and $\lfloor k/(37s)\rfloor$. Apply the bounds of Section 5 with these arguments. Form an upper and a lower surface for $c_p X_v$ by summing the corresponding bounds over $s\mid v$. The sums are exact after rounding each term separately.
+
+Use units $2^{-38}$. For the lines of Section 8 bound the negative expected minimum below by keeping only states $v\le4096$ in
+\[
+ -c_p\delta_p+\sum_{v\in\mathcal S}\frac{(c_p\delta_p-c_pX_v)_+}{3v}.
+\]
+For (7) take a lower bound for $b_l$ from the three lower counts. Use an upper bound $h$ on the scaled shift $\lambda c_p(\sum_{s\le l,s\nmid v} z_s-b_l/p)$. The quantity $y_+-(y+h)_+$ decreases in $h$. For $h\ge0$ it decreases in $y$, so use the upper bound for $y=c_p(X_v-\delta_p)$. For $h<0$ it increases in $y$, so use the lower bound. In the omitted states charge the largest possible positive shift in full. The state probabilities on the grid have common denominator $2^{12}3^8$.
+
+The checker evaluates selected prefixes among the first twenty values of $s$. It tries $\lambda=1$ and up to three fractions selected by the threshold of the base state, rounded to multiples of $1/4096$. The proposition needs only the checked bounds for the values tried. No convergence or optimization assumption is used.
+
+\begin{center}\small
+\begin{tabular}{@{}lr@{}}
+\toprule
+Quantity & Certified value\\
+\midrule
+Line method alone, lower & $0.0649684657806601$\\
+Better bound per history, lower & $0.0919741011506205$\\
+After removing the seven largest terms, lower & $0.0847743921797275$\\
+Endpoint with at most seven exceptional primes, upper & $0.9992425087727610$\\
+\bottomrule
+\end{tabular}
+\end{center}
+This proves Theorem C subject to the calculation. It leaves open the situation in which all three concentration conditions hold, possibly at different primes.
+
+Run \code{python proofs/mixed.py} for the arithmetic and \code{python proofs/mixed_tests.py} for small-product checks. The latter exhausts $5460$ configurations modulo twelve, including missing classes. The supporting sources and the disclosure on page 6 also apply here.
+
+\end{document}

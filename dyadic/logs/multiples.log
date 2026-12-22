@@ -1,0 +1,69 @@
+Full smooth roots 4326835 finite states 44013726
+Finite upper 0.8719295976727064 odd price upper 0.1297175819993016 odd lower 0.1296847235189488
+Prime tail upper 0.0012187821180224
+Gap upper 0.0606546628165868 coefficient lower 0.8388463056613506
+Unweighted binary marginal lower 0.7520811486370000
+constant 0.0075321040516764 diagonal 0.0050068695184786 mass charge 0.0000000000000000
+imbalance ceiling 0.1530959025931507 rank term 0.0003662243029815
+credit lower, pending PSD 0.0021590102302163
+positive integer lower pivots 4096, smallest 92689904, border removed at 887, entries 208746210
+Protected binary credit lower 0.0021590102302163
+factor 2 pivot 2 loss lower 0.7456397612695582 net lower 0.6845386541066836 rows >= 4052
+factor 3 pivot 3 loss lower 0.6014055867708520 net lower 0.5404532943900734 rows >= 3247
+factor 4 pivot 2 loss lower 0.5292855788684391 net lower 0.4684076938787085 rows >= 2844
+factor 5 pivot 5 loss lower 0.4258008828492165 net lower 0.3649676422941146 rows >= 2233
+factor 6 pivot 3 loss lower 0.4007691852493735 net lower 0.3399657076506908 rows >= 2094
+factor 7 pivot 7 loss lower 0.3288818695928057 net lower 0.2680996512487081 rows >= 1663
+factor 8 pivot 2 loss lower 0.3433006087489047 net lower 0.2825343348457460 rows >= 1768
+factor 9 pivot 3 loss lower 0.3055695272105367 net lower 0.2448156545392193 rows >= 1544
+factor 10 pivot 5 loss lower 0.2812205010668549 net lower 0.2204765493810105 rows >= 1400
+factor 11 pivot 11 loss lower 0.2268658114317076 net lower 0.1661299769157958 rows >= 1062
+factor 12 pivot 2 loss lower 0.2607143419972999 net lower 0.1999852717896651 rows >= 1285
+factor 13 pivot 13 loss lower 0.1968537348293466 net lower 0.1361303882671771 rows >= 879
+factor 14 pivot 7 loss lower 0.2161630933242122 net lower 0.1554446527438700 rows >= 1009
+factor 15 pivot 5 loss lower 0.2083347214556852 net lower 0.1476205327262600 rows >= 962
+factor 16 pivot 2 loss lower 0.2110695445790042 net lower 0.1503590762191315 rows >= 984
+factor 17 pivot 17 loss lower 0.1557594892728957 net lower 0.0950523035920397 rows >= 624
+factor 18 pivot 3 loss lower 0.1996646389470697 net lower 0.1389603712031176 rows >= 917
+factor 19 pivot 19 loss lower 0.1411904702963511 net lower 0.0804888133380498 rows >= 533
+factor 20 pivot 5 loss lower 0.1725763514295977 net lower 0.1118770441783821 rows >= 744
+factor 21 pivot 7 loss lower 0.1596622069937438 net lower 0.0989650256679868 rows >= 661
+factor 22 pivot 11 loss lower 0.1482844846850639 net lower 0.0875892360188146 rows >= 587
+factor 23 pivot 23 loss lower 0.1189240711337333 net lower 0.0582305870696433 rows >= 391
+factor 24 pivot 2 loss lower 0.1655941510780394 net lower 0.1049022845659286 rows >= 704
+factor 25 pivot 5 loss lower 0.1363093402815138 net lower 0.0756189619172240 rows >= 508
+factor 26 pivot 13 loss lower 0.1284383375368634 net lower 0.0677493328474852 rows >= 455
+factor 27 pivot 3 loss lower 0.1365549272741191 net lower 0.0758671945059554 rows >= 509
+factor 28 pivot 7 loss lower 0.1319907173019601 net lower 0.0713041656034956 rows >= 479
+factor 29 pivot 29 loss lower 0.0963939910816407 net lower 0.0357085389997926 rows >= 241
+factor 30 pivot 5 loss lower 0.1350379108262131 net lower 0.0743534850532072 rows >= 505
+factor 31 pivot 31 loss lower 0.0907802084675495 net lower 0.0300967427899119 rows >= 207
+factor 32 pivot 2 loss lower 0.1247381686134758 net lower 0.0640556030252460 rows >= 442
+factor 33 pivot 11 loss lower 0.1091223042967612 net lower 0.0484405842470661 rows >= 335
+factor 34 pivot 17 loss lower 0.1014028792760655 net lower 0.0407219550273441 rows >= 281
+factor 35 pivot 7 loss lower 0.1048347702271712 net lower 0.0441545963050822 rows >= 305
+factor 36 pivot 3 loss lower 0.1211847680151549 net lower 0.0605053027348855 rows >= 418
+factor 38 pivot 19 loss lower 0.0918156418429134 net lower 0.0311374819554694 rows >= 215
+factor 39 pivot 13 loss lower 0.0944257963165000 net lower 0.0337482389180523 rows >= 234
+factor 40 pivot 2 loss lower 0.1084162922143150 net lower 0.0477393071804138 rows >= 333
+factor 42 pivot 7 loss lower 0.1029490365253877 net lower 0.0422731144542158 rows >= 303
+factor 44 pivot 11 loss lower 0.0900290729805419 net lower 0.0293541172391239 rows >= 213
+factor 45 pivot 3 loss lower 0.0960086335289815 net lower 0.0353341287414486 rows >= 256
+factor 46 pivot 23 loss lower 0.0772384943375072 net lower 0.0165644208971688 rows >= 120
+factor 48 pivot 2 loss lower 0.0998254631613235 net lower 0.0391521984969747 rows >= 283
+factor 49 pivot 7 loss lower 0.0765701614236604 net lower 0.0158972763888578 rows >= 115
+factor 50 pivot 5 loss lower 0.0877471157746185 net lower 0.0270745951841802 rows >= 196
+factor 51 pivot 17 loss lower 0.0744045241299318 net lower 0.0137323536919219 rows >= 100
+factor 52 pivot 13 loss lower 0.0778332491809123 net lower 0.0171614154279299 rows >= 125
+factor 54 pivot 3 loss lower 0.0876646136948693 net lower 0.0269934159024941 rows >= 197
+factor 55 pivot 11 loss lower 0.0713949882374436 net lower 0.0107240910809918 rows >= 79
+factor 56 pivot 2 loss lower 0.0806939840804261 net lower 0.0200233768229005 rows >= 148
+factor 57 pivot 19 loss lower 0.0673425861459691 net lower 0.0066722586154774 rows >= 50
+factor 58 pivot 29 loss lower 0.0624972159257595 net lower 0.0039861687067585 rows >= 30
+factor 60 pivot 5 loss lower 0.0814060803641041 net lower 0.0207365360693077 rows >= 156
+factor 62 pivot 31 loss lower 0.0588349657245998 net lower 0.0003249117077040 rows >= 3
+factor 63 pivot 3 loss lower 0.0714361151622142 net lower 0.0107672795092373 rows >= 82
+factor 64 pivot 2 loss lower 0.0718087623627070 net lower 0.0111401481602987 rows >= 85
+Least count through 36 207
+Least count through 64 among smooth factors 3
+Required LCM divisor 2021649740510400

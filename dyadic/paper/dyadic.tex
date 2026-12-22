@@ -1,0 +1,556 @@
+% XeLaTeX twice. The argument is complete without the optional vector diagram and running heads.
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=27mm,right=27mm,top=25mm,bottom=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,fontspec,xcolor}
+\usepackage[unicode,colorlinks=true]{hyperref}
+\setmainfont{texgyrepagella-regular.otf}[BoldFont=texgyrepagella-bold.otf,ItalicFont=texgyrepagella-italic.otf,BoldItalicFont=texgyrepagella-bolditalic.otf]
+\setsansfont{texgyreheros-regular.otf}[BoldFont=texgyreheros-bold.otf]
+\setmonofont{lmmono10-regular.otf}[Scale=.94]
+\newfontfamily\bylinezh{FandolHei-Regular.otf}
+\definecolor{ink}{HTML}{172F42}
+\definecolor{sea}{HTML}{00665F}
+\definecolor{muted}{HTML}{496173}
+\hypersetup{linkcolor=sea,urlcolor=sea,citecolor=sea,pdftitle={Dyadic balance in distinct covering systems},pdfauthor={Taiheng Zhou (周泰亨)},pdfsubject={A proposed computer-assisted bound for the minimum modulus}}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.0pt}
+\setlength{\emergencystretch}{1.5em}
+\linespread{1.105}
+\raggedbottom
+\newcommand{\head}[2]{\phantomsection\pdfbookmark[1]{#1. #2}{sec#1}{\Large\sffamily\bfseries\color{ink}#1\quad #2\par}\vspace{3pt}}
+\newcommand{\sub}[1]{\par\vspace{3pt}{\sffamily\bfseries\color{sea}#1}\par\nobreak\vspace{-3pt}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\EW}{\widetilde{\mathbb E}}
+\newcommand{\Pz}{\mathbb P}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\pos}[1]{\left(#1\right)_{\!+}}
+\newcommand{\fl}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\note}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\colorbox{sea!6!white}{\begin{minipage}{\dimexpr\linewidth-18pt\relax}#1\end{minipage}}\endgroup\par}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\odd}{\mathrm{o}}
+\begin{document}
+\color{ink}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{3pt}
+\phantomsection\pdfbookmark[1]{Result and method}{start}
+{\sffamily\bfseries\small\color{sea}NUMBER THEORY\qquad RESEARCH NOTE\quad / \quad 22 DECEMBER 2026}\par
+\vspace{11pt}
+{\fontsize{24}{28}\selectfont\sffamily\bfseries Dyadic balance in distinct\\covering systems\par}
+\vspace{7pt}
+{\sffamily \href{https://github.com/IEadCa1}{Taiheng Zhou\enspace{\bylinezh 周泰亨}}\quad\textcolor{muted}{\textperiodcentered\quad Computer-assisted proof draft}}\par
+\vspace{10pt}
+\textbf{Abstract.} We propose a uniform upper bound of $12899$ for the least modulus of a distinct covering system of the integers. We keep the residue of each later column when bounding its marginal contribution. Since the original congruences must cover each binary cylinder, the resulting weighted labels obey a balance inequality. An allocation by first hits bounds the cost of compatible pairs at any binary depth. A family of paths reduces higher digits to a quadratic inequality on parities. Monotonicity in the odd root further couples these labels. We give integer certificates through modulus $16$ and a fractional obstruction at the cutoff $10001$.
+
+\sub{1\quad The question and the bound}
+Write $C_{90}$ for the largest possible least modulus of a finite covering by congruences of pairwise distinct moduli greater than one [8]. Hough [1] established finiteness. We use the distortion method [2,3] and the subsequent comparison estimates [4,5]. Zhao [6] uses first-digit information in a polynomial-ring problem. Our earlier note [9] retained binary collisions through modulus four. Tiruviluamala [10] then applied a finite perturbation to that calculation.
+
+\note{\textbf{Proposed theorem.} If $\mathbb Z=\bigcup_{i=1}^{m}(a_i+d_i\mathbb Z)$ and $1<d_1<\cdots<d_m$, then $d_1\le12899$.}
+
+We assume a cover with $d_1\ge K=12900$. The proof makes one comparison at this cutoff. It retains the schedule of [5]. Let $G$ denote the available excess in that comparison. The certified inequalities are
+\[
+      G\le 0.0024497351903813,\qquad G\ge 0.0028638890950443.
+\]
+The lower inequality is conditional on coverage. Even the shorter parity calculation gives a contradiction. The deeper certificates measure how much extra information survives the passage from residues to first bits.
+
+\sub{The main idea}
+Put all the later columns that depend on $2$ into one parity, and the other parity has too little available to cover it. Spread the columns out, and some of them meet the old rows where they can contribute less. Sections 3--8 quantify this trade-off. The calculation and its limitations are in Sections 9--13. Sections 14--15 constrain the actual residues at the cutoff $10001$. Section 16 couples the prices of each label across different odd roots.
+
+\sub{Scope}
+A vertex here records a class of potential moduli with the same odd prime support and binary depth. The method uses two different facts about these vertices. Their total marginal cost constrains the distribution of their labels. Independently, their low bits constrain which pairs must overlap. We combine the two facts without treating those overlaps as disjoint events.
+
+\newpage
+\head{2}{The comparison at later primes}
+Use a finite Chinese remainder product containing the given system. Additional unused digits have uniform independent laws. Let $P$ be the first eleven primes, ending at $31$, and $O=P\setminus\{2\}$. Call rows supported on $P$ old. Assign each remaining row to its largest prime $p$. At $p$ fix $1<c_p<p$, put $\delta_p=1-1/c_p$ and write
+\[
+  g_c(x)=(1+c(x-1))_+,\qquad \kappa_c(x)=1/(1-\min(x,\delta_p)),\quad c=c_p.
+\]
+On a fibre with true covered fraction $x$, use density $\kappa_c(x)$ on its good part. Spread the remaining mass $g_c(x)$ uniformly on the bad part. Use the uniform law for $x=0,1$. All densities are at most $\kappa_c(x)$. Every old point outside the old union must have total future conditional bad mass at least one, by the union bound.
+
+\sub{Joint comparison up to $L=239999$}
+At stage $p$ the input $u_m$ counts active earlier projections with remaining modulus $m>1$. Put $a=\sum_{j\ge1}u_{p^j}/p^j$. For $m>1$ supported on primes beyond $p$, set $(A_e)_m=\sum_{j=0}^e u_{mp^j}$. With zero terminal value let $V_e=\Phi_{\rm next}(A_e)$ and set
+\[
+ B_p(V)=\sum_{e\ge1}\frac{p-1}{p^{e+1}}(V_e-V_0),\qquad K_r V=V_0+rB_p(V).
+\]
+The joint comparison [5,9] is
+\[
+ \Phi_p(u)=\max\{g_c(a)+K_{\kappa_c(a)}V,\ 1+c(a-1)+K_cV\}. \tag{1}
+\]
+For the induction, a function has increasing differences if the increment in any nonnegative direction increases with the base point. This is directional convexity. Suppose the next function is increasing and directionally convex. Then $B=B_p(V)$ increases with the later inputs, since both the base $A_0$ and each difference $A_e-A_0$ increase. At fixed $a$ the kernels have nonnegative weights. The difference of the second branch and the first increases with $B$. The maximum therefore has increasing differences in the later inputs. Indeed for a mixed choice of maximizers at $x+h,x+k$, use the first increment at $x$ and the second at $x+k$, comparing via the second increment at $x$.
+
+For fixed $B$ the added value beyond $V_0$ below $\delta_p$ is the maximum of $B/(1-a)$ and $1+c(a+B-1)$, switching at $a+B=1$. It is increasing and convex in $a$, with left slope at $\delta_p$ at most $c$. Above $\delta_p$ use the affine branch. The slope in $B$ increases with $a$, giving the remaining mixed differences.
+
+Order later columns by their exponent at $p$. A hit costs at most its increment with every preceding column active. Each hit of depth $e$ has conditional probability at most $\kappa_c(a)p^{-e}$. Telescoping gives the first kernel in (1). The true fraction is at most $a$. This proves the comparison and the same argument applies to restricted measures.
+
+More explicitly, if a measure has mass $r$ and assigns a hit of depth $e$ mass at most $r'p^{-e}$, the resulting estimate is
+\[
+ rV_0+r'\sum_{e\ge1}p^{-e}(V_e-V_{e-1}).
+\]
+The increments on the right are the sums of the individual full-prefix increments within each depth. This version keeps the coefficient of the base separate. It will be used with $r$ and $r'$ coming from two different avoidance events.
+
+
+\newpage
+\head{3}{Old rows and the comparison excess}
+For $U\subseteq P$ let $R_U$ be the event of avoiding all old rows supported in $U$, and let $s_U=\Pz(R_U)$. Set $w_\varnothing=0$ and, for nonempty $A\subseteq P$, put
+\[
+ w_A=\sum_{\substack{m\ge K\\\supp m=A}}m^{-1},\qquad
+ Q_U=Q_{U\setminus\{j\}}-\sum_{j\in A\subseteq U}w_AQ_{U\setminus A},\quad Q_\varnothing=1.
+\]
+The recurrence at any $j\in U$ expands the alternating sum over disjoint supports. All $Q_U$ are positive, as checked exactly. Independence outside the support of a row and a union bound give the same recurrence with $\ge$ for $s$. Divide by $s_{U\setminus\{j\}}$ and apply the smaller-set ratios to each subtraction. Iterating one deletion at a time gives
+\[
+ s_U/s_I\ge Q_U/Q_I\qquad(I\subseteq U).
+\]
+Write $Q=Q_P$, $W_T=Q_{O\setminus T}$ for $T\subseteq O$ and
+\[
+ \lambda=Q_O/s_O,\qquad h=\lambda s_P-Q\ge0 .
+\]
+In particular $\lambda s_{O\setminus T}\le W_T$ and $\lambda s_I\le(1+h/Q)Q_I$.
+
+\sub{Nested histories}
+Complete every allowable later modulus by an arbitrary congruence when it is absent. This only enlarges the increasing comparison. Use finite depths first, then monotone limits.
+
+In detail, give the original product fresh independent digits to an arbitrary depth. Nested counts for increasing finite lists converge coordinatewise. At each layer the two positive averages in (1) commute with these increasing limits. At a fixed depth, enumerate its columns in a fixed order, with all smaller depths preceding them. The sum of their nonnegative increments converges to the full difference by the same continuity. The moment estimates below give finite weighted sums. With the earlier coordinates nested at a smooth integer $n$, the input at $m$ is $\#\{b\mid n:bm\ge K\}$. Denote (1) starting at $37$ with this input by $F(n)$. Take independent geometric depths with $\Pz(T_p\ge j)=p^{-j}$ on $P$. Write $R=\prod_{p\in P}p^{T_p}$, let $N$ be its odd part and put $T=\supp N$.
+
+For $V\subseteq P$, $U=P\setminus V$, use the positive weights of [5,9]
+\[
+ \mathcal W(V)=Q_U-\sum_{\substack{j\in P\\j<\min V}}
+ \frac{Q_{U\setminus\{j\}}-Q_U}{j\prod_{i\in P,\,i\le j}(1-1/i)} ,
+ \qquad \min\varnothing=\infty .
+\]
+Positivity is verified on all supports. Define
+\[
+ \begin{aligned}
+ M&=\E F(N), & J_\odd&=\tfrac12\E[(\mathcal W(T)+W_T) F(N)],\\
+ J&=\E[\mathcal W(\supp R)F(R)],&
+ f_{S,e}&=\E[\ind_{T=S}(F(2^eN)-F(2^{e-1}N))].
+ \end{aligned}
+\]
+Since $\mathcal W(T\cup\{2\})=W_T$, we have $J=J_\odd+\sum_{S\subseteq O,\,e\ge1}2^{-e}W_S f_{S,e}$, where the sum runs over $S\subseteq O$ and depths $e\ge1$. Let $U_\infty$ bound the weighted scalar contribution beyond $L$ as in Section 11. Put
+\[
+                  G=J+U_\infty-Q,\qquad c_*=1-(J_\odd+U_\infty)/Q.
+\]
+
+\newpage
+\head{4}{Keep the labels of the later columns}
+A binary cylinder fixes low bits of the $2$-coordinate. For any finite union $B$ of such cylinders set $s_I^B=\Pz(B\cap R_I)$, and use $|B|$ for uniform measure. We apply the old-coordinate comparison with the extra restriction $B$.
+
+\sub{Odd axes}
+Process the odd primes in decreasing order. At $j$ let $n$ encode the nested larger odd primes, $T'=\supp n$ and $I=P\setminus T'$. Fix the other true coordinates, write $q$ for the conditional probability of $R_I$ at $j$ and $q'=\ind_{R_{I\setminus\{j\}}}$. With $\Phi_e$ the comparison after a nested hit of depth $e$, the restricted cost at this step is at most
+\[
+ q\Phi_0+q'\sum_{e\ge1}j^{-e}(\Phi_e-\Phi_{e-1}).
+\]
+Indeed the restriction is contained in $R_{I\setminus\{j\}}$. Equivalently average over a geometric depth, retaining $R_I$ on a miss and $R_{I\setminus\{j\}}$ on a hit, and subtract $(q'-q)\Phi_0/j$. Use $\Phi_0\ge F(n)$ in the subtraction. The indicator of $B$ stays fixed.
+
+At the binary axis split off the base $F(N)$ with all even columns inactive. Combining it with the preceding subtractions, and multiplying by $\lambda$, gives
+\[
+ \begin{aligned}
+ Z_B&=\lambda\left(s_P^B F(1)+\sum_{\varnothing\ne V\subseteq O}b_Vs^B_{P\setminus V}\right),\\
+ b_V&=\frac1j\E\left[\ind_{\supp n=V\setminus\{j\}}
+ \sum_{t\ge1}\frac{j-1}{j^t}\big(F(nj^t)-F(n)\big)\right],
+ \end{aligned} \tag{2}
+\]
+where $j=\min V$ and $n$ uses only larger odd primes. To see this, at each $j$ the geometric average of the base minus the stated subtraction equals the preceding base plus the increment multiplied by $s^B_{I\setminus\{j\}}$. Telescope from the largest prime. All $b_V\ge0$. Replacing every survival by $1$ gives $M$. Replacing it by $Q_I$ gives $J_\odd$ before scaling. Equivalently the subtractions have weights as in $\mathcal W$, omitting prime $2$ from the product. Thus
+\[
+ Z_B\ge M\lambda s_P^B,\qquad Z_{\rm all}\le(1+h/Q)J_\odd .
+\]
+
+\sub{Binary increments}
+At each $N$ order even later columns by increasing binary depth, breaking ties arbitrarily. Price each by its increment with all preceding columns present. The sum at depth $e$ is $F(2^eN)-F(2^{e-1}N)$. Let $y_{S,e,b}$ be $2^{-e}W_S$ times the expectation of the sum of these increments with $T=S$ and actual residue $b\bmod 2^e$. Their sum over $b$ is $2^{-e}W_S f_{S,e}$. Spread each mass uniformly on its cylinder, producing a measure $Y$. In particular $Y({\rm all})=J-J_\odd$.
+
+The odd rearrangement changes which projected columns are available at a given $N$. It never changes a surviving column's residue at $2$. All sums over binary cylinders therefore refer to a single system of labels before any subset $B$ is chosen.
+
+\newpage
+\head{5}{First hits and balance on every branch}
+Order the old even rows by increasing $2$-adic valuation, using a uniform random order at each tie. Assign each point of $R_O\setminus R_P$ to the first row containing it. For row $i$ of modulus $m_i$ write $d_i=v_2(m_i)$, $S_i$ for its odd prime support and $a_i$ for its binary residue. Let $x_i$ be $\lambda$ times the expected assigned measure. Include unused moduli with $x_i=0$. Then
+\[
+ q_i=W_{S_i}/m_i,\qquad 0\le x_i\le q_i,\qquad
+ \sum_i(q_i-x_i)=h .
+\]
+Indeed the assignment is contained in the row intersected with $R_{O\setminus S_i}$, and $\sum_i q_i=Q_O-Q$ by the recurrence at $2$. Only the first $d_i$ bits determine the assignment given the odd coordinates. Consequently the binary marginal $X$ is the sum of $x_i$ spread uniformly on the corresponding cylinders. In particular
+\[
+                       \lambda s_P^B=Q_O|B|-X(B). \tag{3}
+\]
+
+\sub{Visibility of an old row}
+Write $C_{e,b}=\{x_2\equiv b\bmod 2^e\}$ and $C_i=C_{d_i,a_i}$. At the last step in Section 4 the restriction for $T=S$ is $R_{P\setminus S}$. Replacing it by $R_{O\setminus S}$ gives the upper price $Y(B)$. Every point assigned to a row with $S_i\cap S=\varnothing$ belongs to the difference of these events. The resulting deduction is at least
+\[
+ \mathcal E(B)=\sum_{i,S,e,b:\ S_i\cap S=\varnothing}
+     \frac{x_i y_{S,e,b}}{W_S}\,2^{d_i+e}\card{B\cap C_i\cap C_{e,b}}. \tag{4}
+\]
+Let $t(B)$ be the actual conditional bad mass beyond $L$ integrated over $B\cap R_P$ and scaled by $\lambda$. Then $t({\rm all})\le (1+h/Q)U_\infty$. Coverage and (2)--(4) give
+\[
+ 0\le\mathcal E(B)\le Z_B+Y(B)+t(B)-\lambda s_P^B.
+\]
+The last expression is additive in $B$ and has total at most $G-c_*h$. Hence, for any $0\le c\le c_*$ and $\eta\ge1-M$,
+\[
+ \boxed{\quad G\ge ch+\mathcal E({\rm all}),\quad
+      Y(B)+\eta X(B)\le\eta Q_O|B|+G-ch.\quad} \tag{5}
+\]
+The second inequality follows from $Z_B\ge M\lambda s_P^B$ and $t(B)\ge0$. It continues to hold for every submeasure $\widehat Y\le Y$, while (4) can be decreased correspondingly. Formula (5) is the branch constraint used below. It applies at every binary depth.
+
+\sub{Why the first inequality has this coefficient}
+On the full space the upper bound on the discrepancy is
+\[
+ (1+h/Q)(J_\odd+U_\infty)+(J-J_\odd)-(Q+h)=G-c_*h.
+\]
+The factor $1+h/Q$ applies only to the base and the tail. For a binary increment the restriction from $R_{O\setminus S}$ already gives $\lambda s_{O\setminus S}\le W_S$. This distinction leaves more of the first-hit deficit available to price overlaps.
+
+
+\newpage
+\head{6}{Compatible pairs at arbitrary depth}
+Let $I_t(i,j)$ indicate agreement of the first $t$ bits. A pair with disjoint odd supports may contribute even when both depths are large. The following one-sided estimate avoids a positivity condition on a polynomial after conditioning on several bits.
+
+\sub{A row-by-row inequality}
+For a used old even row $j$ put $\ell_j=q_j-x_j$. Then
+\[
+ \ell_j\ \ge\ \frac1{m_j}
+ \sum_{\substack{i\ne j,\ S_i\cap S_j=\varnothing\\d_i\le d_j}}
+   \omega_{ij} 2^{d_i}x_i I_{d_i}(i,j),\qquad
+ \omega_{ij}=\begin{cases}1&d_i<d_j,\\1/2&d_i=d_j.\end{cases} \tag{6}
+\]
+For an unused row it suffices to use (6) with the right side multiplied by $x_j/q_j=0$. We also multiply by $x_j/q_j$ on used rows after proving (6).
+
+Fix the order first and take a used $j$. In bounding its assignment from above retain only $R_{O\setminus S_j}$ and the avoidance of preceding even rows with odd support disjoint from $S_j$. All retained conditions are independent of the odd coordinates in $S_j$. Given $C_j$, integrate out those coordinates, gaining the factor $1/m_j$ together with the binary probability. The removed union inside $R_{O\setminus S_j}$ contains all assignments to the retained preceding rows. Conditional on $C_j$ their scaled measures are $2^{d_i}x_i^{\rm ord} I_{d_i}(i,j)$, where the superscript denotes the fixed order. The initial allowance is at most $q_j$. For a tie, swapping $i$ and $j$ in an order with $i$ first can only shrink the assignment to $i$. Thus $\E[\ind_{i<_{\rm ord} j} x_i^{\rm ord}]\ge x_i/2$. This proves the required inequality. 
+
+\sub{From individual rows to vertices}
+Reserve $0\le b_i\le c$ on $\ell_i$, applying (6) to $(c-b_i)\ell_i$. Multiply its right side by $x_i/q_i$ when $i$ is the target. Group rows by odd support and exact depth through $k$, with one further type for depth $>k$. Reserves are constant on each vertex. Write $u_i=\sum_{m\in i}1/m$ and now $q_i=W_{S_i}u_i$. Draw a label at vertex $i$ with probability $x_m/q_i$ for each row $m\in i$, leaving the missing probability for a null label. Draw vertices independently. Omit zero-mass vertices. A null label never agrees with another label.
+
+The coefficient of an agreement at depth $d=\min(d_i,d_j)\le k$ between disjoint odd supports, when $d_i<d_j$, is
+\[
+                       2^d q_i u_j(c-b_j). \tag{7}
+\]
+For equal exact depths average (7) and its reverse. Keep no edge between two tail vertices. All unused contributions are nonnegative.
+
+To verify the normalization, expand a directed edge with source row $r$ and target row $s$. The product of the two sampling probabilities is $(x_r/q_i)(x_s/q_j)$. Multiplying by (7) gives
+\[
+     2^d x_r\frac{x_s}{W_{S_j}}(c-b_j)
+       =2^d x_r\frac1{m_s}\frac{x_s}{q_s^{\rm row}}(c-b_j).
+\]
+This is precisely the weakened summand of (6). Independence is imposed on the auxiliary draws after averaging the first-hit assignments. The proof requires no independence between actual assignments.
+
+\newpage
+\head{7}{A path that passes a constraint to the next bit}
+Take $d\ge2$ and a list $v_0,\ldots,v_m$ with $m=2^{d-1}$. Require an eligible closing edge $(v_0,v_m)$ of depth $d$, and at every $t=2,\ldots,d$ require the edges
+\[
+ (v_j,v_{j+2^{t-2}}),\qquad j=0,2^{t-2},\ldots,m-2^{t-2},
+ \qquad\text{of depth }t. \tag{8}
+\]
+Eligibility refers to (7). The list can reuse a vertex. Charge repeated edges with multiplicity. Only adjacent vertices of each specified edge need disjoint odd supports.
+
+\sub{Propagation}
+Suppose all labels are present and have the same parity. If no edge at $t=2$ agrees through two bits, the second bits alternate along the list. Thus the vertices at even positions agree modulo four. Apply the same argument at $t=3$ on the even positions. Inductively the vertices at positions divisible by $2^{t-1}$ agree through bit $t$, unless an edge at level $t$ has already paid. At $t=d$ the endpoints agree, so the closing edge pays.
+
+Let $E$ be the multiset of the specified edges, including the closing edge. Form any cycle $C$ through the distinct vertices of the list, visiting each once. With null labels counted as failures of agreement,
+\[
+        \sum_{ij\in E} I_{\min(d_i,d_j)}(i,j)
+         \ \ge\ 1-\frac12\sum_{ij\in C}(1-I_1(i,j)). \tag{9}
+\]
+Indeed, if a label is missing, both incident cycle edges fail. If both parities occur, there are at least two changes around the cycle. In either case the right side is nonpositive.
+
+\sub{Packing the paths}
+Assign weight $w\ge0$ to a list. Debit $w$ to each occurrence of a raw edge in (7). The sum of debits on any edge cannot exceed its coefficient. For a cycle of length $r$, (9) returns the constant $w(1-r/2)$ and a parity agreement of price $w/2$ per cycle edge. The cycle is free to use pairs outside (7), since it only records parity changes. We order its vertices by increasing reserve. The search for lists affects the size of the certificate. Only (8), the ledger of debits and (9) are needed to check validity.
+
+\vfill
+\noindent\begin{minipage}[b][145pt][b]{\linewidth}
+\small\textcolor{muted}{\textbf{Figure 1.} A depth-four list can use depths $4,2,3,2,5,2,3,2,4$. Type $5$ pools all depths above four. The numbers on the nodes are sample residues. Only the closing edge agrees at its prescribed depth.}
+\end{minipage}
+
+\newpage
+\head{8}{The weighted parity inequality}
+Take any downward approximations $p_S\le f_{S,1}/2$ and $g_S\le\sum_{e\ge2}2^{-e}f_{S,e}$. Use the actual parity proportions in each group of $Y$ to produce two future labels at each support $S$. They have weights $W_Sp_S,W_Sg_S$ and no null outcome. This is a proportional thinning of the measure at each group. Zero weights can be dropped.
+
+From (4), for $S_i\cap S=\varnothing$, charge $2q_i p_S$ on parity agreement of an old vertex with the first future label. For an old vertex of depth one, also charge $2q_i g_S$ against the second label. These are exactly the retained interactions with minimum depth one. All higher old--future interactions may be discarded.
+
+\sub{Balance}
+For each vertex write $a_i$ for the probability of a present label and $z_i$ for the even probability minus the odd probability. Thus $|z_i|\le a_i\le1$, with $a_i=1$ for future labels. Give old vertices weights $\eta q_i$ and future labels the weights above, and denote the vector by $u$. This reuses the letter $u$ only in the quadratic calculation. Let $P_f=\sum_S W_S(p_S+g_S)$. Applying (5) to each parity and subtracting the total $\eta(Q_O-Q-h)+P_f$ from twice the upper bound gives
+\[
+ |u^\top z|\le \eta Q+2G-P_f+(\eta-2c)h\le R_*,
+ \qquad R_*=\eta Q+2G^+-P_f,\quad \eta\le2c. \tag{10}
+\]
+Here $G^+$ is a verified upper bound. Any sum of absolute rounding errors in $u$ can be added to $R_*$. The same calculation controls every signed contrast of two complementary unions of binary cylinders of equal measure. In particular the original parity test with freely chosen minimizing labels is no longer needed.
+
+\sub{A certificate of the quadratic inequality}
+Let $L_0$ be the total constant from (9). Put one quarter of each retained parity price into both corresponding off-diagonal positions of a symmetric matrix $C$ with zero diagonal. The independent probability of agreement is $(a_i a_j+z_i z_j)/2$. Using $a_i a_j\ge a_i+a_j-1$, we obtain
+\[
+ G\ge L_0+\ind^\top C\ind+z^\top C z+\sum_{i\ {\rm old}}\sigma_i(1-a_i),
+ \qquad \sigma_i=b_i q_i-2\sum_j C_{ij}.
+\]
+For $D_i,\tau\ge0$ with $C+\operatorname{diag}(D)+\tau uu^\top\succeq0$ it follows that
+\[
+ \boxed{\ G\ge L_0+\ind^\top C\ind-\sum_iD_i-\tau R_*^2
+               -\sum_{i\ {\rm old}}(-\sigma_i-D_i)_+.\ } \tag{11}
+\]
+We used $1-z_i^2\ge1-a_i$. The final term accounts for missing old mass even when a reserve is small. No optimality claim about the supplied diagonal is required.
+
+\sub{What deeper constraints remain?}
+For any $t$, choose a sign on each cylinder of depth $t-1$ and put opposite signs on its two children. The integral of this step function against $\widehat Y+\eta X$ has absolute value at most $R_*$. Taking the best signs bounds the \emph{sum} of the absolute imbalances between sibling masses, with no factor $2^{t-1}$. The present matrices use only the constraint at $t=1$. Higher digits enter through (7)--(9).
+
+
+\newpage
+\head{9}{Enclosing the finite continuation}
+To bound $G$ from above and retain the column prices in (4) we enclose the \emph{same} finite joint function from both sides. Our computation develops the second finite calculation of [9]. In this section use $h_0$ for the divisor count of a nested integer $n$ at $p$. Write $D_j(n)=\#\{a\mid n:a\le j\}$, $k=\lfloor(K-1)/p\rfloor$,
+\[
+ x=h_0/(p-1),\quad C=D_k(n)/p+D_{\lfloor k/p\rfloor}(n)/p^2,\quad z=x-C.
+\]
+Here $37^3>K$. Let $E_p$ be the expected sum of the remaining linear exclusions $c_p C$ under the kernels $K_{c_p}$. On a hit of depth $j$ the history is multiplied by $p^j$. Let $V_p$ be the joint continuation and $Y_p=V_p+E_p$, unrelated to the measure $Y$. A prime on a function means the next layer. Substitution in (1) gives, for $\rho=\kappa_c(z)$,
+\[
+ Y_p=\max\{c(x-\delta_p)+K_cY',\
+     g_c(z)+cC+K_\rho Y'+(c-\rho)B_p(E')\}. \tag{12}
+\]
+Only one further prime can enter an exclusion involving a hit at $p$. Thus
+\[
+ B_p(E')=\sum_{\substack{q>p\\pq<K}}\frac{c_q}{pq}D_{\lfloor(K-1)/(pq)\rfloor}(n).
+\]
+Both kernels in (12) are positive and $c-\rho\ge0$. When $z\ge\delta_p$ the two expressions coincide. At the initial layer
+\[
+ E_{37}(n)=\sum_{b\mid n}\left(\sum_{bp<K}\frac{c_p}{p}+
+ \sum_{bp^2<K}\frac{c_p}{p^2}+\sum_{\substack{bpq<K\\p<q}}\frac{c_pc_q}{pq}\right),
+\]
+with all prime indices at least $37$.
+
+\sub{Which divisors need to be retained?}
+For each $h_0\le400$ bound $D_k$ by moving the prime factors to the smallest primes, preserving their exponents. Recursively choose any exponent $a-1>0$ on the next prime $r$ with $a\mid h_0$. Sum the bounds for $(h_0/a,\lfloor k/r^j\rfloor)$ at the following prime for $0\le j<a$, then maximize. Above $400$ use $D_k\le k$.
+
+For every $h_0$ take the largest cutoff at which some divisor count at least $h_0$ could give $z<\delta_p$ under these bounds. For $h_0\ge12000$ the trivial bound already rules this out at every $p<K$. Keep the bits of divisibility by earlier prime powers up to the smaller of this largest cutoff and the current $k$. Both cutoffs decrease along a path. Prime powers with prime beyond $113$ are unnecessary because $127^2>K$. Beyond the retained range (12) uses only the affine branch.
+
+The implementation enumerates exponent choices with product of the factors $e_i+1$ dividing $h_0$ for $h_0<140$. For larger counts it takes all truncated prime-power prefixes. These supersets contain every reachable state. At a hit the new count is strictly larger, so the update in increasing order of $h_0$ uses the old next-layer values. Powers $p^2$ and above never enter a later small-divisor test since $p^2q>K$ for $q>p\ge37$.
+
+\newpage
+\head{10}{Two-sided rounding and the marginal table}
+With no further exclusions the joint function depends only on $h_0$. Call this continuation $A_p(h_0)$. By (1) it is convex, increasing and zero at zero. When $h_0>12000$, the affine steps in (12) until $p\ge K$ give exactly $Y_p=A_p(h_0)$. At any layer
+\[
+ A_p(t)\le \Lambda_p t,\quad
+ \Lambda_p=\prod_{p\le q\le L}\left(1+\frac{c_q}{q-1}\right)-1.
+\]
+Indeed this is the scalar linear bound. For $t\ge262144$ all remaining steps are affine and $A_p(t)=\Lambda_p t-\sum_{p\le q\le L}c_q\delta_q$.
+
+Use unit grid steps below $2048$, doubling the step at successive powers of two. Between knots $l<r$ use the upper chord and the lower bound $A_p(l)t/l$. The latter follows by convexity at zero. Under $K_c$ the multiplier $d$ of the divisor count is $1$ with probability $1-c/p$ and $d\ge2$ with probability $c(p-1)p^{-d}$. The mean conditional on $d\ge j$ is $j+1/(p-1)$ for $j\ge2$. For $A$ bound the remainder from $d=7$ above by the linear bound and below by zero. For $Y$ do this from $d=9$, adding $1024$ to the upper bound since
+\[
+             E_p\le 2K\sum_{q\ge37}(q^{-2}+q^{-4})<1024.
+\]
+Even the sum over all integers suffices. The finite recursions round outwards at scale $10^{11}$, using opposite directions when subtracting $E_{37}$.
+
+\sub{An odd root supplies a whole tower}
+Let $\gamma=\prod_{p\in O}(1-1/p)$. Enumerate the $2\,098\,581$ odd $O$-smooth integers $n\le10^{15}$. At $0\le e\le28$ bound $F(2^e n)$ in an interval $[l_e(n),r_e(n)]$. For $\supp n=S$, multiply by the \emph{same} weight $\lfloor2^{60}\gamma/n\rfloor/2^{60}$ with $\gamma$ itself rounded down successively. The positive part of the lower sum at $e$ minus the upper sum at $e-1$ bounds $f_{S,e}$ from below. Omitted increments are nonnegative.
+
+To upper bound the full sum at depth $e$, start with $\Lambda_{37}(e+1)\E[\ind_{T=S}\tau(N)]$, using the upper slope, and subtract the retained weighted positive differences between that linear bound on each root and $r_e(n)$. The exact moment on $S$ is
+\[
+       \prod_{p\in S}\frac{2p-1}{p(p-1)}\prod_{p\in O\setminus S}(1-1/p).
+\]
+For the terms beyond $e=28$ in $J$, use the linear bound with $\sum_{e>28}(e+1)2^{-e-1}=31/2^{29}$. This computes $J^+,J_\odd^+$ and $M^-$.
+
+\sub{Precision of the subtraction}
+At $K=12900$ the two finite calculations give
+\[
+ 0.8373974199251664\le J\le0.8374017154988023.
+\]
+The lower table contributes $P_f\ge0.7175249368031796$ before conversion to the edge units. For (10) the verifier computes $P_f$ again after rounding. The masses within any odd support can be thinned proportionally because only their total and their nonnegative decomposition over labels enter the proof.
+
+\newpage
+\head{11}{A uniform prime tail}
+To bound the part beyond $L$, use $K_c$ at each prior prime above $31$, retaining only the scalar positive part for charges after $L$. This dominates the true costs by the column ordering in Section 2 since $\kappa_c\le c$. Apply the old-coordinate comparison also at $2$ with no new deduction. Its positive expansion (2) over all of $P$ bounds the scaled integral by $(1+h/Q)$ times the weighted expectation with $\mathcal W$. This proves the asserted bound for $t({\rm all})$.
+
+Let $H$ be the resulting divisor count before prime $q>L$. The scalar charge is $c_q(H/(q-1)-\delta_q)_+$. For the expectation through $10^7$ subtract a lower bound on the truncated first moment $\E\min(H,t)$ from the upper first moment. Conditional on an initial hit at $p$, the multiplier $d\ge2$ has law $(p-1)/p^{d-1}$. For the factors from $37$ through $L$ keep a sublaw with multipliers at most $6$. Above $L$ through $10^7$ keep at most fifteen twos, one three and otherwise ones. The sublaws are rounded down at scale $2^{118}$. The first and third moment factors at $q$ are
+\[
+      1+\frac{c_q}{q-1},\qquad 1+c_q\frac{7q^2-2q+1}{(q-1)^3}.
+\]
+The tilted cubic bound used in [7,9] can be written as
+\[
+ \mathcal B(H)=\sup_{t\ge0}\frac{27}{4}t^2\E_{\mathcal W}(H-t)_+
+ \le\E_{\mathcal W}H^3,\qquad
+ \mathcal B(HZ)\le\mathcal B(H)\E Z^3
+\]
+for an independent nonnegative factor $Z$. Between consecutive retained values maximize $t^2(A-tP)$ at the endpoints and, when applicable, at $2A/(3P)$. Pay the omitted third moment in full.
+
+\sub{The remaining primes}
+For $N_0=\pi(10^7)=664579$ and $j>N_0$, $p_j-1>13j$. Here are details of the elementary check in [9]. In the sum of $\log(\lfloor x/b\rfloor!)$ for $b=1,2,3,5,30$ with coefficients $1,-1,-1,-1,1$, the prime-power floor coefficients are periodic modulo $30$, nonnegative and one on $[1,6)$. Thus the sum dominates $\psi(x)-\psi(x/6)$ for the Chebyshev function. Integration bounds the error per factorial by $1+\log x$. The leading coefficient is below $0.923$. Summing the dilates gives $\psi(x)\le(6/5)0.923x+5(1+\log x)^2<1.11x$ for $x\ge10^7$. The sieve and $\sum_{p\le10^7}\lfloor\log_2p\rfloor=14094680$ give $\psi(p_j)>14.6j$.
+
+Take $\delta=511/1000$ and $c=1/(1-\delta)$. Bound the third moment product before $p_j$ from the tail by $(j/N_0)^{7.001c/13}$, using $1+7.001c/q$ per factor. Integrating the decreasing majorant gives a remaining contribution at most
+\[
+ \frac{4c\mathcal B(H)}{27\delta^2\,169(26-7.001c)N_0^2}.
+\]
+
+
+\newpage
+\head{12}{The numerical separation}
+The inputs for the first case satisfy
+\[
+\begin{array}{rcl@{\qquad}rcl}
+ Q&\ge&0.8361720681141710 & M&\ge&0.1227935862800000\\
+ J&\le&0.8374017154988023 & J_\odd&\le&0.1198741470228391\\
+ U_\infty&\le&0.0012200878057502 & c_*&\ge&0.8551802440594620 .
+\end{array}
+\]
+We take $(c,\eta,\tau)=(0.855,0.878,1/16)$ at $12900$ and $(0.843,0.871,1/64)$ at $10001$. These choices pass the inequalities in (5) and (10). The table uses the same five types of old vertices at every depth. For each $K$ the rates, reserves and first-bit charges are fixed, and the higher paths accumulate. The diagonal in (11) is certified separately for each truncation.
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Last modulus & New paths at $12900$ & Credit at $12900$ & Credit at $10001$\\
+\midrule
+$2$  & 0 & $0.0026841372665343$ & $0.0031300949445070$\\
+$4$  & $82\,721$ & $0.0028303456206209$ & $0.0033297037337198$\\
+$8$  & $75\,817$ & $0.0028619545933727$ & $0.0033664320521557$\\
+$16$ & $21\,196$ & $0.0028638890950443$ & $0.0033689533812804$\\
+\bottomrule
+\end{tabular}
+\end{center}
+These entries are lower bounds conditional on coverage. Differences between entries measure improvement of the supplied certificates. They need not be differences of optimal values. At $K=12900$ the last line exceeds $G^+=0.0024497351903813$. The full comparison $1+G^+$ less its certified credit is at most $0.9995858460953369$ using unrounded fractions. This proves the proposed theorem subject to the computation.
+
+\sub{Integer check of the quadratic form}
+The matrix and graph use units of $2^{-60}$. Round nonnegative credits down, and the balance bound up. The file of diagonal entries is a witness. We check the form in (11) by proving that
+\[
+ 2^{60}\begin{pmatrix}-2^{-28}/\tau&2^{-14}u^\top\\
+ 2^{-14}u&C+\operatorname{diag}(D)\end{pmatrix}
+\]
+has at most one negative eigenvalue. The first entry is negative, and its Schur complement is the required matrix times $2^{60}$. An entry error below $b$ on an $m$-square block costs at most $mb$ on its diagonal by Cauchy--Schwarz. Start with a lower matrix by this rule. At a positive pivot $p$ with column $v$, truncate $2^{49}v_i/p$ towards zero, multiply by $v_j/2^{49}$ and round down. The entry error is below two since $|v_j|<2^{49}$. Subtract twice the active dimension on these diagonals. Eliminate the negative border once by direct integer division with a one-unit entry allowance. Inertia under congruence and monotonicity under adding positive forms justify every step.
+
+\newpage
+\head{13}{Why more digits alone can fail}
+At $K=10001$ the upper estimate for $G$ is $0.0605494891883450$. The depth-four test leaves an upper estimate $1.0571805358070645$ for the endpoint. Here is an explicit obstruction to a natural fractional relaxation of the method.
+
+\sub{A feasible fractional model at every depth}
+In this model a row is allowed to divide its mass uniformly among all its binary labels. Impose the first-hit bounds (6) on these fractions, the additive branch inequalities (5) and the bounds on $Z_B$ in Section 4. Permit the later prices to split uniformly too. These relaxations ignore correlations between different columns. We exhibit feasible data even with the following stronger debit in (4). For each $S$ charge the full deletion inferred from the formal survivals, spread uniformly over the binary coordinate.
+
+Use $u_i=1/m_i$ for individual even old rows and $q_i=W_{S_i}u_i$. Set
+\[
+ L_i=\sum_{j:S_i\cap S_j=\varnothing}q_j,\quad
+ x_i=u_i(W_{S_i}-L_i),\quad h=\sum_i(q_i-x_i).
+\]
+These are nonnegative. Uniform splitting makes $2^{d_i}I_{d_i}$ average to one against any fixed deeper label. We paid even for later disjoint rows in $L_i$, so (6) holds. Use $s_U=Q_U$ for $U\ne P$ and $s_P=Q+h$, each uniform in the binary variable. The values are monotone, and the ratio inequalities hold. For $S\subseteq O$ define
+\[
+           D_S=W_S-s_{P\setminus S}\ \ge\
+                   \sum_{i:S_i\cap S=\varnothing}x_i .
+\]
+For $S=\varnothing$ there is equality. For other $S$ this follows from the recurrence at $2$ and monotonicity of $Q_U$. The scaled branch mass in (3) is now $(Q+h)|B|$. We may take (2) for $Z_B$, giving at least $M(Q+h)|B|$. All contributions are proportional to $|B|$.
+
+The net future supply using these larger deletions and the lower marginal table alone satisfies
+\[
+ \begin{aligned}
+       \sum_S(p_S+g_S)(W_S-D_S)&\ge 0.7250207316088319,\\
+       (1-M)(Q+h)&\le 0.7115947683008811 .
+ \end{aligned}
+\]
+Here the code uses the marginal table rounded at $10^{-12}$ before conversion to edge units. Any true larger marginal adds nonnegative supply. The model has slack greater than $0.0134259$ on the full space, even with the prime tail removed. This survives every dyadic refinement. For example, the formal assignments for the single modulus $2^{14}$ occupy every residue modulo $2^{14}$ with positive mass. In a genuine covering that row would have at most one residue. The calculation says nothing about existence of an integer covering.
+
+\sub{A stronger obstruction}
+The companion note \emph{An integral obstruction to the additive binary comparison} proves that for every fixed label-independent pricing order one can satisfy (5), (6), (14) and the transversal tests with actual single-residue labels and a finite set of supplying rows. The proof bounds one integral that controls all depths. It does not address order choices made in response to the labels.
+
+\newpage
+\head{14}{A necessary pattern of actual residues at 10001}
+We can also apply the branch estimates to the original rows of a hypothetical cover at $K=10001$. Call a row eligible here if all prime factors of its modulus are at most $L=239999$ and at most nine distinct prime factors are greater than $31$. Define
+\[
+   \pi(m)=\frac1m\prod_{\substack{p\mid m\\31<p\le L}}c_p,\quad
+   A_d(b)=\sum_{\substack{\text{eligible actual rows }i\\
+           2^d\mid m_i,\ a_i\equiv b\bmod 2^d}}\pi(m_i).
+\]
+For $0\le j<d$ a transversal chooses one residue modulo $2^d$ above each residue modulo $2^j$. Put $q_e=\sum_{i:d_i=e}q_i$ using individual old rows, and $v_e=\sum_S W_S 2^{-e} f_{S,e}$. Define
+\[
+ \begin{aligned}
+ T_*&=(1+G^+/(0.843 Q))U_\infty,\qquad
+ A=\sum_{31<p\le L} c_p/(p-1),\\
+ H_*&=\left(\prod_{p\in O}\frac p{p-1}\right)\frac{A^{10}}{10!(1-A/11)},\\
+ R_{d,j}&=2^{j-d}\left(Q_O-M-\sum_{e<d,\,e\ge1}
+              2^{(e-j)_+}(q_e+v_e)\right)-T_*-2^{1-d}H_* .
+ \end{aligned}
+\]
+Then
+\[
+       \sum_{a\bmod 2^j}\ \min_{b\equiv a\bmod 2^j} A_d(b)\ \ge R_{d,j}. \tag{13}
+\]
+
+\sub{Proof of (13)}
+Use (2) with all odd later columns completed, keeping only the actual even later columns. This leaves the base and the subtractions unchanged. Bound each active binary increment by the same increment with the preceding even columns completed. The resulting measure $Y^{\rm act}$ is a submeasure of $Y$ obtained by omitting the unused increments. We may discard (4). Since $\lambda\le1$ and $s_I^B\le |B|$, we have $Z_B\le M|B|$. Thus
+\[
+        (Q_O-M)|B|\le X(B)+Y^{\rm act}(B)+t(B).
+\]
+By (5), $h\le G^+/0.843$, so $t(B)\le T_*$. For a union $B$ of the chosen leaves, $|B|=2^{j-d}$. An individual depth-$e$ cylinder with $e<d$ puts at most the fraction $|B|2^{(e-j)_+}$ of its mass in $B$. Indeed there is one selected leaf above each depth-$j$ prefix. The remaining rows meet $B$ only at their own selected leaf. The individual price bound and the allowance for ineligible rows are given next.
+
+\newpage
+\head{15}{How many rows must each lift contain?}
+An old row contributes at most $1/m$. For a later row write $m=2^e a r$ with $a$ odd and $P$-smooth, and $r>1$ supported above $31$. Adding one unit to the input at $r$ increases the joint continuation by at most $r^{-1}\prod_{p\mid r}c_p$ for rows through $L$. Indeed at the largest prime $p\mid r$ the slope of (1) in the load is at most $c_p$. On the nonlinear branch $B_p(V)\le1-a_p$, where $a_p$ denotes the load, so the slope there is at most $1/(1-a_p)\le c_p$. At earlier stages compare the maxima using the larger same-branch increment. A required depth $u$ at $q$ costs at most $c_q/q^u$. Unrequired axes average the bound without increase. Finally $a\mid N$ has probability $1/a$, the weights $W_S$ are at most one, and the binary factor is $2^{-e}$. This proves the bound $\pi(m)$.
+
+The entire contribution from at least ten distinct primes above $31$ is at most $2^{1-d}H_*$. Sum the powers of $2$ from $d$ and all odd smooth factors. The elementary symmetric sum of order $l$ in the numbers $c_p/(p-1)$ is at most $A^l/l!$, and $A<2$. Summing the geometric majorant proves the claim. This estimate uses distinctness. Taking a minimizing transversal now proves (13).
+
+\sub{From prices to rows}
+Bound $\pi(m)$ by $B_d$, the largest of $1/K$, $8/(2^d37^3)$ and
+\[
+       \max_p\frac{c_p}{\max(K,2^dp)},\qquad
+       \max_{p<q}\frac{c_pc_q}{\max(K,2^dpq)}\quad(31<p,q\le L).
+\]
+Every further distinct prime multiplies the three-prime bound by at most $2/37$. Some $a\bmod 2^j$ has \emph{all} its lifts of price at least $R_{d,j}/2^j$. The last column counts a smaller selection with mutually distinct odd parts, even across the lifts.
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$2^d$ & $2^j$ & Lifts & Rows per lift & Disjoint odd parts per lift\\
+\midrule
+2 & 1 & 2 & 2409 & 1204\\
+4 & 1 & 4 & 457 & 228\\
+8 & 2 & 4 & 100 & 49\\
+16 & 4 & 4 & 15 & 7\\
+32 & 16 & 2 & 20 & 9\\
+64 & 32 & 2 & 4 & 1\\
+\bottomrule
+\end{tabular}
+\end{center}
+For a fixed odd part, the sum over its distinct exponents of $2$ is at most $2B_d$ by geometric summation. For any $l$ lifts their union thus has at least $lR_{d,j}/(2^{j+1} B_d)$ odd parts. Hall's marriage theorem, duplicating each lift $\lfloor R_{d,j}/(2^{j+1}B_d)\rfloor$ times, gives the selection. The parent may depend on $(d,j)$.
+
+\newpage
+\head{16}{The same column at different odd roots}
+One can strengthen the depth-four certificate without changing the cutoff. We use a common ordering of the remaining moduli at each binary depth. Within a fixed remaining modulus, average over the orders of its columns.
+
+\sub{Monotonicity for each label}
+Fix binary depth $e$ and remaining modulus $m$. At odd root $n$ the eligible columns in the bundle are indexed by $a\mid n$ with $2^eam\ge K$. Let $k_m(n)$ be their number, $u(n)$ the complete preceding input and $\mathbf e_m$ the unit vector for $m$. Each column receives the price
+\[
+  \frac{\Phi_{37}(u(n)+k_m(n)\mathbf e_m)-\Phi_{37}(u(n))}{k_m(n)}
+\]
+when $k_m(n)>0$. This is the average of its possible increments, and all inequalities using those increments are linear before the quadratic reduction. Under $n\mid n'$, both $u$ and the bundle count increase. Increasing differences in the base and convexity in the count show that this price cannot decrease. A previously eligible column retains its actual binary label.
+
+Use either the group $e=1$ or the group $e\ge2$, with weights $2^{-e}$. For each parity the sum of the corresponding prices is nondecreasing under divisibility. Conditional on $\supp N=S$, one can pass to $\supp N=S'=S\cup\{q\}$ by multiplying $N$ by an independent positive power of $q$. Hence each parity's conditional mean increases. Write $m_S$ for the sum of the two conditional means and $z_S$ for their normalized difference. We can thin each group in Section 8 proportionally while retaining $z_S$. It follows that
+\[
+            |z_{S'}-r z_S|\le1-r,\qquad 0\le r\le m_S/m_{S'}. \tag{14}
+\]
+Indeed the difference of the two added nonnegative masses has magnitude at most their sum. Skip a zero denominator. For the unconditional prices before multiplying by $W_S$, use the lower bound at $S$ divided by the upper bound at $S'$ and by $q-1$. This accounts for the probabilities of the two supports. Round $r$ down to a multiple of $10^{-6}$.
+
+\sub{Additional positive forms}
+For each comparison write $v=\mathbf e_{S'}-r\mathbf e_S$ in its future group. Add $\lambda_v vv^\top$ to the matrix in (11) with $\lambda_v\ge0$, and subtract $\sum_v\lambda_v(1-r)^2$ from the lower bound. This is valid by (14). Of $10240$ available comparisons, the witnesses use $4855$ at $12900$ and $4544$ at $10001$. They certify credits at least $0.0030527932105116$ and $0.0035911510074491$ respectively. The first yields the stronger endpoint $0.9993969419798697$. The second still leaves the upper estimate $1.0569583381808958$. The uniform fractional model of Section 13 satisfies (14) with every $z_S=0$.
+\newpage
+\head{17}{Reproduction and sources}
+Run the following commands from the root of the companion archive, with Python 3.10 or later and a GNU-compatible C++17 compiler supporting signed 128-bit integers. No numerical libraries, network access or stored logs are required.
+\begin{flushleft}\small\ttfamily
+python proofs/tests.py\\
+python proofs/replay.py --profile\\
+python proofs/replay.py --study --profile\\
+python proofs/labels.py\\
+python proofs/labels.py --study
+\end{flushleft}
+The shorter proof, \code{python proofs/replay.py --short}, uses $4096$ variables and only first-bit constraints. It yields an endpoint at most $0.9997992356983513$. The main check uses $7168$ variables. Adding \code{--dense} verifies the matrix by direct elimination without the border. The complementary recurrence in \code{python proofs/crosscheck.py} gives a separate finite computation and a tilted tail, with an endpoint at most $0.9999190130266968$. It shares the first-bit graph and the analytic reductions. The archive also explains the search.
+
+The sole external numerical input is the frozen parameter table of [5]. Its SHA-256 digest is
+\begin{center}
+{\footnotesize\code{5d5b71771a6b115f152cc7798a1fefd3faf9951d9c733213e4e5c11049bfe707}}
+\end{center}
+\textbf{Disclosure.} OpenAI Codex assisted with mathematical derivations, implementation, numerical checks and writing. This computer-assisted argument is a research draft. The executable checks do not constitute a formal verification of the mathematical reductions.
+
+\sub{References and computational sources}
+
+\begingroup\fontsize{9.7}{12.2}\selectfont\setlength{\parskip}{3pt}
+\newcommand{\bibline}[2]{\par\hangindent=2.25em\hangafter=1\makebox[2.25em][l]{[#1]}#2}
+\bibline{1}{B. Hough, \href{https://doi.org/10.4007/annals.2015.181.1.6}{Solution of the minimum modulus problem for covering systems}, \emph{Ann. of Math.} \textbf{181} (2015), 361--382.}
+\bibline{2}{P. Balister, B. Bollobás, R. Morris, J. Sahasrabudhe and M. Tiba, \href{https://doi.org/10.1007/s00222-021-01087-5}{On the Erdős covering problem: the density of the uncovered set}, \emph{Invent. Math.} \textbf{228} (2022), 377--414.}
+\bibline{3}{X. Dai, H. Li, J. Li and S. Yi, \href{https://arxiv.org/abs/2611.15110v1}{On the moduli of distinct covering systems}, arXiv:2611.15110v1 (2026), Sections 2, 3 and 6.}
+\bibline{4}{R. Iqbal, \href{https://github.com/abdulrahimiqbal/verified-world-records/blob/00d4e4acac99c86358b61959a5b7b0019b10a453/examples/covering_90a/PROOF.md}{Erdős distinct covering systems minimum modulus}, Theorem 2, GitHub revision \code{00d4e4a} (2026).}
+\bibline{5}{Sonny, \href{https://github.com/SonnyChecksIn/erdos-covering-90a-ub/tree/1114c5b51b0cd78d1145a5005fed5047445457e1}{Certified upper bound $C_{90}\le13099$}, Theorem 1++ and parameter file, GitHub revision \code{1114c5b} (2026).}
+\bibline{6}{C. Zhao, \href{https://github.com/Naszt/covering-system-papers/tree/a400a251241c12bc09172419343730076f8cb58a/papers/polynomial-ring-nonexistence}{No distinct covering systems over $\mathbb F_q[x]$ for $q\ge9$}, Section 4, GitHub revision \code{a400a25} (2026).}
+\bibline{7}{A. Arifuddin, \href{https://github.com/Foundation-0/math0/tree/294c8ffe1aa0f28273e8b3b142148710b0cdf4ae/teorth_c90a}{Excluding minimum modulus 13082}, and N. Tiruviluamala, \href{https://github.com/theslyprofessor/opt-certs-2026-12/tree/37fefb9d74fdf6e0aec6a3221414418ed44addce/C_90a_v1}{Excluding minimum modulus 13081}, computational notes on cubic tail estimates (2026).}
+\bibline{8}{D. Davis, P. Ivanisvili, T. Tao and contributors, \href{https://teorth.github.io/optimizationproblems/constants/90a.html}{Optimization Constants in Mathematics}, entry 90a.}
+\bibline{9}{T. Zhou, \href{https://github.com/IEadCa1/covering-systems-c90/tree/0b278c19dd8651c9c7f03477550ddcc59ac0fc71}{A mod-four correction for distinct covering systems}, computational note and proof archive, revision \code{0b278c1} (2026).}
+\bibline{10}{N. Tiruviluamala, \href{https://github.com/theslyprofessor/opt-certs-2026-12/tree/36145852a466166667bde9b4e20c1f2c1ad2bd4a/C_90a_v2}{Excluding minimum moduli 12997, 12998, and 12999 for distinct covering systems}, revision \code{3614585} (2026).}
+\endgroup
+\end{document}
+
+
+
+

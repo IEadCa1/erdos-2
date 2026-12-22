@@ -1,14 +1,28 @@
-# Reproducing the proposed bound
+# Reproduction guide
+
+## Proposed bound 12899, 22 December 2026
+
+Use the [dyadic balance archive](dyadic/). Its checksums preserve the exact file bytes. From the repository root run
+
+~~~sh
+cd dyadic
+python -B check_files.py
+python -B proofs/replay.py --short
+~~~
+
+The [main proof](dyadic/paper/dyadic.pdf) uses the finite joint comparison and binary branch inequalities. The optional [second calculation](dyadic/CROSSCHECK.md) uses a different recursion and a tilted prime tail. Run **python -B verify_all.py** from the dyadic directory for the full suite, including the separate study at 10001. The numerical checks need only Python 3.10+ and a C++17 compiler with signed 128-bit integers. The PDF build and optional numerical searches have additional dependencies.
+
+## Earlier bound 12999, 20 December 2026
 
 A complete checkout contains all numerical inputs. The English [paper](paper/mod-four.pdf) is a short account. The longer [proof supplement](proofs/UPPER.md) gives the mathematical reductions, recurrences, rounding directions and prime tail.
 
-## Environment
+### Environment
 
 The archived calculation was replayed locally with CPython 3.14.6 and 64-bit GCC 13.2.0 on Windows. Use Python 3.10 or later and a C++17 compiler with signed 128-bit integer support. The default compiler is g++. The CXX environment variable can specify an alternative compiler executable. OpenMP is used for some method-obstruction tasks and can be disabled with --serial.
 
 The verifier builds in temporary directories. Do not convert line endings inside proofs/. Its manifest checks the exact original bytes. The Git attributes preserve them on checkout.
 
-## Audit in order
+### Audit in order
 
 1. Run the integrity and small-example checks.
 2. Run the main estimate. Inspect the two independent parts of the argument below.
@@ -41,7 +55,7 @@ The finite recursion in [residual.cpp](proofs/upper/residual.cpp) returns a lowe
 
 The result of a successful run is conditional on the mathematical argument. In particular, the program cannot validate the passage from a real covering to the joint comparison, the initial weighting argument, or the analytic mass accounting. Those are the main points to review.
 
-## Data provenance
+### Data provenance
 
 The input [cert_90a_ub.json](proofs/upper/cert_90a_ub.json) is taken unchanged from [Sonny, revision 1114c5b](https://github.com/SonnyChecksIn/erdos-covering-90a-ub/tree/1114c5b51b0cd78d1145a5005fed5047445457e1). The file's original claim of 13099 is historical metadata. The new cutoff of 13000 is set in the verifier. The SHA-256 of the file is
 
@@ -57,11 +71,11 @@ df09dbe81d862c9826fe7dc7a782f543a5db59e69c5a7e132c013ee510d3a5f9
 
 The first Git revision of the preserved data is 7b919280025a0b1f23c7a2614328135f41f2344b. Use a commit permalink when citing the work.
 
-## Other results and limits
+### Other results and limits
 
 See [the full task list](proofs/README.md) for the auxiliary scripts. The size task uses the Python standard library alone. The study task prints an unrestricted endpoint greater than 1 at 10001. The pointwise task calculates an artificial benchmark and is paired with [a counterexample](proofs/local/counterexample.py). Neither is a proof of a general upper bound of 10000.
 
-## Typesetting the paper
+### Typesetting the paper
 
 The mathematical sources are in [paper/mod-four.tex](paper/mod-four.tex). Run XeLaTeX twice with TeX Gyre Pagella, TeX Gyre Heros, Latin Modern Mono and Fandol Hei available. To reproduce the decorated version, install ReportLab and pypdf for the build environment and run
 

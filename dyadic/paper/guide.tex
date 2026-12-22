@@ -1,0 +1,350 @@
+% !TEX program = xelatex
+\documentclass[UTF8,12pt,a4paper,fontset=fandol,scheme=plain]{ctexart}
+\usepackage[left=27mm,right=27mm,top=25mm,bottom=24mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,booktabs,array,enumitem,xcolor}
+\usepackage[unicode,colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{152D3F}
+\definecolor{accent}{HTML}{006960}
+\definecolor{mist}{HTML}{ECF5F4}
+\definecolor{muted}{HTML}{42596A}
+\definecolor{brick}{HTML}{984529}
+\hypersetup{linkcolor=accent,urlcolor=accent,citecolor=accent,
+ pdftitle={从模四到任意二次幂与覆盖系统的分支平衡},pdfsubject={有关 C90 的方法研究}}
+\setmainfont{texgyrepagella-regular.otf}[BoldFont=texgyrepagella-bold.otf,ItalicFont=texgyrepagella-italic.otf,BoldItalicFont=texgyrepagella-bolditalic.otf]
+\setsansfont{texgyreheros-regular.otf}[BoldFont=texgyreheros-bold.otf]
+\setmonofont{lmmono10-regular.otf}[Scale=.96]
+\setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.0pt}
+\setlist[itemize]{leftmargin=1.6em,itemsep=2pt,topsep=1.5pt}
+\setlist[enumerate]{leftmargin=1.8em,itemsep=2pt,topsep=1.5pt}
+\linespread{1.17}
+\raggedbottom
+\setlength{\emergencystretch}{3em}
+\newcommand{\Head}[2]{\phantomsection\pdfbookmark[1]{#2}{sec#1}{\Large\sffamily\bfseries\color{ink}#1\hspace{.75em}#2\par}\vspace{3pt}}
+\newcommand{\subt}[1]{\par\vspace{3pt}{\sffamily\bfseries\color{accent}#1}\par\nobreak\vspace{-3pt}}
+\newcommand{\notice}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\colorbox{mist}{\begin{minipage}{\dimexpr\linewidth-18pt\relax}#1\end{minipage}}\endgroup\par}
+\newcommand{\key}[1]{{\sffamily\bfseries\color{accent}#1}}
+\newcommand{\warn}[1]{{\sffamily\bfseries\color{brick}#1}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pz}{\mathcal P}
+\newcommand{\J}{\mathcal J}
+\newcommand{\SC}{\mathcal L}
+\newcommand{\ip}{\mathbf 1}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\pos}[1]{\left(#1\right)_{\!+}}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\ord}{\preccurlyeq}
+\newcommand{\newpg}{\newpage}
+\begin{document}
+\color{ink}
+\setlength{\abovedisplayskip}{5.5pt}
+\setlength{\belowdisplayskip}{5.5pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\phantomsection\pdfbookmark[1]{结果与数据}{first}
+{\small\sffamily\bfseries\color{accent}数论\qquad 覆盖系统\quad / \quad 研究说明\qquad 2026 年 12 月 22 日}\par
+\vspace{8pt}
+{\fontsize{23}{30}\selectfont\sffamily\bfseries 从模 4 到任意二次幂\\覆盖系统中的分支平衡\par}
+\vspace{6pt}
+{\sffamily\href{https://github.com/IEadCa1}{周泰亨\quad Taiheng Zhou}\quad\textcolor{muted}{计算机辅助证明草稿}}\par
+\vspace{8pt}
+\notice{\textbf{候选结论}\quad 每个由互异模数组成的有限整数覆盖系统，都有一个模数至多为 $12899$。论证统一假设所有模数 $\ge12900$，只在这一门槛做反证。}
+原先的模 4 修正可以推广到模 8、模 16，递推本身对每个 $2^k$ 都成立。数值上贡献最大的是另一条约束，即偶数和奇数两边都必须得到足够的覆盖。保留这条约束以后，只检查第一位就已能在新门槛下得到矛盾。
+\subt{怎样读下面的数字}
+假设存在覆盖，记原比较式超过临界值的量为 $G$。在 $K=12900$ 时，固定原有参数表得到 $G\le0.0024497351903813$。分支和碰撞给出 $G$ 的下界。下界超过上界时，假设不成立。
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+最高层 & 新增路径数 & 必要扣减下界 & 扣减后端点上界\\
+\midrule
+模 2 & 0 & 0.0026841372 & 0.9997655980\\
+模 4 & 82\,721 & 0.0028303456 & 0.9996193896\\
+模 8 & 75\,817 & 0.0028619545 & 0.9995877806\\
+模 16 & 21\,196 & 0.0028638890 & 0.9995858461\\
+\bottomrule
+\end{tabular}
+\end{center}
+各行沿用同一组旧行分类、分支价格和预留额度，逐层加入新路径，分别验证二次型。两行之差衡量现有证书的改进，不能据此断定该层的最优收益。
+\subt{一万的进度}
+在 $K=10001$ 下，模 16 的端点上界仍为 $1.0571805358070645$。加入第 6 页的跨根约束后为 $1.0569583381808958$。这个计算没有给出 $C_{90}\le10000$。第 4 页给出一个可检验的例子，解释单靠加深这类分数约束会丢失什么信息。第 5 页给出真实余数的计数条件。第 7 至 9 页给出三种集中性要求。第 10 至 11 页说明怎样换一个素数坐标做检验，以及如何只看模数的整除性就得到一万的条件性结论。
+
+\newpage
+\Head{1}{一条九点路径如何检验模 16}
+把模 $2^t$ 相同称为“前 $t$ 位相同”，从最低位开始数。每个点代表一类旧行。选取一行后，点的标签就是它的二进制余数。只有符合证明中奇素因子互不相交条件的点对，才能当作要收费的边。
+
+先假设九个点 $v_0,\ldots,v_8$ 都有标签，奇偶性也相同。图中圆点内的数字是一组示例余数。
+\vspace{222pt}\par
+\subt{尝试避开所有碰撞}
+\begin{enumerate}
+\item \textbf{模 4。} 假如相邻两点总是模 4 不同，第二位就只能交替出现。于是 $v_0,v_2,v_4,v_6,v_8$ 的前两位都相同。
+\item \textbf{模 8。} 接着只看偶数位置。如果蓝色边都避开碰撞，第三位也只能交替。于是 $v_0,v_4,v_8$ 的前三位相同。
+\item \textbf{模 16。} 如果 $v_0,v_4$ 和 $v_4,v_8$ 两条实线都避开碰撞，两个端点的第四位就相同。加上前三位，闭合边必然发生碰撞。
+\end{enumerate}
+例如把图中最右端的 $0$ 改成 $4$，闭合边的碰撞消失了，$v_6$ 与 $v_8$ 却会在模 8 层相撞。这正是路径利用低位信息的方式。
+\notice{\textbf{一般规则}\quad 深度 $k$ 使用 $2^{k-1}+1$ 个位置。每一轮只取上轮的偶数位置，直到留下两个端点。一个点可以重复出现，每次用到的边都要扣除相应额度。}
+
+\newpage
+\Head{2}{怎样让每一份扣减只计算一次}
+\subt{先给每个点确定归属}
+把所有素因子都不超过 $31$ 的同余类称为旧行。先去掉已被奇模数旧行覆盖的点，再按模数中 $2$ 的指数从小到大检查偶模数旧行。一个点只归给最先覆盖它的行。相同指数的行取均匀随机顺序。
+
+设 $x_i$ 是旧行 $i$ 实际分得的归一化质量，$q_i$ 是它的容量。记 $d_i$ 为模数 $m_i$ 中 $2$ 的指数，$S_i$ 为奇素因子的集合。当 $d_i<d_j$、$S_i\cap S_j=\varnothing$ 且两行模 $2^{d_i}$ 相同时，$j$ 所缺的质量至少包含
+\[
+                  \frac{2^{d_i}}{m_j}\,x_i .
+\]
+符合条件的较早行可以相加，因为归属已经互斥。若深度相同，交换两行的先后顺序可知，平均后仍能保留一半的系数。这就是英文稿的式 (6)。
+
+\subt{分支需要的覆盖量}
+把后续列按二进制深度依次加入比较函数，每次增加的量都记在真实的余数分支上。令 $Y(B)$ 表示落在分支集合 $B$ 的增量，$X(B)$ 表示分给偶模数旧行的质量。英文稿式 (5) 给出
+\[
+             Y(B)+\eta X(B)\le \eta Q_O|B|+G-ch .
+\]
+其中 $Q_O$ 是奇模数旧行的避免概率下界，$h=\sum_i(q_i-x_i)$。这一约束对任意有限个二进制分支的并成立。把两个互补半区分别代入，就得到带权奇偶差的上界。
+
+\subt{取消所有点同奇偶的假设}
+在路径的不同顶点上另取一个环。只要奇偶性不全相同，绕一圈就至少改变两次。若有空标签，与它相连的两条环边也都失配。所以“路径碰撞次数加上环失配次数的一半”总是至少为 $1$。环边只记录奇偶变化，无须满足收费边的互素条件。
+
+将这些局部不等式加总以后，只剩第一位上的二次型。程序逐条核对边的用量，再用整数消元验证二次型。第 1 页的扣减已经包含空标签、低位失配和分支不平衡的成本。
+
+\newpage
+\Head{3}{一万处的障碍与下一步}
+\subt{一个在任意深度都可以通过的分数模型}
+假设允许每一行把自己的质量均分给所有可能的二进制余数。这样所有同深度分支一样重，分支差恒为零。给每个偶模数旧行预先扣除所有奇素因子集合与它不相交的旧行所需的额度，甚至把较晚的行也算进去。具体取
+\[
+ x_i=q_i-\frac1{m_i}\sum_{j:\ S_j\cap S_i=\varnothing} q_j .
+\]
+在 $K=10001$ 下，这些 $x_i$ 非负。补上旧行的形式避免概率后，可以检验余量
+\[
+ \begin{aligned}
+  \text{扣完旧行重叠后的后续供给}&\ \ge 0.7250207316088319,\\
+  \text{剩余需求}&\ \le 0.7115947683008811.
+ \end{aligned}
+\]
+甚至去掉后面的素数尾项，供给仍有超过 $0.0134259$ 的余量。因为每项都与分支长度成正比，继续细分也无法排除这组形式数据。
+
+\notice{例如模数 $16384$ 在这个模型里会同时给不同的余数分配正质量。在真实覆盖里，同一个模数只能选择一个余数。这个分数例子只说明所用不等式的局限，不能当作真实覆盖或下界。}
+
+\subt{可以继续保留的两类信息}
+\textbf{一是同一列在不同历史中的一致性。} 同一列在不同奇数根上出现时，二进制标签始终相同。将同一剩余模数中的列等价分配边际价格，就能得到沿奇数整除关系的单调约束。配套文件 \code{EXTENSIONS.md} 给出推导。
+
+\textbf{二是同一层所有分支的共同预算。} 给每个父分支的两个孩子取相反符号，再选择使差值为正的方向。式 (5) 约束的是这一层所有兄弟差的绝对值之和，右端无须再乘分支个数。现有矩阵只用了第一层的平衡，其余各层用的是碰撞路径。
+
+\newpage
+\Head{4}{一万处必须出现的余数分布}
+分数模型的障碍提示我们，应该直接研究真实同余类选了哪些余数。假设每个模数都至少是 $10001$。只数所有素因子不超过 $239999$、且大于 $31$ 的不同素因子至多有 $9$ 个的模数。
+
+\notice{必有一个 $a\bmod4$，使得 $a,a+4,a+8,a+12\bmod16$ 这四个余数各自都要有至少 $15$ 个同余类来支持。这里每个同余类的模数都要能被 $16$ 整除。还可以从每个余数各选 $7$ 个，使选出的 $28$ 个模数去掉全部因子 $2$ 后仍两两不同。}
+
+\subt{如何让真实余数进入证明}
+在每个模 $2^j$ 的父分支里，选择一个模 $2^d$ 的子分支。父分支有 $2^j$ 个，每个父分支有 $2^{d-j}$ 个子分支。对所有可能的选择，浅层的同余类能够提供多少覆盖，都有一个共同的上界。
+
+现在给每个模数 $m$ 一项价格上限
+\[
+       \pi(m)=\frac1m\prod_{\substack{p\mid m\\31<p\le239999}}c_p .
+\]
+在每个父分支里故意选择深层价格总和最小的子分支。如果把这些最小值相加，仍必须满足英文稿式 (13) 的下界。于是至少有一个父分支的所有子分支都达到了相应要求。
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+子分支模数 & 父分支模数 & 子分支数 & 每支至少有 & 每支可选奇数部分互异者\\
+\midrule
+2 & 1 & 2 & 2409 & 1204\\
+4 & 1 & 4 & 457 & 228\\
+8 & 2 & 4 & 100 & 49\\
+16 & 4 & 4 & 15 & 7\\
+32 & 16 & 2 & 20 & 9\\
+64 & 32 & 2 & 4 & 1\\
+\bottomrule
+\end{tabular}
+\end{center}
+最后一列要求同一行中跨不同子分支选出的模数也满足互异性。每一行都可以选不同的父分支。这些是对假想覆盖的必要条件。若某个系统违反其中任意一项，它的最小模数就至多为一万。
+\newpage
+\Head{5}{同一列在不同奇数根上有同一个余数}
+模 16 的路径只看同一组旧行之间怎样发生碰撞。还有一种约束来自后续列本身。一条同余类可能在许多不同的奇数根上出现，每次出现时，它的二进制标签都相同。
+
+\subt{一个两类根的例子}
+假设奇数根只有两种可能，根 $1$ 的概率为 $2/3$，根 $3$ 的概率为 $1/3$。第一条列总出现，第二条列只在根 $3$ 上出现，两列的价格都为 $1$。
+
+如果允许逐个根挑标签，可以让根 $1$ 的全部价格流向偶数，在根 $3$ 上则全部流向奇数。两边的期望总价都是 $2/3$，通过了总量平衡。可是第一条列会在两个根上出现，不能在根 $1$ 处取偶数、到根 $3$ 处又改成奇数。
+
+\subt{怎样把这个事实写成可验证的条件}
+将后续列按二进制深度和剩余模数分组，在每组内平均分配边际价格。奇数根从 $n$ 增加为它的倍数时，原本有效的列仍然有效。由于比较函数具有递增差分，每条已出现的列分得的价格都不会下降。
+
+用 $S$ 表示奇数根的素因子集合。设偶数和奇数两边的条件平均价格之和为 $m_S$，两者之差除以总和为 $z_S$。从 $S$ 加入一个新素数得到 $S'$。两边的条件平均价格各自都不会下降，所以
+\[
+         |z_{S'}-r z_S|\le 1-r,\qquad 0\le r\le m_S/m_{S'} .
+\]
+分母为零时跳过。平方后，每条约束都能作为一个额外的非负二次型参加整数核验。
+
+\notice{统一取 $K=12900$，这一条件将扣减下界从约 $0.002864$ 提高到约 $0.003053$。新增收益超过模 8 和模 16 两层合计的证书增量。相应端点上界为 $0.9993969419798697$。}
+
+在 $K=10001$ 下，加入这一条件后端点仍为 $1.0569583381808958$。第 4 页的分数模型令全部 $z_S=0$，仍可满足新约束。
+
+\subt{如果强制每一行只能选一个余数呢？}
+配套说明 \textit{An integral obstruction to the additive binary comparison} 进一步证明，对于预先固定的列计价顺序，仍然存在单一余数配置，同时通过任意深度的分支总量、重叠扣减和前述计数检验。证明使用二阶矩估计，无须抽样猜测。
+
+这组配置可以特意留出一个未覆盖的点。因此即使再加入余数不可拆分这一条件，也需要额外控制同一层里分属不同分支的列之间的相互作用。配套说明第 6 页给出了一个应当保留的非负差值。
+\newpage
+\Head{6}{把同一分支上的列放在一起算}
+上一页的障碍说明，固定顺序分配给各列的价格过于宽松。对于同一最大素因子 $p$，只有落在同一个二进制分支上的同余类才能共同推高这个分支的覆盖量。分开处理两边的贡献，可以保留比较函数在阈值处的折点。
+
+\subt{如何定义候选集合}
+取素数 $37\le p\le30000$ 和只含小于 $p$ 的素因子的奇数 $n$。对正整数 $j\le13$，考虑
+\[
+ \mathcal D(p,n,j)=\{2^e ap:1\le e\le j,\ a\mid n,\ 2^e ap\ge10001\}.
+\]
+记候选个数为 $k$，下文只看 $k\ge32$ 的集合。分母包括没有在覆盖中出现的候选项。每个候选模数的最大素因子恰好是 $p$，而且 $p$ 只出现一次。
+
+\subt{假设最小模数超过一万，会出现什么现象？}
+\notice{\textbf{同奇偶。} 至少有 $23$ 个不同的素数 $p$ 各有一个这样的集合，其中超过 $4k/5$ 个候选模数必须实际出现，且它们选取的余数同为奇数或同为偶数。不同集合可以选不同的奇偶性。}
+\vspace{4pt}
+\notice{\textbf{多位相容。} 还必须存在一个 $j\ge2$ 的集合和一个 $b\bmod 2^j$，使得超过 $5k/8$ 个候选模数实际出现。对其中每个 $m=2^e ap$，它的余数都和 $b$ 模 $2^e$ 相同。这里的集合可以和第一条中的集合不同。}
+
+例如 $j=4$ 时，一个模 $16$ 的值必须同时照顾模 $2,4,8,16$ 的各层要求。若所选值是 $10$，低位分别是 $0,2,2,10$。这些要求依照每个候选模数自身含有多少个因子 $2$ 来判断。
+
+证明中 $n$ 的 $31$ 光滑部分至多为 $10^{10}$。它另含至多 $19$ 个大于 $31$ 的不同素因子，每个指数至多为 $3$。详细定义及整数估计见英文附篇 \textit{Binary concentration in divisor boxes}。
+
+\newpage
+\Head{7}{新比较式排除了哪种反例}
+\subt{同一个折点，两种不同的估计}
+记 $(x)_+=\max(x,0)$。在某个固定历史上，如果不依赖二进制余数的基础量是 $B$，分在两边的增量分别是 $P_0,P_1$，把它们集中到一边会比真实分支多算
+\[
+\begin{aligned}
+ &(B-\delta)_+ +(B+P_0+P_1-\delta)_+\\
+ &\qquad -(B+P_0-\delta)_+ -(B+P_1-\delta)_+ .
+\end{aligned}
+\]
+差值永远非负。当 $B<\delta<B+P_0+P_1$ 时，它等于
+\[
+ \min\{\delta-B,\ B+P_0+P_1-\delta,\ P_0,\ P_1\}.
+\]
+因此，两边都得到一些增量时，有可能同时提高需要扣掉的量。一般的二进制树上，可以在每个父分支分别做这一比较。
+
+\subt{一万处的条件性结论}
+这里使用单独的标量比较，原始缺口上界为 $0.0789513973375407$。表中三个情形分别计算，不能把这些扣减相加，也不能与前文联合比较的扣减直接相加。
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+附加假设 & 扣减下界 & 端点上界\\
+\midrule
+没有同奇偶异常素数 & 0.1012744954 & 0.9776769020\\
+至多有 22 个同奇偶异常素数 & 0.0795014220 & 0.9994499753\\
+没有多位相容的异常集合 & 0.0796707368 & 0.9992806605\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\notice{在上面任何一种额外假设下，都可推出最小模数至多为一万。这里仍有未排除的情形，即假想覆盖同时具有上一页所述的两种集中现象。}
+
+上一份障碍说明里的有限配置可以通过任意深度的分支总量检验。但在这里的每个候选集合内，它实际出现的比例至多为 $11/20$，连同奇偶和多位相容检验的最低数量要求都达不到。这证明新约束确实能辨别旧检验无法排除的配置。
+\newpage
+\Head{8}{把二进制与三进制放在同一张表上}
+只看二进制时，模 $4,8,16$ 的条件层层包含。若同时处理模 $3,9$，例如模 $4$ 与模 $9$ 的条件就不能按层排成一条链。可以先从一组同余类能同时贡献多少出发，再做重排。
+
+取 $s=2^u3^v$，考虑 $1<s\le l$，其中 $6\le l\le4096$ 且 $l$ 也具有这种形式。将第 7 页的候选集合改为
+\[
+ \mathcal D_l=\{s a p: 1<s\le l,\ s=2^u3^v,\ a\mid n,\ sap\ge10001\}.
+\]
+这里 $n$ 与 $6$ 互素，其余限制沿用第 7 页。给定一个整数 $x$，若候选模数 $sap$ 确实出现，并且相应同余类的余数模 $s$ 等于 $x\bmod s$，就算它和这个 $x$ 相容。
+
+\notice{\textbf{新的必要条件}\quad 若最小模数超过一万，至少有 $8$ 个不同的素数 $p$，每个都有一个至少含 $32$ 个候选模数的集合，使其中严格过半的候选模数实际出现且与同一个 $x$ 相容。这些相容项里，至少一个模数是偶数，至少一个是 $3$ 的倍数。两者可以是同一个模数。}
+
+\subt{插值为什么有用}
+若某一组列的真实贡献 $A$ 总是不超过 $U$，可以在重排前把 $A$ 换成
+\[
+               (1-\lambda)A+\lambda U,\qquad 0\le\lambda\le1 .
+\]
+换过之后，原有列的系数依然非负，仍能逐个坐标做凸函数比较。同时，新表达式保留了这组列无法一起达到最大值的信息。
+
+单用直线估计时，必要扣减下界约为 $0.06497$，未超过 $0.08402$ 的缺口。逐个历史选取插值或直线估计中较强的一项，下界达到 $0.09197$。允许 $7$ 个例外素数后，端点上界仍为 $0.9992425087727610$。
+
+这里每个 $p$ 可以有不同的 $n,l,x$。第 7 页的 23 个素数与本页的 8 个素数也不要求是同一组。详见英文附篇 \textit{Binary concentration in divisor boxes} 第 7 至 9 节。
+
+\newpage
+\Head{9}{为什么只盯住二进制仍然会失手}
+即使保留每个二进制分支上的真实余数及旧行覆盖，固定参数的标量比较仍有盲点。为检验这一点，我们给出一个有限的非覆盖系统。它与第 6 页的概率构造是两个不同的例子。
+
+\subt{让每个二进制分支的估计都足够大}
+对每个大于 $31$、不超过 $239999$ 的素数 $p$，选取一个模 $32$ 或模 $64$ 的中心。把最大素因子为 $p$ 的同余类按这个中心摆放。低位与中心越接近，一个分支拿到的估计量就越大。不同素数用不同中心，使各分支拿到的总量接近。
+
+再用一组有限的辅助同余类处理极少数始终与中心重合的分支。整数计算证明，所有普通分支的标量上界都至少比实际需要的量高 $0.0079848150$。可是取一个合适的模 $2^{2376}$ 余数，并在大素数方向上避开零，就能找到一个没有被覆盖的点。
+
+\subt{换到素数 3 后会怎样}
+这个构造把后续同余类的奇数部分都放在零处。只看模 $3$ 不为零的点，所有后续含有因子 $3$ 的同余类都会消失。此时标量价格上界小于 $0.284$，待覆盖质量却大于 $0.718$。这是另一个素数坐标提供的直接反证。
+
+\notice{同一组固定参数，检查所有二进制分支仍然放过了这个例子，只检查一个三进制条件就排除了它。这个结论限定在英文障碍说明第 7 页定义的标量比较。它没有证明更强的联合递推也一定会失效。}
+
+对任意假想覆盖，这种换坐标的做法还能给出正面的计数结果。例如，每个模 $3$ 的余数都至少需要 $628$ 个模数为 $3$ 的倍数、最大素因子大于 $31$ 的同余类。这里仍保留第 5 页对素因子大小和数量的限制。
+
+\newpage
+\Head{10}{从分支覆盖到整除条件}
+有些结论完全不必查看具体余数，只看模数列表就能应用。仍假设系统给出覆盖，且所有模数至少为 $10001$。
+
+\notice{每个 $2\le t\le36$ 的整数都至少整除 $207$ 个实际模数。若 $2\le t\le64$ 且 $t$ 的素因子都不超过 $31$，也至少整除 $3$ 个实际模数。计数只用最大素因子在 $37$ 到 $239999$ 之间，且大于 $31$ 的不同素因子至多有 $9$ 个的模数。}
+
+\subt{统一过滤一整类列}
+把所有能被 $t$ 整除的后续列一起拿掉。若 $t=r^\alpha u$ 且 $r$ 是不整除 $u$ 的素数，考虑因子 $r$ 的指数至少为 $\alpha$ 的那些约数。在这些约数中再要求含有因子 $u$，可以用一个整除比例控制比较价格下降了多少。
+
+对于偶数 $t$，还可以保留一部分没有被过滤掉的奇偶约束。例如 $t=62$ 时，单用整除比例给出的下降量约为 $0.058835$，未超过 $0.060655$ 的缺口。保留不涉及 $29$ 和 $31$ 的二进制分支以后，又能扣去超过 $0.002159$。两者结合，才得到表中 $t=62$ 的结论。
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+$t$ & 6 & 8 & 16 & 25 & 27 & 31 & 49 & 64\\
+\midrule
+模数个数下界 & 2094 & 1768 & 984 & 508 & 509 & 207 & 115 & 85\\
+\bottomrule
+\end{tabular}
+\end{center}
+同一模数可以是多个 $t$ 的倍数，不能把不同列的数字直接相加。
+
+\subt{一条容易使用的反向判断}
+取 $64,27,25,49,11,13,17,19,23,29,31$ 这十一项。它们两两互素，每一项都得整除某个实际模数。因此，若一个互异覆盖系统的最小公倍数不能被
+\[
+                 2\,021\,649\,740\,510\,400
+\]
+整除，那么这个覆盖系统的最小模数必定至多为一万。英文障碍说明第 13 至 15 页给出推导。
+\newpage
+\Head{11}{复现与审查}
+英文稿 \textit{Dyadic balance in distinct covering systems} 给出完整推导。最方便的审查顺序是先复核英文稿第 4 至 8 节的解析不等式，再运行短证书，最后比较四个深度。
+
+\subt{复现命令}
+在解压目录里运行下列命令。需要 Python 3.10 或更新版本和支持有符号 128 位整数的 GNU 兼容 C++17 编译器。正式验证无须联网，也不使用浮点优化库。
+
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+命令 & 验证内容\\
+\midrule
+\code{python proofs/tests.py} & 小规模测试与正负样例\\
+\code{python proofs/replay.py --short} & 4096 维短证书\\
+\code{python proofs/replay.py --profile} & $K=12900$ 的四个深度\\
+\code{python proofs/replay.py --study --profile} & $K=10001$ 的四个深度及障碍\\
+\code{python proofs/labels.py} & 主门槛的跨根约束\\
+\code{python proofs/labels.py --study} & 一万处的跨根约束\\
+\code{python proofs/dispersion.py} & 同奇偶和多位相容条件\\
+\code{python proofs/mixed.py} & 二进制与三进制联合条件\\
+\code{python proofs/realbranches.py} & 真实分支上的非覆盖反例\\
+\code{python proofs/axes.py} & 十一个素数上的余数分布\\
+\code{python proofs/multiples.py} & 整除条件和最小公倍数\\
+\code{python proofs/crosscheck.py} & 第二套递推与尾项核验\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subt{数字的含义}
+程序重新计算初始概率、有限递推、素数尾项和每条边的额度。给定的矩阵对角线是待验的见证。若整数验证失败，就不能把搜索得到的数值当作扣减。附加 \code{--dense} 可改用另一种矩阵消元方式。
+
+\subt{资料}
+\href{https://teorth.github.io/optimizationproblems/constants/90a.html}{优化常数表第 90a 项}\quad
+\href{https://github.com/IEadCa1/covering-systems-c90/tree/0b278c19dd8651c9c7f03477550ddcc59ac0fc71}{先前的模 4 证明}\quad
+\href{https://github.com/Naszt/covering-system-papers/tree/a400a251241c12bc09172419343730076f8cb58a/papers/polynomial-ring-nonexistence}{多项式环中首位重叠的启发}
+
+\vfill
+\notice{本研究由 OpenAI Codex 辅助进行数学推导、程序实现、数值核验和写作。整数检查已经完成。解析推导仍需独立审查，尚未经同行评议或形式化证明。}
+\end{document}

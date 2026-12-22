@@ -1,0 +1,6 @@
+Finite power loss at most 0.0000000293410453
+old rows 404800 survival 0.8444810990511874 0.8452221306988076
+Scalar excess before finite truncation, lower 0.0079848443524833
+Excess on all ordinary branches, lower 0.0079848150114381
+PASS, all ordinary branches. Exceptional fibres are covered by the 37-row guards.
+The system is a noncover. This checks only the scope of the scalar comparison.
