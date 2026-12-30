@@ -1,0 +1,7 @@
+Mod four with a trit, tables 15625 accepted 1024
+Random rational reconstructions and signed optima 330
+Branching [2, 2] extra 3 ideals, rays, local comparisons (25, 9, 630)
+Branching [2, 3] extra 5 ideals, rays, local comparisons (81, 9, 4986)
+Branching [3, 2] extra 2 ideals, rays, local comparisons (125, 9, 8100)
+Branching [2, 2, 2] extra 3 ideals, rays, local comparisons (676, 14, 123788)
+PASS joint cutoff characterization for a chain and one extra step

@@ -1,0 +1,8 @@
+'C90.Seven.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.Seven.remaining' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.Seven.reserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.Seven.move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.Seven.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.Seven.ternary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.Seven.restore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.Seven.tangent' depends on axioms: [propext, Classical.choice, Quot.sound]

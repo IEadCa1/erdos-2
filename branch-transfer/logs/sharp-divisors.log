@@ -1,0 +1,19 @@
+Modulus 4 rows 4 full 2/9 repair 5/19 entries 12 orbits 38
+Modulus 6 rows 5 full 4/25 repair 3/17 entries 30 orbits 90
+Modulus 8 rows 6 full 13/105 repair 7/53 entries 45 orbits 96
+Modulus 9 rows 6 full 7/60 repair 15/121 entries 30 orbits 43
+Modulus 10 rows 7 full 19/189 repair 2/19 entries 63 orbits 97
+Modulus 12 rows 8 full 13/154 repair 9/103 entries 140 orbits 268
+Modulus 14 rows 9 full 17/234 repair 5/67 entries 108 orbits 97
+Modulus 15 rows 9 full 5/72 repair 36/505 entries 108 orbits 97
+Modulus 16 rows 10 full 43/675 repair 11/169 entries 180 orbits 170
+Modulus 18 rows 11 full 53/935 repair 3/52 entries 275 orbits 268
+Modulus 20 rows 12 full 32/627 repair 13/251 entries 330 orbits 268
+Modulus 24 rows 14 full 89/2093 repair 15/349 entries 637 orbits 524
+Modulus 30 rows 17 full 67/1972 repair 9/263 entries 952 orbits 527
+Modulus 32 rows 18 full 151/4743 repair 19/593 entries 765 orbits 265
+Modulus 36 rows 20 full 94/3325 repair 21/739 entries 1520 orbits 685
+Modulus 60 rows 32 full 247/14632 repair 33/1951 entries 5456 orbits 1300
+Modulus 210 rows 107 full 5669/1185239 repair 27/5644 entries 85065 orbits 2425
+Law lists 182 rational atoms 7258 entry deletions 95716
+PASS sharp all-coordinate repairs checked in probability and contrast bases

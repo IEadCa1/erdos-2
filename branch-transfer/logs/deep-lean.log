@@ -1,0 +1,4 @@
+'C90.Deep.absorb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.Deep.hinge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.Deep.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.Deep.grow' depends on axioms: [propext, Classical.choice, Quot.sound]

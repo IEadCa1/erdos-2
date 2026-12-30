@@ -1,0 +1,162 @@
+\newpage
+\head{14e}{A longer comparison with the same matrices}
+We give an intermediate step towards Theorem A. Assume all moduli are at least $\FinalFirst$. Remove the possible modulus $12464$ as in Section 9j.8. That charge $E$ is unchanged. The remaining list may include one further column
+\[
+                         12463=11^2\cdot103 .
+\]
+We charge it at 103. We also extend the joint comparison from $L=1\,500\,000$ to $M=2\,000\,000\,000$. Use the original rates through $L$ and $\delta=511/1000$, $c=1000/489$ thereafter.
+
+\topic{Three functions on the same initial roots}
+Use the following completed lists, excluding the removed old modulus. The functions are the values of the joint comparison on the later columns.
+\begin{center}\small
+\begin{tabular}{@{}cll@{}}\toprule
+Value & Admitted later moduli & Horizon\\\midrule
+$F$ & From $\MainK$ & $L$\\
+$F^1$ & Also $12463$ & $L$\\
+$F^+$ & The longer list including $12463$ & $M$\\\bottomrule
+\end{tabular}
+\end{center}
+Take $n$ with independent geometric exponents on the initial primes $P$, including 2. We will estimate the following unweighted means and a bound $Z$ for the unweighted scalar tail above $M$.
+\[
+               Y=\E(F^1(n)-F(n)),\qquad X=\E(F^+(n)-F^1(n)).
+\]
+Completion allows arbitrary consistent labels on the added columns. Retain the labels and order of all common columns. The comparison applies to the original system with the old charge $E$ and the new later list.
+
+\panel{Our target is $X+Y+Z\le 1/6000$. This fits inside the original unrefined tail $U_\infty$. All earlier constraints keep that original allowance. At the final comparison use $U_\infty-1/6000$ in place of the saving of Section 14d.}
+
+\newpage
+\head{14f}{An increasing difference of continuation values}
+Given the old and extended functions write $V^+=V+W$ at the next stage. We claim that $W$ is nonnegative and increasing in all column counts. The old function ignores the coordinates containing a prime beyond $L$. At the old horizon the claim holds since the extended continuation is itself increasing. We prove the backwards step here.
+
+\topic{A maximum of two increasing terms}
+Before $L$ the pure load $a$ is unchanged by introducing columns still having a prime past $L$. Put $r=\kappa_c(a)$, $B=B_p(V)$ and
+\[
+    \phi_c(a,B)=\max\{g_c(a)+r B,\ 1+c(a+B-1)\}.
+\]
+This equals $1+c(a+B-1)+(c-r)(1-a-B)_+$. Since $B_p(W)\ge0$, subtracting the original expression (3) gives the increase exactly as
+\[
+             \max\{K_r W,\ K_c W-(c-r)(1-a-B)_+\}.
+\]
+For fixed rate each kernel is a positive average. The first term increases with $r$ as well, since $W$ increases on each hit. The subtracted product in the second term decreases because $a,B,r$ are increasing. This proves the induction. The separate change on adding the one earlier column is increasing by increasing differences of the original comparison.
+
+On a finite list this argument is literal. Increasing limits of exponent cutoffs are justified by the linear upper bounds from Section 13. The local algebra is checked in \code{Continuation.lean}.
+
+\topic{One important distinction}
+An increasing difference of value functions may itself lack increasing differences. At $c=2$ increase $B$ from zero to $1/5$. The increases of $\phi_c(a,B)$ at $a=2/5,3/5,4/5$ are $1/3,2/5,2/5$. Their successive differences decrease.
+
+We therefore do the rearrangements with the full larger function. Afterwards we compare the individual insertion prices with the old ones. The extra function by itself need never undergo the rearrangement in Section 2.
+
+\newpage
+\head{14g}{The change in every ordered price}
+With the old assignments fixed, use Sections 5--9j.7 on the larger list. Insert the common columns in the same order. Interleave new ones respecting the order by depth. At a common column the old list of predecessors is enlarged. By Section 14f and increasing differences, the new full-predecessor price is at least the old one.
+
+Write $\Pi_{J,e}$ for the ordered upper density at support $J$ and positive binary depth $e$. Keep the odd-only base $A_J$. A superscript $+$ denotes the enlarged functions. The support probability is included throughout. Telescoping on the nested binary roots gives
+\[
+   \sum_J\left[A_J^+-A_J+\sum_{e\ge1}\int
+                  (\Pi^+_{J,e}-\Pi_{J,e})\,dx\right]=X+Y .
+\]
+Indeed every ordered price at $e$ is counted on a proportion $2^{-e}$ of the real binary line, also the probability of reaching depth $e$ on the nested root. Every difference here is nonnegative.
+
+\topic{The scalar changes at 5 and 7}
+Apply the real-coordinate inequalities, clipping and nonnegativity checks to the larger functions first. The old price choices in Section 9j.6 are feasible since the old lower masses are still available. The marked copies in Section 9j.7 may use the original lower prices. For the base, the hit-minus-miss difference at $q=5,7$ does not decrease by Section 14f on adding the $q$-columns. We may therefore keep its old deductions.
+
+At a positive depth the integral substitutes the new ordered density after verifying that the coefficient has nonnegative mean on each relevant cell. All pair prices subtract nonnegative terms, even at the miss. For an upper bound only the scalar increases on misses remain. Write $d_q(T)=(D_{>q} W)_{T+q}$ as in Section 9j.2 when $\min T>q$, and zero otherwise. For every one of the $8192$ supports we check
+\[
+              K_T+\tfrac38d_5(T)+\tfrac5{16}d_7(T)\le W_T\le1 .
+\]
+The fractions are the miss coefficients $(3/2)/4$ and $(15/8)/6$. Thus the entire change costs at most $X+Y$. No monotonicity of a second mixed difference of the extra function is assumed.
+
+\newpage
+\head{14h}{Charge one column at its own prime}
+For unrestricted contrasts use the pointwise envelope of Section 7c. Keep the base exact and discard all assignment subtractions on the positive-depth increments. Their coefficients are $K_J\le1$. For the first contrast, Section 14g works on either parity since every averaging cell has depth at least one. Thus the extra envelope is a nonnegative measure of total at most $X+Y$ in either argument.
+
+Beyond $M$ the scaled tail costs at most $(1+h/Q)Z$ since the initial scalar support weights are at most one. Keep the original $U_\infty h/Q$ for the old deficit. Subject to Section 14e's target this leaves the earlier contrast bounds and the preliminary deficit estimate of Section 9j.7 intact. Only the final integrated bound takes the new saving.
+
+\topic{Estimating the first change}
+Compare $F^1$ with $F$. Before 103 the pure loads agree, so the change is bounded by applying the kernels $K_c$ to the next change. In fact in Section 14f the maximum is at most $K_c W$. Use the corresponding independent multipliers on primes from 47 to 101 and the uniform law on old primes.
+
+The change requires $121\mid n$, now including the earlier multipliers. At $p=103$ put $t=\tau(n)$, $D=\#\{s\mid n:s\le120\}$. Only one first-power exclusion changes. The second-power exclusion is the unit divisor. The change is
+\[
+       \phi_c(a+1/p,B)-\phi_c(a,B),\quad
+       a=\frac t{p-1}-\frac{D+1}{p}-\frac1{p^2}.
+\]
+It increases with $B$ and is at most $c/p$. For $t\le54$ bound the no-exclusion scalar price from 107 to $L$ by $U_0(v)$ at height $v$, with linear bound $\Lambda v$. Dropping the miss gives
+\[
+       B\le\frac{p-1}{p^2}U_0(2t)
+             +\frac{\Lambda t}{p^2}\left(3+\frac1{p-1}\right).
+\]
+The second term starts at exponent two. Group the $70\,452$ retained histories by $(t,D)$ into 329 classes. Use $c/p$ on the rest of the mass $1/121$.
+
+\newpage
+\head{14i}{Bounding the change on a longer prime range}
+We next compare $F^+$ with $F^1$. At a nested history of height $t=\tau(n)$ an exponent $e$ changes the height to $(e+1)t$. Each remaining column count is at most $t$ and increases by at most $et$. Let
+\[
+                  1+\Lambda=\prod_{p<q\le M}(1+c_q/(q-1)).
+\]
+The pure load $a$ at $p$ is at most $t/(p-1)$. For the enlarged continuation,
+\[
+                          B_p(V^+)\le\Lambda t/(p-1).
+\]
+By increasing differences, the increment from zero depth to $e$ is at most the one from all counts $t$ to all counts $(e+1)t$. On these constant vectors the continuation is convex, vanishes at zero, and is bounded by $\Lambda$ times the height. A secant of slope greater than $\Lambda$ would eventually violate that linear bound. Sum the bounds $et\Lambda$ using the geometric weights.
+
+\topic{When the lower branch suffices}
+If
+\[
+          (1+\Lambda)t\le p-1,\qquad t<\delta_p(p-1),
+\]
+then $a+B_p(V^+)\le1$ and the larger comparison uses the first branch. At $p\le L$ the difference therefore costs at most $K_{\kappa_c(a)}W$ on the next difference. At $p>L$ bound the whole continuation by the hinge plus the same kernel. In both cases the rate is at most $(p-1)/(p-1-t)$. Use $c_p$ if either test fails.
+
+\topic{One monotone upper function}
+These upper rates increase weakly with $t$. Start from zero at the far horizon and propagate with them, adding only
+\[
+                   \one_{p>L}\,c_p\pos{t/(p-1)-\delta_p}.
+\]
+The result is nonnegative and increasing in $t$, justifying use of the upper rates on hit probabilities. Attach the uniform kernels with no cost on old primes. The value at height one bounds $X$. The original covering still uses its fixed rates. The variable rates here bound an increase after taking the joint comparison.
+
+\newpage
+\head{14j}{Restart a block at its first hit}
+The code \code{suffix.cpp} uses single-prime blocks through 239999. Each subsequent block has constant rate and constant charging rule. Let $p$ be the least of its $N$ primes. Call the height functions before and after the block $A,D$. Until a hit, height $t$ stays fixed. Bound each local charge by its value $g$ at $p$. In Section 14i use the slope product through the entire block and the least prime $p$ to get a common upper rate $r$.
+
+The chance of any hit is at most $Nr/p<1$. Conditional on the first hit at some $q$, the multiplier $d$ has tail $q^{2-v}$ for $v\ge2$, bounded by $p^{2-v}$. We can restart the entire block at the new height, since all costs are nonnegative and the height cannot go down. Put $\widehat V=A$ when $N>1$, and use $\widehat V=D$ at a singleton. Consequently
+\[
+  A(t)\le Ng+D(t)+\frac{Nr}{p}
+                \pos{\E_{d\mid{\rm hit}}\widehat V(dt)-D(t)} .
+\]
+The right side increases in both function bounds separately. Even the repeated $D(t)$ may use an upper estimate when both occurrences use the same value.
+
+\topic{Descending order makes the restart finite}
+Every argument $dt$ is larger than $t$. With mantissa size $a$, use heights $1$ to $2a-1$ then $2^i u$ for $a\le u<2a$, below $2^{31}$. Round heights up. Use the linear bound beyond the last knot. At a final multiplier $l$ use its conditional mean $l+1/(p-1)$ with the linear bound. Work backwards by replacing $H$ at $v=l-1$ down through 2 by
+\[
+              \widehat V(vt)+\pos{H-\widehat V(vt)}/p .
+\]
+Use $l=88,11,8,6,5,4$ on ranges ending at $43,101,1000,5000,50000,M$. The scalar calculation in Section 14h uses this same procedure through $L$ with the full fixed rate and a charge at every prime. Every division rounds up at scale $2^{54}$. For a multiple-prime block bound growth factors using $(1+x)^N\le 1/(1-Nx)$ with $Nx<1$.
+
+\newpage
+\head{14k}{A first bound using the new tail}
+For the final unbounded range use the full third moment $B_3$ through $M$, with rates one on the initial primes. The individual factor is
+\[
+    1+c_p(7p^2-2p+1)/(p-1)^3 \le 1+7.001c_p/(p-1)
+                                \quad(p\ge13000).
+\]
+Below 13000 use the exact factor. The segmented sieve gives $n_0=\pi(M)=98\,222\,287$ and a sum of $\fl{\log_2p}$ equal to $2\,833\,551\,430$. Thus
+\[
+       0.693\cdot2\,833\,551\,430>1.11(17n_0+1).
+\]
+Every subsequent prime adds at least $30\cdot0.693>17\cdot1.11$ to the logarithm estimate. The argument of Section 14 gives $p_j-1\ge17j$ for all $j>n_0$ and
+\[
+             Z\le\frac{4cB_3}{27\delta^2\,17^2(34-7.001c)n_0^2}.
+\]
+
+\topic{The two complete comparisons}
+The columns use maximum relative block widths $1/4096,1/2048$ and mantissa sizes $512,256$ respectively. They share the new integer algorithm.
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}\toprule
+ & Direct & Complementary\\\midrule
+\FinalData
+\bottomrule
+\end{tabular}
+\end{center}
+
+Each bound on $X+Y+Z$ is below $1/6000$. In Section 9k reverse the credit in Section 14d. Instead take $U_\infty-1/6000$. This replaces the whole original tail while accounting for the extra column. Both dense checks give the same endpoints as their sparse counterparts.
+
+\panel{Coverage requires an endpoint of at least one. The two computations exclude a minimum of $\FinalFirst$ or more. Hence $C_{90}\le\FinalUpper$. Appendix T adds the ternary test.}

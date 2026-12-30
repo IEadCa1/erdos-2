@@ -1,0 +1,4 @@
+'C90.WeightedTwelve.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.WeightedTwelve.checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.WeightedTwelve.allReps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.WeightedTwelve.coverExample' depends on axioms: [propext, Classical.choice, Quot.sound]

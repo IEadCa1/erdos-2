@@ -1,0 +1,3 @@
+Exact checks 144 six-row slack -2 states 65
+Path vertices 4096 width 1 states 16377
+PASS exact sign elimination and modular total

@@ -1,0 +1,5 @@
+Grid 36 rays 19 facets 23 dual multipliers 413 peak rays 23 ideal entries checked 6650
+All six two-slice tests pass, mixed facet has value -72
+Grid 60 rays 49 facets 30 dual multipliers 173 peak rays 67 ideal entries checked 11760
+Grid 72 rays 34 facets 58 dual multipliers 2912 peak rays 98 ideal entries checked 78540
+PASS sharp cones on the grids at 36, 60 and 72

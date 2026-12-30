@@ -1,0 +1,5 @@
+'C90.Spread.increment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.Spread.extra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.Spread.moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.Spread.parents' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.Spread.embed' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,133 @@
+\newpage
+\head{10}{Compressing prime alphabets}
+Assume a covering with all moduli greater than $N=10000$. List the primes above $\sqrt N$ occurring in it as $q_1<\dots<q_s$. Put $p_i$ equal to the $i$th prime above $\sqrt N$. Thus $p_i\le q_i$. We claim that all these alphabets may be reduced to the indicated sizes while retaining the lower cutoff.
+
+A modulus that would become too small must have just one such factor, to the first power. For axis $i$ only the rows $q_i d$ with
+\[
+              \fl{N/q_i}<d\le\fl{N/p_i}
+\]
+can fail. There are at most $q_i-p_i$ such rows by distinctness. Indeed $N(1/p_i-1/q_i)\le q_i-p_i$ and the upper bound is an integer. Exclude the first digits of $q_i$ prescribed by all these rows. At least $p_i$ symbols remain. At each higher digit choose any $p_i$ symbols. Restrict the covered product and map the smaller alphabets bijectively to the chosen symbols. Discard empty preimages. The prime names have been reindexed injectively, so all remaining exponent vectors are distinct.
+
+\topic{The finite exclusion}
+If $s\le\RankFew$, the projection uses primes at most $\RankLast$. Take $P$ through $\RankOld$ and apply the test at $K=10001$ to the $\RankStages$ stages from $\RankFirst$ to $\RankLast$. Use Sections 5--9j.7 with three binary levels, adjusted parity weights and all odd transfers. There is no tail. All three forms have $\RankSize$ vertices. The schedule and all prices are separate from Theorem A.
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}\toprule
+ & Direct & Complementary\\\midrule
+\RankData
+\bottomrule
+\end{tabular}
+\end{center}
+The original system therefore needs at least $\RankMany$ primes above 100 and a largest prime at least $\RankNext$. At most 84 primes lie strictly between 100 and 601. This leaves at least $\RankSix$ primes above 600. The first $\RankMany$ primes above 100 alone have product exceeding $\RankProduct$.
+
+\newpage
+\head{10a}{Coding a large prime on a smaller axis}
+Let $q$ be the largest prime of a covering at this cutoff. We give an operation that removes $q$ altogether while preserving the cutoff.
+
+Fix $p<q$, let $a$ be the greatest exponent of $p$ present, possibly zero, and put $L=2a+1$. The operation is possible if
+\[
+       q>p^L,\qquad p^L+\fl{N/p^{a+1}}-\fl{N/p^{2a+2}}\le q.\tag{R}
+\]
+Leave the rows not involving $q$ unchanged. Map a modulus $q^e p^f d$ with $e\ge1$, $0\le f\le a$ and $(d,pq)=1$ to $p^J d$, where $J=(a+1)e+f$. The pair $(e,f)$ is recovered by division by $a+1$. Also $a<J\le eL$, so distinctness holds.
+
+At each $e$ forbid the $e$th digit on $q$ of rows with $p^Jd\le N$. Counting $d$ not divisible by $p$ bounds the number of forbidden digits by
+\[
+ \sum_{f=0}^a\left(\fl{N/p^{(a+1)e+f}}-\fl{N/p^{(a+1)e+f+1}}\right)
+ \le \fl{N/p^{a+1}}-\fl{N/p^{2a+2}}.
+\]
+Each constituent count is largest at $e=1$, when the sum telescopes. Under (R) we may inject blocks of $L$ base-$p$ digits into the allowed symbols for each successive base-$q$ digit. Keep the first $a$ digits as the original $p$ coordinate, using the same infinite base-$p$ string for the blocks. The pullback of a surviving row fixes the initial $eL$ digits. Truncate to $J$, enlarging the class. The cover survives, but for largest $q$ exponent $E$ the factor $p^a q^E$ has decreased to at most $p^{a+(a+1)E}$.
+
+Call $p\le100$ deficient if $a<h_p$, where the targets at $2,3,5,7,11,13$ are $6,4,3,2,2,2$ and all other targets are one. Substitution verifies (R) for each deficient exponent and every $q\ge\RankNext$. Fold once for each originally deficient prime. Other small exponents cannot increase, and Section 10 still applies at every step. Thus with $d$ deficiencies the original list needs $\RankMany+d$ primes above 100, hence at least $\RankCount$ primes in total. Each of the $d$ extra primes outweighs any one missing target power. Therefore
+\[
+ \operatorname{lcm}(m_1,\ldots,m_n)\ge
+       2^5 3^3 5^2\cdot7\cdot11\cdot13\!\prod_{p\le\RankNext}p
+       >\RankLCM.
+\]
+This is a lower bound on size, without an assertion of divisibility.
+
+\newpage
+\head{11}{Counting rows with a bounded charge}
+We return to $K=10001$ with no restriction on the primes. Start with the joint comparison of Section 3 with the separate schedule in Appendix A. The argument bounds original moduli, even if they have redundant residues. For prime $p\ge37$ take a history $N$ on the \emph{whole} initial set $P$ with independent geometric exponents. In this section $N$ includes the binary coordinate. Adjoin independent depths with
+$\Prb(T_r\ge i)=c_r/r^i$ for $37\le r<p$, $i\ge1$. Write $H=N\prod r^{T_r}$.
+
+For the completed and actual lists let
+\[
+ X_p=\sum_{b\ge1}p^{-b}\#\{a\mid H:ap^b\ge K\},\qquad
+ Y_p=\sum_{b\ge1}p^{-b}\#\{a\mid H:ap^b\text{ occurs}\}.
+\]
+Apply Section 7b to the \emph{actual} later columns, dropping the overlaps. Put
+\[
+ H_T=\sum_{i\perp T}q_i B_{Ti},\quad
+ \omega(T)=K_T-2H_T,\quad \omega(T\cup\{2\})=K_T
+\]
+for each odd support $T$. Indeed $A_T+p_T$ is the full binary average, with $A_T/2$ at a miss. Thus $(K_T-H_T)A_T+K_Tp_T$ is the weighted expectation with these two coefficients. They lie in $[0.4258,1]$. Even with completion $\max_i g_i\le0.1312$, so the deficits have nonnegative coefficients. Use the original tail bound $U_\infty$ and sum through $L=1500000$:
+\[
+\begin{aligned}
+ Q&\le U_\infty+\sum_{37\le p\le L} c_p\E[\omega(\supp N)\pos{Y_p-\delta_p}]\\
+ &\le J_s:=U_\infty+\sum_{37\le p\le L} c_p\E[\omega(\supp N)\pos{X_p-\delta_p}].
+\end{aligned}\tag{14}
+\]
+The first sum bounds the joint comparison on the actual list from above. Both scalar sums have the same histories. Appendix A4 keeps a further loss.
+
+\topic{The local budget}
+Let $\ell$ be the number of positive previous rough depths and $t=\tau(N)$, where $\tau$ counts divisors. Let $J'$ be a subset of $j\ge2$ of those $\ell$ primes, and $d\mid N$. Each
+\[
+                      m=dp\prod_{r\in J'}r
+\]
+is eligible since $37^3>10001$. Its contribution to $pX_p$ is one. There are $t\binom{\ell}{j}$ such columns at level $j$. Put
+\[
+ T_p^*=p\delta_p+\fl{10000/p}+\one_{p\le100}.
+\]
+The first powers alone yield $p(X_p-\delta_p)\ge t2^\ell-T_p^*$. The extra unit is a permissible weakening. All contributions from higher powers not used here remain available in the scalar upper bound.
+
+\newpage
+\head{11a}{Select the expensive columns first}
+Let $C_{\ell j}=\binom{\ell}{j}$, $S_{\ell j}=\sum_{i=0}^j C_{\ell i}$ and $\clamp(x)=\max(0,\min(1,x))$. Define the fraction
+\[
+ \theta_{\ell j}(t,T)=\clamp\left(\frac{S_{\ell j}-T/t}{C_{\ell j}}\right).
+\]
+In decreasing order of $j$ pay up to one unit per column while the budget lasts. Indeed
+\[
+ t C_{\ell j}\theta_{\ell j}(t,T)
+ =\pos{t S_{\ell j}-T}-\pos{t S_{\ell,j-1}-T}.\tag{15}
+\]
+This telescopes and remains valid after dropping levels $0,1$. The fraction increases with $t$ and $\ell$ and decreases with $T$. For the second monotonicity write the expression before clipping as $1-(T/t-S_{\ell,j-1})/C_{\ell j}$.
+
+\topic{Two sides of the accounting}
+Select $p\le749993$, $N\le10^{13}$ and $2\le j\le18$. At each selected occurrence give column $m$ any weight $w_m$ between zero and $\theta_{\ell j}(t,T_p^*)$. The count of hits may exceed 18. Unused occurrences receive zero. By (15), the sum for missing columns is bounded both by $p\pos{X_p-\delta_p}$ and by $p(X_p-Y_p)$. It is therefore at most
+\[
+                p\big(\pos{X_p-\delta_p}-\pos{Y_p-\delta_p}\big).
+\]
+Multiply by $(c_p/p)\omega(\supp N)$ and integrate. Denote by $L$ the resulting sum of prices over all selected candidate columns. If the integrated price for each individual modulus is at most $\lambda_0$, and $n$ is the number actually present, then
+\[
+                   \boxed{L-(J_s-Q)\le \lambda_0 n.}\tag{16}
+\]
+Each original modulus has a unique largest prime, earlier rough subset and smooth factor, so it is counted once. The same proof works for any subset of the selected columns. Formula (16) refines the capacity and cofactor arguments of [5,6] by using a payment that varies with the total number of hits and the selected subset size.
+
+\vspace{78pt}
+
+\newpage
+\head{11b}{A price cap from the cofactor law}
+For each selected $m$ put $D(m)=d\prod_{r\mid m,\ r>31}(r/c_r)$. Its activation probability times $c_p/p$ is exactly $1/D(m)$. Conditional on activation, $N/d$ has the original geometric law on $P$. Conditioning a geometric exponent to be at least $a$ and subtracting $a$ restores its law. Use $G=\{r\in\{2,3\}:r\mid d\}$. If $N_0=N/d$ and $b_r=v_r(N_0)$, then
+\[
+        \tau(N)\le\tau(d)\tau(N_0)
+                 \prod_{r\in G}\frac{b_r+2}{2(b_r+1)}.
+\]
+Indeed at a shared prime $1+b_r/(v_r(d)+1)\le1+b_r/2$.
+The earlier primes in $J'$ have been forced to hit. The number of additional hits is stochastically dominated by a fresh count $Z$ including every rough prime through the end of the band containing $p$. It is independent of the fresh smooth cofactor $N_0$.
+
+\topic{Thinning each row}
+Let $u\ge\tau(d)$ be the rounded divisor count, and $T_-$ the least $T_p^*$ in the band. Find a positive upper bound
+\[
+ U_{G,j,u}\ge\E\,\theta_{Z+j,j}
+   \left(u\tau(N_0)\prod_{r\in G}\frac{b_r+2}{2(b_r+1)},T_-\right).
+\]
+This also controls the conditional expected fraction before cutoff and thinning. The weight $\omega$ is at most one by its defining formula. Apply a fixed thinning to each column, choosing $\lambda_0=2^{-49}$ and $D_-\le D(m)$ as in Appendix A. On the retained histories set
+\[
+ w_m=\theta_{\ell j}(t,T_+)\min\left(b_j,\frac{\lambda_0 D_-}{U_{G,j,u}}\right)
+ \quad\text{with } T_+=\max_{p\text{ in band}}T_p^*.
+\]
+Here $b_j\le1$ is given in Appendix A1. Since $T_+\ge T_p^*$ this is admissible. Its total integrated price is bounded by
+\[ U_{G,j,u}\min(1,\lambda_0 D_-/U_{G,j,u})/D(m)\le\lambda_0. \]
+
+\topic{Numerical result}
+The schedule gives $J_s-Q\le0.1046343944693904$. After the joint correction of Appendix A4--A6 the gap is at most $0.0957024417311930$. The credits are at least $0.1047126189628540$ for $j\ge2$ and $0.1015855184799749$ for $j\ge3$. With at most five trillion eligible rows, the first test gives an upper endpoint of $0.9998716069653403$. Appendix A12 gives the final counts in Theorem C. Appendix A3 describes the separate rough-part prices.

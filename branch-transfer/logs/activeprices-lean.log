@@ -1,0 +1,6 @@
+'C90.ActivePrices.twoEnds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.ActivePrices.box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.ActivePrices.removeRank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.ActivePrices.barrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.ActivePrices.histories' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.ActivePrices.oneSided' depends on axioms: [propext, Classical.choice, Quot.sound]

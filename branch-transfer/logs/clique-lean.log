@@ -1,0 +1,5 @@
+'C90.Clique.checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.Clique.tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.Clique.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.Clique.beforeWrap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.Clique.afterWrap' depends on axioms: [propext, Classical.choice, Quot.sound]

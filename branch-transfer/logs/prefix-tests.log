@@ -1,0 +1,4 @@
+Models 112 prefix comparisons 1568 support prices 12544
+Clipped coefficients 2734 negative before clipping 94 strict cancellations 112
+Positive ternary deductions 105 stronger than the single 5-miss 83
+PASS prefix tests on finite models

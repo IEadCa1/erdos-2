@@ -1,0 +1,5 @@
+'C90.Neighbors.missing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.Neighbors.neighbor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.Neighbors.range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.Neighbors.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.Neighbors.upper' depends on axioms: [propext, Classical.choice, Quot.sound]

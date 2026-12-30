@@ -1,0 +1,7 @@
+'C90.Transport.plain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.Transport.weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.Transport.oneEdge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.Transport.extra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.Transport.common' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.Transport.lowCell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.Transport.separated' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,4 @@
+'C90.Wide.oneEdge' does not depend on any axioms
+'C90.Wide.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.Wide.pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.Wide.cut' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,4 @@
+'C90.FullLevels.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.FullLevels.below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.FullLevels.minimum_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.FullLevels.even_only' depends on axioms: [propext, Classical.choice, Quot.sound]

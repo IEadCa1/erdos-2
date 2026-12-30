@@ -2,7 +2,40 @@
 
 **Taiheng Zhou** · [IEadCa1](https://github.com/IEadCa1) · Research drafts
 
-## Dyadic balance in distinct covering systems
+## Residue contrasts in distinct covering systems
+
+**30 December 2026 · Proposed upper bound of 12375 for [constant 90a](https://teorth.github.io/optimizationproblems/constants/90a.html) · Unrefereed**
+
+[English paper](branch-transfer/output/pdf/Residue-contrasts.pdf) · [Proof map and verification](branch-transfer/RESULT.md) · [Standalone replay](https://github.com/IEadCa1/erdos-2/releases/download/c90-v3/C90-12375-replay.zip) · [中文研究总结](branch-transfer/README.md) · [中文导读](branch-transfer/output/pdf/C90-guide-zh.pdf)
+
+Every finite cover of the integers by congruence classes of pairwise distinct moduli greater than one is claimed to contain a modulus at most **12375**. This is the third investigation in this repository. The three papers below study the same minimum modulus problem, [Erdős problem 2](https://www.erdosproblems.com/2).
+
+| Research draft | Proposed upper bound | Main idea |
+|---|---:|---|
+| [Mod-four correction](paper/mod-four.pdf), 20 Dec | 12999 | Keep the two possible second digits within each parity class. |
+| [Dyadic balance](dyadic/paper/dyadic.pdf), 22 Dec | 12899 | Use the requirement that every binary branch be covered. |
+| [Residue contrasts](branch-transfer/output/pdf/Residue-contrasts.pdf), 30 Dec | **12375** | Use one first assignment for the binary and ternary constraints, and retain its deficit in the variation bound. |
+
+At minimum modulus 12376, coverage requires the upper endpoint to be at least one. The [direct recurrence](branch-transfer/logs/variation12376-panel.log) gives **0.9999977883760346**. The [complementary recurrence](branch-transfer/logs/variation12376-alt-panel.log) gives **0.9999946244955295**. Each uses six integer matrix checks. The computations share the analytical argument and prices. Independent review is welcome.
+
+From the repository root, using Python 3.10+ and a GNU-compatible C++17 compiler with signed 128-bit arithmetic, run
+
+~~~sh
+python3 -B branch-transfer/verify_all.py integrity main
+python3 -B branch-transfer/verify_all.py alternate
+~~~
+
+The offline replay rebuilds the tables and makes the strict comparison with rationals. See the [reproduction guide](REPRODUCE.md) for resources and options. The [archive](https://github.com/IEadCa1/erdos-2/releases/tag/c90-v3) has a smaller download just for this bound.
+
+**The target of 10000.** A separate [count on original moduli](branch-transfer/JOINT_DIFFERENCE.md) forces at least 42,630,122,460,507 rows in any cover with minimum at least 10001. In particular the target holds for at most 42 trillion rows. [Further conditions](branch-transfer/CONFIGURATIONS-ZH.md) include 4,480 prescribed residues agreeing modulo four in a complete product. The unrestricted target remains open here.
+
+**Methods.** The [companion paper](branch-transfer/output/pdf/Agreement-laws.pdf) investigates joint agreement laws. Other notes study [partly completed sorts](branch-transfer/UNFINISHED_SORTS.md), [arbitrary tree and trit mixtures](branch-transfer/TRIT_CONE.md), [the sharp 4/3 estimate in several cases](branch-transfer/TRIT_LAYERS.md) and [six illustrated guides in Chinese](branch-transfer/SORT-ZH.md).
+
+OpenAI Codex assisted with derivations, code, numerical experiments and checks, writing and submission. The replays are automated checks by the submitting side. [Local Lean proofs](branch-transfer/lean/) cover selected lemmas. The full argument is not formally verified.
+
+---
+
+## Earlier work · Dyadic balance in distinct covering systems
 
 **22 December 2026 · Proposed upper bound of 12899 for [constant 90a](https://teorth.github.io/optimizationproblems/constants/90a.html)**
 

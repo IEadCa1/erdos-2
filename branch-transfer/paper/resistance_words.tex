@@ -1,0 +1,218 @@
+\newpage
+\head{44}{One denominator for arbitrarily many words}
+Section 35 uses invariance under permutations of the ordinary leaves. The effect of relaxing this condition can be large. Keep the same $F<0$ and require a law after each single omission, in the signed and also in the agreement coordinates.
+
+\panel{\textbf{Fixed grid.} For every $k\ge3$ and every integer $T\ge985$, the proposed agreement entries can have least common denominator exactly $T$. This is a sufficient range. The denominator condition is imposed only on the input.}
+
+\topic{A table in thousandths}
+Use $k\ge345$. Put $z=1$ and name the ordinary leaves $2,\ldots,k+1$. Write $w=2$. Split them into cells of sizes seven and eight as in Section 46. Let $N_{ac}$ count the edges between two different cells.
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}\toprule
+Pair&$1000A$&$1000B$\\\midrule
+Root and any leaf&503&503\\
+One seven-cell&647&456\\
+One eight-cell of degree two&644&453\\
+One eight-cell of degree four&644&457\\
+Different cells $a,c$&654&$492-2N_{ac}$\\
+$z$ and an ordinary leaf $i$&654&$492-\one_{i=w}$\\\bottomrule
+\end{tabular}
+\end{center}
+At total $T$ add $T-1000$ to each numerator. The disagreement counts 497 and 346 are coprime. At smaller $k$ pad the index-zero law of Section 35 with the all-zero tuple. Its denominator is at most 860 and its disagreement numerators have greatest common divisor one. The all-zero tuple contributes zero to $F$.
+
+\topic{What remains true under transitivity}
+If a group fixing $0,z$ preserves the table, let $b$ be the gcd of its orbit sizes on ordinary leaves. Then $-2TF$ is a positive multiple of $b$ by summing the integral contributions per leaf on each orbit. Average the input and its relabeled repairs over all ordinary permutations. The moment bound in Section 37 holds at the original scale $2T$ even when the averaged entries leave that grid. Taking $g=-2TF/k$ gives $2T\ge(5-5/k)b$. In particular transitivity alone forces linear growth.
+
+\newpage
+\head{45}{A necessary bound from effective resistance}
+Use any bipartite multigraph on the cells with each seven-cell of degree four and each eight-cell of degree two or four. In the last row of Section 44 change the subtraction of one to a subtraction of $G/2$ for $w$, where $G>0$. For this family keep total 1000.
+
+\topic{Numerator units}
+Scale the variables $x,m,R,P$ of Section 12 by the total, here 1000. Write $S$ for the ordinary sign matrix with diagonal $x$ and off-diagonal entries $P$. It has diagonal 497 and off-diagonal entries
+\[
+ -123/2\quad\text{within seven},\qquad 4d-71\quad\text{within eight of degree }d,
+\]
+and $-4N_{ac}$ across cells. The row sums vanish. The special row is $-G e_w$, so $1000F=-G$.
+
+Omit the second signed entry at leaves $i,r$ in different cells. Every root pair still has $A=B$, excluding the residue 2 after translation. The only change to $S$ is an increase $\rho$ in positions $ir,ri$. By $F\ge0$ in the repaired law, $\rho\ge G/2$. The repaired $S$ is positive semidefinite. Add a constant to any vector $v$ so its $i,r$ entries are opposite. This does not change the original quadratic form. We obtain
+\[
+          v\tr S v\ge(G/4)(v_i-v_r)^2 .
+\]
+On vectors constant within cells the left side is $224\sum_{ac}(v_a-v_c)^2$ summed over edges. Parallel edges count separately.
+
+\topic{The diameter controls the minimum denominator}
+Write $D$ for the maximum over two cells of the least sum of squares of currents of a unit flow between them. This equals the largest squared potential difference divided by the energy, by Cauchy--Schwarz and orthogonality of a minimizing flow to all circulations. We get $GD\le896$, ruling out disconnected graphs.
+
+\panel{As $G$ varies the least denominator in this family satisfies
+\[
+ \max(1,D/448)\le T_{\min}/1000\le \lceil\max(1,D/36)\rceil .
+\]
+The lower bound uses $1000\mid T_{\min}$ and $GT_{\min}/2000$ integral. For the upper bound we prove repairability at every $0<G\le2\min(1,36/D)$.}
+
+\newpage
+\head{46}{A graph with short unit flows}
+Take $n\in[k/23,k/15]$ with $7n\equiv k\bmod 8$. This interval has length at least eight. Then $m=(k-7n)/8$ lies between $n$ and $2n$. On the $n$ primary vertices use the generalized de Bruijn graph [7], with arcs from $a$ to $2a,2a+1$ modulo $n$. Insert a distinct midpoint in every arc. Merge $2n-m$ disjoint pairs of midpoints. Keep every edge. The original vertices are the seven-cells and the resulting midpoints are the eight-cells.
+\vspace{124pt}
+
+\topic{Sending the difference of two probability distributions}
+Start a fair walk at each of two primary vertices of the original graph. At time $t$ each distribution is uniform on $2^t$ consecutive integers reduced modulo $n$. Complete turns cancel in the difference $d_t$. At most $2\cdot2^t$ entries are nonzero, of magnitude at most $2^{-t}$. Sending $d_t(a)/2$ on each outgoing arc gives divergence $d_t-d_{t+1}$ and norm at most $2^{-t/2}$.
+
+Stop at $l$ with $2^l\ge64n^2$. Send the residual imbalance to zero along the tree $j\mapsto\fl{j/2}$, using reversed arcs. Its norm is at most $n\|d_l\|_1\le1/64$. Subdivision multiplies the norm by $\sqrt2$. Merging preserves internal divergence and leaves parallel currents separate.
+
+For an endpoint at a midpoint, route half a unit towards each end of one of its incident original arcs. The extra currents together have norm at most one. Connect the resulting source and sink distributions by a convex combination of the preceding flows. The total norm is at most
+\[
+             1+\sqrt2\big[(1-1/\sqrt2)^{-1}+1/64\big]<6 .
+\]
+Thus $D<36$. In a doubled path with one loop at each end, subdividing every edge without merging gives endpoint resistance $n-1$.
+
+\newpage
+\head{47}{Constructing the balanced law}
+Before the subtraction at $w$, the table of Section 44 is the sum of four components. For the fixed-grid claim take $G=2$ and any $T\ge985$. For the resistance claim use $T=1000$. Use numerator units throughout. An active leaf carries a fair sign when taken alone, representing residue 1 or 3. Other leaves are zero.
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}\toprule
+Component&Mass&Activity of any one leaf\\\midrule
+Graph flow&448&$11/14$\\
+High product&$2188/7$&$3/8$\\
+Low product&$1556/7$&$1/8$\\
+Empty&$T-6880/7$&0\\\bottomrule
+\end{tabular}
+\end{center}
+Take the sign at $z$ independently with the indicated activity. In a cell of size $b$ choose a uniform set of $K$ active positions and then uniform signs of the required sum $h$. Both products have independent cells with $h=0$. In the high product use probabilities at $K=0,2,4$ of $(842,4333,3577)/8752$ for $b=7$, and $(69,409,616)/1094$ for $b=8$. In the low product take two with probability $b/16$, otherwise zero.
+
+\topic{The flow component}
+Orient the edges. Let $U,V$ be independent arrays of independent fair signs and set $Y_e=(U_e+V_e)/2$. Take $h$ as the net outgoing current at that cell. It is an integer of magnitude at most four. Use conditionally independent cells. The probability pairs below follow the order shown.
+\begin{center}\small
+\begin{tabular}{@{}llll@{}}\toprule
+&Even $h$&Odd $h$&$\E K$\\\midrule
+I&4,6 with $1/4,3/4$&5,7 with $3/4,1/4$&$11/2$\\
+II&6,8 with $3/4,1/4$&5,7 with $1/4,3/4$&$13/2$\\\bottomrule
+\end{tabular}
+\end{center}
+Use I in seven-cells. In eight-cells use I and II with probabilities $3/14,11/14$. Then $\mu_b=\E K=11b/14$, and $\E K(K-1)$ is $51/2,239/7$ respectively, independently of $h$. The within-cell sign product has mean $(\E h^2-\mu_b)/(b(b-1))$ with $\E h^2=d/2$. Across cells $\E h_a h_c=-N_{ac}/2$. The mass totals for $R$ are $641/2,319,324$ within seven, within eight and elsewhere. These give the table before subtraction.
+
+\newpage
+\head{48}{The changes made at one omitted number}
+In these units write $a_{ij}=TA_{ij}$ and $b_{ij}=TB_{ij}$. Then
+\[
+  a_{ij}=T-x_i-x_j+2R_{ij},\qquad
+  b_{ij}=T-x_i-m_i-x_j-m_j+(3R_{ij}+P_{ij})/2 .
+\]
+Here $m_i=a_{0i}-b_{0i}$. Start with the inconsistent table.
+
+\topic{Prescriptions}
+For an ordinary pair increase $P$ by $G/2$, and for a pair between $z$ and an ordinary leaf increase it by $G$. At a first signed omission also decrease $R$ on that pair by the same amount.
+
+For a root pair with leaf $t$, take $a=G/k$ at $t=z$. Otherwise take $a=G/(2k-3)$ for a first omission and $G/(2k-1)$ for a second. Raise $P$ by $a$ on every leaf pair incident to $t$. For a first omission decrease $x_t$ by $2a$, increase $m_t$ by $a$ and decrease every incident $R$ by $a$. For a second omission raise $m_t$ by $a/2$.
+
+Each change puts $F$ at zero, preserving the other signed observations. The changes in $B$ have opposite signs for the two repairs on a pair. A mixture gives a change of $A$ alone.
+
+\topic{Take out the nonzero row sums}
+Let $s_{ir}$ be the prescribed increase on ordinary pairs, $s$ their sum, $d_i=\Delta x_i+\sum_{r\ne i}s_{ir}$ and $D_0=\sum_i d_i$. Then $d_i\ge0$, $s\le G(k-1)/(2k-3)\le688/687$ and $D_0\le G$.
+
+Use mass $d_i$ on just $i,z$ active with opposite signs. Supply any $m_t$ by placing $t$ alone at residue 2 with all others zero. These cost at most $2+2/345<985-6880/7$ from the empty component.
+
+What is left for $S$ is the sum of $-s_{ir}(e_i-e_r)(e_i-e_r)\tr$. For the special row we need $\sum_i g_i(e_i-e_w)$, with $g_i=d_i+\Delta P_{zi}\ge0$ summing to $G$. The remaining change $\tau$ of $x_z$ has magnitude at most two. The total absolute requests for $R$ are at most $s$ on ordinary pairs and two on pairs incident to $z$.
+
+
+\newpage
+\head{49}{From a uniform cell to a specified position}
+Choose a mark $t$ in a cell. Give it an independent fair sign $\xi$. Conditional on the active set, change the density of the signs only when $t$ is active. Use
+\[
+  1+\gamma\xi(\sigma_t-h/K),\qquad
+  \gamma=\frac{(b-1)K}{4(\mu_b-|h|)(K+|h|)} .
+\]
+This has mean one conditional on the set. The absolute perturbation is at most $(b-1)/(4(\mu_b-|h|))\le1$. Averaging the auxiliary sign restores the original law.
+
+\topic{The mean and the second moments}
+Write $\bar e$ for the vector with entries $1/b$ on this cell. The conditional mean sign vector, given $h,\xi$, is
+\[
+                       M=h\bar e+\xi(e_t-\bar e)/4.                  \tag{14}
+\]
+Indeed, given $K$, the selected mark has variance $1-h^2/K^2$ and is active with probability $K/b$. Multiply these by $\gamma$ and average over $K$. The mark gains $\xi(b-1)/(4b)$. The other entries follow by symmetry and the prescribed total. All occupancy data are unchanged.
+
+For any change of the outer density let $v$ be the change of the means of $hM$ in this cell, retaining the occupancies. The off-diagonal sign products in that cell then change by
+\[
+            U(v)_{ij}=\frac{v_i+v_j}{b-2}
+                     -\frac{\sum_l v_l}{(b-1)(b-2)} .                \tag{15}
+\]
+Their row sums must be $v$ by the fixed sign sum. By symmetry away from the mark this determines the two possible values, and (15) has the right row sums.
+
+\topic{Why different marks can share the same budget}
+For each correction we use a signed measure bounded in absolute density relative to the law with the specified marks. Forgetting the auxiliary signs gives domination by the same bound times the original unit law. It is therefore enough to add the individual costs, even when the marks vary.
+
+\newpage
+\head{50}{Bounded functions of the edge signs}
+Let $i,r$ belong to distinct cells. Choose a unit flow $y$ between these cells of norm at most $L=\max(6,\sqrt D)$. In the construction of Section 46 take $L=6$. Put
+\[
+                f(U)=L\operatorname{Im}\prod_e(1+\mathrm i y_e U_e/L).
+\]
+By expansion $\E f=0$ and $\E U_e f=y_e$. Also $|f|\le5L/3$. Indeed $p(s)=4+4s+2s^2+s^3$ satisfies
+\[
+     p(s+t)-(1+t)p(s)=t[s^2(1-s)+(2+3s)t+t^2]\ge0
+\]
+for $0\le s\le1,\ t\ge0$. Apply this with successive $t=y_e^2/L^2$. The squared product is at most $p(1)/p(0)=11/4$. The file \code{Resistance.lean} checks the finite rational product bound and the coefficient recursions.
+
+\topic{Changing only one cross-cell sign product}
+Mark $i,r$ with independent signs $\xi,\xi'$. For $f=f(U),g=f(V)$ take the signed density relative to the unit flow-component law
+\[
+           -s_{ir}\big[2fg+4(\xi-\xi')(f+g)-16\xi\xi'\big].           \tag{16}
+\]
+It integrates to zero. Divide its moment changes by $-s_{ir}$. The changes of $\E YY\tr$, $\E Y\xi$, $\E Y\xi'$ and $\E\xi\xi'$ are
+\[
+                          yy\tr,\quad 4y,\quad -4y,\quad -16.
+\]
+Apply divergence to the edges. In (14) the uniform parts of the means now give the uniform vectors of the two cells with opposite signs. The auxiliary terms correct these to $e_i,-e_r$. Thus between different cells we obtain the restriction of $(e_i-e_r)(e_i-e_r)\tr$ before restoring the factor $-s_{ir}$. No other cross-cell pair changes.
+
+In (15) the change of $\E hM$ is $-s_{ir}e_i$ and $-s_{ir}e_r$ in the two cells, respectively, and zero elsewhere. This calculation uses the second moments of $Y$ and its mixed moments with the marks. The squares of the marks are unchanged and are not used. The first and second occupancy moments in Section 47 were independent of the imbalance.
+
+\newpage
+\head{51}{Completing the two sign matrices}
+Let $\zeta$ denote the sign at $z$, possibly zero. Relative to the same unit law, the signed density
+\[
+                \frac{\zeta}{11/14}\,[f+g+4(\xi-\xi')]
+\]
+changes just the special row by $e_i-e_r$, since $\E\zeta^2=11/14$. When both indices are in one cell, subtract the two single-mark changes $4\zeta\xi/(11/14)$. Each can use its own lifted law.
+
+At $L=6$ we have $|f|,|g|\le10$. The costs of (16) and the special change per unit are at most 376 and $28\cdot14/11$. The total bound
+\[
+                   376\cdot688/687+2\cdot28\cdot14/11 <448
+\]
+fits in the flow component. For $L\ge6$ the costs grow by at most $(L/6)^2$. The permitted $G$ in Section 45 compensates by the reciprocal factor.
+
+\topic{Repairing the entries within a cell}
+Write $E_A$ for the balanced sign law on an active subset $A$. Use $\Delta_{ij}=E_{\{i,j\}}-E_\varnothing$ in one cell. It changes $x_i,x_j,R_{ij}$ by one and $P_{ij}$ by minus one.
+
+For each unit of $s_{ir}$ needed inside a cell use coefficient $\lambda_{ir}=-1$ on $\Delta_{ir}$, with no use of (16). For a pair of different cells use coefficients $U(-e_i),U(-e_r)$ on their respective pairs. These cancel the within-cell changes of Section 50 and supply the two required diagonal decreases. The total absolute coefficients per unit are at most three. Also use $\tau$ from Section 48 on the active law minus empty at $z$.
+
+\panel{Extend each change to all positions by using the low product on the other cells with multiplier $3/2$ and the high product with multiplier $-1/2$. The multipliers sum to one and the external changes in $R$ cancel, since $(3/2)(1/8)-(1/2)(3/8)=0$.}
+
+This completes the sign products and the first moments. The remaining $R$ demand has absolute total at most $4s$ within ordinary cells, $s$ across them and two on special pairs.
+
+\newpage
+\head{52}{Isolating a single occupancy pair}
+For $i,j$ in one cell choose a six-set containing them. For each omitted pair $Q$ in it, write $B$ for the four remaining indices. Take
+\[
+          E_B-\tfrac13\sum_{\{l,r\}\subset B}\!E_{\{l,r\}}+E_\varnothing
+\]
+with coefficient $3w_Q/2$, where $w_Q=1/6,-1/6,1/2$ according as $Q$ meets $\{i,j\}$ in zero, one or two places. The displayed measure fixes $x,P$, giving $2/3$ on the six occupancy pairs of $B$. Sum the coefficients. For each pair the sum of the $w_Q$ avoiding that pair is one for $i,j$ and zero otherwise. Average over all six-sets containing $i,j$.
+
+Across cells take $C_i$ equal to a uniform balanced pair containing $i$ minus half a uniform balanced pair avoiding $i$ minus half the empty law. This has mass zero, zero mean signs and first occupancy change $e_i$. Use $C_z$ equal to the active law minus empty. The tensor $C_i\otimes C_j$ gives just the required unit change of $R_{ij}$.
+
+\topic{The last two budgets}
+Divide each signed mass by the base probability of that subset, $\Prb(K)/\binom bK$. For the six-set operator the coefficients after averaging are $-1/2$ on the target pair, $1/4$ on empty and at most $3/20$ in magnitude per four-set. For crossed $\lambda$ each pair coefficient has magnitude at most $1/6$ and the empty coefficient is $1/2$ in each cell. This gives the following absolute density bounds.
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}\toprule
+Unit change&High product&Low product\\\midrule
+Local $\lambda$&75&56\\
+Active at $z$ less empty&$8/3$&8\\
+Six-set operator&38&unused\\
+$C_i$ at an ordinary site&11&8\\\bottomrule
+\end{tabular}
+\end{center}
+Use high for within-cell pairs and special pairs, low for other cross-cell pairs. Including the two multipliers of Section 51 the costs satisfy
+\[
+ \begin{aligned}
+    (75s+16/3)/2+38\cdot4s+2\cdot11\cdot8/3&<2188/7,\\
+    (3/2)(56s+16)+64s&<1556/7.
+ \end{aligned}
+\]
+All the resulting measures are nonnegative. This proves Sections 44 and 45. For exact sampling see \code{RESISTANCE.md}.

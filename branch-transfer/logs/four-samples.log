@@ -1,0 +1,6 @@
+Simplex cover 16783 checked inverse scales {1: 12870, 2: 3516, 3: 12, 4: 355, 5: 6, 6: 6, 8: 18}
+Nonzero distinct lattice remainders 473
+Nonzero terminal lattice points by degree {2: 17, 3: 88}
+All terminal orbits have direct multiset witnesses
+Sharp example (3, 2, 2, 2, 2, 3, 2, 0, 1, 0, 1, 2, 1) requires 12 equal atoms
+PASS four labels modulo four, factor four with integer reconstruction

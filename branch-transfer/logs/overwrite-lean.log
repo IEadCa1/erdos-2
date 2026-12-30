@@ -1,0 +1,6 @@
+'C90.Overwrite.target' depends on axioms: [propext]
+'C90.Overwrite.fixed' depends on axioms: [propext]
+'C90.Overwrite.shallow' depends on axioms: [propext]
+'C90.Overwrite.deep' depends on axioms: [propext]
+'C90.Overwrite.charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.Overwrite.two' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,92 @@
+\newpage
+\head{R1}{Reciprocal sums from two marked rates}
+\panel{\textbf{First calculation.} At $K=10001$ the sum of reciprocals of the original moduli exceeds $2.905$. In the subfamily whose largest prime is from 37 through 30000 and has exponent one, the sum alone exceeds $2.59$.}
+
+Here we extend the cofactor calculation of [6], where the restricted sum exceeded $2.15$. Use the initial weights of Section 11, with the original schedule of [5]. Before the scalar majorization the old-root comparison gives
+\[
+ Q+0.865\sum_{\text{old even }i}\ell_i
+               \le U_\infty+\E[\omega\,\Phi^{\rm act}].
+\]
+The complete scalar upper table gives $\max g_i\le0.134024$ and the tail leaves the coefficient at least $0.865$.
+
+\topic{A random mark per earlier prime}
+Take $z=33/500$, $l=16/15$, $h=11/6$. For each earlier rough prime $r$ put $c_r=t_r l+(1-t_r)h$. Independently mark the prime low or high with probabilities $t_rl/c_r$ and $(1-t_r)h/c_r$. Use one mark across all columns, fixed before the calculation. The probabilities of a miss, low hit and high hit are
+\[
+             1-c_r/r,\quad t_r l/r,\quad (1-t_r)h/r.
+\]
+Let $N$ be the smooth root and $L$ the number of previous rough hits. At $p$ offer an active modulus $m=d\prod_{r\in A}r^{b_r}p^e$, with $d$ smooth and $i,j$ low and high primes in $A$, the amount
+\[
+                p^{-e} f_{ij}(\tau(N/d)2^{L-i-j}).
+\]
+For the restricted test offer only the stated subfamily. Use a nondecreasing step in the cofactor rank, zero below one threshold and one above it with a fractional atom at equality. Allow the identically zero function and use it for $i+j>11$. At any fixed rank the offer cannot increase on adding a selected prime or changing a selected mark from low to high.
+
+\newpage
+\head{R2}{Remove all offers before the joint recursion}
+For a fresh geometric root $N'$ and a fresh count $Z$ of all rough hits through the current band end, require
+\[
+          c_p l^i h^j\,\E f_{ij}(\tau(N')2^Z)\le z.
+\]
+Conditional on activation, $N/d$ has the law of $N'$ and unselected hits are dominated by $Z$. For each assignment of the selected marks, multiply the inequality by $1/m$ times the product of the corresponding $t_r$ and $1-t_r$. Add and use $\omega\le1$. This proves an integrated cost at most $z/m$ including $c_p$, also for repeated powers.
+
+\topic{A pointwise monotonicity check}
+Write $F_p$ and $F_p^a$ for the offers summed over all and actual columns. Put $x_p=X_p-F_p\ge0$. Clearly $Y_p\le x_p+F_p^a$. Both $F_p^a$ and $x_p$ increase weakly on adjoining earlier rough powers. For the latter, group each old column with the copies using the new prime. Its cofactor rank doubles. The first new copy has fraction $f'(u)\le f(u)$ at the old rank $u$. Their net change in units of $p^{-e}$ is
+\[
+                1-f'(u)+f(u)-f(2u)\ \ge\ 1-f(2u)\ge0 .
+\]
+If the original was ineligible, only new eligible terms appear. Further powers add nonnegative terms as well.
+
+\topic{The comparison on the residual}
+Let $\Psi$ be the joint recursion on $x_p$ and $C$ the scalar recursion with local cost $c_pF_p^a$. Then $\Phi^{\rm act}\le\Psi+C$. In (3) the slope in the current load is at most $c_p$. The branch $B/(1-a)$ occurs only where $B\le1-a$ and $a\le\delta_p$. Hence the change to $x_p$ costs at most $c_pF_p^a$. Apply the induction bound to the continuation using the positive kernels. Either kernel on $C$ is bounded by $K_{c_p}C$ since $C$ is increasing. This proves the claim after the old comparison. No increasing differences of $\Psi$ on the old axes are assumed.
+
+\newpage
+\head{R3}{Computing the two improvements}
+The scalar saving of $\Psi$ in units $c_p/p$ is $\min(pF_p,p\pos{X_p-\delta_p})$. For the integrated lower sum $V$ keep $N\le10^{12}$ and $L\le11$. First clamp previous positive rough powers to one. On a band $[p_0,p_1]$ write $k=\fl{10000/p_0}$ and $t=\tau(N)$. Subtract the largest threshold $\delta_+$. A lower bound on the available slack is
+\[
+ \frac{t2^L p_1}{p_1-1}-p_1\delta_+-D_k-LD_{\fl{k/37}}-D_{\fl{k/p_0}}/p_0 .
+\]
+For the offers sum over all $i,j$ subsets using the two binomial counts, and over $\tau(N/d)$ by its divisor histogram. Exclude small divisors as for the slack. When the latter is positive, any additional earlier power contributes its full offer. For a selected $r$ the expected number of such extra powers is $1/(r-1)$. Include one changed position at a time using the first moment of this sum for each mark.
+
+\topic{Reveal the mark only on the next step}
+Before applying either branch, average each possible hit continuation over the new mark. The actual input is independent of it. Thus the induction in R2 applies to these averages. The scalar prices are unchanged. A minimum of savings cannot in general be interchanged with an expectation.
+
+Keep the counts of both marks, with at most eight distinct first-power hits. Use (11) of \code{DENSITY.md} for the residual load interval $[x^-,x^+]$. For a next-stage function put
+\[
+ \mathcal K_r F=(1-r/p)F_0+r(p-1)\E F_1/p^2.
+\]
+Here $F_0$ is its value on a miss and $F_1$ its value on a first hit. Bound the scalar increase from one extra previous hit of each mark by propagating its nonnegative hinge increase with $\mathcal K_c$, starting at zero. Their mark average times $(p-1)/p^2$ bounds $B_p$ from below by $d$. With $r_\pm=1/(1-\min(x^\pm,\delta))$ propagate
+\[
+ G\ \gets\ \min\{c\pos{\delta-x^+}+\mathcal K_c G,\
+     \min_{r\in\{r_-,r_+\}}((c-r)d+\mathcal K_r G)\}.
+\]
+Subtract the two branches from the scalar upper separately. The second expression is affine in $r$ so its endpoints suffice. Only positive terms on the discarded paths are lost. The computation covers 48,366 smooth roots and 1209 primes.
+
+\newpage
+\head{R4}{A charge for missing old odd moduli}
+For odd support $S$ let $u_S,v_S$ be the sums of reciprocal old odd and even moduli allowed there. Let $L_S$ be the sum over missing old odd moduli meeting $S$. On removing a prime $r$ from $I\subseteq O$, the proof of Section 4 gives
+\[
+ \frac{s_I}{s_{I-r}}\ge\frac{Q_I}{Q_{I-r}}\left(
+ 1+\sum_{\substack{m\ \text{missing, odd}\\r\in T_m\subseteq I}}
+                         \frac{Q_{I\setminus T_m}}{m Q_I}\right)
+\]
+because the missing rows do not enter the subtracted union. Each $Q$ ratio in the sum is at least one. Remove the primes of $S$ successively. Each missing row meeting $S$ appears precisely once. Therefore
+$\lambda s_{O\setminus S}\le W_S/(1+L_S)$.
+
+For an even row $i$ of odd support $S$ this gives
+\[
+ 0.865\ell_i\ge
+ \frac{z}{m_i}\one_{\{i\ \text{missing}\}}
+ +\frac{0.865W_S-z}{m_i}\frac{L_S}{1+\sum_Tu_T}.
+\]
+For a present row use the ratio just proved. For an absent row use $\ell_i=W_S/m_i$. Summing and limiting the price of each odd row to $z/m$ gives total available old credit
+\[
+ V_0=z\sum_Sv_S+\sum_T u_T\min\left(z,
+       \frac{\sum_{S\cap T\ne\varnothing} v_S(0.865W_S-z)}
+            {1+\sum_Su_S}\right).
+\]
+
+\topic{Two applications of the same comparison}
+The computation in \code{density.py} uses 5,346 bands. The original rational endpoints in \code{DENSITY.md} give
+\[
+ J_s-Q\le0.076790375,\qquad V_0\ge0.012394417,\quad G\ge0.007781559.
+\]
+For the restricted test use $V\ge276787719313232475/2^{60}$ with no old credit. Dividing $V+G-(J_s-Q)$ by $z$ gives a lower bound of $2.59191$. For the total use $V\ge286322986717913408/2^{60}$ and add $V_0$ before dividing. The result is at least $2.90501$. R7 gives a stronger calculation.

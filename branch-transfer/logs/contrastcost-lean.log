@@ -1,0 +1,4 @@
+'C90.ContrastCost.partiallyFilled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.ContrastCost.diagonalFee' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.ContrastCost.iteratedBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.ContrastCost.siblingCancellation' depends on axioms: [propext, Classical.choice, Quot.sound]

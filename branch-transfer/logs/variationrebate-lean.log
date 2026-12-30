@@ -1,0 +1,3 @@
+'C90.VariationRebate.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.VariationRebate.shrink' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.VariationRebate.rounded' depends on axioms: [propext, Classical.choice, Quot.sound]

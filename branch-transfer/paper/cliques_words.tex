@@ -1,0 +1,203 @@
+\newpage
+\head{53}{Which digits of a clique go together?}
+Take a fixed clique of $n\ge2$ positions. The widths $b_1,\ldots,b_D$ are arbitrary integers at least two. Write $Y_i$ for the expected number of unordered pairs agreeing through digit $i$, starting with the low digits. Set $Y_0=N=\binom n2$ and
+\[
+  s_i=Y_{i-1}-b_iY_i,\qquad
+  M_q(n)=\fl{n/q}\binom q2+\binom{n\bmod q}{2}.
+\]
+With $L_q(n)$ the least number of same-symbol pairs in $q$ bins, $M_q(n)=N-qL_q(n)$. The minimum puts the $n$ positions into bins of sizes differing by at most one.
+
+\panel{\textbf{Projection onto the totals.} Exactly the following conditions are required on $(Y_i)$. First $Y_i\le Y_{i-1}$ at every step. Second, for every nonempty subset $I$ of levels,
+\[
+           \sum_{i\in I}w_{I,i}s_i\le M_{B_I}(n),\qquad
+   w_{I,i}=\prod_{\substack{j\in I\\j<i}} b_j,\quad B_I=\prod_{i\in I}b_i . \tag{17}
+\]
+The maximum of any linear function of the totals takes $O(D^2)$ arithmetic operations, including an order describing an attaining assignment.}
+
+If all pairs have the same prescribed probabilities $p_i$, use $Y_i=Np_i$. A law with the required totals becomes a law with these exact pairwise probabilities after an independent uniform permutation of positions. For nonuniform data the clique tests are necessary.
+
+\topic{A missed digit can matter}
+For six positions and three binary levels take $p=(2/5,2/5,1/10)$. The totals are $(6,6,3/2)$ and $s=(3,-6,3)$. All six consecutive-interval tests pass. Yet at $I=\{1,3\}$ we need
+\[
+                          3+2\cdot3\le M_4(6)=7 .
+\]
+Changing the last probability to $2/15$ works. Permute $0,1,4,5,0,1$ modulo eight uniformly. The same nonconsecutive test is a facet on individual pairs by Section 57.
+
+\newpage
+\head{54}{The equality rules for selected digits}
+Consider a deterministic assignment. Split at the first digit, of width $b$, with populations $n_j$ in the children. Every deeper contrast is the sum of the corresponding contrasts within the children. Induct on the number of levels. An empty selection gives $0=M_1(n)$.
+
+\topic{When the first digit is skipped}
+Let $q$ be the product of the selected widths. The induction bound $\sum_j M_q(n_j)$ is at most $M_q(n)$. Indeed
+\[
+                 2M_q(n)=(q-1)n-r(q-r),\qquad r=n\bmod q .
+\]
+When merging two populations of remainders $u,v$, the increase in the bound is $uv$ for $u+v\le q$ and $(q-u)(q-v)$ otherwise. Thus equality holds precisely when each child is tight and at most one population has nonzero remainder.
+
+\topic{When the first digit is used}
+Now take $q$ as the selected product after digit one. The induction estimate for the left side of (17) is
+\[
+ \begin{aligned}
+     N-b\sum_j\binom{n_j}{2}+b\sum_j M_q(n_j)
+        &= N-bq\sum_j L_q(n_j)\\
+        &\le M_{bq}(n).
+ \end{aligned}
+\]
+The total number of equal pairs in $b$ sets of $q$ bins is at least the unrestricted minimum in $bq$ bins. With $h=\fl{n/(bq)}$, each child must have population in $[hq,(h+1)q]$ at equality. Conversely in this interval each child's $q$ bins can have sizes $h,h+1$. Equality follows if its own bound is attained.
+
+\topic{A useful consequence}
+If $n$ is at most the selected product, every tight tuple has distinct terminal words. Indeed at each selected digit the next population is at most the remaining selected product. Skipped digits keep this upper bound. At the end it is one.
+
+Taking expectations proves validity. The next construction makes a whole chain of subsets tight at once, which proves sufficiency.
+
+\newpage
+\head{55}{A greedy order in mixed radices}
+Take an ordered list $\pi$ of distinct levels. For integers $0,\ldots,n-1$ read the digits in order $\pi$, least significant first, using the width belonging to each level. Ignore the final quotient. Return these digits to their original positions, leaving every unused digit zero.
+
+\topic{Every initial segment of the list is tight}
+For that set $I$, consider the first digit of the original tree. In a child with a fixed digit, the resulting sequence is again an initial run of consecutive numbers in the remaining digit order. Indeed the lower digits cycle first, and removing the fixed place joins the successive cycles consecutively. If the digit is omitted from the list the entire run lies in a single child.
+
+If the digit is outside $I$, complete runs at its fixed value have length divisible by $B_I$. At most one population fails divisibility. If it belongs to $I$, every complete block of $B_I=bq$ integers places $q$ in each child. The final partial block adds at most $q$ at each value. The two rules of Section 54 and induction give equality.
+
+\topic{Decomposing a linear objective}
+Maximize $\sum_i c_iY_i$. Starting at the last level and working backwards use the current coefficient at each step. If $c_i>0$, pay $Y_i\le Y_{i-1}$ and freeze that digit. Otherwise substitute $Y_i=(Y_{i-1}-s_i)/b_i$. In either case transfer the resulting coefficient to $Y_{i-1}$. At level zero the contribution is constant. All the remaining contrast prices are nonnegative.
+
+For the current positive support $I$ with prices $a_i$, take
+\[
+                         \delta=\min_{i\in I}a_i/w_{I,i}.
+\]
+Subtract $\delta w_{I,i}$ from the prices, using (17). The support shrinks. Repeat until empty. Reverse the order of disappearance, breaking ties arbitrarily. Every used subset is an initial segment of this list. Thus every inequality used, including monotonicity at frozen levels, is tight on one assignment.
+
+\panel{All linear maxima agree on the proposed polytope and the actual tuples. Convex separation proves the projection theorem. The tight triangular system gives every maximizing total without listing the $n$ words.}
+
+\newpage
+\head{56}{Separating the subsets}
+We give a direct way to find the most violated inequality in (17) without trying all subsets. This calculation is for a given group of positions.
+
+\topic{One number per product below the clique size}
+Process the levels in natural order. At a partial product $p<n$ store the greatest current sum $V$ and a subset attaining it. Skipping digit $i$ leaves these unchanged. Including it takes
+\[
+                        (p,V)\ \longmapsto\ (pb_i,V+ps_i).
+\]
+All choices with the same product have the same available future contributions. Only the largest partial sum is needed.
+
+Once the product reaches $n$ the bound on the right in (17) is always $N$. The best future addition for current product $p$ from level $i$ is $pH_i$, where
+\[
+             H_{D+1}=0,\qquad H_i=\max(H_{i+1},s_i+b_i H_{i+1}).
+\]
+Evaluate such exits directly. At the end compare their excesses with $V-M_p(n)$ on the remaining states. A positive maximum gives a separating set, and the empty set ensures a zero lower bound for this maximum. There are at most $n-1$ states per layer. For equal widths $b$ the number of selected digits determines the product, giving $O(D\min(D,1+\log_b n))$ arithmetic operations.
+
+\topic{Constructing a law}
+Use Section 14 on the $D$ common agreement probabilities. Each column represents all permutations of a tuple. The maximizer of Section 55 supplies a new column when needed. The projection theorem precludes failure on a feasible input. A basic solution at mass one has at most $D+1$ columns of positive weight, since the two outcomes per level sum to the constant coordinate. The implementation verifies the mixture directly.
+
+\topic{An input for the covering calculation}
+At binary levels use the contrast $-s_i$. The optional checker recognizes any common price vector on every pair of a clique. It allows independent flips at the last nonzero digit. It minimizes by Section 55, then verifies its attaining tuple directly. The example \code{clique-12.json} uses levels 1, 3 and 4 and a fee of 544 in the integer convention of Section 15.
+
+\newpage
+\head{57}{A four-vertex exception to a facet conjecture}
+For two widths $k,k'$, the variables $y,z$ in [5] indicate equality modulo $k,kk'$. On four vertices with $k=2,k'=3$, their inequality (20) is
+\[
+                           y(C)-3z(C)\le3 .
+\]
+By the third item of \href{https://www.lancaster.ac.uk/staff/letchfoa/articles/2018-hierarchical-k-partition.pdf\#page=8}{Conjecture 1 on page 660 of [5]} the nonzero remainder of four modulo three would suffice for a facet.
+
+A two-and-two split at the first digit gives at most two. At equality all four vertices lie together, or three lie together and one is separate. In both cases the three perfect matchings have equal first-digit sums.
+\vspace{124pt}
+
+In particular $y_{12}+y_{34}=y_{13}+y_{24}=y_{14}+y_{23}$. These are two extra independent equations. Of $6^4=1296$ assignments, 216 are tight. Exact affine dimensions drop from 12 to 9, and with the assignment variables from 32 to 29. See \code{Clique.lean} for validity, the extra equations and independence.
+
+\topic{The general result}
+Consider the hull of individual agreement indicators, $n\ge3$. The symmetric clique facets are precisely (17) with $Q=B_I$, $n>Q$ and these conditions.
+\begin{itemize}
+\item For $I=\{i\}$ require $n\bmod Q\ne0$ and exclude $i>1$, $n=Q+1\ge4$.
+\item For $|I|\ge2$ require $2\le n\bmod Q\le Q-2$.
+\end{itemize}
+This also holds with assignment variables and with outside vertices. Thus for the two-level inequalities (18), (19) the first two conditions in [5, Conjecture 1] hold as stated. For (20) exclude $n=k'+1\ge4$ in addition to the divisible case.
+
+
+\newpage
+\head{58}{A span test on the edges of a clique}
+The individual pair hull has full dimension $D\binom n2$. Keeping the indicators of each full color at each position adds $n(\prod_i b_i-1)$ degrees of freedom. To see this, in any affine identity take differences separately at two vertices. Only a rectangular difference of the edge cost on these two vertices remains.
+
+A matrix with all rectangular differences zero has the form $r(a)+s(b)$. The present edge cost is symmetric with constant diagonal, so must be constant. At distinct first digits it is zero. Varying the common prefix length from zero to $D$ removes all coefficients. Only the assignment normalizations remain. This argument works on any graph.
+
+\topic{A useful orbit lemma}
+Write $d_i(L)=\sum_{j\ne i} L_{ij}$ for the degrees of an edge array $L$. The orbit of $L$ under all permutations spans the edge space if these three conditions hold.
+\begin{enumerate}
+\item The total is nonzero.
+\item The degrees are nonconstant.
+\item For $n\ge4$ some four distinct indices satisfy
+\[
+                        L_{ik}-L_{il}-L_{jk}+L_{jl}\ne0 .
+\]
+\end{enumerate}
+Indeed apply the product of the two permutation differences $1-(ij)$ and $1-(kl)$ to $L$. We obtain a nonzero multiple of an alternating four-edge array. All its relabelings are available.
+
+If an edge array $H$ is orthogonal to these, it has the form $H_{ij}=u_i+u_j$. The differences $H_{ij}-H_{ik}$ are independent of the third vertex $i$ and are additive over triples by using a fourth index. At three vertices the form describes every array. Orthogonality to all relabelings of $L$ now means that $u$ is orthogonal to all permutations of the degrees. Exchanging unequal degrees shows that $u$ is constant. The total gives $u=0$.
+
+\panel{If only the last two tests hold, the differences of relabelings span the zero-total space. The same alternating arrays are obtained, and the degree swaps again force $u$ constant.}
+
+\newpage
+\head{59}{First freeze every skipped digit}
+To prove Section 57, first fix all levels outside $I$ at zero. The inequality telescopes to the minimum count of terminal agreements in the reduced word tree. Its tight colorings have $Q$ terminal classes of sizes $q,q+1$, where $n=qQ+R$. Assume the stated positive conditions.
+
+\topic{Eliminating the internal levels}
+Take an affine identity on all the tight arrays. When at least two levels are selected, process the internal levels from deepest to shallowest. Choose sibling cells $A,B$ at the current level, each with $p\ge2$ terminal classes. Place the $R$ larger classes preferentially in $A$ and last in $B$. Their numbers there are
+\[
+                  h=\min(R,p),\qquad l=\max(0,R-Q+p).
+\]
+Since $2\le R\le Q-2$ and $2p\le Q$, we have $h-l\ge2$.
+
+Exchange a complete larger class of $A$ with a smaller class of $B$. All shallower agreements and the terminal agreements stay unchanged. Deeper internal coefficients have already been eliminated.
+
+The difference at this level has total $h-l-1$ up to sign. Unmoved members of the two siblings have opposite degree changes. Use two vertices from the moved large class and two from an unmoved large class in $A$. These positions exist since $q\ge1$ and $h\ge2$. Between those classes the agreements change, while within them nothing changes. This gives the required alternating difference.
+
+All relabelings are tight on both sides. Section 58 now forces the coefficient array at that level to vanish.
+
+\topic{The terminal level}
+The balanced partition has nonconstant degrees since $0<R<Q$. At $n\ge4$ choose two pairs from different nonsingleton classes. If there is just one such class, balance makes its size two, and one can use vertices from two singleton classes as well. In each case there is a nonzero alternating difference. By Section 58 the only possible terminal coefficient is constant.
+
+The terminal argument alone covers a single selected level with nonzero remainder. Thus there is just one affine equation on the reduced tight face.
+
+\newpage
+\head{60}{Recovering the skipped digits}
+Subtract the multiple of (17) determined in Section 59. The residual identity vanishes when every skipped digit is frozen. By the full dimension of the reduced edge hull it must be a combination of the individual differences
+\[
+                   A_{uv,t-1}-A_{uv,t}\quad(t\notin I)
+\]
+with $A_{uv,0}=1$. We can vary just one such level $t$.
+
+Let $p$ be the product selected before $t$ and $b$ the product selected after it. Thus $pb=Q$. Among the $p$ parent cells with $b$ terminal slots each, choose one of size $m>b$. It exists because $n>Q$. Split off a single position from each of its $b$ slots into a new child at $t$. Keep all other positions in their previous child.
+
+The new child uses each suffix slot once. The other child has $q-1$ or $q$ in each of its slots. Both are balanced. The first has size divisible by $b$ and no earlier populations changed. The conditions in Section 54 prove tightness, also for $b=1$.
+
+\topic{A crossing array}
+The changed difference is one on the edges crossing this split and zero elsewhere. With $p>1$ there is an outside vertex. Degrees are nonconstant and, if $n\ge4$, two positions from one side, one from the other and an outside position give an alternating difference. If both sides are singletons use the single edge and two outside vertices.
+
+For $p=1$ the array is a complete cut of sizes $Q,n-Q$. Its degrees differ since $n\ne2Q$. If both sizes are at least two it passes the alternating test as well. For $n=3$ only the total and degrees are needed. Thus in all these cases the orbit spans the entire edge space.
+
+\topic{The exceptional dimension}
+It remains to take $n=Q+1\ge4$ with a single selected level $i>1$. At every earlier split the remainder rule allows only a star or zero. Conversely every star can occur at any one earlier position with the others frozen. Stars span a space of dimension $n$, since $u_i+u_j=0$ on every edge forces $u=0$. The exact codimension is therefore
+\[
+                            1+(i-1)n(n-3)/2 .
+\]
+
+\newpage
+\head{61}{Necessity and the extended formulation}
+When $n\le Q$, tightness forces every terminal pair agreement to be zero by Section 54. For $n>Q$ divisible by $Q$, add the same inequalities on all one-vertex deletions. Each pair occurs $n-2$ times and $n M_Q(n-1)=(n-2)M_Q(n)$. These normals are not parallel.
+
+When $|I|\ge2$ and $R=1$ or $Q-1$, split the selected list into two nonempty consecutive parts with products $u,v$. By the residue formula,
+\[
+                         M_{uv}(n)=M_u(n)+u M_v(n).
+\]
+The inequality is the corresponding sum of two independent rows. Finally ordinary monotonicity on the totals sums the individual monotonicity inequalities. For $n\ge3$ more than one independent equation is present at equality. Every valid symmetric inequality is a nonnegative combination of the listed rows plus a nonnegative constant by Section 55. This exhausts the possibilities.
+
+\topic{Retaining the assignment variables}
+Average a tight affine equation over all permutations of siblings in the tree. These permutations act transitively on colors and preserve all pair agreements. The assignment terms average to a constant. Subtracting that equation leaves only unary terms.
+
+On the selected digits with $0<R<Q$, move any specified vertex from a specified larger terminal class to a specified smaller one. Choose the sizes before moving. The other positions stay fixed. Thus each unary coefficient is independent of the selected digits for each fixed choice of common skipped digits.
+
+For a skipped digit compare the split of Section 60 with the unsplit tuple. The selected populations coincide on recombining. Allow two arbitrary values of that digit. The corresponding unary coefficient differences sum to zero on every relabeling of the moved nonempty proper subset. Each must vanish. This includes the star case.
+
+\topic{Adding vertices}
+Outside colors are free. Rectangular differences remove edges on two outside vertices. Changing one outside color yields a unary identity on the clique. The independence just proved forces each changed edge cost to be constant in the clique color. Rectangular differences again remove these terms. No outside unary equation remains beyond normalization. This proves the lifting assertion, completing Section 57.

@@ -1,0 +1,358 @@
+% Final proof, with the first ternary digit retained.
+\newpage
+\head{T1}{One residue for every use of a row}
+Suppose every modulus is at least $\JointFirst$. Start with the table at $\MainK$ and the old primes through 43. Remove the possible modulus $12464$ as in Section 9j.8. Include $12463$ at 103 as in Section 14h. Insert the remaining 21 moduli in decreasing order and extend the horizon through two billion. Section T11 bounds the extra cost. Here we derive a saving which pays for those columns.
+
+\topic{An assignment before the binary one}
+Take $A=O\setminus\{3\}$. Keep the notation of Sections 4--7 and set
+\[
+       \lambda=Q_O/s_O,\qquad \theta=\lambda s_A/Q_A,\qquad
+                    Q_O/Q_A\le\theta\le1.
+\]
+The lower bound uses $s_A\ge s_O$ and the upper bound follows from the ratio comparison of Section 4. Among points avoiding the old rows on $A$ alone, assign first to old odd rows involving 3, by increasing ternary depth, with any fixed ties. Then use exactly the old even order in Section 5. This leaves the even assignments unchanged.
+
+For either kind of assignment let $x_i$ be its mass scaled by $\lambda$. Put $S'_i=S_i\setminus\{3\}$, $q_i=W_{S_i}/m_i$, $\ell_i=q_i-x_i$. The same off-support estimate as in Section 5 gives $\ell_i\ge0$. Give an absent row mass zero. The recurrence at 3 and the partition just constructed give
+\[
+ \sum_{\substack{i\ {\rm odd}\\3\mid m_i}}\ell_i
+   =Q_A-Q_O-\lambda(s_A-s_O)=(1-\theta)Q_A.                 \tag{T1}
+\]
+
+\topic{Rows with exactly one factor of three}
+Call the old odd rows with $v_3(m_i)=1$ anchors and let $I$ denote their set. For $3\mid m_i$ write $c_i$ for the actual residue modulo 3, arbitrary on absent rows. An anchor cannot change this color as we vary a support in $A$. We use that restriction twice, on later increments in T2 and on earlier hits in T4. Sections T5--T6 reserve the part of the same survival difference needed at 5 and 7.
+
+\topic{Why the support restriction matters}
+For instance, an anchor on $\{3,5,7\}$ can be priced against a later increment on $\{3,11\}$ but our estimate omits one on $\{3,5,11\}$. Once a support at 5 is involved, fixing a ternary residue alone no longer preserves the earlier hit under the substitution below.
+
+The three payments visible to one anchor can differ substantially. A total of $0.11$ could split as $(0.06,0.03,0.02)$ or $(0.11,0,0)$. The first split forces a price of at least $0.02$ per unit regardless of the anchor's color. The second allows zero. The useful restriction is that every anchor sees partial sums of the \emph{same} array of payments. T7--T9 keep this array intact.
+
+\newpage
+\head{T2}{Charge the actual ternary increment}
+At $T\subseteq A$ set $H=T+3$. Use $u_T,v_T$ of Section 7 for the enlarged function, with actual binary and ternary coordinates $x,y$. Write
+\[
+   M_{T,c}=\int\one_{\{y\equiv c\bmod 3\}}v_T(x,y)\,dx\,dy,
+     \qquad M_T=\sum_c M_{T,c}.
+\]
+These are unconditional integrals. Let $\epsilon=\min(1-\theta,\epsilon_0)$ with $\epsilon_0=0.0012$. Set
+\[
+  Z_T(y)=\epsilon W_H+
+     \sum_{\substack{i\in I,\ S'_i\cap T=\varnothing\\ c_i=y\bmod 3}}x_i,
+  \qquad B_T^*=\epsilon_0+\sum_{\substack{i\in I\\S'_i\cap T=\varnothing}}q_i .
+\]
+We claim
+\[
+     0\le Z_T(y)\le\min\{B_T^*,R_H^*(x)-w_T(x,y)\}.              \tag{T2}
+\]
+
+\topic{Count the original points}
+Fix $x$. Overwrite the relevant ternary digits of a uniform point by those of $y$. Avoidance of the old rows on $A\setminus T$ is preserved. Its scaled mass is at most $\theta W_H$ by Section 4. Inside it, the indicated anchor assignments stay hit, since each reads only the first digit. So do the even assignments disjoint from $H$. They were all disjoint before overwriting. The latter mass at $x$ is $W_H-R_H^*(x)$. The anchors have conditional mass $x_i$ at every $x$. This proves (T2) without a factor of three.
+
+\topic{Use one transpose}
+Take $Z_T(L\tr v)_T$ from the second term of (P3). Its second factor is nonnegative by (5). Sum, transpose and integrate. By Section 7a the resulting price is
+\[
+ \epsilon\sum_T K_{T+3} M_T+
+   \sum_{i\in I}x_i\sum_{T\cap S'_i=\varnothing}k_{Ti} M_{T,c_i}.       \tag{T3}
+\]
+Indeed applying $L$ to the disjointness indicator gives $k_{Ti}$ there and zero elsewhere. All $K_{T+3}\ge0.86$ and $k_{Ti}\ge1$. The deduction is taken before replacing actual gains by ordered prices.
+
+\topic{An explicit support identity}
+Let $w_i(T)=\one_{S'_i\cap T=\varnothing}$. When $w_i(T)=0$ every child also gives zero. Otherwise
+\[
+       (Lw_i)_T=1+\sum_{\substack{p\in S'_i\\p<\min T}}
+             \frac{1}{p\prod_{5\le r\le p,\ r\text{ prime}}(1-1/r)} .
+\]
+Thus an anchor containing 5 and no other prime below $\min T$ receives coefficient $5/4$ if $\min T>5$. Its first-digit indicator depends on $y$ alone and can be kept fixed while applying the transpose. The same calculation on the $W_H$ term gives $K_H$.
+
+\newpage
+\head{T3}{How much does each color require?}
+At support $T=S'_i$ and color $c=c_i$ split old assigned masses into $A_{T,c}$ for anchors, $D_{T,c}$ for deeper odd rows and $B_{T,c}$ for even rows involving 3. Use superscript $+$ without $c$ for full allowances, including absent rows. Write $O_c=\sum_T(A_{T,c}+D_{T,c}+B_{T,c})$ and
+\[
+          J_0=\sum_{\substack{i\ {\rm even}\\3\nmid m_i}}W_{S_i+3}/m_i.
+\]
+Scaled old survivors in color $c$ have mass at least $(\theta Q_A-J_0)/3-O_c$. Indeed $A$-only avoidance is independent of color. For an even row missing 3 keep just avoidance off $S_i+3$, independent of its prescribed digits and of the color.
+
+Let $V_J^\pm$ bound the original unweighted, fully nested integral at odd support $J$, including the support probability. Write $\Delta_J\ge0$ for its increase. For $T\subseteq A$ write $U_T=\int F_T(x)\,dx$ for the enlarged value with the actual binary coordinate. This includes the miss probability at 3. Section 7 and ordered insertion imply
+\[
+ U_T\le V_T^++\Delta_T,\qquad
+ M_T\le V_{T+3}^++\Delta_{T+3}-U_T/2 .
+\]
+At a real color, $(Lw)_T\le w_T\le1$. Since $u_T=3F_T/2$, the contribution there is at most $U_T/2+M_{T,c}$. To this sum add the deletion and true scaled tail.
+
+\topic{Clipping with the correct sign}
+Trim $M_{T,c}$ to $m_{T,c}$, removing just the excess of $M_T$ over $\mu_T=V_{T+3}^+-V_T^-/2$. Loss in one color is at most
+$\Delta_{T+3}+(V_T^++\Delta_T-U_T)/2$. Thus
+\[
+ \sum_T m_{T,c}+O_c\ge
+ \mathcal L(\theta):=\frac{\theta Q_A-J_0}{3}
+             -\frac12\sum_{T\subseteq A} V_T^+-E^*-E_{\rm old}.            \tag{T4}
+\]
+Here $E_{\rm old}=1/12464$ pays for the old deletion. $E^*=0.00055$ bounds $\sum_J\Delta_J$ plus the true scaled tail by T11. Keeping $U_T$ until this cancellation is essential.
+
+\topic{A direct check of the cancellation}
+Write $R_c$ for the scaled mass among real old survivors of this color. At a fixed $x,y$ the comparison through the larger primes gives $\sum_T(Lw)_T f_T$. Deleting a prime can only raise survival, giving $(Lw)_T\le w_T$. Therefore
+\[
+ \begin{aligned}
+ R_c&\le E_{\rm old}+\text{scaled tail}+\sum_T(U_T/2+M_{T,c})\\
+    &\le E_{\rm old}+E^*+\sum_T(V_T^+/2+m_{T,c}).
+ \end{aligned}
+\]
+Indeed the loss at $T$ is bounded by the positive part of $V_{T+3}^++\Delta_{T+3}-U_T/2-\mu_T$. The relaxed bound used above is nonnegative and, summed over $T$, needs at most one copy of every $\Delta_J$. This reasoning can be repeated for each color.
+
+\newpage
+\head{T4}{Charge an earlier row only once}
+Write $U_o=\sum_T(A_T^++D_T^++B_T^+)$. When $1-\theta\ge\epsilon_0$, the first term of (T3) alone gives at least
+\[
+      0.86\epsilon_0\,[3\mathcal L(Q_O/Q_A)-U_o].                          \tag{T5}
+\]
+Otherwise use a fixed $L_0=0.21775$ and $\rho=1/10$. The tables verify
+\[
+ \mathcal L(1-\epsilon_0)\ge L_0>U_o,\qquad
+         0.86(3L_0-U_o)\ge(\rho+1/3)Q_A .
+\]
+By (T1) and (T4) we may spend $\rho+1/3$ times the sum of the odd deficits.
+
+\topic{An odd target}
+For target $j$ involving 3 let $N_j$ be the sum of $x_i$ over earlier anchors with $S'_i\cap S'_j=\varnothing$ and $c_i=c_j$. If $j$ is present and odd, overwrite its prescribed digits. The counted assignments stay hit and stay inside avoidance of old rows on $A\setminus S'_j$. After overwriting, the obstruction to assignment to $j$ depends only on the unaltered digits. Its scaled mass is at most $W_{S_j}-m_jx_j$. Before overwriting, all these assignments were in one of the three first-digit cells. Hence
+\[
+ 3N_j\le m_j\ell_j,\qquad \ell_j\ge 3x_jN_j
+\]
+since $m_jx_j\le1$. The last inequality holds for absent rows too. Spend one third of the odd deficits on these pairs. Two anchors pay once per unordered pair.
+
+\topic{An even target}
+On the binary cylinder of a present even $j$ involving 3, the same projection counts $N_j$ in addition to the earlier even hits in Section 9. Their preimages are disjoint. Thus $y_j=1-x_j/q_j$ dominates the old fraction $H_j$ plus $N_j/W_{S_j}$. The square estimate in Section 9c.1 still holds since $y_j-(1-y_j)(H_j+N_j/W_{S_j})\ge y_j^2$. An absent target has $y_j=1$. With final reserve $b'_j$ the additional price is at least $(c_j^{\rm cost}-b'_j)x_jN_j/W_{S_j}$. Keep $\rho\ell_i$ for each anchor.
+
+
+\topic{Where the factor three stops}
+For the odd target, $N_j$ counts only points of its first ternary color, inside an event independent of that color in the input. For the even target the earlier even assignments used in $H_j$ need not have that color. Count both kinds over the whole input and use coefficient one on $N_j$. The latter assignments are disjoint from the former because the odd step preceded every even assignment. This also explains why optimizing the tie order of the even rows leaves the new estimate valid.
+
+\newpage
+\head{T5}{Protect the payment at five}
+Section T2 has used part of the second term in (P3). The first and last terms there remain unchanged, as do all payments at larger primes in Section 9j.7. Work pointwise at the actual binary coordinate $x$. We describe the two adjustments to Sections 9j.1--9j.6. Keep their notation for $E_r,G_r$ and $S_r$.
+
+\topic{How much ternary loss remains?}
+Take $S$ above five, $J=S+5$, $B=R_{J+3}^*$, $R=R_J^*$, and $c=\min(B,C_{S+3})$. Write $d(y)$ for the actual survival on deleting $J$, conditional on $x,y$. The factor $(L\tr v)_J$ in T2 is exactly $G_3$ by Section 9j.2. For the losses at 5 we have $E_3\le E_0+G_3$, and (T2) gives
+\[
+      0\le Z_J\le\min(B_J^*,B-d),\qquad c'=\pos{c-B_J^*}.
+\]
+Since $B-d-Z_J\ge\pos{c'-d}$, splitting at $d=c'$ gives
+\[
+ dE_3+(B-d-Z_J)G_3\ \ge\ c'E_3-\pos{c'-d}E_0.                 \tag{T6}
+\]
+
+\topic{Carry a common reserve to seven}
+Set aside $a$ times both unweighted losses as in Section 9j.3, with $0\le a\le c'$. Use (U) with $c'-a$ and bound $\pos{c'-d}$ by $c'(1-d/B)$ when $B>0$. Include $(R-\bar d)E_0$ from (Q). Since $\bar d\le R$ and $c'\le B$, the coefficient left on $E_0$ is at least
+\[
+ c'(R/B-1/3)-2a/3\ \ge\ 2c/3-(B-R)-2B_J^*/3-2a/3 .
+\]
+The $V_0$ term of (Q) is unchanged. Thus subtract $2B_J^*/3$ from the fifth-prime intercept, on both supports in each pair used for seven. At $B=0$ take zero. If the revised formula chooses a positive reserve then $2a/3\le2(c-B_J^*)/3$, so that $a\le c'$ as required. With no reserve, nonnegativity always permits zero.
+
+\topic{Check the end points of the transfer}
+For $d\ge c'$ use only $dE_3$. For $d<c'$ the shortfall $(c'-d)E_3$ is at most $(c'-d)G_3+(c'-d)E_0$. This proves (T6). After using (U), the lower multiplier on $E_0$ before (Q) is
+\[
+               \tfrac23(c'-a)-c'(1-\bar d/B).
+\]
+Adding $R-\bar d$ gives $c'(R/B-1/3)-2a/3+(R-\bar d)(1-c'/B)$. The last term is nonnegative. If the holdback $B_J^*$ exhausts $c$, choose $a=0$ and use only the unaffected $V_0$ term. The algebra is also checked in \code{Triadic.lean}.
+
+\newpage
+\head{T6}{The seventh prime and the binary prices}
+Take $J=T+7$ with $T$ above seven. Use $r,H,B,c_0$ of Section 9j.4 with the reduced common reserve $a$. The first transfer to $h(y)E_3$, with $h=c_0\pos{r-B/5}$, still holds. At the ternary step the available difference is $H-r-Z_J$. Set
+\[
+        b'=c_0\pos{H-B_J^*-B/5},\qquad h'=\min(h,b').
+\]
+We have $0\le b'-h'\le c_0(H-r)$ and $b'-h'\le H-r-Z_J$. Indeed if $b'>h$, then $b'-h\le c_0(H-B_J^*-r)$, and $Z_J\le B_J^*$, $c_0\le1$. Also $b'\le4a/5$. Thus
+\[
+      h'E_3+(H-r-Z_J)G_3\ge b'E_3-(b'-h')E_0 .
+\]
+Use (U) at 3, obtaining $2b'/3-c_0(H-\bar d)$ on $E_0$. Add $(R_J^*-\bar d)E_0$ from (Q). The last positive-part argument in Section 9j.4 decreases by $2B_J^*/3$. Use the revised profiles and their new slope bounds in Sections 9j.5--9j.6.
+
+\topic{Keep the submitted binary matrices}
+For the preliminary balance proof use the earlier argument in full, omitting (T3). For the integrated bound recompute the scalar and old base terms at 5 and 7. Check that the earlier deficit coefficients are still conservative. At positive depth use the smaller of the two allowed assignment coefficients of Section 9j. This eases the hit-side test in (7) and increases the miss-side payment towards its original value.
+
+Let $\beta,\beta'$ be the nominal and revised fractions and $w_{Ti}$ the rounded factor of Section 9j. Charge a decrease of the 5-hit price on its whole agreement event, at most
+\[
+   \tfrac32\,2^{\min(d_i,e)}q_i^- f_{J,e}^- w_{Ti}\pos{\beta-\beta'},
+       \qquad d_i,e\le3.                                        \tag{T7}
+\]
+Here the two lower masses set the nominal matrix capacity. Their product there is rounded down. Thus (T7) covers the change before the final integer floor, even on a partially used edge. The unchanged ordinary prices still fit the test of Section 9j.6.
+
+\topic{Why an unchanged matrix is permissible}
+If $P$ was the real capacity before the final floor and $P'$ the revised one, every requested price $v\le\lfloor P\rfloor$ satisfies $(v-P')_+\le(P-P')_+$. This is the quantity charged in (T7) after accounting for the agreement multiplier. On the paired miss, reducing the transfer only frees capacity. Thus matrix entries may still be evaluated at the original price, subject to the explicit debit. No second independent reduction at 5 is taken.
+
+\newpage
+\head{T7}{Three types of colored vertex}
+In the smaller-loss case of T4, collect the following vertices for each $T$ on primes 5 through 43. The capacities include allowances of absent rows.
+\begin{center}\small
+\begin{tabular}{@{}clll@{}}\toprule
+Type & Source & Mass in color $c$ & Capacity $d_i$\\\midrule
+0 & Old first-power odd & $A_{T,c}$ & $A_T^+$\\
+1 & Later increments & $m_{T,c}$ & $\mu_T$\\
+2 & Other old rows at 3 & $D_{T,c}+B_{T,c}$ & $D_T^++B_T^+$\\\bottomrule
+\end{tabular}
+\end{center}
+By (T4) each color has mass at least $L_0$. Since $U_o<L_0$, trim type 1 alone until each color has exactly $L_0$. Write $u_{ic}$ and $u_i=\sum_c u_{ic}$ for the resulting masses. Write $I_0$ for the type 0 vertices.
+
+\topic{The paid pairs}
+Use unordered pairs with disjoint masks $S,T$, the first of type 0. For the second endpoint use rate $r_{ij}=1$ at type 0 by T4, counting each pair once. The empty mask has no first-power odd allowance. At type 1 use the full coefficient $k_{Ti}$ of (T3). At type 2 use $\gamma_T\le1$. For deeper odd targets this follows from T4. On each even target of this mask require $c_j^{\rm cost}-b'_j\ge\gamma_T W_{T+3}$.
+
+Let $b_T$ be the largest submitted binary reserve over the four depth groups of old mask $T+3$. After the nominal adjustment at 5, all deficit coefficients are at least $0.895$. Put
+\[
+ \gamma_T=\tfrac1{100}\min\left(88,
+   \fl{100\left((0.895-b_T)/W_{T+3}-0.003\right)}\right).
+\]
+The computed rates lie in $[0.70,0.88]$. Limit the proposed reserve increase in Section 9c to preserve the required coefficient throughout interpolation. Off-list targets keep zero reserve. Thus, for the final tie order, the additional payment before T5--T6 is at least
+\[
+       \mathcal P=\rho\sum_{i\in I_0}(d_i-u_i)
+                     +\sum_{i<j}r_{ij}\sum_c u_{ic}u_{jc}.         \tag{T8}
+\]
+Take rate zero on unused pairs. The binary reserve adjustment is recomputed.
+
+\topic{Which capacities are fixed?}
+Before imposing the cutoff, anchors on $T$ have reciprocal mass $1/(3\prod_{p\in T}(p-1))$. Subtract $1/m$ for every smaller odd old modulus with these factors and exactly one factor of 3. Multiply the result by $W_{T+3}$ to get $A_T^+$. Subtract this allowance from the odd total there to get $D_T^+$. This calculation does not refer to any chosen colors. The $\mu_T$ use upper and lower integrals from each recurrence separately.
+
+\newpage
+\head{T8}{A triangle in place of the two signs}
+The certificate gives capacities $c_i>0$ on selected vertices and zero elsewhere. Trim $u_i$ to $v_i=\min(u_i,c_i)$ with $0\le v_{ic}\le u_{ic}$. Define
+\[
+       U=\sum_i\pos{d_i-c_i},\quad
+       B=\sum_{i\in I_0}\pos{c_i-d_i},\quad V=\sum_i c_i-3L_0+U .
+\]
+All omitted vertices count in $U$. At most $U$ mass is lost. The anchor deficit in (T8) is at least $\sum_{i\in I_0}(c_i-v_i)-B$ and the pair terms can only decrease.
+
+\topic{Normalize on the selected vertices}
+Let $e_c$ be the three unit vectors of a regular triangle centered at zero. Put
+\[
+      a_i=v_i/c_i,\qquad t_i=1-a_i,\qquad z_i=\sum_c(v_{ic}/c_i)e_c .
+\]
+Then $\|z_i\|^2\le a_i^2\le1-t_i$. The equal color totals before this last cut give
+\[
+        \left\|\sum_i c_i z_i\right\|\le U,\qquad
+                              \sum_i c_i t_i\le V.                 \tag{T9}
+\]
+For distinct colors $e_c\cdot e_{c'}=-1/2$. Thus
+\[
+       3\sum_c v_{ic}v_{jc}/(c_i c_j)=a_i a_j+2z_i\cdot z_j.
+\]
+For $0\le h_{ij}\le r_{ij}c_i c_j/3$ the paid pair therefore contributes at least
+$h_{ij}(1-t_i-t_j+2z_i\cdot z_j)$. We use nonnegativity before dropping the product $t_i t_j$.
+
+\topic{Two inequalities that hold at partial mass}
+Distribute missing mass $t_i$ uniformly among the colors, which leaves $z_i$ unchanged. On independent draws from these filled laws the following hold by taking expectations of the corresponding inequalities on single colors.
+\[
+ 1+2z_i\cdot z_j\ge0,\qquad
+ 1+z_i\cdot z_j-z_i\cdot z_k-z_j\cdot z_k\ge0.                   \tag{T10}
+\]
+In the second inequality the indices are distinct. On single colors the left side is $3/2$ times $1+\one_{c_i=c_j}-\one_{c_i=c_k}-\one_{c_j=c_k}$. Independence here concerns only the auxiliary draws.
+
+\newpage
+\head{T9}{The fourth matrix certificate}
+Set $H_i=\sum_j h_{ij}$ and $H=\sum_{i<j}h_{ij}$. Write $A_h$ for the symmetric matrix with these off-diagonal prices and zero diagonal. With $Z$ the matrix of rows $z_i$, write each inequality in (T10) as $1+\langle E,ZZ\tr\rangle\ge0$. Assign nonnegative fees $f_E$, diagonal prices $D_i\ge0$ and $\tau=1/8$. Test
+\[
+       A_h+\diag(D_i)+\tau cc\tr-\sum_E f_E E\succeq0.           \tag{T11}
+\]
+A pair subtracts $f_E$ on $ij$. A triple subtracts $f_E/2$ on $ij$ and adds $f_E/2$ on $ik,jk$. Include each transpose.
+
+\topic{Remove the unknown vacancies}
+Take the inner product of (T11) with $ZZ\tr$. Using the norm bound and (T9)--(T10) in (T8) gives
+\[
+  \mathcal P\ge H-\sum_E f_E-\sum_i D_i-\tau U^2-\rho B
+                   -\sum_i (H_i-D_i-\rho c_i\one_{i\in I_0})t_i .
+\]
+For $\ell=3/2000$, use $\sum_i c_it_i\le V$ and $0\le t_i\le1$. The resulting lower bound is
+\panel{\[
+ \begin{aligned}
+     &H-\sum_E f_E-\sum_i D_i-\tau U^2-\rho B-\ell V\\
+     &\hspace{20pt}-\sum_i\pos{H_i-D_i-\rho c_i\one_{i\in I_0}-\ell c_i}.
+ \end{aligned}                                                  \tag{T12}
+\]}
+Take the smaller of (T5) and (T12) before paying for T5--T6.
+
+\topic{Finite data}
+All submitted prices and capacities use unit $2^{-60}$. The file \code{colors.txt.gz} contains $8339$ vertices, $914\,521$ edge requests, $23\,328$ pair cuts and $14\,758$ triple cuts. Clip each request to its recomputed upper limit rounded down. The matrix check is the one of Sections 14b and 14d. Both the fee and the capacity accounting precede any diagonal congruence. File conventions and the alternative vertex list for Theorem B are in \code{COLORS.md}.
+
+\topic{A check on the sign of the fee}
+With $b_i=H_i-D_i-\rho c_i\one_{i\in I_0}$, for each slot
+\[
+      b_it_i\le\ell c_i t_i+\pos{b_i-\ell c_i}.
+\]
+The $-D_i$ comes from bounding the norm squared by $1-t_i$. Filling vacancies with a real color in the objective would lose this improvement and change the price being bounded. The degree, cut signs, vacancy charge and the two filled color inequalities have separate checks in \code{stress_tests.py} and \code{Palette.lean}.
+
+\newpage
+\head{T10}{A shorter route using a product of three sums}
+This optional variant excludes minimum $12457$ with the binary matrices alone. Use $\epsilon_0=0.0004$, $L_0=0.2184$, $E^*=0.0003$ and $\gamma_T=0.7$. Insert just the first six columns of T11 after 12463. Repeat T1--T6. In the small-loss case put
+\[
+        t_{T,c}=m_{T,c}+A_{T,c}/2+D_{T,c}+0.7B_{T,c}.
+\]
+Let $d_T$ be the sum of the corresponding allowances using $\mu_T$. Trim each color total $L_c$ to at most $L_0$. By (T4) the sum of all three deficits is at most $\sum_T(A_T^+/2+0.3B_T^+)=L_0-m$, with $m>0$.
+
+\topic{Price an anchor at its cheapest color}
+For $z_{S,c}=\sum_{T\cap S=\varnothing}t_{T,c}$, the anchor contribution per unit allowance is at least $\min(\rho,\min_c z_{S,c})$ by T4, sharing anchor pairs equally. Put
+\[
+ C_S=\sum_{T\cap S=\varnothing}d_T,\quad
+ H_S=\max\{\min(L_0,C_S/2)^2,\ \min(L_0,C_S/3)^3/\rho\}.
+\]
+The minimum is at least $\prod_c z_{S,c}/H_S$ by the product bounds on two and three factors. We use only $A_S^+>0$, where $H_S>0$. Expand the product. The coefficient on a triple with union $J$ is $g_J=\sum_{S\cap J=\varnothing}A_S^+/H_S$.
+
+\topic{A choice of nonnegative mask prices}
+Let $P(v)$ be the cheapest integral of prices $b_T$ over mass $v$ under $d_T$. With $L=L_0$, use the lower bound
+\[
+ \begin{aligned}
+ &mL P(2L+m)+L(L-m)P(m)\\
+ &\quad-\tfrac16\sum_{T,U,V}d_Td_Ud_V\pos{b_T+b_U+b_V-g_{T\cup U\cup V}} .
+ \end{aligned}
+\]
+Indeed $L_iL_j\ge mL$ and the three pair products sum to at least $L^2+2mL$. The loss uses a symmetric integrand. In the product of capacities the six permutations of three distinct colors contribute equally, even on repeated masks. Subset sums, cubing and inversion evaluate it by union and price bin. See \code{TRIADIC.md}. The two endpoints are $\ProductDirect$ and $\ProductAlt$.
+
+\topic{Integer implementation}
+Put $b_T=j_T/500$ from \code{unions.txt}. Replace $d_T$ by $d_T x^{j_T}$, take subset sums, cube and invert. The coefficient of $x^s$ at $J$ is exactly the capacity sum over ordered triples of union $J$ and index sum $s$. Evaluate the positive part at $s/500$. Round capacities up and the anchor numerators in $g$ down. Larger capacities can only decrease the cheapest integral, computed by filling the cheapest masks first. The input mass of each integral is rounded down too.
+
+\newpage
+\head{T11}{The 21 new columns}
+Insert $12462$ down to $12442$, one at a time. For $m=bp$ the final prime $p>43$ has exponent one. Until $p$ use the upper kernels of Section 14h. Write $u_q=1$ on old primes and $u_q=c_q$ on later primes below $p$. Only histories with $b\mid n$ pay at $p$, of probability
+\[
+                        \prod_{q^e\parallel b}u_q/q^e.
+\]
+In particular $12455=5\cdot47\cdot53$ and $12449=59\cdot211$ involve earlier tilted primes. Write $h=\tau(n)$, $D=\#\{d\mid n:d<b\}$ and $D_2=\#\{d\mid n:dp^2<m\}$. Since $p^3>m$, the load before the insertion is
+\[
+                 a=h/(p-1)-(D+1)/p-D_2/p^2 .
+\]
+The unit in $D+1$ counts $b$. All eligible larger moduli at this stage are already included. The deleted old row has no such prime. As in Section 14h, bound the marginal $\phi_c(a+1/p,B)-\phi_c(a,B)$ with the full scalar envelope after $p$. Suppressing all later exclusions covers the earlier insertions too.
+
+\topic{Enumerate a lower subdistribution}
+Use probabilities $1-u_q/q$ at zero and $u_q(q-1)/q^{e+1}$ at $e>0$, omitting exponents below $v_q(b)$. Round products down in units $2^{-104}$. For forced primes and primes below $b$ track every divisor below $b$. This also determines $D_2$. On the others track just the height and convolve. Cap $h$ at $84,128,160,320,1024$ on successive ranges ending at $67,199,299,999,12457$. Price remaining qualifying mass at $c_p/p$. Use $P=0.000378$ for all 21 charges.
+
+The horizon increase in Sections 14i--14k uses the height bound and its increments. These still hold with the additional columns. Thus $P+1/6000+10^{-6}<E^*$ suffices in T3, including $h_{\rm def}Z/Q<10^{-6}$ for the old deficit $h_{\rm def}<Q$. For T10 the first six insertions have cost at most $0.000102$ by \code{new_columns.py}. Its coarser estimate and the exact six-stage rules are in \code{TRIADIC.md}, Section 6.
+
+\topic{Which stages need a probe?}
+In decreasing order of the modulus, the final primes are
+\[
+ \begin{gathered}
+ 67,\ 733,\ 89,\ 4153,\ 6229,\ 12457,\ 173,\ 53,\ 479,\ 593,\ 283,\\
+ 12451,\ 83,\ 211,\ 389,\ 461,\ 127,\ 131,\ 61,\ 541,\ 6221 .
+ \end{gathered}
+\]
+The program generates the list by division, checks the prime on every returned array and reads the scalar bound immediately \emph{after} each stage. The finite upper propagation for these insertions ends at $1\,500\,000$. Extending the horizon is then charged on the enlarged list.
+
+\newpage
+\head{T12}{First conclusion with four forms}
+The direct and complementary calculations use the two respective grids of Section 14k. In each, (T5) exceeds the price from (T12). The following figures are in the original units, before display rounding of the totals. The two transfer rows recover the difference between the old and revised scalar and base terms and pay (T7).
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}\toprule
+ & Direct & Complementary\\\midrule
+\PaletteData
+\bottomrule
+\end{tabular}
+\end{center}
+
+\topic{Recompute the error terms}
+In the integrated bound use $G_*+E+P$. In the early contrast bounds allow twice $E+P$. Repeat the common-neighbor adjustment and the higher-prime and reserve calculations. Use $U_\infty-1/6000$ as the only tail saving, with $U_\infty$ retained in the deficit coefficient. Apply T9 once, with no T10 credit.
+
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}\toprule
+ & Direct & Complementary\\\midrule
+\JointData
+\bottomrule
+\end{tabular}
+\end{center}
+
+\panel{Coverage requires at least one. Both upper endpoints are smaller, excluding minimum $\JointFirst$ and proving $C_{90}\le\JointUpper$ subject to the reductions and arithmetic checks.}
+
+The four checks of \code{joint_bound.py} use the two recurrences with the sparse or dense matrix test. The price files are common. The two calculations agree in sign and give distinct enclosing values. The related separation of initial and later changes in [8] is relevant to the comparison in T11. No endpoint from [8] enters these tests.

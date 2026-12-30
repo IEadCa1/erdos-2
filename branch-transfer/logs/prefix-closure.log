@@ -1,0 +1,5 @@
+Mod four and a trit 4096 positive supports 2724
+Three independent first digits 4096 positive supports 256
+Additional threshold comparisons 692 two-pass completions 3671
+Nonnegativity on ideal tuples 158212
+PASS prefix closure on arbitrary products

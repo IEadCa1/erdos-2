@@ -1,0 +1,5 @@
+'C90.Population.intervals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.Population.characterized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.Population.distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.Population.greedy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.Population.decision' depends on axioms: [propext, Classical.choice, Quot.sound]

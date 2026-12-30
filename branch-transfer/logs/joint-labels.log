@@ -1,0 +1,7 @@
+Later label mod 12 0 actual 11/156 separate upper 1/13 joint saving 1/468
+Later label mod 12 4 actual 1/13 separate upper 1/13 joint saving 0
+Later label mod 12 6 actual 1/13 separate upper 1/13 joint saving 0
+Finite CRT models 72 points 64152 assignments blocked by a later row 518
+Strict improvements 65 payments at 12 55 payments at 36 29
+Longer later ternary prefix 52 strict repricing from the odd root 65
+PASS same-label binary and ternary payments with common marginal bounds

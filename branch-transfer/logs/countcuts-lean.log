@@ -1,0 +1,6 @@
+'C90.CountCuts.hinge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.CountCuts.gadget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.CountCuts.telescope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.CountCuts.preserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.CountCuts.twoPackets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.CountCuts.oneRow' depends on axioms: [propext, Classical.choice, Quot.sound]

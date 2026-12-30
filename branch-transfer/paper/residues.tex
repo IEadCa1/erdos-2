@@ -1,0 +1,176 @@
+\newpage
+\head{5}{First hits and uniform assignments}
+Write $\lambda=Q_O/s_O$, $h=\lambda s_P-Q\ge0$ and $W_T=Q_{O\setminus T}$ for $T\subseteq O$. By the ratio inequality, $\lambda s_I\le Q_I$ for $I\subseteq O$ and $\lambda s_I\le(1+h/Q)Q_I$ for $I\subseteq P$. This permits an upper estimate $(1+h/Q)U_\infty$ on the scaled tail alone.
+
+Order the old even rows by increasing binary depth with a fixed tie order. At each point surviving the old odd rows, mark the first even row hitting it, if any. Write $x_i$ for the mass assigned to row $i$ times $\lambda$. Its modulus is $m_i$, odd support $S_i$, binary depth $d_i$, binary cylinder $C_i$. Include absent moduli with mass zero. Then
+\[
+  0\le x_i\le q_i=W_{S_i}/m_i,\qquad
+  \ell_i=q_i-x_i,\qquad \sum_i\ell_i=h. \tag{4}
+\]
+The assigned set is contained in the row intersected with $R_{O\setminus S_i}$. The sum follows by using the recurrence at 2. Earlier binary conditions are constant on $C_i$. The assignment is consequently uniform on that cylinder.
+
+\topic{Keep the actual binary point}
+Let $x$ denote the binary coordinate under its uniform law. Put
+\[
+ X_i(x)=2^{d_i}x_i\one_{C_i}(x),\qquad
+ R_T^*(x)=W_T-\sum_{i:S_i\cap T=\varnothing}X_i(x).
+\]
+We have $S_T(x):=\lambda\Prb(R_{P\setminus T}\mid x)\le R_T^*(x)$. Indeed each subtracted assignment avoids all odd old rows and is still hit by a row disjoint from $T$. The assignments are disjoint, and $\lambda s_{O\setminus T}\le W_T$. At $T=\varnothing$ equality holds. In particular $\sum X_i(x)\le W_\varnothing$.
+
+\newpage
+\head{6}{Collect the signs before using an upper bound}
+Let $A$ be an increasing list of primes. Give each $T\subseteq A$ the children $U=T\cup\{p\}$ with $p\in A$, $p<\min T$. The empty minimum is infinity. Define
+\[
+ a_p=\frac1{p\prod_{q\in A,\,q\le p}(1-1/q)},\qquad
+ (Ls)_T=s_T-\sum_{T\to U}a_p(s_U-s_T).
+\]
+Every nonempty $U$ has exactly one parent, obtained by deleting its least prime.
+
+\topic{A positive expansion}
+Suppose $v_\varnothing\ge0$ and $(p-1)v_U\ge v_T$ on every edge. Then
+\[
+ \boxed{\quad s\le s'\ \Longrightarrow\
+        \sum_T(Ls)_T v_T\le\sum_T(Ls')_T v_T.\quad}\tag{5}
+\]
+Indeed $1+\sum_{q<p,\,q\in A}a_q=(p-1)a_p$ by subtracting successive reciprocal miss probabilities. The coefficient of $s_U$ is $a_p((p-1)v_U-v_T)$, nonnegative by assumption. The coefficient at the empty support is nonnegative too. Individual $(Ls)_T$ can be negative.
+
+\topic{Where the operator occurs}
+Keep all smaller axes real, with those coordinates fixed. Apply Section 4 on $A$ only. If $s_T$ is scaled survival after deleting the later hit support $T$, and $v_T$ is cost averaged on the nested $A$-roots with support $T$ including their probability, the result is at most $\sum (Ls)_T v_T$. The miss at $p$ subtracts $(s_U-s_T)/p$ times the base with smaller axes in $A$ deleted. Dividing by their joint miss probability through $p$ gives exactly $a_p$.
+
+Any actual marginal obtained by adding a specified class of columns to a specified base satisfies the edge hypothesis if both inputs grow on adding $p^j$. This follows from increasing differences and the support probability ratio $1/(p-1)$.
+
+\newpage
+\head{7}{Two real coordinates}
+Take $A=O\setminus\{3\}$ in Section 6. Keep the binary point $x$ and ternary point $y$ real. For $T\subseteq A$ put $H=T\cup\{3\}$. The same $L$ acts on the two copies indexed by $T,H$, always using the children in $A$. Write
+\[
+ w_T(x,y)=\lambda\Prb(R_{P\setminus T}\mid x,y),\qquad
+ 0\le w_T\le S_H,\qquad \E_y w_T=S_T.
+\]
+Let $F_J(x)$ denote the contribution on nested odd roots of support $J$, with the probability of that support included, keeping the actual binary labels. Let $f_T(x,y)$ use just the larger nested axes in $A$ with both smaller coordinates real. Delete all columns involving 3 to form $u_T(x)$, and put $v_T(x,y)=f_T(x,y)-u_T(x)$.
+
+\topic{A separate use of monotonicity}
+Each of $u$ and $v$ meets (5). In the case of $v$ the base and the added ternary columns both increase on adjoining a power of $p$. By conditioning on a ternary miss, then by ordered insertion at 3,
+\[
+ u_T(x)=\tfrac32 F_T(x),\qquad
+ 0\le \E_y v_T(x,y)\le F_H(x)-\tfrac12 F_T(x).
+\]
+Write $I(x)$ for the scaled integral on the old survivors of the conditional later bad mass through the finite horizon. Section 6 gives
+\[
+ I(x)\le\E_y\sum_T(Lw)_T(u_T+v_T).
+\]
+On $u$ integrate over $y$ and replace $S_T$ by $R_T^*$. On $v$ replace $w_T$ by $R_H^*$ \emph{before} the integration. Both steps use (5), yielding
+\[
+ I(x)\le\sum_T\left[(LR^*)_T\tfrac32 F_T(x)
+                   +(LR^*)_H\E_y v_T(x,y)\right].
+\]
+Only the coefficient at $H$ needs to be nonnegative to substitute the ordered price at 3. In particular the ternary insertion can price columns that also involve 2.
+
+\newpage
+\head{7a}{Making the ternary coefficient nonnegative}
+Use $i\perp J$ for $S_i\cap J=\varnothing$. The expansion at $J=T,H$ is
+\[
+ k_{Ti}=1+\sum_{T\to U,\,p\in S_i}a_p,\qquad
+ (LR^*)_J=(LW)_J-\sum_{i\perp J}k_{Ti}X_i(x).
+\]
+For $H$ choose $0\le b_{Hi}\le k_{Ti}$ so $\sum_{i\perp H} b_{Hi}X_i(x)\le (LW)_H$ everywhere. This gives a nonnegative upper coefficient.
+
+\topic{A label-free check}
+Fix a last exact depth $D$. Over $i\perp H$ with $d_i\le D$, let $U$ be the sum of $2^{d_i}q_i$ and $V$ the sum of $k_{Ti}2^{d_i}q_i$. Use $b_{Hi}=r k_{Ti}$ on these shallow rows and $b_{Hi}=a$ on the deeper rows. Require
+\[
+    0\le a\le r\le1,\qquad
+          rV+a(W_\varnothing-U)\le(LW)_H .
+\]
+For unweighted shallow mass $s$, weighted shallow mass $t$ and unweighted deep mass $d$ at $x$, we have $t-s\le V-U$, $s\le U$ and $s+d\le W_\varnothing$. These imply $rt+ad\le rV+a(W_\varnothing-U)$. The check chooses $r$ first, then $a$, on a grid of billionths. Each final $b_{Hi}$ may be rounded down.
+
+\topic{Collecting the two contributions}
+Replace the upper coefficient at $H$ and now insert the price at 3. Write
+\[
+\begin{aligned}
+ K_H&=(LW)_H,& B_{Hi}&=b_{Hi},\\
+ K_T&=(3(LW)_T-K_H)/2,&
+ B_{Ti}&=(3k_{Ti}-\one_{i\perp H}b_{Hi})/2 .
+\end{aligned}
+\]
+The second line uses the same rounded $b_{Hi}$ before rounding $B_{Ti}$ down. All $K_J$ are checked positive. Thus
+\[
+ \boxed{I(x)\le\sum_{J\subseteq O}C_J(x) F_J(x),\qquad
+ C_J(x)=K_J-\sum_{i\perp J}B_{Ji}X_i(x).}\tag{6}
+\]
+The bracket at $T$ may still be negative. The next step handles its sign.
+
+\newpage
+\head{7b}{The lesser depth sets the capacity}
+Split $F_J(x)$ as $A_J+\sum_{e\ge1}v_{J,e}(x)$, where $A_J$ is the base without even later columns and $v_{J,e}$ the actual gain at depth $e$. This gain is constant on each binary cell of depth $e$. Ordered insertion gives $0\le v_{J,e}\le Y_{J,e}$, where $Y_{J,e}$ is the sum of full-predecessor prices on the actual depth-$e$ labels. Set $p_J=\sum_e\int Y_{J,e}\,dx$.
+
+\topic{Before multiplying by the upper price}
+In the integral of $C_Jv_{J,e}$, first average $C_J$ on the cells of depth $e$. By Section 5 the density $X_i$ becomes
+\[
+  2^{\min(e,d_i)}x_i\one_{\{\text{agreement through }\min(e,d_i)\}}.
+\]
+For $J=H$ the averaged coefficient is already nonnegative. For $J=T$ reduce $B_{Ti}$ on this increment to $B'_{Tie}\in[0,B_{Ti}]$ so that
+\[
+               \sum_{i\perp T} 2^{\min(d_i,e)}q_i B'_{Tie}\le K_T.\tag{7}
+\]
+The actual increment is nonnegative. We can now replace it by its upper price. Even arbitrarily deep old rows have factor only two when $e=1$.
+
+Use a common fraction on shallow prices up to the available capacity. Then take a common fraction on deeper prices if $e\le D$. Both fractions are rounded down at scale $10^9$. Drop pairs involving two depths above $D$. The proof at $H$ allows retaining all its other prices. Denote the removed integrated overlap by $\mathcal E$.
+
+\topic{The new excess}
+With $U_\infty$ the tail bound, define
+\[
+\begin{aligned}
+ g_i&=\sum_{J:i\perp J}B_{Ji}A_J,& c_i&=1-g_i-U_\infty/Q,\\
+ Z_*&=\sum_J K_J A_J-\sum_i q_i g_i,&
+ G_*&=Z_*+\sum_J K_Jp_J+U_\infty-Q .
+\end{aligned}
+\]
+The integrated base in (6) is $Z_*+\sum_i g_i\ell_i$. Since coverage requires at least $Q+h$, we get $G_*\ge\sum_i c_i\ell_i+\mathcal E$. Section 9g will isolate an additional term at 5.
+
+\newpage
+\head{7c}{Using the balance on every branch}
+Let $\mu_i$ denote uniform probability on the old cylinder $C_i$. In (6) keep the base exactly and drop the subtractions on the increments. This gives a pointwise upper bound even with negative coefficients. The following excess measure is nonnegative by coverage, where $t$ is true scaled tail mass on the old survivors:
+\[
+  \left[\sum_J K_J A_J-W_\varnothing\right]dx+
+       \sum_i(1-g_i)x_i\mu_i+Y+t,\qquad
+  Y=\sum_{J,e} K_JY_{J,e}\,dx .
+\]
+Its total is at most $G_*-\sum_i c_i\ell_i$. On any mean-zero contrast $f$ with $|f|\le1$, if $\min c_i\ge U_\infty/Q$ this gives
+\[
+       \left|Y(f)+\sum_i(1-g_i)x_i\mu_i(f)\right|
+                 \le G_*+U_\infty.\tag{8}
+\]
+Thinning $Y$ adds the discarded total. Section 14a accounts for rounding.
+
+\topic{An optional change on the first digit}
+The excess measure dominates the overlap on each parity separately, since (7) only averages \emph{within} a parity. Use a retained old-later price whose lesser depth is one. Write it as $2m_{ij}$ on first-digit agreement. For an old law with mass $a_i$ and first difference $z_i$, and a later probability law with first difference $z_j$, its two payments are
+\[
+    m_{ij}(a_i+z_i)(1+z_j)/2,\qquad
+    m_{ij}(a_i-z_i)(1-z_j)/2 .
+\]
+Subtract these nonnegative payments before bounding the difference of the remaining masses by their sum. Their signed difference is $m_{ij}(z_i+a_i z_j)$. Replacing $a_i$ by one here costs at most $m_{ij}(1-a_i)$. If $\sum_j m_{ij}\le q_i(c_i-U_\infty/Q)$, this is absorbed by the unused deficit allowance in (8).
+
+Thus one can subtract the sum of incident $m_{ij}$ from \emph{both} endpoint weights of the first contrast, leaving its error bound unchanged. The raw overlap remains payable in the integrated inequality of Section 7b. The constraints are simultaneous. Their lower deductions are used only once.
+
+\newpage
+\head{7d}{Two later vertices with one old neighbor}
+Continue with the first-digit prices of Section 7c. Write $u_i,v_j$ for the adjusted weights of old and later vertices and $s_i,t_j$ for their signed means. Set $L_i=\sum_jm_{ij}$ and let $C_i$ be a lower bound on $q_i(c_i-U_\infty/Q)$ with $C_i\ge L_i$. Before dropping the total payment, Section 7c gives
+\[
+ \left|\sum_i u_i s_i+\sum_j v_j t_j\right|
+ +\sum_{ij}m_{ij}(a_i+s_it_j)+\sum_i(C_i-L_i)(1-a_i)\le R_* ,
+\]
+where $R_*$ includes rounding and thinning. Thus with $\eta_i=\min(1,(C_i-L_i)/L_i)$, zero at $L_i=0$, one may replace both sums after the absolute value by
+$P=\sum_{ij}\eta_i m_{ij}(1+s_it_j)$.
+
+\topic{Eliminate the common sign}
+On the unit cube $1-t_jt_k\le (1+s_it_j)+(1+s_it_k)$ by testing $s_i=\pm1$. Multiply by $\eta_i m_{ij}m_{ik}/L_i$ and sum. This proves
+\[
+       2P\ge\sum_{j,k}\left(\sum_{i:L_i>0}
+             \eta_i m_{ij}m_{ik}/L_i\right)(1-t_jt_k).
+\]
+On individually priced later vertices choose $\rho_i$ at most $m_{ij}/v_j$ for all eligible positive weights, using zero at a missing payment. Let $\Lambda_{jk}$ be the sum of $\eta_i\rho_i^2/L_i$ on common eligible neighbors. The parenthesis is at least $v_jv_k\Lambda_{jk}$.
+
+Write $W$ for the sum of the selected later weights, $U$ for all other weights. Given $P\ge P_0$, the absolute signed sum on the selected set is at most $H=U+\max(0,R_*-P_0)$. Every $g\ge0$ gives
+\[
+       2P\ge g(W^2-H^2)-2\sum_{j,k}v_jv_k(g-\Lambda_{jk})_+ .
+\]
+Indeed replacing $\Lambda_{jk}$ by $g$ costs at most the displayed error. The checker tries all knots, starting at $P_0=0$ and updating three times. This lowers the cap in (9) for level one only. Use ordered pairs, including self-pairs. See \code{NEIGHBORS.md} for the integer union sums.

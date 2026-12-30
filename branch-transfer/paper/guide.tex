@@ -1,0 +1,300 @@
+% Compile twice with XeLaTeX. build_zh.py adds the running heads and vector figures.
+\documentclass[UTF8,12pt,a4paper,fontset=fandol,scheme=plain]{ctexart}
+\usepackage[left=27mm,right=27mm,top=25mm,bottom=24mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,booktabs,array,enumitem,xcolor}
+\usepackage[unicode,colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{182F45}
+\definecolor{sea}{HTML}{006B63}
+\definecolor{pale}{HTML}{EAF4F2}
+\definecolor{slate}{HTML}{466174}
+\definecolor{brick}{HTML}{934221}
+\hypersetup{urlcolor=sea,linkcolor=sea,pdftitle={覆盖系统中的模四方法与奇支撑传递},pdfauthor={Taiheng Zhou},pdfsubject={Erdős 第 2 题的计算机辅助研究草稿}}
+\setmainfont{texgyrepagella-regular.otf}[BoldFont=texgyrepagella-bold.otf,ItalicFont=texgyrepagella-italic.otf]
+\setsansfont{texgyreheros-regular.otf}[BoldFont=texgyreheros-bold.otf]
+\setmonofont{lmmono10-regular.otf}[Scale=.95]
+\setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7pt}
+\setlength{\emergencystretch}{2em}
+\linespread{1.35}
+\raggedbottom
+\newcommand{\head}[2]{\newpage\phantomsection\pdfbookmark[1]{#2}{sec#1}{\Large\sffamily\bfseries\color{sea}#1\hspace{.75em}#2\par}\vspace{4pt}}
+\newcommand{\subt}[1]{\par\vspace{3pt}{\sffamily\bfseries\color{slate}#1}\par\nobreak\vspace{-2pt}}
+\newcommand{\panel}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\colorbox{pale}{\begin{minipage}{\dimexpr\linewidth-18pt\relax}#1\end{minipage}}\endgroup\par}
+\newcommand{\emphzh}[1]{{\sffamily\bfseries\color{sea}#1}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\pos}[1]{\left(#1\right)_{+}}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\fl}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\repo}{https://github.com/IEadCa1/erdos-2/tree/52f907582de7ee0c6eed0a1bc4497803ee452b6e}
+\input{values}
+\begin{document}
+\color{ink}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\setlength{\jot}{3pt}
+\phantomsection\pdfbookmark[1]{主要结果和证明状态}{start}
+{\small\sffamily\bfseries\color{sea}ERDŐS 第 2 题\quad /\quad 优化常数 90a\qquad 中文研究导读\par}
+\vspace{10pt}
+{\fontsize{24}{32}\selectfont\sffamily\bfseries 覆盖系统中的模四方法\\与奇支撑传递\par}
+\vspace{4pt}
+{\sffamily\small\color{slate}Taiheng Zhou\quad /\quad 计算机辅助证明草稿\qquad 2026 年 12 月 30 日\par}
+\vspace{8pt}
+
+设有限个同余类 $a_i\pmod{m_i}$ 覆盖所有整数，且 $1<m_1<\cdots<m_n$。记所有这类系统中 $m_1$ 的最大值为 $C_{90}$。构造系统可以提高下界，排除大模数系统可以降低上界。
+
+\panel{\emphzh{本次的候选上界}\quad $C_{90}\le\ResultUpper$。假设所有模数都至少为 $\ResultFirst$，主计算和互补计算分别把检验端点压到 $\ResultDirect$ 和 $\ResultAlt$。覆盖要求端点至少为 $1$。}
+
+\subt{一万这个门槛还差什么}
+没有得到一般性的 $C_{90}\le10\,000$。但若存在最小模数至少为 $10\,001$ 的系统，就必须同时满足下列必要条件。
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt,topsep=2pt]
+\item 不超过 40 万的不同素因子至少有 619 个，仅这些素因子的幂次相乘就大于 $5.407\cdot10^{1956}$。
+\item 按第 19av 节的限制，至少有 $\JointRowCount$ 个模数。大素数部分含 3 至 19 个不同素因子，允许其中一个非最大素因子取平方。
+\item 去尽不超过 $31$ 的素因子后，至少有 $\NewPartsThree$ 种不同的剩余部分满足第 17 节的条件。
+\end{itemize}
+每个 $2\le d\le78$ 都整除至少 250 个模数，至少 $\PartnerRows$ 个模数能被 128 整除。模数的倒数和必须超过 $3.0188$。因此行数至多四十二万亿，或倒数和至多 $3.0188$ 的系统，都有一个模数不超过一万。
+
+\subt{怎样阅读这份材料}
+先看第 1 节和第 18m 至 18q 节的模四新方法。一般上界的最后几步见第 19ar 至 19au 节。一万门槛下的行数与余数限制见第 19av、19aw 节。第 20 节列出复算入口。
+
+\vfill
+{\small\color{slate}本文沿用作者的\href{\repo/dyadic}{公开研究档案}，由 OpenAI Codex 协助推导、计算和整理。\href{https://teorth.github.io/optimizationproblems/constants/90a.html}{常数页面}的详表列出上界 $12864^*$，下界 $48$。本次结果仍需独立数学审查，Lean 仅检验了局部引理。\par}
+
+\head{1}{模 4 保留了哪一条信息}
+先看同样都是偶数的两对余数。$0$ 与 $2$ 在第一位相同、第二位相反。$0$ 与 $0$ 则两位都相同。只检验奇偶性会把这两对当成同一种情况。
+
+把模 4 的四个标签按最低位优先排成 $0,2,1,3$。设一个点落在四个标签上的质量是 $m_0,m_1,m_2,m_3$，允许缺少的一部分落在空标签上。空标签不与任何标签相同。记
+\[
+ a=\sum_b m_b,\qquad z=m_0+m_2-m_1-m_3,\qquad
+ v=(m_0-m_2,\ m_1-m_3).
+\]
+\vspace{105pt}
+\subt{把相容性写成内积}
+在两个点 $i,j$ 独立抽样。排除空标签后，有
+\[
+\begin{aligned}
+ 2\PP(\text{奇偶相同})&=a_i a_j+z_i z_j,\\
+ 4\PP(\text{模 4 相同})&=a_i a_j+z_i z_j+2\langle v_i,v_j\rangle .
+\end{aligned}
+\]
+这里 $v$ 必须有两个坐标。一个是偶数支内的差，另一个是奇数支内的差。先把两个差相加再平方，会丢掉它们属于不同父节点的信息。
+
+\subt{任意深度的恒等式}
+在第 $t$ 层，把每个父节点两个孩子的质量之差排列成向量 $z_t$。逐层展开平方得到
+\[
+ 2^d\PP(\text{前 $d$ 位相同})
+   =a_i a_j+\sum_{t=1}^d2^{t-1}\langle z_{i,t},z_{j,t}\rangle .
+\]
+因此一条模 8 的边同时作用于三层矩阵。三层必须使用同一个系数，整条边只扣一次。这条恒等式与末位翻转的版本在 \code{lean/Haar.lean} 中对任意深度证明。
+
+\head{2}{先把覆盖问题化成一个缺口}
+用中国剩余定理把最小公倍数对应的剩余类空间拆成各素数的数位。每个模数指定若干坐标上的低位前缀。下文把一个同余类称为一行。
+
+设 $P$ 为初始素数集，$O=P\setminus\{2\}$。主计算取所有不超过 $\LastOld$ 的素数。只含 $P$ 中素因子的行是旧行。其余行在最大素因子对应的步骤计入。给定门槛 $K$，对每个允许的模数补足一行，可以得到单调比较的上界。互异性正是在这里给出每个模数至多一行的限制。
+
+\subt{为什么用几何指数}
+在素数 $p$ 上，一个长 $e$ 的前缀被均匀选中的概率是 $p^{-e}$。若未来代价函数 $V$ 有递增差分，先前已命中的列越多，再加入一列带来的增量就越大。逐列插入，用所有前驱都已命中时的增量作上界。于是可以把各列的前缀排成嵌套事件。
+
+设 $V_e$ 为纳入所有长度至多 $e$ 的列后的继续代价。令
+\[
+ B_p=\sum_{e\ge1}p^{-e}(V_e-V_{e-1}),\qquad K_rV=V_0+rB_p .
+\]
+若当前投影中纯 $p$ 幂行的长度和为 $a$，取参数 $1\le c<p$，置 $\delta=1-1/c$，$\rho=(1-\min(a,\delta))^{-1}$，使用联合递推
+\[
+ \Phi_p=\max\{(1+c(a-1))_++K_\rho V,\quad 1+c(a-1)+K_cV\}.
+\]
+真实覆盖比例可能比 $a$ 小，也不超过 1。把嵌套后的 $a$ 强行截在 1 会破坏递增差分。英文稿第 2 至 3 节给出具体理由。
+
+\subt{最终要比较的量}
+$Q$ 是初始块避开旧行的下界，$J$ 是有限区间的加权继续代价，$U_\infty$ 控制余下全部素数。记
+\[
+                     G=J+U_\infty-Q.
+\]
+这是原始缺口。第 7 节把前两个坐标的贡献重新合并，得到更小的 $G_*$。若覆盖存在，必要扣减不能超过相应的缺口。
+
+\head{3}{首次命中给出两类可用的量}
+令 $R_I$ 表示避开所有素支撑包含在 $I$ 内的旧行，$s_I=\PP(R_I)$。记 $w_A$ 为素支撑恰为 $A$ 且满足门槛的旧模数的倒数和。对 $j\in I$ 计算
+\[
+ Q_\varnothing=1,\qquad
+ Q_I=Q_{I\setminus\{j\}}-\sum_{j\in A\subseteq I} w_A Q_{I\setminus A}.
+\]
+验证所有 $Q_I>0$ 后，避开概率的比值满足 $s_I/s_J\ge Q_I/Q_J$，其中 $J\subseteq I$。取 $Q=Q_P$、$\lambda=Q_O/s_O$、$h=\lambda s_P-Q\ge0$。
+
+\subt{旧行之间}
+先排除奇数旧行。按二进制深度从浅到深，给每个被命中的点指定第一条命中它的偶数旧行。设旧行 $i$ 的模数为 $m_i$，奇素因子集为 $S_i$，深度为 $d_i$，分到的质量乘 $\lambda$ 后为 $x_i$。写
+\[
+ q_i=Q_{O\setminus S_i}/m_i,\qquad \ell_i=q_i-x_i.
+\]
+缺席的行令 $x_i=0$。由上述递推，$\ell_i\ge0$ 且 $\sum_i\ell_i=h$。以前的行都不比它深，因而 $x_i$ 在它指定的前缀内均匀分布。
+
+如果两条旧行的奇支撑不交、二进制前缀相容，较早的命中会减少较晚的首次命中量。比较时只保留与目标行奇支撑不交的前驱，再用独立性。不能把任意一条首次命中事件直接当成与目标独立。
+
+\subt{旧行与后续列之间}
+把奇坐标嵌套后，记正指数的奇素数集合为 $T$。若 $S_i\cap T=\varnothing$，行 $i$ 仍是应当排除的旧行。后续列的价格中，落在这条旧行首次命中区域内的部分也必须扣掉。
+
+\panel{在同一张图中，旧行之间的相容性消耗 $h$ 的一部分，旧行与后续列之间的相容性消耗后续代价。两类支出有不同来源，图上的每一条边都需要相应的额度。}
+
+\head{4}{同一列在不同历史下保留同一个标签}
+把旧行和后续列分别按奇支撑、二进制深度 $1,2,3,>3$ 分组。旧行在组内用首次命中质量抽样，少掉的部分记为空标签。后续列用其增量作权重。每组的第 $t$ 层差向量满足 $\|z_t\|_1\le1$。
+
+\subt{从一个奇支撑扩到另一个}
+设 $U=T\cup\{p\}$。同一列在 $T$ 已经出现，加入 $p$ 后仍然出现。在每个剩余模数的组内平均插入次序。由递增差分，旧列的平均增量不会下降。支撑概率之比是 $1/(p-1)$，所以对相同深度组的概率分布有
+\[
+              \mu_U\ge r\mu_T,\qquad
+ 0\le r\le\frac{\text{$T$ 组的未归一化价格}}
+                  {(p-1)\,\text{$U$ 组的未归一化价格}}.
+\]
+该不等式对每一个标签集合同时成立。计算时用分子的下端点和分母的上端点，把 $r$ 向下舍入。
+
+\subt{剩余部分也有自己的概率分布}
+当 $r<1$ 时，$(\mu_U-r\mu_T)/(1-r)$ 是一个概率分布。因此
+\[
+               \left\|\frac{z_{U,t}-rz_{T,t}}{1-r}\right\|_1\le1 .
+\]
+把这类剩余分布与原始点放在一起，就能加上更多三点约束。对任意三个这样的差向量 $u,v,w$，可以分别取正负号，再使用
+\[
+          \langle u,v\rangle+\langle u,w\rangle+\langle v,w\rangle\ge-1.
+\]
+证明只需检验 $\ell^1$ 单位球的极点。三个有符号的单位坐标向量若不在同一根轴上，至多一对内积非零。若都在同一根轴上，三个两两乘积之和至少为 $-1$。
+
+\subt{还要把不同层连起来}
+把第 1 节的恒等式中最后一级改成负号，得到前几位相同、最后一位相反的概率。它也必须非负。即使两个端点都来自剩余分布，这个约束仍然成立。
+
+\input{intro_zh}
+\input{seven_zh}
+\head{9}{怎样读一张三层证书}
+把每一条相容边的可用价格记为 $w$。若它要求前 $d$ 位都相同，就把 $w/2^{d+1}$ 放到对称矩阵 $A_d$ 的两个位置。取
+\[
+                  M_t=\sum_{d\ge t} A_d.
+\]
+模 8 的价格同时进入 $M_1,M_2,M_3$。三个矩阵共用这份价格，不能各领一份。
+
+\subt{为什么半正定性有用}
+令 $Z_t$ 的行是各点的差向量。展开相容概率后，第 $t$ 层的二次项为
+$2^{t-1}\langle M_t,Z_t Z_t^{\mathsf T}\rangle$。矩阵内积表示对应元素乘积的总和。若能找到一组非负乘子，让
+\[
+ M_t+\operatorname{diag}(d_t)+\sum_l s_l ll^{\mathsf T}
+       +\alpha_t u_tu_t^{\mathsf T}-\sum_E h_E E
+\]
+半正定，就能把二次项的下界写成有限个数的和。这里 $l$ 对应第 4 节的剩余分布，$E$ 表示三点约束，$u_t$ 来自真实分支都必须覆盖的平衡条件。
+
+分支平衡约束同时控制一层中所有父节点。对每个父节点，把质量较多的孩子记正号、另一个记负号。由覆盖要求得
+$\|u_t^{\mathsf T}Z_t\|_1\le R_*$。这比逐个父节点各用一次 $R_*$ 更强。取 $u_t$ 时会按旧行的奇支撑扣去奇数部分已经给出的贡献。具体误差见英文稿第 7c 节和第 14a 节。
+
+\subt{从浮点搜索回到整数证明}
+搜索程序选择候选边、三点约束和乘子。验证程序重新计算所有可用额度，再按 $2^{60}$ 的单位组合矩阵。除法有余数时，先把误差从对角线上扣掉，得到原矩阵的半正定下界。随后用整数消元检查每一个主元。
+
+\panel{互补递推把“线性上界减去当前值”作为状态。它重算价格并重新检查矩阵。两个计算共用同一个数学归约，因此还需要外部审阅这个归约。}
+
+\input{refine_zh}
+\input{allocation_zh}
+\input{additions_zh}
+\input{continue_zh}
+\input{palette_zh}
+\input{words_zh}
+\input{oracle_zh}
+\input{outlook_zh}
+\input{new_zh}
+\input{deep_zh}
+\head{13}{不同分支使用不同参数}
+想突破现有方法的限制，可以在真实余数上选参数。这里给出一个局部例子。固定前面的其他坐标，只看模 4 的四个格子。在素数 $5$ 处，余数 $0,1$ 的负载各为 $12/25$，余数 $2,3$ 各为 $1$。还有 21 列涉及 $5\cdot7$，每一列在二进制坐标只规定奇偶性。在 $7$ 处采用线性继续代价。每列在当前奇偶支上的贡献是 $1/35$。
+
+\subt{哪一种放置才是合法的}
+如果允许把奇偶列放在任意两个格子上，就能把所有增量给余数 $0,1$。但这两个格子的奇偶性不同。真正可以同时得到一列增量的只有 $\{0,2\}$ 和 $\{1,3\}$。
+
+\begin{center}
+\begin{tabular}{@{}lr@{}}\toprule
+参数与标签的约束 & 最优的最坏均值\\\midrule
+共用一个参数，保留合法奇偶支 & $26/25$\\
+分支参数可以不同，任意两格都能共享增量 & $26/25$\\
+分支参数可以不同，只允许合法奇偶支 & $61/65$\\\bottomrule
+\end{tabular}
+\end{center}
+
+\subt{第三行可以手算}
+对余数 $0,1$ 取 $c=25/13$，对余数 $2,3$ 取 $c=1$。把 21 列全放在偶数支，逐格比较值得到
+\[
+ \begin{array}{c|rrrr}
+    \text{余数}&0&1&2&3\\\hline
+    \text{比较值}&15/13&0&8/5&1
+ \end{array}
+\]
+四格均值为 $61/65<1$。全放在奇数支得到同样的均值。中间分配由凸性控制，程序也直接检查了全部 22 种分法。共用参数时，四格之和至少为 $3+17c/25+(1-13c/25)_+\ge104/25$。
+
+\panel{这个例子严格区分三种局部检验。它可以通过添上不同的 $3$ 幂提升为互异模数在一个真实截面上的投影。它没有给出一个覆盖所有整数的系统。}
+
+\head{14}{怎样把四格检验推广到任意深度}
+在 $b^D$ 个真实格子上，选好各自的参数 $c_i$，保留当前素数 $p$ 的纯幂负载 $a_i$。要求之后各格使用相同的继续函数。记 $V$ 为当前素数未命中时的代价，$B$ 为第 2 节的 $B_p$。把后续列按它们在 $b$ 上规定的深度插入。记 $v_d,w_d$ 为纳入整个第 $d$ 层后的 $V,B$ 增量，$d=0$ 表示共同基底。
+
+写 $\psi_c(a,B)=\Phi_p-V$。对于所有满足这些深度要求的放置，平均代价至多为
+\[
+ \sum_{d=0}^D b^{-d}v_d+
+ \max_{C_1,\ldots,C_D}\frac1{b^D}
+ \sum_i \psi_{c_i}\left(a_i,w_0+\sum_{d:i\in C_d}w_d\right).
+\]
+每个 $C_d$ 只能选一类模 $b^d$ 的余数。不同层的选择允许不相嵌套。
+
+\subt{为什么每层只需选一个前缀}
+固定每个格子在联合递推里达到最大值的那一支。代价于是写成常数加 $V+r_i B$。一列的增量在所有前驱都已插入时最大。设这时的两个增量为 $\Delta V,\Delta B$，它对深度 $d$ 的总贡献至多为
+\[
+       b^{D-d}\Delta V+
+         \Delta B\max_{C_d}\sum_{i\in C_d} r_i .
+\]
+由于 $\Delta B\ge0$，同层每一列可以共享同一个最大化选择。此处只需 $B$ 单调，无须假设 $B$ 自己有递增差分。最后对之前固定的分支重新取最大值。
+
+\subt{可执行的下一步}
+把每个待选深度交给某个孩子，再对子树独立求最大值。二进制情形忽略深度的多项式因子后，状态和分配总量为 $O(4^D)$。参数固定时，这给出一个精确上界。反过来，在给定负载和继续函数的前提下，选参数是一个分段线性的凸优化问题。
+
+\code{proofs/feedback.py} 给出子集递推和穷举对照。尚缺的一步是对同一批真实列在不同历史中的负载同时作限制。不能先把所有列重新排列，再给每个虚拟历史独立选最优参数。
+
+\input{control_zh}
+\head{16}{反例至少需要多少个素因子}
+在 $K=10001$ 下，有限计算先排除了最大素因子不超过 $\RankLast$ 的系统。两个端点上界分别为 $\RankDirect$ 和 $\RankAlt$。怎样把它用于素因子没有上界的系统？
+
+\subt{压缩字母表，同时保住门槛}
+把最小公倍数中大于 100 的各素数 $q_i$ 依次对应到大于 100 的第 $i$ 个素数 $p_i$。若替换后某行小于 $10001$，它只能是 $q_i d$，而且
+\[
+              \fl{10000/q_i}<d\le\fl{10000/p_i}.
+\]
+因为 $p_i q_i>10000$，区间里最多有 $q_i-p_i$ 个整数。互异性保证每个 $d$ 至多出现一次。删掉这些行在 $q_i$ 上指定的首位，剩下至少 $p_i$ 个符号。其他数位任取 $p_i$ 个符号。原覆盖在这个子积上仍然覆盖，幸存行仍有互异模数。
+
+因此大于 100 的素因子至少有 $\RankMany$ 个，最大素因子至少为 $\RankNext$。例如把 $103$ 换成 $101$ 时，需要避开的只有余因子 $98,99$ 对应的首位，正好至多两个。
+
+\subt{把一个大素数坐标编码到一个小素数坐标中}
+设 $q$ 为当前最小公倍数中最大的素因子，$a$ 为 $p$ 的最大指数。取 $L=2a+1$，把每 $L$ 位 $p$ 进制数字单射到一个 $q$ 进制数字。原来模数 $q^e p^f d$ 中的 $p,q$ 部分改为 $p^{(a+1)e+f}$，其中 $e\ge1$、$0\le f\le a$，且 $d$ 与 $pq$ 互素。从新指数可唯一恢复 $e,f$。只要每层可用的 $q$ 符号足够，整个编码就不破坏覆盖。英文稿式 (R) 给出明确的充分条件。
+
+在 $2,3,5,7,11,13$ 上取目标指数 $6,4,3,2,2,2$，其余不超过 100 的素数取一。若其中 $d$ 项不足，就能依次折入 $d$ 个大素数。变换后仍需至少 $\RankMany$ 个大素数，所以原来至少有 $\RankMany+d$ 个。再加上 $25-d$ 个达标的小素数，合计至少 $\RankCount$ 个。每一个额外的大素数都超过任何一个缺少的目标素数幂。
+
+\input{window_zh}
+\head{17}{为什么能数原始模数}
+把模数写成 $dm$，$d$ 只含不超过 31 的素因子，$m$ 的所有素因子都大于 31。取另一套标量比较参数，在最大的素数 $p$ 处，比较所有允许的列与实际出现的列。分别记它们的长度和为 $X,Y$。未出现列的单项收费至多为其长度，总收费又至多为 $(X-\delta_p)_+$。这两个条件一起保证收费不超过
+\[
+              (X-\delta_p)_+-(Y-\delta_p)_+ .
+\]
+乘上标量比较的权重并积分，设所有候选列的总收费下界为 $L$，单个模数收费上界为 $\lambda_0$。若其中实际出现 $n$ 行，必要条件就是
+\[
+                     L-(J_s-Q)\le \lambda_0 n .
+\]
+
+\subt{一个分配示例}
+设小素数部分有四个约数，之前已命中三个不同的大素数。从中分别选零、一、二、三个，得到 $4,12,12,4$ 个候选列。若只剩十个单位，先给最后四列各一个单位，再给前面十二列各半个单位。每列不超过一，总数正好是十。
+\vspace{111pt}
+
+\subt{同一模数在不同历史中只算一次}
+条件于 $d$ 整除随机小素数部分 $N$，余因子 $N/d$ 仍服从原来的几何分布。若 2 或 3 已整除 $d$，再遇到同一素数的 $b$ 次幂，约数个数至多乘以 $1+b/2$。按这两种素数是否出现分成四类，分别控制每个模数在所有历史中的合计收费。
+
+逐行计数只取 $d\le10^{13}$，要求 $m$ 是 $[37,749993]$ 内 $3$ 至 $19$ 个不同素数的乘积。第二种计数把同一个 $m$ 下的所有 $d$ 合为一组，不再限制 $d$。分组后在一个地方出现就算整组出现。两种下界不能相加。
+
+\input{residual_zh}
+\input{recip_zh}
+\input{spread_zh}
+\input{pairing_zh}
+\input{partner_zh}
+\input{end_zh}
+\end{document}

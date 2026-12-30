@@ -1,0 +1,3 @@
+'C90.Panel.errorSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.Panel.schur' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.Panel.panel' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,68 @@
+\newpage
+\head{A1}{Integer computation of the row count}
+We give sufficient details to reconstruct the price cap and the aggregate lower bound independently. The original parameter vector is the public file of [4] retained in [5]. For C add $15000,25000,45000,65000,110000$ to its numerators on consecutive bands ending at $100,250,500,1500,30000$, respectively. Cap each numerator at $499999$. Use the original rates thereafter. All finite numerators through $239999$ have denominator $10^6$. In A and B use the separate integer lists in the archive.
+
+\topic{A finite family of prices}
+Take scale $A=2^{60}$. Bands for the counting calculation start at the next unused prime $p_0\ge37$ and end at the first $p$ satisfying $200p\ge201p_0$, or at $749993$ if earlier. The code checks $60227$ stages in $1126$ bands. Keep the minimum and maximum $T_p^*$ in each band. For the cap of a single row use
+\[
+ \begin{aligned}
+ v&=\fl{32\log_2 d},\quad
+ b_r=\fl{128\log_2(r/c_r)},\quad E=6272,\\
+ \lambda_0 D_-&=2^{(\min(E,\,4v+\sum_{r\mid m,\ r>31} b_r)-E)/128}.
+ \end{aligned}
+\]
+These are lower logarithm bins. The program constructs the grid endpoints from integer powers and square roots. For example the bin of $r/c_r$ is determined by comparing its $128$th power to consecutive powers of two.
+
+Take $u$ to be the least of the 55 entries of \code{COFACTOR_BINS} in \code{census.py} that is at least $\tau(d)$. Use $b_j=1-2^{1-j}$ for a band beginning at $p_0\le270$ and $b_j=1$ otherwise. This cap will be used by the marked-prime test of Appendix A5.
+
+\topic{Fresh law for the source cap}
+For a probability lower table of the smooth divisor count use the unweighted masses $\eta/n$ on $P$-smooth $n\le10^{13}$ with $\eta=\prod_{p\in P}(1-1/p)$. Count rough hits through the band end by independent Bernoulli trials, truncated at $18$. Compute a lower sum for
+\[
+       \E\left(1-\theta_{Z+j,j}\left(u t_G(N_0)/2^{|G|},T_-\right)\right)
+\]
+over the four cofactor types $G$, with $Z+j\le18$ and retained smooth roots. Subtract it from one, imposing a minimum of $1/A$. Raise this upper bound to at least $1/16$ when $p_0\le2000$. At $p_0\le270$ round its numerator over $A$ up to a multiple of $2^{j-1}$. This gives $U_{G,j,u}$. Here $t_G$ replaces each factor $b_r+1$ in the divisor count by $b_r+2$ for $r\in G$. Clear $2^{|G|}$ by multiplying the threshold by that factor. Missing probability always increases the upper price. No truncation of the actual cofactor is assumed.
+
+\newpage
+\head{A2}{A joint law for hits and selected subsets}
+Before stage $p$, keep the expected number $P_{\ell j b}$ of $j$-subsets of the $\ell$ positive rough coordinates on the event of exactly $\ell$ hits, with summed bin $b$ truncated at $E$. Start with $P_{000}=1$. Write $x=c_p/p$. Each input makes three contributions to the next table,
+\[
+ \begin{array}{ccl}
+ (\ell,j,b)&\text{with weight}&1-x,\\
+ (\ell+1,j,b)&&x,\\
+ (\ell+1,j+1,\min(E,b+b_p))&&x .
+ \end{array}
+\]
+The two hit terms count subsets omitting and including the new prime. Their sum need not be a probability. Before the update also add $xP_{\ell j b}$ to the band table $G_{\ell j,\min(E,b+b_p)}$. This adds the required largest prime exactly once.
+
+For smooth roots, enumerate $4326835$ integers $n\le10^{13}$ and every $d\mid n$. Sort contributions by $(t,G,u,v)$ as above with $t=\tau(n)$. For each divisor add $\eta\omega(\supp n)/n$ to $M_{tGuv}$. There are $809$ retained values of $t$. Products and divisions in both lower tables are rounded down. The total lower charge before final rounding is
+\[
+ \sum_{\rm bands}\sum_{2\le j\le\ell\le18}\sum_{b,t,G,u,v}
+ G_{\ell j b} M_{tGuv}\,\theta_{\ell j}(t,T_+)
+ \min\left(b_j,\frac{2^{(4v+b-E)/128}}{U_{G,j,u}}\right).\tag{17}
+\]
+This is exactly the product of the smooth and rough counts in (15), with each row having the thinning of Section 11b.
+
+\topic{Summing a band}
+The factor $\theta$ is zero, then affine in $1/t$, then one. For each $(G,u,v)$ use suffix sums of the lower masses and of those same masses divided by $t$. Round the latter up, since their coefficient in the middle interval is negative. The fresh law uses the opposite direction on reciprocal masses in $1-\theta$. For the minimum in (17), keep the tail sum of $G$ above the saturation bin $k$ and the lower sum $\sum_{b<k}2^{(b-k)/128}G_b$ below it. Advance this sum by adding $G_k$ and multiplying down by $2^{-1/128}$. Take the first bin whose rounded power is at least $b_j U_{G,j,u}$. The right side is integral in units of $1/A$, so every earlier bin is unsaturated. Multiply the tail sum by $b_j$.
+
+The complete credit for $j\ge2$ is at least $120725430205977137/2^{60}$. The subtotal for $j\ge3$ is at least $117120128812199419/2^{60}$. These sums omit $\ell>18$, including their nonnegative contribution only in the upper bounds for individual charges.
+
+\input{parts}
+\newpage
+\input{residual}
+\newpage
+\head{A7}{Small examples and limitations}
+\topic{A price calculation by hand}
+Take $t=4$ and $\ell=3$. The four levels have $4,12,12,4$ columns. If the threshold in (15) is $22$, the available excess is $10$. Assign one to each of the four columns at $j=3$ and one half to each of the twelve at $j=2$. A missing subset of prices has total at most ten and at most the number of its columns. This illustrates the two inequalities needed before (16). A further thinning can only reduce those charges.
+
+\topic{Why the original labels matter}
+If the four-residue laws at two vertices are concentrated on $0$ and $2$, both parity signs are $+1$. Their second contrasts have dot product $-2$, giving zero agreement in (1). If both are concentrated on $0$, that dot product is $2$, giving agreement one. Any argument which has already forgotten the second split sees identical input in these two cases.
+
+Suppose the law at a larger odd support contains at least one third of the law at its predecessor. If the predecessor is supported at $2\bmod4$, the larger law has at least a third there. This is a simultaneous statement about both digits. Treating the larger label as freely selectable after observing the root would lose (10).
+
+\topic{Three boundaries of the argument}
+\textbf{High loads.} On a real fibre the covered fraction never exceeds one. The load after nesting can be larger. Capping the nested hinge at one destroys convexity. For example, two disjoint binary half-cylinders give load one everywhere. If aligned they give loads zero and two. Capping after alignment changes the mean to one half. This tests the local comparison, with no claim of a distinct cover at a large minimum.
+
+\textbf{Branch depth.} Formula (1) generalizes to arbitrary depth, but the coefficients in (11) would then be shared across more forms. Certifying a separate saving independently at each depth and adding them can count the same coincidence several times.
+
+\textbf{Unrestricted size.} Formula (16) permits an arbitrarily large number of available moduli. Its present application forces a large family, but gives no upper constraint on the number actually used. Similarly Theorem B permits an arbitrary set of primes once its stated minimum is reached.

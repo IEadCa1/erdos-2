@@ -1,0 +1,6 @@
+Forbidden three-level data, excess 1/2
+Alphabets (2, 2) grid denominator 5 tested and feasible (9261, 2247)
+Alphabets (2, 2, 2) grid denominator 2 tested and feasible (1000, 202)
+Alphabets (2, 3) grid denominator 3 tested and feasible (1000, 288)
+Alphabets (3, 2, 2) grid denominator 2 tested and feasible (1000, 212)
+PASS recognition and reconstruction of three-word pair marginals

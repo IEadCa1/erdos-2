@@ -1,0 +1,90 @@
+\newpage
+\head{A18}{One square in the rough part}
+Use the active comparison of A13--A16 at minimum $10001$. The exponent distribution used to charge a prime $p$ assigns mass $c_p/p^2$ to the event that the exponent is at least two. There are more admissible columns on this event. We give their charges a separate account and recompute the net joint saving.
+
+\topic{Which rows enter}
+At terminal prime $q$ write $N$ for the smooth root, $t=\tau(N)$, and $\ell$ for the number of earlier rough primes with positive exponents. Use $N\le10^{13}$ and $37\le q\le749993$. The terminal prime is used to the first power. Fix $j_0=2$ or $3$. The first list selects $j$ earlier primes to exponent one, $j_0\le j\le18$, and any $d\mid N$.
+
+For the second list require $q>270$ and precisely one earlier rough prime $r$ of exponent at least two. Select $r$ to exponent two and $j-1$ of the other earlier primes to exponent one. This is applied for $\ell\le18$. Each row has at least three distinct rough primes and hence its modulus exceeds $10000$. The two lists contain different moduli even when they use the same set of primes.
+
+\topic{A second allocation within the same hinge}
+With the upper threshold $T$ for the current band, put $h=t2^\ell$ and $S_{\ell j}=\sum_{i\le j}\binom\ell i$, taking $S_{\ell,-1}=0$. In units of $c_q/q$ allocate the unthinned totals
+\[
+\begin{aligned}
+ \Theta_{\ell j}
+ &=\pos{t S_{\ell j}-T}-\pos{t S_{\ell,j-1}-T},\\
+ R_{\ell j}
+ &=\pos{h+t S_{\ell-1,j-1}-T}-\pos{h+t S_{\ell-1,j-2}-T}.
+\end{aligned}
+\]
+The second line applies only to the second list. Distribute each total equally over its eligible subset and divisor choices. The respective denominators are $t\binom\ell j$ and $t\binom{\ell-1}{j-1}$. All fractions are in $[0,1]$.
+
+Over all degrees the first totals telescope to $\pos{h-T}$ and the additional ones to $\pos{3h/2-T}-\pos{h-T}$. The second event has at least $3h/2$ divisors. The two lists therefore fit a single completed hinge. On missing rows the other bound is the missing load itself. Use the smaller bound to pay for both lists from the decrease in the hinge.
+
+\newpage
+\head{A19}{Upper bounds for individual rows}
+The probability of activation times $c_q/q$ is at most $1/D$, where
+\[
+                 D=d\,\frac q{c_q}
+                   \prod_{\substack{p\mid m\\31<p<q}}
+                                    \frac{p^{\nu_p(m)}}{c_p}.
+\]
+In the second list the distinguished factor is $r^2/c_r$. Its rate occurs only once. Dropping the requirement of no other repeated exponent gives the upper probability.
+
+\topic{Source bound}
+The second unthinned fraction between clipping limits is
+\[
+          1-\frac{T/t-2^\ell-S_{\ell-1,j-2}}{\binom{\ell-1}{j-1}} .
+\]
+Like the first fraction it increases weakly in $\ell$ and $t$. It suffices for the upper bound to ignore any restriction above $\ell=18$. Conditional on a specified row being active, dominate the other hits by a fresh count through the end of the band. Apply the four cofactor laws of A2, including the shared powers of two and three. Let $U$ be the resulting upper conditional mean using the lower band threshold. Raise $U$ to at least $1/16$ in bands beginning at most at 2000.
+
+Use $\lambda=2^{-51}$, with logarithmic bins of denominator 128 saturated at 6528. Let $D_-\le D$ be the binned value, using the actual logarithm of $r^2/c_r$ rounded down for the designated square. Multiply the local fraction by $\min(1,\lambda D_-/U)$. The early caps on the squarefree list through 270 remain in force. This yields a price at most $\lambda$ for a particular original modulus across all activations. The two lists never use one modulus twice.
+
+\topic{The two history tables}
+The first table uses hit probability $c_p/p$. The other distinguishes a single exponent, of probability $c_p(p-1)/p^2$, from higher exponents, of probability $c_p/p^2$. At each ordinary hit select the prime or omit it. In the second table the only repeated hit is selected, and a further repeat contributes nothing. In both tables the terminal factor is $c_q/q$. The lower calculation drops entire bands beginning at or below 270 from the second table. The two logarithmic convolutions use the same smooth-root masses and the same set of thresholds.
+
+\newpage
+\head{A20}{What remains for the marked prime}
+For $p<q$ add a positive power of $p$ to a history, where $h$ counts first-power choices before this addition. Up to 270 the proof of A10--A11 is unchanged. Above 270 no new exclusion is possible since $37\cdot271>10000$. If the previous hinge is zero, all payments fit the new hinge. Otherwise the ordinary change of missing tickets is at most $h$.
+
+With no earlier repeat, adding a first power creates no second-list charge. Adding a higher power creates at most $h$ such charges and the load increases by at least $2h$. With exactly one earlier repeat and a new first power every unthinned fraction increases weakly. The total change over any subset of missing rows is bounded by the change of the entire unthinned allocation. This is at most
+\[
+                 \pos{3h-T}-\pos{3h/2-T}\le3h/2.
+\]
+The load increases by at least this much. Adding a second repeat removes the added list. More repeats leave it empty. Thus the net scalar increase is nonnegative throughout.
+
+\topic{Numerical lower increase}
+From the gross increase bound of A11 subtract the following debits before taking a positive part. For a marked higher power with no previous repeat use the total $R_{\ell+1,j}$. For a marked first power with a previous repeat use $R_{\ell+1,j}-R_{\ell j}$. Sum in $j$ from $j_0$. The other cases have no added debit. Above 2000 use the whole unthinned value. Its subtotal at $\ell\ge j_0$ is
+\[
+                 \pos{3h/2-T}-\pos{h+t S_{\ell-1,j_0-2}-T}.
+\]
+Up to 2000 include an upper bound on the thinning. Average $\min(1,16\lambda d D^+)$ over $d\mid N$ for an upper bound $D^+$ on the rough contribution to $D$. For a marked square use $q/c_q$, the maximum $p/c_p$ and maximum $p$ for the specified range, and the $j-1$ largest earlier ratios. For a previously repeated prime use $q/c_q$, another factor $q$ bounding that repeated prime, and the $j$ largest earlier ratios. All products are rounded upwards. The two remaining recursions of A11 are unchanged.
+
+\newpage
+\head{A21}{A count above twenty trillion}
+The contributions in A18--A20 use the same coverage hypothesis. Let $V_0,V_1$ denote the two total charges, and $D$ the additional net saving, with the debits of A20 already removed. The lower bound for $D$ is valid regardless of which rows are missing. Use the full weight $\omega$ for that nonnegative saving, and $\min(1,\omega)$ on the price of missing rows as before.
+
+\topic{Combining the amounts}
+The upper allowance before both lists and the net saving is $J_\omega+U_\infty-Q-g_{\rm lower}\le\SquareBalance$. For the number $n$ of actual qualifying rows this yields
+\[
+              n\ge\left\lceil 2^{51}
+        (V_0+V_1+D-J_\omega-U_\infty+Q+g_{\rm lower})\right\rceil .
+\]
+The price table traverses $4\,326\,835$ smooth roots, 809 divisor counts and 60,227 rough primes grouped into 1,126 bands. The marked calculation uses $48\,366$ roots and 114,144 primes. Here are the lower numerators with denominator $2^{60}$.
+
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}\toprule
+Distinct rough factors & $3$--$19$ & $4$--$19$\\\midrule
+Squarefree & $\SquareOrdinaryThree$ & $\SquareOrdinaryFour$\\
+One square & $\SquareRepeatThree$ & $\SquareRepeatFour$\\
+Net saving & $\SquareGainThree$ & $\SquareGainFour$\\\midrule
+Actual rows & $\SquareCountThree$ & $\SquareCountFour$\\\bottomrule
+\end{tabular}
+\end{center}
+
+The second column of counts concerns a subset of the first. A17 separately requires at least $\ActiveRowsThree$ rows with squarefree rough part alone. Lower bounds on nested counts cannot be subtracted to infer how many squares occur.
+
+\panel{At $2\cdot10^{13}$ rows the endpoint is at most $\SquareEndpoint$. In particular up to twenty trillion moduli suffice for the bound $m_1\le10000$. The unrestricted question at this threshold remains open here.}
+
+\smallskip
+See \code{ONE_SQUARE.md} and \code{proofs/one_square.py} for the proof and replay. The original system is counted before projection or completion.

@@ -1,0 +1,6 @@
+'C90.Cubes.two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.Cubes.three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.Cubes.minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.Cubes.replacement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.Cubes.product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.Cubes.additive' depends on axioms: [propext, Classical.choice, Quot.sound]

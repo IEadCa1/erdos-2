@@ -1,0 +1,3 @@
+All five types, verified 3 T + 2 S to 4 C + S, instructions 149
+Free empty rows at the four-row obstruction [(324, 258), (218, 131), -2]
+PASS flat row compression, replayed 321 plans and four rejections

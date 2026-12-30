@@ -1,0 +1,227 @@
+\newpage
+\head{35}{The smallest denominator can be found exactly}
+Return to modulus four with one reference 0, a special leaf $z$ and $k\ge3$ ordinary leaves. Let the proposed probabilities of agreement modulo 2 and 4 be invariant under permutations of ordinary leaves. Use Section 12c with all ordinary weights one and the special weight zero. Thus
+\[
+             F=\sum_i x_i + 2\sum_{i<r}P_{ir}+\sum_i P_{zi},
+\]
+where sums are over ordinary leaves. Require $F<0$ while deleting any one signed entry allows a joint law of all the others.
+
+\panel{The least possible common denominator $T$ of the proposed agreement entries is $\fl{5k/2}$, with precisely the following additions.
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrrrr@{}}\toprule
+$k$&3&5&6&7&8&9&11&15\\\midrule
+Add&4&2&1&2&1&1&1&1\\\bottomrule
+\end{tabular}
+\end{center}
+Each single agreement omission also works. No denominator or symmetry restriction is imposed on the resulting law.}
+
+\topic{The entire list at the minimum for $k\ge18$}
+Put $d=1$ for even $k$ and zero otherwise. The following table uses distinct ordinary leaves $i,r$.
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+&$0z$&$0i$&$zi$&$ir$\\\midrule
+$TA$&$k-2$&$k+1$&$(3k+1+d)/2$&$(3k-5+3d)/2-4j$\\
+$TB$&$k-2$&$k+1$&$k$&$k-2+d-3j$\\\bottomrule
+\end{tabular}
+\end{center}
+The index $j$ runs from zero through
+\[
+ J(k)=\fl{\frac{\sqrt{3k-\lambda}-\nu}{12}},\qquad
+ \lambda=\begin{cases}41&k\equiv3\bmod4,\\23&\text{otherwise},\end{cases}
+ \quad \nu=\begin{cases}1&2\mid k,\\4&2\nmid k.\end{cases}
+\]
+The violation is $-k/(2T)$. There are $\sqrt{k/48}+O(1)$ extremal tables. For example there are two at $k=64$ and one at $k=65$. At these sizes the lower bound uses only the first signed omission on the pair $zi$.
+
+\newpage
+\head{36}{A price that survives the missing entry}
+Translate the reference to zero. Let $\sigma_i$ be $1$ at residue 1, $-1$ at 3 and zero at even residues. Then $x_i$ records $\sigma_i^2$, $R_{ij}$ records $\sigma_i^2\sigma_j^2$ and $P_{ij}$ records $\sigma_i\sigma_j+W_{ij}$. Here $W$ is 2 on an odd residue paired with 2, 4 on two copies of 2 and zero otherwise. For $H=\sum_i \sigma_i$ on ordinary leaves, pointwise
+\[
+          F=H(H+\sigma_z)+2\sum_{i<r}W_{ir}+\sum_i W_{zi}\ge0.         \tag{11}
+\]
+
+\topic{Scale the input by twice its denominator}
+Write $Q=2T$. Use these integer quantities
+\[
+ \begin{aligned}
+ P&=Qx_i,& Z&=Qx_z,& U&=QR_{ir},& R&=QR_{zi},\\
+ a&=QP_{ir},& b&=QP_{zi},& d&=P+(k-1)a,& g&=-d-b.
+ \end{aligned}
+\]
+Here $d$ will be identified later. Since $QF=-kg$, one has $g\ge1$. Both $P,Z$ are even. The identity $P_{ij}=2(B_{ij}+1-B_{0i}-B_{0j})-3R_{ij}$ gives $3R+b\equiv3U+a\equiv0\bmod4$.
+
+Repair only the missing first signed entry at $zi$. Then $R$ falls by $r$ and $b$ rises by $r$ at this pair. Denote $Q$ times expectation in this law by brackets. The new slack is $s=r-kg\ge0$. The ordinary part gives $kd=\langle H^2+2\sum W_{ir'}\rangle\ge0$.
+
+\topic{One integer inequality}
+For the marked leaf $i$,
+\[
+    H\sigma_i\le\one_{\sigma_i\sigma_z=-1}+H(H+\sigma_z).
+\]
+Use $H(H+\sigma_z)\ge |H|$ for $|H|\ge2$ and check $0,\pm1$ directly. Add the ordinary $W$ terms incident to $i$, whose sum is paid by (11). Twice the resulting left side has scaled mean $2d$. The indicator doubled is $\sigma_i^2\sigma_z^2-\sigma_i\sigma_z$. The term at $zi$ cannot pay for the other edges. Hence $2d\le R-r-(b+r)+2s-\langle W_{zi}\rangle$, giving
+\[
+                         R\ge(2k-1)g+d .                              \tag{12}
+\]
+
+\newpage
+\head{37}{The second moment fixes the first three columns}
+Write $X=\sigma_i^2$, $Y=\sigma_z^2$ and $\theta$ for the fraction of ordinary leaves with odd residues. The ordinary data give $\langle\theta X\rangle=\langle\theta^2\rangle$, while $\langle\theta Y\rangle=R-r/k$. A square and a union give
+\[
+\begin{aligned}
+ (P-Z)^2/Q&\le S=\langle(2\theta-X-Y)^2\rangle
+                 =P+Z-2R-2r+4r/k,\\
+ P+Z&\le Q+R-r .
+\end{aligned}
+\]
+Thus $Q\ge R+(3-4/k)r\ge(5k-5)g+d$. Also $P-U\ge kg$ by comparing the change $2r/Q$ of $A_{zi}$ to the probability that $i$ differs in parity from another ordinary leaf.
+
+\topic{The congruence at the marked pair}
+Assume $k\ge18$ and $Q\le5k$. Then $g=1$. Set $D=Q-5k$ and $B_*=R-2k$. We have
+\[
+      B_*\ge d-1,\qquad D\ge B_*-4+(3-4/k)s,\qquad
+               B_*\equiv-d-1-2k\bmod4 .
+\]
+Hence $-1\le B_*\le4$, $d\le5$, $-6\le P+Z-6k\le4$ and $|P-Z|\le5\sqrt k$. Since $P=d-(k-1)a$ we must have $a=-3$. Any other integer gives $|2P-6k|\ge2k-8>6+5\sqrt k$.
+
+Since $P=3k-3+d$ is even, $B_*\equiv d+1\bmod4$. Thus $B_*\ge d+1$ and $D\ge d-3$. Equality would force $s=S=0$ and $P=Z=3k+d-1$, a contradiction. By parity $D\ge d-1$.
+
+\topic{Rigidity at the minimum}
+Now $D=d-1$, $d$ is as in Section 35, and $B_*=d+1$. The even number $P+Z-6k$ lies between $2d-2$ and $2d$. The first possibility gives the same contradiction. Thus $Z=3k+3+d$ and $s=0$. At least one of $i,z$ is always odd, and (11) excludes every residue 2. All root agreements therefore coincide. The congruence on $U$ and its upper bound give $U=2k-5+2d-4j$ for an integer $j\ge0$. Inversion yields the table in Section 35.
+
+\newpage
+\head{38}{Three classes for the missing signed entry}
+Let $K=k\theta$ and $\ell=P-U-k=2-d+4j$. In the repaired law there are only the following classes. Masses and first moments are scaled by $Q$.
+\begin{center}
+\begin{tabular}{@{}lcrr@{}}\toprule
+Class & $Y,X$ & Mass $M$ & Sum $V$ of $K$\\\midrule
+A & 1,1 & $k+1+d$ & $k(k+1+d)-(k-1)\ell$\\
+B & 1,0 & $2k+2$ & $(k-1)(k+\ell)$\\
+C & 0,1 & $2k-4$ & $k(k-3)$\\\bottomrule
+\end{tabular}
+\end{center}
+The A mass is $R-k$. Use $\langle XK\rangle=P+(k-1)U$, $\langle YK\rangle=k(R-1)$ and $\langle K\rangle=kP$. The condition $S=2$ becomes
+\[
+                  \langle(2K-k(X+Y))^2\rangle=2k^2.                 \tag{13}
+\]
+
+By (11), $H=0$ at even $K$ and $H=-\sigma_z$ at odd $K$. The mass of odd counts is $kd$, since $\langle H^2\rangle=kd$. These counts occur in A and B only. Opposite signs in A have mass $1+d$, since the sign product has scaled sum $k-d-1$. Let $e$ be the mass of odd counts in A. Then $\langle H\sigma_i\rangle=d$ gives opposite signs at odd counts mass $(e+d)/2$. Thus $e=0$ for $d=0$ and $1\le e\le3$ for $d=1$.
+
+\topic{A parity correction to the variance}
+For any integral center $t$ let $\rho$ be the mass of parity different from $t$. Then
+\[
+       \sum(2K-c)^2\ge M(2t-c)^2+4(2t-c)(V-tM)+4\rho.               \tag{14}
+\]
+This uses $(K-t)^2\ge\one_{K\not\equiv t\bmod2}$. If $|V-tM|\le\rho$ equality is attained on the three consecutive counts $t-1,t,t+1$ with masses
+\[
+      \frac{\rho-(V-tM)}2,\qquad M-\rho,\qquad
+      \frac{\rho+(V-tM)}2 .
+\]
+We still have to check availability of these counts in each branch.
+
+\newpage
+\head{39}{A quadratic test for the last column}
+For $j\ge1$ use (14) with $c=2k$ in A and $c=k$ in B and C. The following centers are indexed by $k\bmod4$. Write $t_0=(k+\ell-3)/2$.
+\begin{center}
+\begin{tabular}{@{}lcccc@{}}\toprule
+Class & 0 & 1 & 2 & 3\\\midrule
+A & $k-\ell$&$k-\ell$&$k-\ell$&$k-\ell$\\
+B & $t_0$&$t_0+1$&$t_0$&$t_0$\\
+C & $(k-2)/2$&$(k-3)/2$&$k/2$&$(k-1)/2$\\\bottomrule
+\end{tabular}
+\end{center}
+
+Use odd masses $e,kd-e,0$. At even $k$ the sum has coefficient zero or $-8$ on $e$, so use $e=3$ for a lower bound. Write $E$ for the resulting sum.
+\begin{center}
+\begin{tabular}{@{}cl@{}}\toprule
+$k\bmod4$ & Lower bound $E$\\\midrule
+0 & $(96k-352)j^2+(16k-80)j+20k$\\
+1 & $(96k-288)j^2+(64k-256)j+28k-26$\\
+2 & $(96k-352)j^2+(16k-80)j+20k-48$\\
+3 & $(96k-288)j^2+(64k-192)j+36k-42$\\\bottomrule
+\end{tabular}
+\end{center}
+By (13) we require $E\le2k^2$. This is equivalent to
+\[
+ \begin{array}{ll}
+ k\ge48j^2+8j+8 & (2\mid k),\\
+ k\ge48j^2+32j+13 & (k\equiv1\bmod4),\\
+ k\ge48j^2+32j+19 & (k\equiv3\bmod4).
+ \end{array}
+\]
+Indeed $E-2k^2$ is concave in $k$, positive at 18 and at the last integer of that residue class below the threshold, and nonpositive at the next one. At residue 3 the value at $48j^2+32j+15$ is exactly 48. Completing the square gives $j\le J(k)$.
+
+\panel{At $j=1$ the first admissible even $k$ is 64. The first admissible odd $k$ is 93. The residue class of the number of ordinary leaves affects which final columns can occur.}
+
+\newpage
+\head{40}{Recover the signs and the actual residues}
+Suppose $1\le j\le J(k)$. Then $k\ge64$, $56j\le k$, $8\ell\le k$. In A we have $V-tM=(2+d)\ell$ and $\rho=M-e$. In B the difference is $k+3-2\ell$ except at residue 1, where it is $1-k-2\ell$. In C the center is odd and $V/M=(k-1)/2-1/(k-2)$. Thus all the three-point laws of Section 38 are available with nonnegative masses. A has $K\ge3$, B has $K\le k-1$ and C has even $K\ge2$.
+
+Use positive sign at $z$ when odd. In A assign the opposite signs at each parity of $K$ in the prescribed proportions. In C take $\sigma_i=1$. The remaining $K-X$ signs have required sum $H-\sigma_i$, of the same parity and of magnitude at most $K-X$. Permute these signs and the zeros uniformly over the $k-1$ free positions.
+
+This gives energy $E$. Change B alone, using the two extreme counts in each parity with the same common mean $V/M$. B alone now costs at least $(2k+2)(k-4)^2>2k^2$. Interpolate to (13).
+
+\topic{Index zero}
+Take $e=d$. At odd $k$ put A masses $(k+5)/2,(k-3)/2$ at $k-1,k-3$, with one opposite unit at the former. At even $k$ put A masses $1,(k+4)/2,(k-2)/2$ at $k-1,k,k-2$, with one opposite unit at each of the first two. A costs $20k-44$ or $8k-12$ respectively.
+
+In B and C give each parity the class mean using the neighboring counts of that parity. Their variances are at most one. C costs at most $4(2k-4)+4k^2/(2k-4)$ and B at most $4(2k+2)+16/(2k+2)$ or $5(2k+2)$ respectively. The sum is below $2k^2$. Interpolate as above.
+
+In both constructions the class moments and (13) fix all parity data. The four sums of $H^2,\sigma_z H,\sigma_i H,\sigma_i\sigma_z$ are $kd,-kd,d,k-d-1$. These fix the sign data on free positions by symmetry. Only the first signed entry at $zi$ has changed.
+
+\newpage
+\head{41}{The seven other types of omission}
+Work in units of $1/Q$. Start with $j=0$. For positive $j$ we also use a second table, taking $U$ smaller by $k/14$ and leaving the other moments unchanged. Weight this second table by $56j/k$ to obtain the desired change in $U$. Its laws are needed only at $k\ge64$.
+
+Name the root pairs $z,u$ according to their other endpoint and the leaf pairs $zu,uv$. Here $u,v$ are ordinary leaves. Keep $z$ and the ordinary leaves in the selected pair fixed. Use $m$ units of the tuple with just the selected root neighbor at residue 2 and every other word zero. Specify the following changes to the scaled individual moments. An incident change uses only pairs with another leaf.
+
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}\toprule
+Type & $m$ & Changes\\\midrule
+$z1$ & $1$ & $x_z$ down 2, incident $R$ down 1 and $P$ up 1\\
+$z2$ & $1/2$ & every incident $P$ up 1\\
+$u1$ & $k/(2k-3)$ & $x_u$ down $2m$, incident $R$ down $m$ and $P$ up $m$\\
+$u2$ & $k/(4k-2)$ & every incident $P$ up $2m$\\
+$zu2$ & 0 & $P_{zu}$ up $k$\\
+$uv1$ & 0 & $R_{uv}$ down $k/2$, $P_{uv}$ up $k/2$\\
+$uv2$ & 0 & $P_{uv}$ up $k/2$\\\bottomrule
+\end{tabular}
+\end{center}
+The final digit in the type gives the omitted contrast. These changes give $F=0$ and preserve all specified entries by substitution. The exceptional tuple supplies $A_{0i}-B_{0i}$ and has zero $x,R,P$.
+
+\topic{The agreement omissions}
+On a leaf pair with multiplicity $a$ in $F$, the derivative with respect to $A$ at fixed second contrast is $-a/2$, and with respect to $B$ at fixed $A$ is $2a$. On root pairs put $w=0$ at the special leaf and one otherwise. With $D=k+(k-1)w$ the derivatives are $D/2-w,-2D$. In both cases the changes of $B$ in the two repairs have opposite signs. A mixture restores $B$ while changing only $A$. The omission of $B$ is already that of the second contrast.
+
+\newpage
+\head{42}{A bounded list of moment equations}
+Let $y$ be the signs at the special and marked ordinary leaves. There are $h$ free ordinary positions. Choose $H=0$ or $-y_z$. Outside the exceptional tuple use just the residues $0,1,3$. For a conditional mean occupancy $\theta$ realize the vector
+\[
+ \left(1,\ (y_i^2),\ (y_i^2 y_j^2),\ (y_i y_j),\
+             \theta,\theta^2,\ (\theta y_i^2),\ (H y_i)\right).
+\]
+The target has mass $Q-m$ and the indicated modified fixed first and pair moments. Use $P,U$ from Section 36 for the free first and pair occupancy. Use the corresponding mixed occupancies, and the sums of products with the ordinary signs for the final entries. Each mixed sign product follows by subtracting the fixed ones from the corresponding $H y_i$. Finally $H^2=-H y_z$ determines the product on two free leaves. The required total is exact because $F=0$.
+
+\topic{Five probes can certify every larger size}
+Set $\theta=(4+(h-6)v)/h$ and use $v=0,1/4,1/2,3/4,1$. Transform the target to moments in $v$. The free slots become
+\[
+  \frac{hP-4(Q-m)}{h-6},\qquad
+  \frac{h^2U-8hP+16(Q-m)}{(h-6)^2}.
+\]
+The mixed slots become $(hr-4x)/(h-6)$ for the corresponding mixed and first moments $r,x$. Multiply by $(h-6)^2$ and, at $u1,u2$, also by $2k-3,4k-2$ respectively. This is a polynomial of degree at most four with $d$ held fixed.
+
+The files \code{sharp-four.json} and \code{sharp-range.json} express the coefficients in powers of $k-k_0$ as nonnegative rational sums of the fixed atoms, using $k_0=18,48$ respectively. The verifier checks the identities at five arguments $k_0$ through $k_0+4$, hence for every $k$. All atom weights are nonnegative at $k\ge k_0$. The 140 vector equalities cover both inputs, both values of $d$ and the seven repairs. See \code{SHARP.md} for the exact coordinate order.
+
+\newpage
+\head{43}{From the moments back to integer positions}
+At each atom of Section 42 the number $N$ of odd free positions must have the parity of $H$ less the sum of the marked ordinary signs, and must be at least the absolute value $a$ of this difference. Here $a\le3$. Give $N$ mean $\mu=h\theta$ and variance $\mu(1-\mu/h)$.
+
+Since $4\le\mu\le h-2$ and $h\ge16$, the two nearest allowed positions give variance at most one, below the target. The two extreme positions give variance at least
+\[
+        (\mu-3)(h-1-\mu)\ge\frac{\mu(h-\mu)}8\ge\mu(1-\mu/h).
+\]
+Interpolate at the same mean. Then $\E N(N-1)=h(h-1)\theta^2$. The number of positive and negative signs follows from $N$ and the required difference. A uniform permutation over the free positions realizes all required moments.
+
+\topic{The remaining finite cases}
+For $3\le k\le17$ use the integer files in \code{examples} beginning with \code{sharp-}. For the exclusions, test $T$ below the claimed minimum and $1\le g\le Q/(5k-5)$, $0\le d\le Q-(5k-5)g$. Use the congruences in Section 36, (12), the square and union conditions in Section 37 with the weakest allowed change $r=kg$, and
+\[
+  P-U\ge kg,\qquad kP^2\le Q(P+(k-1)U).
+\]
+Enumerate the two scaled root discrepancies as even integers between zero and the corresponding parity agreement. Enforce $0\le B\le A\le1$. This leaves 1,061 tables. The 35 prices in \code{sharp-lower.json} exclude them all. Each price ignores one signed entry. Its validity is tested on every assignment of the fixed residues and every count vector of the free residues.
+
+The positive witnesses in \code{sharp-small.json} are integer mixtures with a uniform permutation of the free positions. The verifier checks every entry by direct counting. The argument in Section 41 supplies the agreement omissions as well. This proves the stated minimum for every $k\ge3$.

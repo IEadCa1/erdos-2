@@ -1,0 +1,21 @@
+Smallest counting weight lower 0.4258641736190571
+Maximum old base rate upper 0.1340236953530541
+Finite scalar upper 0.8891015015214552 remainder upper 0.0001825901903897
+Scalar gap upper 0.0767903747377030
+Earlier density upper 0.3581401728741219 old ratio denominator upper 1.0530484378401092
+Packed triples, quadruples and quintuples [46183, 30046, 744]
+Amounts over 2^60 [283674663272703, 109747138515528, 904796307832]
+Binary payment lower 0.0003420238034596
+Old reciprocal credit lower 0.0124188673049717
+Verified source classes 416988 bands 5346 end 1499977
+Early hit classes with two leading exclusions 7476
+Smooth histories 2309712 patterns 4357 explicit histories 118599
+Last prime 1499977 repeat contribution units 4821461647991997
+One-axis recovery units 1769099449705035
+totals 281707483419047023 291444520316288862 1152921504606846976
+Joint price on 48366 smooth roots and 3234 primes, suffix classes 6198 unrestricted 492
+saving 12085637148409947 1152921504606846976
+Net joint improvement lower 0.0104826192417420
+Restricted reciprocal sum lower 2.7026751625785275
+Total reciprocal sum lower 3.0188024436545985
+PASS early exclusions and repeated marks at 10001

@@ -1,0 +1,8 @@
+'C90.Density.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.Density.mark' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.Density.slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.Density.propagate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.Density.repeated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.Density.hinge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.Density.present' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.Density.missing' depends on axioms: [propext, Classical.choice, Quot.sound]

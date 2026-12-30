@@ -1,0 +1,6 @@
+'C90.DivisorCounts.exactExpansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.DivisorCounts.errorNonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.DivisorCounts.zeroCriterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.DivisorCounts.energyIdentity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.DivisorCounts.signedCounts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.DivisorCounts.repairLimit' depends on axioms: [propext, Classical.choice, Quot.sound]

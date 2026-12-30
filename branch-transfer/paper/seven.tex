@@ -1,0 +1,118 @@
+\newpage
+\head{9j.1}{Separate two sources of improvement}
+To extend (F) to another prime, we record what is lost at each step. Keep $x$ fixed. At an odd prime $q$ let $L=L_{>q}$ use the larger old primes. For their support $T$, let $w_T$ be scaled survival after deleting $T$, given the real coordinates through $q$. Let $f_T$ be the cost with the larger axes nested, including the probability of $T$. Suppress the index $T$ where convenient.
+
+Delete the $q$-columns from $f$ to get $b$. Set $v=f-b$, $V=\E_q v$ and $Y=\E_{\mathrm{nested}\ q}f-b$. Let $s_T=\E_q w_T$, and let $d_T$ be scaled survival after deleting $J=T+q$, conditioned only on the smaller axes. Thus $w_T\le d_T$. Put $D=1-L$ in Sections 9j.1--9j.3. We have $Dd\ge0$.
+
+\topic{An exact difference}
+The increase from $\E_q\sum (Lw)_T f_T$ to the next expression using $L_{\ge q}$ with $q$ nested is
+\[
+ \sum_T\left[\E_q (d_T-w_T)(L\tr v)_T
+          +d_T(Y-V)+(Dd)_T V\right].                             \tag{P}
+\]
+Indeed the new costs at $T,J$ are $(q-1)b/q,b/q+Y$. Their coefficients are $q(Ls)_T/(q-1)-d_T/(q-1)$ and $d_T$. Insert $(Ld)_T V$ between the two marginal terms after summing. All three summands in (P) are nonnegative by (5), ordered insertion and $V\ge0$.
+
+\topic{At the final odd prime}
+At 3 we instead use Section 7. The three nonnegative differences available there are
+\[
+\begin{aligned}
+ &(R_T^*-s_T)(L\tr b)_T,\\
+ &\E_y(R_{T+3}^*-w_T)(L\tr v)_T,\qquad C_{T+3}(Y-V).
+\end{aligned}                                                     \tag{P3}
+\]
+They come from increasing the two survival arrays and applying the ordered price after clipping. Ignore any further increase from clipping itself. Section 9g used the last two terms of (P) at 5, leaving the first term there. The next pages identify precisely which parts of (P3) are still available.
+
+\newpage
+\head{9j.2}{Which support pays for which prime?}
+For $q>3$, the subscript 0 on $V,Y$ means deletion of all smaller odd axes. A subscript $r<q$ allows the real odd axes through $r$, deleting those strictly between $r$ and $q$. Write $E_r=Y_r-V_r$ and $G_r=Y_r-Y_{r^-}$ with $r^-$ the preceding odd prime or 0 at 3. Increasing differences give
+\[
+        G_r\ge0,\qquad 0\le E_r\le G_r+E_{r^-}.
+\]
+At the smaller step $r$, the transpose in (P) or (P3) on support $J=T+q$ gives exactly $G_r$ for the $r$-increment, and $Y_0$ for the base at 3. Indeed it takes the difference of the costs on $J,T$ in proportions $1,-1/(q-1)$ and multiplies by $(q-1)a_q^{>r}$. This removes the probability of all intervening misses. Supports with minimum 5 and minimum 7 are distinct.
+
+\topic{From actual to upper survival}
+Write $R=R^*$ and $\bar d_T$ for $d_T$ averaged over all smaller odd axes. The last term of (P) pays at least $(D\bar d)_T V_0$ after averaging. The base in (P3) on $J$ adds $(R_J-\bar d_T)Y_0$. Together these pay at least
+\[
+      \sum_T\big[(DR)_J V_0+(R_J-\bar d_T)E_0\big].               \tag{Q}
+\]
+Here $D$ acts on the array indexed by $J=T+q$. The surplus is $\sum_T(L(R-\bar d))_J V_0\ge0$ by (5). This is an estimate of the sum.
+
+\topic{Two unweighted rearrangements}
+Let $S_r$ be the unweighted loss at $r$ in the cost with $q$ nested, deleting the intervening primes. The probability of $T$ above $q$ is included. Then
+\[
+              S_r+\E_r E_r\ge(1-1/r)E_{r^-}.                     \tag{U}
+\]
+On the left arrange $q$ first, then $r$. In the other order, on a miss at $r$ the loss at $q$ is $E_{r^-}$. Both orders end at the same nested value. We will use (U) successively at 5 and at 3 with $q=7$.
+
+\newpage
+\head{9j.3}{Hold back two rearrangement losses}
+For a support $S$ above 5 use $B_S=R_{S+3+5}$, $R'=R_{S+5}$, $c=\min(B_S,C_{S+3})$ and $e_S=2c/3-(B_S-R')$. Reserve an amount $a\ge0$ on the unweighted loss at 5 and the same amount on the subsequent unweighted loss at 3. We can retain a fifth-prime coefficient $h_S$ provided
+\[
+          0\le h_S\le D_S,\qquad h_S+2a/3\le e_S,
+\]
+where $D_S$ is the fifth-prime difference of Section 9g. When $a=0$ the original rule with $\pos{e_S}$ remains valid.
+
+Indeed $a\le c$. In Section 9h set aside $a$ times the unweighted ternary loss. Use (U) with multiplier $c-a$, and set aside $a(Y-V)$ at 5. Now the total multiplier of $Y-V$ in the subtraction is $c$. The same chord bound gives a remainder of at least
+\[
+ D_S Y_0+[c(R'/B_S-1/3)-2a/3-D_S]E_0 .
+\]
+Use $c(R'/B_S-1/3)\ge e_S$. The positive reserve case requires $B_S>0$.
+
+\topic{Pair the supports before using this reserve}
+Let $T$ range over supports above 7 and put $J=T+7$. For $S=T,J$ write $b_S-L_S(x)$ for the lower estimate of $e_S$ in Section 9i. Write $d_S,M_S$ for the constant part and the upper bound on the variable part retained in Section 9j. The actual coefficient used at 5 before binary averaging is at most $d_S+M_S$. Use the same reserve on both supports,
+\[
+        a=\tfrac32\pos{\min_{S=T,J}\{b_S-L_S(x)-d_S-M_S\}}.
+\]
+Both $d_J$ and $M_J$ vanish. Each support above 5 occurs in exactly one pair.
+
+For $q=7$ let $d(y,z)$ be survival after deleting $J$ given $x,y,z$, and $D'(y)$ survival after deleting $J+5$ given $x,y$. Put $r(y)=\E_z d(y,z)$, $B=R_{J+3+5}$ and $H=R_{J+3}$. Thus $d\le D'\le B$, $r\le H\le B$ and $\bar d\le R_J$. Take zero extra payment at $B=0$. Otherwise set $c_0=a/B\le1$.
+
+\newpage
+\head{9j.4}{A simultaneous payment at 7}
+The second term of (P) at 7 supplies $dE_5$ before averaging. Its first term at 5 on $J$ supplies $(D'-d)G_5$. The two reserves at 5 give $aS_5$ after summing the two 7 supports. Put $\delta=\min(a,D')$. Then
+\[
+     dE_5+(D'-d)G_5\ge\delta E_5-\pos{\delta-d}E_3 .
+\]
+Use $\E_z\pos{\delta-d}\le\delta(1-r/D')$ at $D'>0$ and (U) at 5. We have paid at least $h(y)E_3$, where
+\[
+               h(y)=c_0\pos{r(y)-B/5}.
+\]
+Indeed $\delta/D'\ge a/B$ and $D'\le B$. Use nonnegativity when $r\le B/5$.
+
+\topic{Pass through the last odd coordinate}
+The second term of (P3) on $J$ supplies $(H-r)G_3$ before averaging. Keep the two ternary reserves on the 5-miss alone, supplying $4aS_3/5$. Put $b=c_0\pos{H-B/5}\le4a/5$. Since $0\le b-h\le c_0(H-r)\le H-r$,
+\[
+            hE_3+(H-r)G_3\ge bE_3-(b-h)E_0 .
+\]
+Using (U) at 3 after averaging gives at least
+\[
+      [2b/3-c_0(H-\bar d)]E_0
+             \ge c_0(\bar d-H/3-2B/15)E_0 .
+\]
+Now (Q) permits replacing $\bar d$ by $R_J$ in this last bound. Keep zero instead if negative. Combine the other term $(D_{>7}R)_J V_0$ with it using $Y_0=E_0+V_0$. Removing the probability $8/15$ of missing 3 and 5 gives the additional payment
+\panel{\[
+ \begin{gathered}\sum_T \tfrac{15}{8}h_{7,T}(x)(F_{T+7}(x)-F_T(x)/6),\\
+ h_{7,T}=\min\{(D_{>7}R)_J,c_0\pos{R_J-H/3-2B/15}\}.\end{gathered}
+\]}
+The only survival differences used at smaller primes have support minimum 7. The unweighted losses are precisely the reserves in Section 9j.3.
+
+\newpage
+\head{9j.5}{A profile and its cost on deep pairs}
+Write $s_S=b_S-d_S-M_S$, $d=(D_{>7}W)_J$ and $Z=W_J-W_{J+3}/3-2W_{J+3+5}/15$. Ignore nonpositive $s_T,s_J,Z$. The quantity $R_J-H/3-2B/15$ is $Z-L_Z$ with nonnegative load coefficients. Use the coefficientwise maximum $L_*$ of $L_T/s_T,L_J/s_J,L_Z/Z$. Then
+\[
+ h_{7,T}\ge\min(d,g\pos{1-L_*}^2),\qquad
+                 g=3\min(s_T,s_J)Z/(2W_{J+3+5}).
+\]
+Use the shallow height $H_r$ of Section 9i on this load. For $u=1-H_r>0$, $u^2\ge d/g$, the fractional loss is at most
+\[
+        1-\min(1,g\pos{1-L_*}^2/d)
+           \le\frac{2\pos{L_*-H_r}}{u+\sqrt{u^2-d/g}} .
+\]
+For $0\le v=1-L_*\le u$ set $a=u-\sqrt{u^2-d/g}$. Use $d/g=a(2u-a)$ and $(v-a)^2\ge0$. Outside this range the bound is immediate. Round the square root down and average the remaining load on each binary cell. Use zero payment if no height is available. Check (7) again on $J$, where no fifth-prime term is present.
+
+\topic{Both binary depths above the last exact level}
+At $p=5,7$ put $J=T+p$ and $k_p=3/2,15/8$ respectively. The scalar profile $H(L)$ has Lipschitz bound $\ell=1$ at 5 and $2\sqrt{dg}$ at 7. On a later increment at depth $e>D$ let $Z'=v_{J,e}-v_{T,e}/(p-1)\ge0$, using $D$ again for the last exact depth. For each old depth $d_i>D$ remove as much coefficient $\beta_i$ from $L$ as satisfies $k_p\ell\beta_i\le B_{Ji}$ and $\beta_i\le l_i$, its load coefficient. With $L'=L-\sum\beta_iX_i$,
+\[
+ k_p H(L')Z'\le k_pH(L)Z'+\sum_{d_i>D,\ i\perp J} B_{Ji} X_i v_{J,e}.
+\]
+Use the full original coefficient before averaging. These deep pairs were omitted from the graph. The two hit supports have different minima. All other contributions stay intact. See \code{SEVEN.md} and \code{DEEP.md}.

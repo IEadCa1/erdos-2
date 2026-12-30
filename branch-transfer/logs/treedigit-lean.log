@@ -1,0 +1,8 @@
+'C90.TreeDigit.attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.TreeDigit.least' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.TreeDigit.decides' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.TreeDigit.routing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.TreeDigit.shares' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.TreeDigit.gains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.TreeDigit.stability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.TreeDigit.fraction' depends on axioms: [propext, Classical.choice, Quot.sound]

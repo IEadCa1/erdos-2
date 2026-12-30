@@ -1,0 +1,17 @@
+Smallest counting weight lower 0.4258641736190571
+Maximum old base rate upper 0.1340236953530541
+Finite scalar upper 0.8891015015214552 remainder upper 0.0001825901903897
+Scalar gap upper 0.0767903747377030 old credits lower 0.0123944170161919
+Verified source classes 416988 bands 5346 end 1499977
+Smooth histories 2309712 patterns 4357 explicit histories 118599
+Last prime 1499977 repeat contribution units 3052128303440908
+totals 276787719313232475 286322986717913408 1152921504606846976
+Net comparison on 48366 smooth roots through 1999
+credits 3875443506830189 1259969943509319 499551075897532 153804815835322 32602417887596 3375636635517
+Earlier net saving lower 0.0050521630252544
+Joint price on 48366 smooth roots and 1209 primes, suffix classes 6198
+saving 8971527112658724 1152921504606846976
+Net joint improvement lower 0.0077815593488457
+Restricted reciprocal sum lower 2.5919130589168876
+Total reciprocal sum lower 2.9050182577729512
+PASS under the analytic reduction, reciprocal sums at 10001

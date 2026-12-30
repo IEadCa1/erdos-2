@@ -1,0 +1,6 @@
+'C90.PathPrices.tickets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.PathPrices.removeDirect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.PathPrices.oneChain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.PathPrices.zeroFork' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.PathPrices.debt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.PathPrices.additive' depends on axioms: [propext, Classical.choice, Quot.sound]

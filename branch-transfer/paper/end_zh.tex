@@ -1,0 +1,57 @@
+\head{18}{怎样判断一条改进路线有没有希望}
+在 $K=10001$ 时，把所有不超过 41 的素数放入初始块，并固定英文稿第 7 节的顺序。对后续素数至少算到 $179999$。每层允许任意实数参数 $1\le c_p<p$，但同层各历史共用这个参数。
+
+考虑依靠两类重合价格和分支平衡来排除覆盖的办法。凡是只用这些条件的证明，都必须对满足条件的每组标签分布成立。可以反过来设计一组分布，让它在所有深度上都合法，而且可扣减的量仍然不够。
+
+\subt{有偏的第一位}
+旧行中，奇支撑含 3 的一律取同一种奇偶性，其余旧行的两种奇偶性各占一半。后续列按奇支撑是否含 3 分为两组。不含 3 的一组把第一位的均值取为 $-1/2$。含 3 的一组选择一个补偿值，使整体平衡。所有更深的数字独立均匀。
+
+此处还要验证同一列的继承约束。给一个嵌套支撑加上 $3^a$，已有的每一列在完整输入上至少有 $a+1$ 份。递增差分保证相应的未加权总价格至少乘以
+$\sum_{a\ge1}(a+1)/3^a=5/4$。这使补偿值落在允许范围内。
+
+\subt{怎样覆盖连续的参数区间}
+对某状态，把实际到达量与参考到达量之比记为 $r$。取势函数
+\[
+                      d r+h(1-1/r),\qquad h\ge0 .
+\]
+非线性部分递增且凹。对转移边应用 Jensen 不等式，相邻层相消后只需求 $Ar+B/r$ 的区间下界。若两个系数都正，除端点外还要检验 $\sqrt{B/A}$。对共用的参数在每个分段上用向下取整的弦覆盖整个区间。
+
+\panel{把第 8 节的常数也放宽到全部可用量后，仍有至少 $0.0005541861071703$ 的正缺口。这个限制只适用于 \code{LIMIT.md} 第 10 节所说明的证明方法。分布可以把一行分成几份，无法由此构造真实的覆盖，也不能给出 $C_{90}$ 的新下界。}
+
+\input{limit_zh}
+\input{frontier_zh}
+\input{latest_zh}
+\input{next_zh}
+\input{current_zh}
+\input{intervals_zh}
+\input{active_zh}
+\input{square_zh}
+\input{renewed_zh}
+\input{closing_zh}
+\head{20}{怎样复算和继续研究}
+在复算包的 \code{branch-transfer} 目录下执行。使用 Python 3.10 或更新版本，以及支持有符号 128 位整数的 GNU 兼容 C++17 编译器。可用环境变量 \code{CXX} 指定编译器。证明复算不需要联网或浮点优化库。
+
+\subt{先检验小例子}
+\begin{flushleft}\small\ttfamily
+python3 -B verify\_all.py words entries nine-opt network\\
+python3 -B proofs/prefix\_lp.py examples/four-words.json\\
+python3 -B proofs/product\_lp.py examples/mod12.json
+\end{flushleft}
+第二行给出四个二进制标签的分离不等式。第三行会发现仅靠整除链看不出的矛盾。两者也都能给出可行数据对应的实际余数组合。
+
+\subt{再核对主界和附加条件}
+\begin{flushleft}\small\ttfamily
+python3 -B verify\_all.py main alternate dense alt-dense\\
+python3 -B verify\_all.py joint-count residue-products full-rows\\
+python3 -B verify\_all.py near-window multiples\\
+python3 -B verify\_all.py reverse margins boxes\\
+python3 -B verify\_all.py rank rank-dense marked-count density-refined\\
+python3 -B verify\_all.py spread height height-more\\
+python3 -B verify\_all.py limits earlier-limits --no-openmp
+\end{flushleft}
+主计算应输出端点上界 $\ResultDirect$。更换门槛或参数后，矩阵和每一条边的额度都要重新核对。\code{SEARCH.md} 说明怎样生成新的候选证书。
+
+\subt{两个值得尝试的方向}
+\emphzh{把两种新约束合用。} 第 12d 节给出了同一列在模 12 上的价格。试把第 12b 节的整除集合条件接入，再要求同一组三进制标签还满足第 9l 节每种颜色的最低需求。第 18a 节的反向检验可以筛选哪些组合值得计算。
+
+\emphzh{约束真实负载。} 第 15 节的线性规划需要固定真实截面。可先在少数素数上，要求不同支撑使用同一批列的同一组标签，再计算允许的负载集合和最坏值。局部例子的收益没有叠加到主证书。

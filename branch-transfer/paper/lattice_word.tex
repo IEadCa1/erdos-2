@@ -1,0 +1,312 @@
+\newpage
+\head{16}{More than two positions in each parity class}
+Return to the two agreement rows $A,B$ at moduli 2 and $2b$, with one distinguished word 0 and $n$ leaves. Use $x_i,m_i,R_{ij},Q_{ij}$ of Section 12a. Put
+\[
+ \begin{aligned}
+ P_{ij}&=b(B_{ij}-Q_{ij})-R_{ij}+b(m_i+m_j),\\
+ L_i&=(b-1)x_i+\sum_{j\ne i}P_{ij},\qquad F_a=\sum_i a_iL_i.
+ \end{aligned}
+\]
+Here the sums are on leaves. At $b=2$ these quantities are those of Section 12c.
+
+For an actual tuple subtract the distinguished word. Place the odd leaves into the $b$ available bins with occupancies $s_j$ of sum $K$. Let $h$ count nonzero even leaves. A leaf in odd bin $j$ has value $bs_j-K+bh$. A leaf at 0 has value zero. At a nonzero even residue of multiplicity $h_i$ the value is $b(K+h+h_i-2)$. These identities follow by counting the other leaves in each type of pair.
+
+\topic{A polynomial test of validity}
+A single odd leaf rules out any negative weight. For nonnegative weights, setting all even residues to zero can only decrease the value. For each $K$ and each partition of the $K$ odd leaves into at most $b$ bins, the coefficients are $bs_j-K$ repeated $s_j$ times, with $n-K$ zeros. Pair them in decreasing order with the weights sorted increasingly. Exchanging any inverted pair proves this minimizes the sum.
+
+Let $P_j$ now denote the prefix sums of sorted weights. For fixed $K$ keep the number of bins used, the number $t$ of assigned odd leaves and a flag recording whether one unused block of $n-K$ zeros has been placed. From the current position $l$, equal to $t$ plus the length of any placed unused block, a bin of size $s\le K-t$ costs
+\[
+                       (bs-K)(P_{l+s}-P_l).
+\]
+One may place the whole unused block for free. Minimize over all block orders. Every such order is legal and at least one optimum is included. This takes $O(bn^3)$ arithmetic operations over all $K$.
+
+\panel{Nearly equal bin sizes alone do not suffice. At $b=6$ use three weights 27, eight weights 47 and one weight 82. All sizes differing by at most one pass for every $K$. Putting the three lightest together, the heaviest alone and the rest in pairs gives $6(81-82)=-6$.}
+
+\newpage
+\head{17}{Facets on two rows}
+Hereafter take $b\ge3$ and $n\ge2b+1$. As in Section 12d, the rows $x,m,R,P$ give affine coordinates of full dimension $n(n+1)$. To see the last two independent directions on each pair, use two odd leaves whose residues agree or differ. Then $R_{ij}=1$ and $P_{ij}$ takes the two values $b-1,-1$.
+
+\topic{The common face}
+On the odd bins the unweighted value with no even deviations is
+\[
+         V=b\sum_j s_j^2-K^2=\sum_{i<j}(s_i-s_j)^2 .
+\]
+Consider any affine form vanishing wherever $F_{\one}=0$. The origin and the single even deviation cases remove the constant and $m$ terms. Write the remainder as $(b-1)a\cdot x+d\cdot R+c\cdot P$. Taking $b$ odd leaves, one per bin, shows that the edge entries $a_i+a_j+d_{ij}-c_{ij}$ sum to zero in every $b$-subset.
+
+Such an array vanishes. Swapping $i,j$ shows that their edge differences to the other leaves sum to zero over any $b-1$ of them. One more swap makes the differences constant, hence zero. All entries are equal and therefore zero. The form is now $F_a+\sum d_{ij}(R_{ij}+P_{ij})$. Two leaves in each bin show that $d$ sums to zero on every matching of size $b$. Compare $ij$ and $ik$ with the same $b-1$ other disjoint edges avoiding $i,j,k$. Thus $d=0$.
+
+\topic{A light and a heavy leaf}
+Distinguish $z,w$ and take $a=\one+(b-1)(e_w-e_z)/b$. This is valid. If $d$ is the difference between largest and smallest occupancies, the possible loss from $V$ is at most $(b-1)d$. At $d=1$ we have $V\ge b-1$. At $d\ge2$, the two extreme bins and their comparisons with the others give $V\ge bd^2/2$. The case $d=0$ is immediate.
+
+Any form tight wherever this one is tight has the shape $F_{a'}$ above. At $K=b+1$ use a double bin with $z,i$, and $w$ among the singletons. Exchanging the other singletons makes all ordinary weights equal to $c$, with $a'_w=c+(b-1)a'_z$. At $K=2b-1$ use $w$ alone and all other bins double. This gives $a'_z+(2b-3)c=(b-1)a'_w$. Thus $a'_z=c/b$ and $a'_w=(2b-1)c/b$, proving the facet claim.
+
+\newpage
+\head{18}{The whole lattice of divisors}
+For $M=2b$ use the full table $A_{ij,s}$ for all nontrivial divisors $s\mid M$. The dimension of its convex hull is $d=(\tau(M)-1)\binom{n+1}{2}$. Indeed, keep one pair at a fixed difference with any prescribed gcd with $M$, using a uniform common translate. Make the other words independent uniform. Subtract the experiment with gcd one. The differences on the designated pair form a triangular divisibility matrix.
+
+For $r\mid b$, $r>1$ write $L_i^{[r]}$ for Section 16 at $A_2,A_{2r}$ with $r$ positions on each side. Put $U_r=\sum_i L_i^{[r]}$. Write $\mathcal F$ for the equality face defined on this larger table by the light and heavy facet of Section 17.
+
+\panel{\textbf{Theorem.} All nonzero valid forms tight throughout $\mathcal F$, up to positive scale, are
+\[
+       G_\beta=\sum_{1<r\mid b}\beta_r U_r+
+                       (L_w^{[b]}-L_z^{[b]})/b\ \ge0,              \tag{6}
+\]
+with the parameters in (7) below. These forms have a finite list of extreme directions, one for each order list in Section 22. They give exactly the facets containing $\mathcal F$.}
+
+\topic{A graph on the positions}
+Number the suffixes within each parity by $\mathbb Z/b\mathbb Z$, writing a residue as $\epsilon+2j$. The edge between two positions whose difference has additive order $h$ is given weight $q_h$. Define
+\[
+ q_h=\sum_{1<r\mid b}\beta_r(1-r\,\one_{r\mid b/h}),\qquad
+ p_h=\varphi(h)q_h .
+\]
+There are $\varphi(h)$ such neighbors at each vertex. Use $h>1$ throughout. The conditions are
+\[
+ p_h\ge0,\qquad \sum_h p_h=1,\qquad
+              \sum_{1<h\mid s}p_h\le 1-1/s \quad(s\mid b,\ s<b). \tag{7}
+\]
+The degree equation is $\sum_r(r-1)\beta_r=1$. To invert, use $q_b=\sum_r\beta_r$, then solve $\sum_{1<r\mid d}r\beta_r=q_b-q_{b/d}$ at each proper $d>1$ in increasing order. All subscripts of the form $1<r\mid d$ mean divisors $r>1$ of $d$.
+
+\newpage
+\head{19}{A minimum cut tests an integer range}
+For a vector $c$ on the $b$ suffixes put
+\[
+ V_r(c)=r\sum_{i\bmod r}\left(\sum_{j\equiv i\bmod r}c_j\right)^2-
+                      \left(\sum_jc_j\right)^2 .
+\]
+Expanding gives
+\[
+ \mathcal E(c)=\sum_r\beta_r V_r(c)=\sum_{i<j}q_{\mathrm{ord}(i-j)}(c_i-c_j)^2 .
+\]
+The diagonal entries are one and the off-diagonal entries are the negatives of the edge weights.
+
+\topic{Only subgroups need to be tested}
+Among minimum nontrivial cuts choose one with the smallest side, and translate that side to contain zero. Its translates are disjoint or equal. Otherwise intersection and union are nonempty and proper, and submodularity of cut capacity would make the smaller intersection a minimizer too. The submodular inequality follows by checking one nonnegative edge at a time. Translation by any element of the side therefore fixes it, making the side a subgroup.
+
+The subgroup of size $s$ contains the differences whose orders divide $s$. Its cut value is $s(1-\sum_{h\mid s}p_h)$. Thus (7) gives a lower bound of one for every nontrivial cut. For integer $c$ use $(c_i-c_j)^2\ge|c_i-c_j|$ and sum the cuts between successive integer levels. This proves
+\[
+                    \mathcal E(c)\ge \max c-\min c .               \tag{8}
+\]
+
+\topic{Why the conditions are necessary}
+Put all unused words at zero and all active leaves in odd bins of counts $c$. In (6) the first term is $\mathcal E(c)$. The special contribution is the difference of the counts at the bins occupied by $w,z$. Put $z$ at a maximum and $w$ at a minimum.
+
+First put one leaf in every bin and one further leaf at each member of a proper subgroup. The cut price has to be at least one. Next start with two leaves per bin and move one from $j$ to $i$. The energy is $2+2q_{\mathrm{ord}(i-j)}$ by the degree equation. The difference in counts is two, so each edge weight must be nonnegative. There are enough leaves for both tests.
+
+\newpage
+\head{20}{When both parity classes are occupied}
+Keep word 0 at zero. Let $c$ be the odd counts with total $K$, and $e$ the counts of nonzero even leaves, with $e_0=0$, $h=\sum e_i$. Put $v=e-h\mathbf e_0$. Let $h_r$ count the even leaves outside suffix zero modulo $r$. Summing the multiplicities of Section 16 at that resolution gives
+\[
+                   U_r=V_r(c)+V_r(v)+2r(K-1)h_r .
+\]
+The zero entry of $v$ after grouping is $-h_r$. Also $\sum_{r\nmid j}r\beta_r=1+q_{\mathrm{ord}(j)}$ for nonzero $j$. Consequently
+\[
+ \sum_r\beta_r U_r=\mathcal E(c)+\mathcal E(v)
+             +2(K-1)\sum_{j\ne0}(1+q_{\mathrm{ord}(j)})e_j .        \tag{9}
+\]
+To absorb the special contribution in (6) this must dominate the range of the individual values $L_i^{[b]}/b$ in the following list.
+\[
+ \begin{cases}
+   c_j-K/b+h &\text{odd at suffix }j,\\
+   K+h+e_j-2 &\text{nonzero even at suffix }j,\\
+   0&\text{at zero}.
+ \end{cases}
+\]
+
+\topic{Three cases}
+When $h=0$, use (8) on $c$, whose mean lies between its extrema. For $K,h\ge1$, the range needed is at most the range of $c$ plus $\max(h,K+h+\max e-2)$. The even part of (9) is at least $h+\max e+2(K-1)h$ by (8), which suffices.
+
+For $K=0$ and $h\ge1$, the even part is
+\[
+ h(h-2)+\mathcal E(e)+2(h-1)\sum_{j\ne0}q_{\mathrm{ord}(j)}e_j
+                          \ge h+\max e-2.
+\]
+Use degree one at zero and $(h-1)(h-2)\ge0$. This proves validity.
+
+\topic{A common equality face}
+The coarse point $\beta_b=1/(b-1)$ with other coefficients zero is strictly inside (7) relative to the degree equation. All its edge weights are $1/(b-1)$ and a subgroup of size $1<s<b$ has cut $s(b-s)/(b-1)>1$. Thus every permitted form (6) must vanish on $\mathcal F$, by taking a short extension of the segment back through the coarse point.
+
+
+\newpage
+\head{21}{Every supporting direction on the even rows}
+Keep just the even divisors for now. Let $J$ be a nonzero valid form tight on $\mathcal F$. Average over all suffix permutations within each parity. This preserves the coarse equality configurations. The average uses only the endpoints $A_2,A_M$. For instance, conditional on distinct positions on one side, the probability of equality at $2r$ is $(b/r-1)/(b-1)$. The average is nonzero since independent uniform words give an interior point. Normalize the average to the facet of Section 17 divided by $b-1$.
+
+The coefficients $C^r$ of $J$ on intermediate rows $A_{2r}$ determine the difference from this average. On nonzero differences $s\bmod b$ the functions $\one_{r\mid s}$, for $1<r<b$ dividing $b$, are linearly independent modulo constants. Evaluate at 1 and then at every proper divisor in increasing order.
+
+\topic{Identifying the intermediate coefficients}
+A single nonzero even leaf $i$ can occupy any nonzero even residue. Independence implies that the sum of $C^r$ over all pairs incident to $i$ is zero for each $r$.
+
+Put one odd leaf in each bin. Four distinct named leaves can occupy arbitrary distinct bins. The alternating difference under two disjoint swaps removes every term except the four cross edges. If $a_r$ is the corresponding alternating difference of the four named coefficients, the matrix on different bins with entries $\sum_r a_r\one_{r\mid i-j}$ has all four-point differences zero. It is therefore of the form $s_i+s_j$, by first solving for the values on three indices. Translation invariance makes the row sums equal, hence the matrix constant. Independence forces $a_r=0$ for all $r$. Thus on leaf pairs $C^r_{ij}=z_i^r+z_j^r$.
+
+Use the tight $b+1$ case with light leaf $z$ in the double bin. Swap two singletons. At resolution $r$ the only increased class size is that of the double bin's class. Varying the two suffix differences to it and applying independence shows that the two singletons have equal $z_i^r$ for every $r$. Vary the ordinary labels. All these coefficients agree except possibly that of the light leaf.
+
+Use the tight $2b-1$ case with heavy leaf $w$ alone. Swap the double bin containing $z$ with another double bin. The same argument, now using the smaller class at the singleton, equates their coefficient sums. This settles $z$ too. The first test fixes all pairs with word 0. Hence only one free coefficient per intermediate row remains, exactly the dimension provided by (6).
+
+\newpage
+\head{21a}{Adding every odd divisor}
+Adding intermediate odd rows could in principle introduce new directions through the same face. Here this does not occur.
+
+Keep all the even residues fixed and add $2j$ to every odd residue with $j$ uniformly distributed modulo $b$. This preserves all the even-divisor rows. At each odd divisor $r>1$ the mean of its row becomes
+\[
+                          A_{2r}+(1-A_2)/r .
+\]
+On different parities the odd endpoint is translated uniformly modulo $r$. On the same parity the original equality test is exactly equality modulo $2r$.
+
+\topic{Compare two sizes of the odd set}
+Subtract the average of a supporting form. The remainder vanishes on the coarse equality set and has the form
+\[
+ \sum_{\substack{1<r\mid b\\ r\ \mathrm{odd}}}
+ \sum_{i<j} Z^r_{ij}\big(A_{ij,r}-A_{ij,2r}-(1-A_{ij,2})/r\big).
+\]
+Here all pairs are included. Put a set $I$ of leaves on the odd side and all other words at zero. For each $i\in I$ write
+\[
+             T_i^r=Z^r_{i0}+\sum_{j\notin I,\ j>0}Z^r_{ij}.
+\]
+The remaining terms are $T_i^r(\one_{r\mid1+2s_i}-1/r)$ for suffixes $s_i$. The indicators are independent modulo constants because $1+2s_i$ takes all values modulo the odd part of $b$.
+
+With $|I|=b$ and every bin occupied once, exchanging two leaves gives $T_i^r=T_j^r$ separately for each $r$. The same holds at $|I|=2b$ with every bin double. Fix $i,j$ in $I$. Vary the complement in the first case. This makes $Z^r_{i\ell}-Z^r_{j\ell}$ constant over other leaves $\ell$. The second case has a different complement size, so the constant is zero and the entries to the root agree.
+
+\topic{The exceptional bin}
+At each $r$ let the common leaf-pair value be $z'$ and the common root value $y'$. In the tight $b+1$ and $2b-1$ patterns, vary respectively the unique double and the unique singleton bin. Independence gives $y'+(n-b-1)z'=0$ and $y'+(n-2b+1)z'=0$. Both values vanish as $b>2$. This completes the proof of the supporting cone.
+
+\newpage
+\head{22}{Sort by price and grow a least common multiple}
+Define $f(s)=1-1/s$ on proper divisors of $b$ and $f(b)=1$. On subsets of the possible orders $\{h>1:h\mid b\}$ let $R(A)=f(\operatorname{lcm} A)$ with empty LCM one. The restrictions (7) are exactly
+\[
+       p\ge0,\quad \sum_h p_h=1,\quad \sum_{h\in A}p_h\le R(A).
+\]
+Indeed each set lies in the divisor set of its LCM. This is the base polytope of a monotone submodular function.
+
+For incomparable $s=gx,t=gy$ with $g=\gcd(s,t)$, subtract $f(g)+f(\operatorname{lcm}(s,t))$ from $f(s)+f(t)$. The difference is $(1-1/x)(1-1/y)/g$ at a proper LCM and $(1-1/x-1/y)/g$ at $b$. Both are positive since $x,y\ge2$ are coprime. At comparable divisors there is equality. The LCM of an intersection divides the gcd of the two LCMs, proving submodularity.
+
+\topic{Cheapest lift}
+The optimization step is the greedy rule of Edmonds [6]. Invert (2) of \code{DIVISORS.md} on each unit coordinate to get its price in (6). Starting with $s=1$, process the orders $h$ by increasing price and set
+\[
+       p_h=f(\operatorname{lcm}(s,h))-f(s),\qquad
+                  s\leftarrow \operatorname{lcm}(s,h).
+\]
+The increments on a subsequence are at most those obtained by omitting the other steps, by submodularity. Thus the vector is feasible. It saturates each prefix, minimizing the cost by summation by parts. These equalities determine a vertex. Every vertex is uniquely optimal for some cost, proving completeness.
+
+\topic{Counting the facets}
+Discard zero increments. Each remaining order strictly increases $s$. The tight principal divisor sets form a chain by strictness at incomparable divisors. They recover the successive LCMs. A divisor strictly between two steps receives only the preceding total, so cannot be tight. Each step adds just one positive coordinate. Hence different lists give different vertices.
+
+These vertices are the facets containing $\mathcal F$. A supporting direction tight on a smaller face can be perturbed in both directions by another independent form vanishing there. A facet direction is already unique up to scale. Thus the codimension of $\mathcal F$ is $\tau(b)-1$, the dimension of the supporting cone.
+
+\newpage
+\head{23}{The five lifts at modulus twelve}
+Let $b=6$, so the agreement rows correspond to $2,3,4,6,12$. For $n\ge13$ leaves, the normalized supporting cone of Section 18 has the following pentagonal slice.
+\[
+                p_2+p_3+p_6=1,\quad p\ge0,\quad
+                    p_2\le1/2,\quad p_3\le2/3 .
+\]
+The coordinates $p_2,p_3,p_6$ record how much of the unit degree goes to differences of orders 2, 3 and 6 in the suffix group.
+
+\vspace{161pt}
+\topic{One inequality needing both intermediate even rows}
+For the order list $2,3$ the increments are $1/2,1/2,0$. The weights per edge of each order are $1/2,1/4,0$. Inverting gives
+\[
+         (\beta_2,\beta_3,\beta_6)=(-1/8,-1/6,7/24).
+\]
+Its coefficients at both $4$ and $6$ are nonzero. In fact every pair at every even modulus occurs, including pairs with the distinguished word. Section 27 exhibits a table for which omitting just one of the 364 entries at even divisors suffices, while keeping all 91 entries at 3.
+
+\topic{Other sizes}
+For a general half-modulus $b$, start with one path at 1. At each divisor $s$ in increasing order, for each order $h$ with $t=\operatorname{lcm}(s,h)>s$, add the number of paths at $s$ to the total at $t$. The resulting number at $b$ counts just the facets containing the specified face.
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+Modulus & 12 &24 &30 &60 &120\\\midrule
+Facets through the face &5 &20 &5 &67 &560\\\bottomrule
+\end{tabular}
+\end{center}
+
+
+\newpage
+\head{24}{When every divisor row is necessary}
+Let $b\ge3$ be odd and squarefree. Take just the single order $b$, giving the weight $1/\varphi(b)$ on differences coprime to $b$ and zero otherwise. The coefficient inversion of Section 18 gives
+\[
+ \beta_d=-\frac{\mu(d)}{d\varphi(b)}\quad(1<d<b,\ d\mid b),
+ \qquad \beta_b=\frac{1-\mu(b)/\varphi(b)}b .
+\]
+Indeed $\sum_{d\mid b}\mu(d)/d=\varphi(b)/b$. Thus all intermediate even rows occur. All final-row entries occur as well because $2b\beta_b>1$. For the parity row, direct substitution in (6) gives strictly negative coefficients on leaf pairs and strictly positive ones at the root. See Section 7 of \code{DIVISORS.md}.
+
+\topic{Introduce all odd rows by flipping one word}
+Add $b$ to the distinguished residue. This changes its parity and preserves every odd residue condition. In the full agreement coordinates this is an affine symmetry. On pairs with that word, agreement at $2d$ becomes $A_d-A_{2d}$ for odd $d\mid b$, with $A_1=1$. Thus the transformed facet contains a nonzero coefficient in every nontrivial divisor row.
+
+\panel{There are inconsistent rational tables that become consistent on deleting \emph{any one word} or \emph{any one nontrivial divisor row}. Both numbers can grow without bound.}
+
+\topic{An explicit perturbation argument}
+Average all deterministic tuples tight on the facet. Every projection omitting a coordinate with nonzero coefficient is interior on its retained coordinates. Otherwise pull a supporting form back to the full space. It vanishes at all tight tuples and therefore is proportional to the original facet, impossible on the omitted coordinate.
+
+Move a single entry by a sufficiently small rational amount to the wrong side of the facet. Every stated projection remains feasible. With dimension $d$ and at most $P$ actual tuples, $1/(2P d!)$ suffices. Homogeneous minors on any projected facet give an integer normal with coefficients bounded by $d!$, because all vertex entries have absolute value at most one. The original positive slacks at the projected average are at least $1/P$.
+
+\newpage
+\head{25}{All depths and all words at once}
+Take $M=2^D$, $D\ge3$, $n\ge2^D+1$. Put $b_t=2^{t-1}$ and $U_1=0$. For $2\le t\le D$ set $Y_t=(U_{b_t}-U_{b_{t-1}})/2^{t-2}$. In (6) write $\sum\beta_r U_r=\sum_{t=2}^D\lambda_tY_t$. With $X_t=\sum_{s=2}^t\lambda_s$ the exact conditions are
+\[
+    X_1=0,\quad X_D=1,\qquad
+                 4^{t-D}\le X_t\le X_{t+1}/2\quad(2\le t<D).
+\]
+Indeed two suffixes with first difference at digit $r$ have edge weight $X_r-2X_{r-1}$ by expansion. A subtree through digit $t$ has cut $2^{2(D-t)}X_t$ and is a coset of the subgroup of that size.
+
+The $2^{D-2}$ vertices correspond to all choices of lower or upper endpoints, proceeding backwards. The intervals have positive length for any allowed next value. For minimization proceed forwards instead. Start with $Y_D+\sum_{t=2}^{D-1}X_t(Y_t-Y_{t+1})$. For each variable, use its lower endpoint when its current coefficient is nonnegative. Otherwise choose the upper endpoint and add half that coefficient to the next one. This takes $O(D)$ steps once the sums are available.
+
+\topic{Deleting a single number}
+Choose all lower endpoints. Then $\lambda_2=4^{2-D}$, $\lambda_t=3\cdot4^{t-D-1}$ for $t\ge3$. Every agreement coefficient is nonzero. Indeed on an intermediate row it is proportional to $2\lambda_t-\lambda_{t+1}$ on each pair. The endpoint coefficients have fixed nonzero signs, as checked explicitly in \code{FULL_LEVELS.md}, Section 7.
+
+In signed coordinates every word and every level occurs. In fact every signed entry occurs except some second-level entries at $D=4$. The perturbation of Section 24 applied to one first signed score moves the corresponding agreement probabilities at rates $2^{-t}$, with sum at most one. Therefore the same rational table is inconsistent but feasible on deleting one arbitrary agreement entry, or one signed word or level. At $D\ne4$ it suffices to delete one arbitrary signed entry too. Choosing all upper endpoints gives the latter property separately at $D=4$.
+
+\newpage
+\head{26}{A small table at ten words}
+Let $D=3$ and use word 0, light leaf 1, heavy leaf 2 and seven interchangeable ordinary leaves denoted by $X$. The entries in the last column are per pair of distinct ordinary leaves. These are signed scores.
+\begin{center}
+\begin{tabular}{@{}crrrrrrr@{}}\toprule
+Level & 01 & 02 & $0X$ & 12 & $1X$ & $2X$ & $XX$\\\midrule
+1&$-1$&$-1$&$-1/7$&1&$1/7$&$1/7$&$1/21$\\
+2&0&0&$3/7$&$-1/3$&0&$-4/21$&$1/7$\\
+3&0&0&$3/7$&$-1/3$&0&$-4/21$&$1/7$\\\bottomrule
+\end{tabular}
+\end{center}
+\panel{Both facet forms of Section 25 have value $-1/3$. All three ways of deleting one signed level and all ten ways of deleting one word admit exact joint laws.}
+
+\topic{Short certificates}
+In each string the named labels come first in increasing order. Permute the ordinary leaves uniformly. For a two-level law insert a zero bit at the omitted position, so the two retained digits carry exactly the displayed scores. Superscripts in brackets indicate multiplicities.
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}\toprule
+Omitted & Actual tuples, before ordinary permutations\\\midrule
+Level 2 or 3 & $\mathtt{0131130000}^{[2]}$,\quad $\mathtt{0111133330}$\\
+Word 2 & \code{010013557 010011335 010000037}\\
+Word 1 & $\mathtt{010335577}$,\quad $\mathtt{010000357}^{[2]}$\\
+Word 0 & \code{041112233 020136666 020013444}\\\bottomrule
+\end{tabular}
+\end{center}
+The two remaining recipes use 12 and 21 weighted positions before the ordinary permutation. The full table of tuples and exact fractions is in \code{examples/ten-labels.json}. The code \code{ten_words.py} verifies the probabilities on 1\,350 individual entries across all 13 projections. For two ordinary labels it averages over distinct ordered positions.
+
+\topic{Using the facets}
+The code \code{full_levels.py} converts any corner into integer coefficients. The compiler reconstructs its cumulative values from an ordinary pair, checks all bounds and verifies every coefficient. These cuts may be used at increasing selected levels as in Section 1. They are available to a price search without any claim of an automatic numerical improvement.
+
+\newpage
+\input{three_bins}
+\newpage
+\head{27}{Constructing every single-entry completion}
+The perturbation argument has a finite alternative that produces a distribution after every individual omission. In homogeneous coordinates take $d$ independent tight rows of a facet of a $d$-dimensional vertex model. Use a matrix $H$ of these actual tuples in observation coordinates, first column one. Orient the inequality as $xc\ge0$, so $Hc=0$.
+
+For omission $j$ take a vector $q_j$ changing just that observation, with leading coordinate zero and $q_jc=1$. One may mix coordinate systems in this list of requests. For example in removing signed score $g_t$ on a pair, change agreement entries at depths $s\ge t$ on that pair proportionally to $2^{D-s}$, so the other scores do not change.
+
+\topic{One simplex for all deletions}
+Choose a reference $r$ and solve $u_jH=q_j-q_r$. Solutions exist and are unique because the rows span the kernel. Also $\sum_i u_{j,i}=0$. Set
+\[
+ a_i=-\min_j u_{j,i},\quad S=\sum_i a_i,\quad x=(aH-q_r)/S.
+\]
+Then $a_i\ge0$ since $u_r=0$, and $S>0$ for at least two distinct directions. The full value $xc=-1/S$ is negative, while
+\[
+                       x+q_j/S=(a+u_j)H/S
+\]
+is a probability mixture of actual tuples. The data for one request need never be consistent with the extra entry supplied by another request.
+
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}\toprule
+Modulus & Words & Tight rows & Checked omissions\\\midrule
+6 & 8 & 84 & 63\\
+8 & 10 & 135 & 270\\
+12 & 14 & 455 & 364\\\bottomrule
+\end{tabular}
+\end{center}
+At 6 all entries at even moduli and all root pairs at 3 work. At 8 either representation permits every one of the 135 individual omissions. At 12 every even-modulus entry works, retaining all data at 3. The code \code{entry_witness.py} checks these 697 completions and 303 more based on Section 28. The ten-word table in this calculation is different from the short one in Section 26.

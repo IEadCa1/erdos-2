@@ -1,0 +1,100 @@
+Checked support coefficients 8192 maximum 1.0000000000000000
+Window grid 2048 256
+Sieve prime count 98222287 bit sum 2833551430 blocks 18845
+Horizon change upper 0.0004927008518229
+Cubic moment numerator 3576153099655856375556528134 denominator 18014398509481984
+Remainder beyond two billion upper 0.0000000041969337
+Omitted interval 4547 250000 total upper 0.0004927050487565 cap 0.0005400000000000
+Sieve prime count 98222287 bit sum 2833551430 blocks 14740
+Horizon change upper 0.0005388372466130
+Cubic moment numerator 447289072475723045287330624 denominator 18014398509481984
+Remainder beyond two billion upper 0.0000000005249335
+Omitted interval 4549 2000000 total upper 0.0005388377715465 cap 0.0005400000000000
+PASS all supplementary prime ranges
+Rank horizon 4493 cutoff 10001 discount small primes 14 later primes 596
+Odd roots 6488029 slope upper 2.1561504372300000
+Q lower 0.7152564237940586 odd survival lower 0.9124562386434584
+Finite interval 0.7290630497189465 0.7290797500877284
+Odd baseline with tail upper 0.0964423114843037
+Available coefficient lower 0.8651640051371674
+Gap upper 0.0138233262936697
+Minimum binary mass coefficient lower 0.8442857237220913 minimum deep ternary fraction 0.9176576090000000
+Later group 1 restricted supports 0 of 8192
+Later group 2 restricted supports 11 of 8192
+Later group 3 restricted supports 147 of 8192
+Later group 4 restricted supports 1 of 8192
+Mixed odd base upper 0.0963580334649751 mixed later upper 0.6300582126741156
+Combined finite upper 0.7264079162648708 interval saving lower 0.0000083298742199
+Minimum local coefficient lower 0.8987523437950845
+Mixed gap upper 0.0111514924708122
+Discarded later weight upper 0.0000127356697021 contrast rounding upper 0.0000001120462327
+Refined balance upper 0.0111643401867469
+Unused prices at 5 lower 0.0000594621865961
+Deep old and later payments applied at 5
+5-miss transfer by depth 0.0000142387821281 0.0000385357032889 0.0000478226920624 0.0000422847183580 0.0000300352203891 0.0000177305222207 0.0000088590065683 0.0000021194281908 0.0000002065432391 0.0000000073378480 0.0000000000482568 0.0000000000000006 0.0000000000000000 0.0000000000000000 0.0000000000000000 0.0000000000000000 0.0000000000000000
+5-miss old base lower 0.0000182886450659 supports repriced [1024, 1024, 1018]
+5-miss extra deduction lower 0.0002201286476173
+Unused prices at 7 lower 0.0000295570462011
+7-miss transfer by depth 0.0000035732808112 0.0000095531663981 0.0000143174567999 0.0000130995912788 0.0000074395948446 0.0000022001557793 0.0000002288469588 0.0000000073923601 0.0000000000385805 0.0000000000000024 0.0000000000000000 0.0000000000000000 0.0000000000000000 0.0000000000000000 0.0000000000000000 0.0000000000000000 0.0000000000000000
+7-miss extra deduction lower 0.0000504195238141
+Weighted color requirement lower 0.2164603562000367 threshold 0.2164000000000000
+Total requirement lower 0.6563971853798197 target 0.6559000000000000
+Large-loss price lower 0.0006153286107363
+Total after capacity cuts lower 0.6563908657702403 extra retained 0.0067000000000000
+Clipping loss per color upper 0.0000063196095794 available lower 0.2164540365904573
+Vacancy upper 0.0173634680635738 extra anchor capacity upper 0.0000000000000001
+Weighted vertices 8339 requests 1061824 effective price lower 0.0015315753736122
+Request clipping upper 0.0000000000004050
+Local pairs 12777 triples 15332 fees upper 0.0003942264984301
+Inherited links 22212 maximum three 999 of 1000 fee upper 0.0001217940220380
+Residual pairs 43139 fee upper 0.0001119362407725
+Unaugmented diagonal upper 0.0002606485821069
+Static fee upper 0.0000611743478035 vacancy excess upper 0.0000000000000000
+Inherited color price before pivots lower 0.0005817956824615
+demand matrix positive integer lower pivots 8339, smallest 8500989201679, largest congruence factor 4096
+Fifth credit with protection lower 0.0002189592521169 seventh 0.0000496818484692
+Nominal transfers less protected transfers upper 0.0000019070708454
+Fifth overlay replacement upper 0.0000052625417640
+Net ternary gain lower 0.0005746260698522
+Higher transfers at the successive old primes 0.0000001346997956 0.0000000450764314 0.0000000152469967 0.0000000058261348 0.0000000021784200 0.0000000008685365 0.0000000003761711 0.0000000001463794 0.0000000000490165 0.0000000000000000
+Higher assignment credit lower 0.0000001778601622
+Higher total deduction lower 0.0000003823280448
+Priced masks per depth 2047 plus one pooled cell per side
+Parity-only cross amount 0.0151438867587949
+Common-neighbor parity payment lower 0.0010162107070275 first contrast cap upper 0.0112281294797193
+Sibling inequalities 269808 shared fee upper 0.0015578283485181
+Depth 3 vertices 16384 active prices [6799623, 4279557, 1956647]
+Constant lower 0.0239923297218691 balance charge upper 0.0001192568957850
+Three-level inequalities 36721 shared fee upper 0.0000937339150223
+Four-word inequalities 26246 shared fee upper 0.0001832248310232
+Digit 3 signed triples 27182 fee upper 0.0004022030395305
+Digit 2 signed triples 52984 fee upper 0.0019139457957644
+Digit 1 signed triples 72523 fee upper 0.0088498274440081
+Sibling reduction of initial shortfall 0.0012752654014039
+Ternary target reserves checked 3296
+Linear reserve cost upper 0.0003367725995698 quadratic reserve cost upper 0.0000103531371340
+Deficit adjustment upper 0.0000103531371340
+Charged window comparison gap upper 0.0116914924708122
+digit1 positive integer lower pivots 16384, smallest 11392155851543, largest congruence factor 32768
+digit2 positive integer lower pivots 16384, smallest 4035619894716, largest congruence factor 32768
+digit3 positive integer lower pivots 16384, smallest 3545717652254, largest congruence factor 32768
+Final deduction lower 0.0117075128844126
+Final endpoint upper 0.9999839795863995
+Final separation lower 0.0000160204136005
+If the largest prime is forced above 4547 the first projection yields
+  at least 592 distinct primes above 100, including at least 508 above 600
+  largest prime at least 4549 and large-prime product above 2603e1902
+Target exponents beyond the first power {2: 6, 3: 4, 5: 3, 7: 2, 11: 2, 13: 2}
+At least 592 plus the number of deficient small primes exceed 100
+At least 617 distinct prime factors in all
+Consequent lower bound for the LCM of every such system > 1297e1946
+Through 250000 different primes 617 above 100 592 above 600 508 last at least 4549 product with seventh bit above 2595e1946
+If the largest prime is forced above 4549 the first projection yields
+  at least 593 distinct primes above 100, including at least 509 above 600
+  largest prime at least 4561 and large-prime product above 1187e1906
+Target exponents beyond the first power {2: 6, 3: 4, 5: 3, 7: 2, 11: 2, 13: 2}
+At least 593 plus the number of deficient small primes exceed 100
+At least 618 distinct prime factors in all
+Consequent lower bound for the LCM of every such system > 5919e1949
+Through 2000000 different primes 618 above 100 593 above 600 509 last at least 4561 product with seventh bit above 1183e1950
+PASS under the window comparison, at least 618 LCM primes through 2000000

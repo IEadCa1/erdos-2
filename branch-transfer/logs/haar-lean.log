@@ -1,0 +1,7 @@
+'C90.Haar.siblings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.Haar.siblingCuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.Haar.identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.Haar.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.Haar.swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.Haar.pairRange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.Haar.triangle' depends on axioms: [propext, Classical.choice, Quot.sound]

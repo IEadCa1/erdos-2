@@ -1,0 +1,152 @@
+\newpage
+\head{28}{Start with any number of branches}
+Now let $M=mb$, with $m\ge2$ and $b\ge3$. Use all divisors of $M$ and $n\ge2b+1$ leaves. The rows at $md$ for $d\mid b$ will be called the branch rows. In (6) read $A_m,A_{md}$ in place of $A_2,A_{2d}$, with no assumption that the individual terms in Section 16 are still probabilities.
+
+\panel{The supporting forms through equality in the coarse mixed inequality are exactly (6) with (7). This holds on the full divisor table. The codimension is $\tau(b)-1$ and the list of facets of Section 22 is unchanged.}
+
+\topic{A random merger with an exact price}
+Translate word 0 to zero. A residue has the form $a+ms$. Map branch zero to the even branch by $ms\mapsto2s$. Independently for each $a\ne0$ take a uniform $T_a\bmod b$. Send the entire branch to $1+2(s+T_a)\bmod 2b$.
+
+\vspace{127pt}
+
+Only leaf pairs from different nonzero branches change their agreement data. For such a pair agreement at the first level rises from zero to one and the mean on a branch row becomes $1/d$. In the weighted sum of Section 16 the coefficients on the two rows are $-(d+1)(a_i+a_j)/2$ and $d(a_i+a_j)$, using $a_i$ here for the leaf weights. Thus the expected decrease of (6) on this pair is
+\[
+                1+\frac{b-1}{2b}(\eta_i+\eta_j)>0,\qquad
+                            \eta=e_w-e_z .
+\]
+This proves validity. Equality requires at most one nonzero first branch. Every two-branch tuple embeds by using just branches 0 and 1, proving necessity when only the branch rows are observed.
+
+\newpage
+\head{29}{Divisors sharing only part of the first level}
+Every $D\mid M$ has the form $D=gt$ for $g=\gcd(D,m)$, $t\mid b$ and $\gcd(t,m/g)=1$. On the same first branch, agreement at $gt$ equals agreement at $mt$. Thus every affine form on all rows is one on branch rows plus terms
+\[
+             Z_{ij}^{g,t}(A_{ij,gt}-A_{ij,mt}),\qquad g<m,\quad gt>1 .
+\]
+Suppose the form vanishes on the indicated face. Put the leaves of $I$ in branch $R\in[1,m-1]$ and every other word at zero. A crossing pair from suffix $s$ contributes only for $g\mid R$, with condition $t\mid s+u_R$. Here $u_R$ is $R/m$ in lowest terms reduced modulo the LCM of the applicable $t$. The denominator divides $m/g$, hence is invertible at each such $t$.
+
+\topic{Subtract a common translation average}
+Translate the suffixes of $I$ together and subtract their average from the equality. This cancels all branch entries and all $t=1$ terms. In Section 21a replace the odd indicators by $\one_{t\mid s+u_R}-1/t$ and the pair coefficients by $\sum_{g\mid R}Z_{ij}^{g,t}$. The indicators for $t>1$ are independent modulo constants by the same triangular test, with the common shift removed. The four tight configurations of that section therefore force every such sum to be zero. Taking $R=g$ through proper divisors of $m$ in order forces the separate coefficients to vanish.
+
+\topic{Proper divisors of the first level}
+For $t=1$ use one or two leaves per suffix. Subtract the case $R=1$ and invert on $g$ again. Each remaining edge array $Z$ has zero cut sum on every set of $b$ or $2b$ leaves, with word 0 on the other side.
+
+Put $D_i=\sum_{j\ne i}Z_{ij}$. For every set of $b$ leaves the internal sum of $(D_i+D_j)/(b-1)-2Z_{ij}$ is zero. The subset argument in Section 17 forces every entry to vanish. Substituting in the cuts of size $2b$ gives $\sum_{i\in I}D_i=0$ for each such $I$. Since $n>2b$, all $D_i$ vanish and so do the coefficients incident to 0. This proves the full-table assertion.
+
+\newpage
+\head{30}{When can one facet use every branch entry?}
+The answer depends on the prime exponents of $b$. Use only facets through the face of Section 28. An entry means one scalar for one pair. A branch entry has modulus $md$ with $d\mid b$, including $d=1$.
+
+\panel{There is a facet with all branch coefficients nonzero precisely if at most one prime occurs to exponent greater than one in $b$, or $b=p^a q^2$ for distinct primes $p,q$ and $a\ge2$.}
+
+At a positive instance, the perturbation in Section 24 gives a rational table for which deleting any one branch entry suffices. All observations at nonbranch divisors remain specified. The first two negative instances are $b=180$ and $216$. The assertion leaves open what facets through other faces may do.
+
+\topic{Necessity from a last order}
+Set $q_1=-1$ using the degree equation in Section 18. Inversion by the Möbius function gives
+\[
+             d\beta_d=-\sum_{s\mid d}\mu(s)q_{bs/d}\quad(1<d\mid b).
+                                                                    \tag{10}
+\]
+For each $1<t<b$ dividing $b$ there must be an order $h$ of positive mass with $t\mid h$ and $h/t$ squarefree. Otherwise (10) at $d=b/t$ gives a zero intermediate row.
+
+The last order $h_*$ in a greedy list is the only order reaching the full exponent $a$ of some prime $p$. Assume $b$ has another prime factor. Taking $t=p^a$ shows that $h_*/p^a$ is squarefree. Taking $t=b/q$ for each other prime $q$ shows that $b/q$ divides $h_*$. With two or more other primes this forces $h_*=b$. With one other prime its exponent is at most two.
+
+\topic{What remains to prove}
+Section 24 gives nonzero first-row coefficients. On the top row the leaf coefficients are $2b\beta_b+\eta_i+\eta_j$ and the root coefficients are $-2(n-1)b\beta_b-(n-2)\eta_i$. Thus $2b\beta_b>1$ suffices there. We must also avoid zero intermediate $\beta_d$.
+
+\newpage
+\head{31}{Three explicit lists of orders}
+Each list below strictly increases the running LCM and ends at $b$ in the sense of Section 22. The signs in the inversion (10) determine the support.
+
+\topic{Squarefree suffix size}
+Use the order $b$ alone. Every intermediate row gets just one nonzero term in (10). On the top row $b\beta_b=1-\mu(b)/\varphi(b)>1/2$ except at $b=6$, since the only squarefree $b\ge3$ with $\varphi(b)=2$ are 3 and 6. At 6 take the list $(2,3)$ of Section 23.
+
+\topic{One repeated prime}
+Let $b=p^a r$ with $a\ge2$, $r$ squarefree and coprime to $p$. Take the orders $p^i r$ for $0\le i\le a$, omitting one if it occurs as an order. The individual edge weights strictly decrease. Their values at successive indices are
+\[
+ \frac{r-1}{r\varphi(r)}\ (i=0,\ r>1),\qquad
+ \frac{1}{r\varphi(r)p^{2i-1}}\ (1\le i<a),\qquad
+ \frac{1}{r\varphi(r)(p-1)p^{2a-2}}\ (i=a).
+\]
+For $t=b/d=p^i s$ with $s\mid r$, the only possibly contributing orders at an intermediate $d$ are $p^i r$ and $p^{i+1}r$. Their signs are opposite and their weights differ. At $r=1$ the top term is $b\beta_b=1+q_p$. Otherwise it is $1-\mu(r)(q_r-q_{pr})>1/2$, since $\varphi(r)\ge2$ when $r>1$ and $\mu(r)=1$.
+
+\topic{Two repeated primes}
+For $b=p^a q^2$ use $p^i q^{1+((a-i)\bmod2)}$, $0\le i\le a$. For $t=p^i q^j$ the candidates are at $i$ and $i+1$ when available. For $j=0$ only the one with $q$-exponent one contributes. For $j=2$ only the one with exponent two contributes, and $i<a$. For $j=1$ the signs agree since both exponents change parity together. The top term is $1+q_q$ at even $a$ and $1-q_{pq}$ at odd $a$, where the latter weight is $1/(q^2p(q-1))$. This completes the classification.
+
+\newpage
+\head{32}{Sweep the references with shared pair totals}
+For the agreement rows at $m,md$ write
+\[
+ R_i(D)=\sum_{j\ne i} A_{ij,D},\qquad
+ C_{ij}=dA_{ij,md}-\frac{d+1}2 A_{ij,m},\qquad C_i=\sum_{j\ne i}C_{ij}.
+\]
+The totals $C_i$ use just two terms from $R_i$. With word $r$ as reference, expanding Section 16 gives
+\[
+\begin{aligned}
+ L_i^{[d]}&=(n+1)(d-1)/2+C_i-C_r-(n-1)C_{ri}-(d-1)A_{ri,m},\\
+ U_d&=n(n+1)(d-1)/2+\sum_i C_i-2nC_r-(d-1)R_r(m).
+\end{aligned}
+\]
+Thus the individual leaf scores are needed only at the final row. Take a maximum for the light leaf and a minimum for the heavy one, keeping the two distinct in a tie.
+
+\topic{A single transform gives all order costs}
+Put $U_1=0$ and $W(h)=U_{b/h}/(b/h)$. Equation (10) gives
+\[
+       \sum_d\beta_d U_d=W(1)-\sum_{1<h\mid b}
+              \frac{p_h}{\varphi(h)}\sum_{s\mid h}\mu(s)W(h/s).
+\]
+For each prime $p\mid b$, replace the current $W(h)$ by $W(h)-W(h/p)$ on multiples of $p$ in descending order. This implements the product of the prime difference operators. Sort by the resulting coefficients of $p_h$ and apply the greedy test of Section 22.
+
+For $N=n+1$ words, with divisor arithmetic precomputed, separation at all references for fixed $m$ takes $O(N^2\tau(b)+N\tau(b)\log\tau(b))$ operations including summation. The program \code{separate_lifts.py} can also scan every admissible $m\mid M$ with \code{--all-bases}. It expands the winner and checks its value on the original data. A nonnegative minimum certifies only the inequalities in this scan. See \code{ROOTS.md} for the proof and the inputs.
+
+\newpage
+\head{33}{Eight labels and ternary digits}
+Here the contrasts are $3A-1,3B-A$ for agreement at 3 and 9. Take a root 0, special leaves $z,w$ and five ordinary leaves. For distinct ordinary $i,j$ consider
+\begin{center}
+\begin{tabular}{@{}lrrrrrrr@{}}\toprule
+Pair & $0z$&$0w$&$0i$&$zw$&$zi$&$wi$&$ij$\\\midrule
+$8A$&3&3&3&5&4&5&5\\
+$8B$&3&3&3&2&2&2&2\\\bottomrule
+\end{tabular}
+\end{center}
+A leaf sharing the first residue of the root must equal it. Thus in this example Section 16 reduces to
+\[
+ P_{ij}=3B_{ij}-A_{0i}-A_{0j}-2A_{ij}+1,\qquad
+ L_i=2(1-A_{0i})+\sum_{j\ne i} P_{ij}
+\]
+on the leaves. Between different nonzero first branches the pair contribution is one. Within one such branch it is three times equality of the full residues less one.
+
+\topic{A check by hand}
+Give weights 1 to $z$, 5 to $w$ and 3 to each ordinary leaf. Inside a nonzero branch with counts $s_1,s_2,s_3$ of total $K$, a leaf at position $i$ contributes $3s_i-K$ before weighting. With every weight three the branch contributes
+\[
+                       3\sum_{i<j}(s_i-s_j)^2 .
+\]
+The special weights can reduce this by at most six times the range of these counts. Each integer difference has absolute value at most its square. The sum of the three absolute differences is twice the range. The weighted sum must therefore be nonnegative.
+
+The four leaf-pair entries $8P$ are $-2,0,-2,-2$ in table order. Hence $8L_z=8$, $8L_w=-2$ and $8L_i=0$ on ordinary leaves. This contradicts
+\[
+                   F=\tfrac12(L_z+5L_w+3\sum_{\rm ordinary}L_i)\ge0
+\]
+by $1/8$. Yet each of the 56 entries in either coordinate system becomes indispensable. The next page gives the finite proof.
+
+\newpage
+\head{34}{The four shortest tables in this symmetry class}
+Use the unrestricted $F$ of Section 33, adding $3(m_i+m_j)$ in $P_{ij}$ when root disagreements within a branch are possible. The constant is 84. The two coefficient rows, applied to individual pairs in the same order, are
+\[
+ (25,41,33,-6,-4,-8,-6),\qquad (-39,-69,-54,9,6,12,9).
+\]
+Keep the five ordinary leaves interchangeable in the input. Require $F<0$ while deleting any single contrast entry permits a joint law on the others. This also permits any single agreement omission. On a pair with coefficients $u,v$, one has $(3u+v)v<0$. The two contrast repairs must both increase $F$. Thus the changes of $B$ have opposite signs and a mixture restores $B$.
+
+\panel{The smallest common denominator of $A,B$ is eight. In addition to the preceding table there are precisely the following three at this denominator. The laws after omission may use larger denominators.}
+\begin{center}\small
+\begin{tabular}{@{}llr@{}}\toprule
+$8A$&$8B$&$8F$\\\midrule
+$4,3,3,5,5,5,5$&$4,3,3,2,3,2,2$&$-5$\\
+$4,3,3,6,5,5,5$&$4,3,3,3,3,2,2$&$-2$\\
+$2,4,4,5,5,4,5$&$2,4,4,3,2,2,3$&$-1$\\\bottomrule
+\end{tabular}
+\end{center}
+
+\topic{Exact finite verification}
+Use \code{nine_opt.py}. Name the three symbols in order of first occurrence, independently within each first branch at the second level. This yields $91\,738$ agreement patterns. Check 437 inequalities on every pattern, each insensitive to at least one permitted omission. Collect their coefficients by pair type and try denominators one through eight. On any box of counts, the maximum of each form gives the largest possible distance of a coordinate from its maximizing endpoint. Tighten and subdivide. Only the four tables survive.
+
+The verifier expands the 448 repairs as actual integer tuples. The auxiliary table of denominator eleven in \code{NINE.md} permits all 112 repairs on the same equality face. Its verification uses only Python.

@@ -1,0 +1,11 @@
+Prime 37 hypothesis 919 tightened cylinders 17534 upper 0.0401649115014000 needed 0.0422000000000000
+Prime 41 hypothesis 899 tightened cylinders 22821 upper 0.0296278674654200 needed 0.0332000000000000
+Prime 43 hypothesis 849 tightened cylinders 24698 upper 0.0241968799545100 needed 0.0290000000000000
+Prime 47 hypothesis 779 tightened cylinders 26484 upper 0.0171250350779800 needed 0.0218000000000000
+Prime 53 hypothesis 639 tightened cylinders 27793 upper 0.0095399750025300 needed 0.0128000000000000
+Prime 59 hypothesis 459 tightened cylinders 28748 upper 0.0044011153698700 needed 0.0054200000000000
+Prime 61 hypothesis 379 tightened cylinders 28938 upper 0.0027037412535600 needed 0.0031900000000000
+Prime 67 hypothesis 249 tightened cylinders 58498 upper 0.0009828804386000 needed 0.0011000000000000
+Prime 71 hypothesis 219 tightened cylinders 102547 upper 0.0006381283415800 needed 0.0006450000000000
+Prime 73 hypothesis 249 tightened cylinders 58745 upper 0.0007536558073200 needed 0.0008500000000000
+PASS under the cylinder recurrence and the omitted-prime bounds

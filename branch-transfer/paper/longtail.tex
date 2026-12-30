@@ -1,0 +1,55 @@
+\newpage
+\head{14c}{A sharper last term without new matrices}
+We can improve just the price beyond $10^7$ in Section 14. Appendix H uses this refinement for a restricted binary law. Use Section 14d for the intermediate bound in A. No second tail charge is made in B, whose horizon is finite.
+
+\topic{Extending the elementary sieve}
+An odd segmented sieve through $10^8$ checks the line
+\[
+                        p_j-1\ge15j\qquad (j>N_0)
+\]
+through $N_1=\pi(10^8)=5761455$. Its least slack is 31\,318. The sum of $\lfloor\log_2 p\rfloor$ over primes through $10^8$ is 141\,507\,824. Thus
+\[
+      0.693\cdot141\,507\,824>1.11(15N_1+1).
+\]
+Each further prime increases the lower estimate for the sum of natural logarithms by at least $26\cdot0.693>15\cdot1.11$. The sum of prime logarithms is at most $\psi(p_j)$. The upper bound $\psi(p_j)<1.11p_j$ of Section 14 proves the assertion for all later $j$.
+
+\topic{Keep the old law for all other calculations}
+Let $H$ be the product through $10^7$ used in the cubic envelope. All multipliers after that point have combined third moment before $p_j$ at most $(j/N_0)^{7.001c/15}$. Indeed the excess of the single-prime multiplier over one is at most $7.001c/(15i)$ at $p_i$. Therefore the cost of $p_j$ is at most
+\[
+       \frac{4c\BB(H)}{27\delta^2(15j)^3}
+                    (j/N_0)^{7.001c/15}.
+\]
+Integrate this decreasing bound from $N_0$ to infinity. The previous bound on this part of the tail is multiplied by
+\[
+                   \frac{169(26-7.001c)}{225(30-7.001c)} .
+\]
+Each of the two recurrences retains its own envelope. The difference is taken once in the integrated comparison. Its normalization factor $1+h/Q$ is at least one, so we can keep only the constant part. The earlier deficit and balance calculations continue to use the coarser bound. Thus no earlier agreement price depends on this refinement.
+
+
+\newpage
+\head{14d}{Continuing the moment product in prime order}
+For the intermediate bound improve the last term further. Between $10^7$ and $4\cdot10^8$, carry an upward-rounded third moment product. The initial envelope and every preceding matrix price stay unchanged.
+
+\topic{The infinite part starts later}
+The same sieve checks $N_2=\pi(4\cdot10^8)=21\,336\,326$ and
+\[
+ \sum_{p\le4\cdot10^8}\lfloor\log_2 p\rfloor=566\,892\,726,\qquad
+ 0.693\cdot566\,892\,726>1.11(16.5N_2+1).
+\]
+Each further prime adds at least $28\cdot0.693>16.5\cdot1.11$ to this lower estimate. Therefore $p_j-1\ge aj$ at all $j>N_2$ for $a=33/2$.
+
+\topic{Keep the order of the two updates}
+Start at $T=0$, $R=1$. At each $p=p_j$ for $N_0<j\le N_2$ perform
+\[
+   T\leftarrow T+\frac{R}{(p-1)^3},\qquad
+   R\leftarrow R\left(1+\frac{c(7p^2-2p+1)}{(p-1)^3}\right).
+\]
+Both updates round upward to units of $2^{-112}$. The first uses the product before this prime. The second uses the exact moment multiplier from Section 14. Since the later product is independent of $H$, the cubic envelope inequality bounds the complete contribution above $10^7$ by
+\[
+       \frac{4c\BB(H)}{27\delta^2}
+             \left(T+\frac{R}{a^2(2a-7.001c)N_2^2}\right).
+\]
+The last term is the decreasing integral of Section 14c with the new starting index and slope. Relative to Section 14 the ratio is at most $0.4498969105879438$. Use this replacement once. The saving in 14c is not added to it.
+
+\topic{A numerical distinction}
+For sparse elimination rescale each interior coordinate by a power of two $s_i$. Multiply pair entries by $s_i s_j$ and $u_i$ by $s_i$. In A also scale the border in Section 14b by $\gamma=2^{\max(0,\lfloor(14-r)/2\rfloor)}$. The negative diagonal gains a factor $\gamma^2$ and the border vector a factor $\gamma$ before rounding. The exact Schur complement is unchanged by this last step. All fees precede scaling. The dense check uses its own congruence on the original form.

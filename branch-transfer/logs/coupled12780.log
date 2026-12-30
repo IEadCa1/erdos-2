@@ -1,0 +1,22 @@
+Assumed lower cutoff 12780
+Odd roots 2098581 upper slope 5.2485730276300000
+Q lower 0.8354061372628628 Q_odd lower 0.9543788634836478
+Finite interval 0.8380657343015299 0.8380700802223930
+Odd interval 0.1218848128100000 0.1218866595911942
+Tail upper 0.0012868112836607 odd baseline upper 0.1189858453666229
+Available coefficient lower 0.8560309156402099
+Future weight lower 0.7190815736232114
+Gap upper 0.0039507542431908
+Odd-only total upper 0.1218870242218987 extra capacity upper 0.0000342772018834
+Discarded later weight upper 0.0000047961265491 contrast rounding upper 0.0000003095113061
+Refined balance upper 0.0052769483665898
+Four-residue edges 168106 cost before diagonal payments 0.0093630352890696
+Mass shortfall upper 0.0000159848529661 branch imbalance upper 0.0052769483665898
+Signed triples 12890 price upper 0.0014214014615105
+Link fees upper 0.0016044874667831 diagonal cost upper 0.0022859976631991
+first positive integer lower pivots 6144, smallest 115319178, border removed at 1415, entries 4888599254
+second positive integer lower pivots 6144, smallest 115329802, border removed at 2320, entries 691063053
+Deduction lower 0.0040247215255870
+Upper endpoint 0.9999260327176037
+Separation lower 0.0000739672823963
+PASS under the analytic reduction, C90 <= 12779

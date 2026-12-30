@@ -1,0 +1,839 @@
+% XeLaTeX, two passes. The figures are drawn directly in TikZ.
+\documentclass[UTF8,12pt,a4paper,fontset=fandol,scheme=plain]{ctexart}
+\usepackage[left=27mm,right=27mm,top=25mm,bottom=24mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,booktabs,array,enumitem,xcolor}
+\usepackage[unicode,colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{182F45}
+\definecolor{sea}{HTML}{006B63}
+\definecolor{pale}{HTML}{EAF4F2}
+\definecolor{slate}{HTML}{466174}
+\definecolor{brick}{HTML}{934221}
+\hypersetup{urlcolor=sea,linkcolor=sea,pdftitle={模四与多素数截断的重排损失},pdfsubject={Erdős 第 2 题的计算机辅助研究草稿}}
+\setmainfont{texgyrepagella-regular.otf}[BoldFont=texgyrepagella-bold.otf,ItalicFont=texgyrepagella-italic.otf]
+\setsansfont{texgyreheros-regular.otf}[BoldFont=texgyreheros-bold.otf]
+\setmonofont{lmmono10-regular.otf}[Scale=.95]
+\usepackage{fancyhdr,tikz}
+\definecolor{water}{HTML}{356B91}
+\definecolor{light}{HTML}{F5F8FA}
+\definecolor{linegray}{HTML}{D3E1E6}
+\setlength{\headheight}{18pt}
+\setlength{\headsep}{10pt}
+\setlength{\footskip}{35pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\color{sea}\sffamily\scriptsize 覆盖系统的截断法}
+\fancyhead[R]{\color{slate}\sffamily\scriptsize ERDŐS 2 \quad / \quad 90a}
+\fancyfoot[L]{\color{slate}\sffamily\scriptsize 重排损失\qquad 研究草稿}
+\fancyfoot[R]{\color{sea}\sffamily\bfseries\small\thepage}
+\renewcommand{\headrulewidth}{0.2pt}
+\renewcommand{\footrulewidth}{0.2pt}
+\newcommand{\en}[1]{{\sffamily\bfseries\small\color{sea}#1}}
+\newcommand{\pa}[2]{\emphzh{#1}\quad #2}
+\newcommand{\bit}[1]{\mathsf{#1}}
+\newcommand{\loss}{\mathcal L}
+\newcommand{\upset}{\mathcal U}
+\newcommand{\freq}{\operatorname{ht}}
+\newcommand{\card}[1]{\lvert#1\rvert}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7pt}
+\setlength{\emergencystretch}{2em}
+\linespread{1.29}
+\raggedbottom
+\newcommand{\head}[2]{\newpage\phantomsection\pdfbookmark[1]{#2}{sec#1}{\Large\sffamily\bfseries\color{sea}#1\hspace{.75em}#2\par}\vspace{4pt}}
+\newcommand{\subt}[1]{\par\vspace{3pt}{\sffamily\bfseries\color{slate}#1}\par\nobreak\vspace{-2pt}}
+\newcommand{\panel}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\colorbox{pale}{\begin{minipage}{\dimexpr\linewidth-18pt\relax}#1\end{minipage}}\endgroup\par}
+\newcommand{\emphzh}[1]{{\sffamily\bfseries\color{sea}#1}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\pos}[1]{\left(#1\right)_{+}}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\fl}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\repo}{https://github.com/IEadCa1/erdos-2/tree/52f907582de7ee0c6eed0a1bc4497803ee452b6e}
+
+\begin{document}
+\color{ink}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\setlength{\jot}{3pt}
+
+\thispagestyle{empty}
+\phantomsection\pdfbookmark[1]{主要问题与读法}{front}
+\en{ERDŐS 2\qquad /\qquad 优化常数 90a\qquad 方法札记}
+\vspace{12pt}
+
+{\sffamily\bfseries\fontsize{25}{33}\selectfont 模四与多素数截断的\\重排损失\par}
+\vspace{6pt}
+{\small\color{slate}从模四的一条等式到模 420 的全部极射线\qquad 研究草稿\par}
+\vspace{8pt}
+
+把若干同余类的低位余数对齐，常能把一项费用放大。由此得到的上界有多松？如果在同一套余数上，分别只看奇偶、再看到模四，这两次放大的量能否同时任意指定？
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\fill[light,rounded corners=5pt] (0,0) rectangle (15,3.9);
+\node[anchor=west,sea,font=\small\sffamily\bfseries] at (.4,3.35) {只看两个低位};
+\node[anchor=west,ink] at (.4,2.43) {$E_1+E_2\le 3E$};
+\node[anchor=west,slate,font=\small] at (.4,1.48) {两个截断共用一份损失。};
+\node[anchor=west,slate,font=\small] at (.4,.75) {有三列就能取等。};
+\draw[linegray] (6.35,.4)--(6.35,3.47);
+\node[anchor=west,sea,font=\small\sffamily\bfseries] at (6.7,3.35) {同时看到模四与模九};
+\foreach \v/\i/\j in {0/0/0,0/1/0,8/2/0,0/0/1,12/1/1,12/2/1,9/0/2,6/1/2,8/2/2}{
+  \node[fill=white,minimum width=26pt,minimum height=19pt,rounded corners=1.5pt] at (7.38+1.04*\i,2.51-.78*\j){$\v$};
+}
+\node[text width=3.98cm,align=left,anchor=west,slate,font=\small] at (10.62,1.79){六种两行或两列检验都通过。\\[4pt]\textcolor{brick}{整表无法实现。}};
+\end{tikzpicture}
+\end{center}
+
+\subt{这份札记给出什么}
+单条数位链有显式的最优常数。模四配任意多个额外素数位，三次子集运算就能判定一整张表。第 16 节有一个模 60 的手算反例，第 22 节说明模 420 为何多出 603 条极射线。
+
+\subt{怎样用于覆盖系统}
+第 14 至 15 节说明，交换 2 和 3 的重排次序，可以取回一笔原来舍去的费用。给模四检查的质量至多分出一半去检查模八，误差上界不变。
+
+\vfill
+{\small\color{slate}研究动机来自作者的\href{\repo}{覆盖系统研究档案}。本稿由 OpenAI Codex 辅助推导、编程和整理，供独立核查。判据只需 Python 标准库，完整枚举另用 C++17。}
+
+\head{1}{先把截断说清楚}
+在素数 $p$ 处，从最低位开始读余数。读 $j$ 位等价于指定模 $p^j$ 的余数。为推广到不等分支，以下也允许每一层有自己的分支数，每个节点向下等概率选择一个孩子。不同坐标独立。
+
+一列可以在几条轴上各指定一段前缀，未指定的轴不作限制。命中所有要求时，它才向输入加上固定的非负向量。我们把输入向量的和代入函数 $\Phi$，求平均费用。
+
+\subt{需要用到的性质}
+$\Phi$ 单调不减，并且每当 $u\le v$ 且 $w\ge0$ 时，
+\[
+               \Phi(u+w)-\Phi(u)\le\Phi(v+w)-\Phi(v).
+\]
+向量之间按分量比较。这叫递增差分。一个例子是 $\Phi(t)=(t-1)_+$，其中 $u_+=\max(u,0)$。
+
+\subt{两种操作}
+\pa{截断}{只保留在指定轴上读取位数不超过给定门槛的列。读得更深的列整列删除。没有设门槛的轴保持原样。}
+
+\pa{重排}{保留每一列的长度和向量，把所有指定前缀改成全零。先用全零前缀算期望，再减去用原始前缀算出的期望，差记为损失。}
+
+\panel{若在二进制轴截到第 $e$ 位，记损失为 $E_e$。不设截断的损失记为 $E$。$E_0$ 允许非零，因为删去使用 2 的列以后还可以在其他轴上重排。}
+
+\subt{为什么损失非负}
+固定其他轴，在一条轴上按读取长度从小到大插入列。同长度用同一顺序。长度 $j$ 的新列命中时，凡原来可能在它之前命中的列，对齐后都可命中。两种写法中新列的概率相等，递增差分保证对齐后每次插入的平均增量不会变小。逐轴重复即可。
+
+\head{2}{交换次序给出精确系数}
+先在分支数为 $b$ 的轴上重排，其他坐标暂时用真实标签。记所有长度为 $j$ 的插入带来的损失为 $u_j$。截在第 $e$ 位不改变 $j\le e$ 时的 $u_j$，且 $u_j\ge0$。
+
+现在第一条轴已经全部对齐。头 $j$ 个数字是零而下一个数字非零的概率为
+\[
+            \pi_j=(1-1/b)b^{-j}.
+\]
+在这一条件下继续重排其余各轴，产生的平均损失记为 $v_j\ge0$。此时第一条轴恰好放行了长度不超过 $j$ 的列。
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \j/\v in {0/{1/2},1/{1/4},2/{1/8},3/{1/8}}{
+ \node[slate] at (4.45+2.49*\j,2.9){$\ifnum\j=3 j\ge3\else j=\j\fi$};
+ \node[fill=water!10,rounded corners=2pt,minimum width=65pt,minimum height=25pt] at (4.45+2.49*\j,1.98){$\v$};
+}
+\node[anchor=west,ink] at (.3,1.98){完整分组};
+\node[anchor=west,ink] at (.3,.57){截到模四};
+\foreach \j/\v in {0/{1/2},1/{1/4}}{
+ \node[fill=water!10,rounded corners=2pt,minimum width=65pt,minimum height=25pt] at (4.45+2.49*\j,.57){$\v$};
+}
+\foreach \x in {9.43,11.92}{\draw[sea,thick] (\x,1.47)--(10.675,1.1);}
+\node[fill=sea!12,text=sea,rounded corners=2pt,minimum width=136pt,minimum height=25pt] at (10.675,.57){$1/8+1/8=1/4$};
+\end{tikzpicture}
+\end{center}
+于是有两个恒等式
+\[
+ \begin{aligned}
+ E&=\sum_{j\ge1}u_j+\sum_{j\ge0}\pi_j v_j,\\
+ E_e&=\sum_{1\le j\le e}u_j+\sum_{j<e}\pi_jv_j+b^{-e}v_e .
+ \end{aligned}
+\]
+最后一格的质量变成原来的 $b/(b-1)$ 倍。
+
+\subt{把多个截断合起来}
+取非负权 $a_0,\ldots,a_D$，比较每个 $u_j,\pi_jv_j$ 的系数可得
+\[
+    \sum_{e=0}^{D}a_eE_e\le
+      \max_{0\le j\le D}\left(\frac b{b-1}a_j+\sum_{e>j}a_e\right)E .
+\]
+对 $b=2$ 和 $(a_0,a_1,a_2)=(0,1,1)$，三个备选值分别为 $2,3,2$。这就得到封面上的常数 3。
+
+\head{3}{用三列做到等号}
+取二进制轴和三进制轴。前两列都要求二进制第一位为零，分别要求模 3 的余数是 0 和 1。第三列只要求二进制前两位为零。每列权重为一，费用为 $(t-1)_+$。
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\fill[light,rounded corners=4pt] (0,0) rectangle (15,4.45);
+\foreach \x/\t in {0/{实际标签},7.5/{全部对齐}}{
+ \node[anchor=west,sea,font=\sffamily\small\bfseries] at (\x+.4,3.85){\t};
+ \foreach \i in {0,1,2}{\node[slate,font=\small] at (\x+2.83+1.6*\i,3.08){$y=\i$};}
+ \foreach \r/\t in {0/0,1/2}{
+ \node[anchor=west,slate] at (\x+.35,2.25-1.22*\r){$x=\t$};
+ \foreach \i in {0,1,2}{
+  \pgfmathtruncatemacro{\hits}{1-\r+(\x<1?(\i<2):2*(\i==0))}
+  \ifnum\hits>1\def\shade{sea!14}\else\def\shade{white}\fi
+  \node[fill=\shade,rounded corners=2pt,minimum width=40pt,minimum height=26pt] at (\x+2.83+1.6*\i,2.25-1.22*\r){$\hits$};
+ }}
+}
+\draw[linegray] (7.5,.4)--(7.5,4.1);
+\end{tikzpicture}
+
+{\footnotesize\color{slate}格内为命中列数。$x$ 表示模 4 的余数。奇数两行全为零，图中省略。}
+\end{center}
+
+只看到奇偶时，第三列被删去。前两列原来互不相交，对齐后在一半的二进制点上以 $1/3$ 的概率相遇。因此 $E_1=1/6$。
+
+看到模四时，第三列进入。图中 $x=0$ 的一行，左右费用都是 $2/3$。第三列把费用函数的转折抹平了。只有 $x=2$ 这一行产生差额，所以 $E_2=E=1/12$。
+\[
+                   E_1+E_2=1/6+1/12=3E .
+\]
+把前两列共同要求的长度改成 $j$，第三列多读一位，就能让第 2 节中的 $v_j$ 成为唯一非零项。故任意非负权的最优系数都能取到。
+
+\panel{这里只比较一类重排费用。同一个前缀类型可以有不同的列。例子并不要求各列对应不同模数，也不声称这些列可以覆盖整数。}
+
+\head{4}{同一张表上的所有带符号检验}
+用 $L_i$ 表示依次观察的损失，观察深度可以跳跃。令 $b_i$ 表示第 $i$ 个观察位置之后紧接着的分支数，$r_i=1-1/b_i$。允许在最后一次观察之后还有一位。令 $s_{-1}=0$，顺序计算
+\[
+      m_i=r_i(L_i-s_{i-1}),\qquad s_i=s_{i-1}+m_i .
+\]
+一张表恰好可以实现，当且仅当所有 $m_i\ge0$ 且最后的 $s_i\le E$。在第 2 节的分解中，把完整损失按深度累积。截断后只有最后一格的第二轴损失会放大，由此逐步归纳，$s_i$ 总不超过完整损失在该观察深度及以前的累积量。
+
+反过来，给第 3 节在各观察深度的取等例分配质量 $m_i$，剩余质量放在所有观察深度之后。把各个例子的输入分量隔开，费用相加，便能实现原表。每一步都可逆，这给出唯一的分解。
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\fill[sea!9] (1,.4)--(5,2.4)--(1,4.4)--cycle;
+\draw[->,slate] (.55,.4)--(5.98,.4) node[right]{$E_1/E$};
+\draw[->,slate] (1,0)--(1,4.9) node[left]{$E_2/E$};
+\draw[sea,thick] (1,.4)--(5,2.4)--(1,4.4)--cycle;
+\foreach \x/\y/\s in {1/.4/{(0,0)},5/2.4/{(2,1)},1/4.4/{(0,2)}}{
+\fill[sea] (\x,\y) circle (2.4pt);
+\ifdim\x pt<1.1pt
+\ifdim\y pt<1pt\node[anchor=north west,ink,font=\small] at(1.1,.35){$\s$};
+\else\node[anchor=west,ink,font=\small] at (\x+.1,\y+.19){$\s$};\fi
+\else\node[anchor=west,ink,font=\small] at (\x+.1,\y+.19){$\s$};\fi}
+\draw[brick,dashed] (3.4,4)--(6,1.4);
+\node[anchor=west,brick] at (4,4){$E_1+E_2=3E$};
+\node[anchor=west,slate,text width=6.4cm,align=left] at (8.1,2.58){任何线性费用的最优值都在三个顶点之一取得。\\[7pt] 权重为负也适用。\\[7pt] 若 $E=0$，两次损失都为零。};
+\end{tikzpicture}
+\end{center}
+例如，模四给出 $E_1\ge0$、$2E_2\ge E_1$ 以及 $E_1+2E_2\le4E$。任意实数 $a,c$ 的精确上界为
+\[
+                 aE_1+cE_2\le E\max(0,2a+c,2c).
+\]
+
+
+\head{5}{两个素数轴为什么要一起算}
+在模 2 下为两个余数各设一列，在模 3 下为三个余数各设一列。每列只读自己的坐标，费用仍然是 $(t-1)_+$。分别记录完全不读、只读一个轴和同时读两个轴时的重排损失。
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+保留的轴 & 真实平均费用 & 对齐后平均费用 & 损失\\
+\midrule
+无 & 0 & 0 & 0\\
+模 2 & 0 & $1/2$ & $1/2$\\
+模 3 & 0 & $2/3$ & $2/3$\\
+两者 & 1 & $4/3$ & $1/3$\\
+\bottomrule
+\end{tabular}
+\end{center}
+最后一行可以直接算。真实命中数恒为 2。对齐后命中数的均值仍为 2，但有 $1/3$ 的点一列也没有命中。用恒等式
+\[
+                  (t-1)_+=t-1+\one_{\{t=0\}}
+\]
+便得到对齐后的费用。
+
+\subt{独立的坐标也会有互相影响的损失}
+在大小为 $q$ 的轴上，从不读到读一位，单轴损失由 $(1,1-1/q)$ 和 $(0,1)$ 这两个方向生成。如果直接把两个轴的单轴方向相乘，再作非负组合，应当有
+\[
+ L_{\{2,3\}}-\tfrac23L_{\{2\}}-\tfrac12L_{\{3\}}
+                          +\tfrac13L_{\varnothing}\ge0 .
+\]
+表中的结果给出 $-1/3$。即使两条轴的数字互相独立，求和之后再取正部，仍会让两个轴的损失相互影响。
+
+\subt{每一轴只取两个截断时的完整答案}
+对每个轴 $i$，令 $r_i=1-1/b_i$，$b_i$ 是较短截断后第一个数位的分支数。把用较长截断的轴组成集合 $S$，令
+\[
+                  M(S)=L(S)\Big/\prod_{i\in S}r_i .
+\]
+恰好所有非负且随包含关系不减的 $M$ 能够实现。必要性只要一次改变一轴。充分性将在第 9 节证明。
+
+\head{6}{保留路径以外的信息}
+在二进制前缀树上，单独选中模四余数 $2$，就必须同时选中它的父节点，即偶数格。我们称这种选中某个节点就选中它全部祖先的集合为\emphzh{前缀理想}。根节点约定一直存在，计数时不计它。
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \j/\name in {0/{一条路径},1/{一整层},2/{部分分支同时存在}}{
+\begin{scope}[shift={(5.1*\j,0)}]
+\fill[light,rounded corners=4pt] (0,0) rectangle(4.82,4.35);
+\node[sea,font=\sffamily\small\bfseries] at(2.41,3.86){\name};
+\foreach \i in {0,1}{
+ \draw[linegray,thick] (2.4,3.1)--(1.3+2.2*\i,2.14);
+ \foreach \k in {0,1}{
+ \draw[linegray,thick] (1.3+2.2*\i,2.14)--(.77+2.2*\i+1.06*\k,.92);
+ \pgfmathtruncatemacro{\chosen}{(\j==0 && \i==0 && \k==1)||(\j==2 && (\i==0 || \k==1))}
+ \ifnum\chosen=1 \def\cc{sea}\def\txt{white}\else\def\cc{linegray}\def\txt{slate}\fi
+ \pgfmathtruncatemacro{\nn}{\i+2*\k}
+ \node[circle,fill=\cc,inner sep=1pt,minimum width=17pt,text=\txt,font=\small] at(.77+2.2*\i+1.06*\k,.92){$\nn$};}
+ \pgfmathtruncatemacro{\hit}{(\j>0 || \i==0)}
+ \ifnum\hit=1\def\cc{water}\def\txt{white}\else\def\cc{linegray}\def\txt{slate}\fi
+ \node[fill=\cc,rounded corners=2pt,inner sep=3pt,text=\txt,font=\small] at(1.3+2.2*\i,2.14){\ifnum\i=0 偶\else 奇\fi};
+}
+\fill[ink] (2.4,3.1)circle(2.5pt);
+\end{scope}}
+\end{tikzpicture}
+\end{center}
+
+把每种前缀看作一个单独的开关。真实余数每层只会打开一条路径。所有标签都对齐后，若恰好前 $j$ 位匹配，就会打开通到第 $j$ 层的整棵树。这两种状态必须来自同一个费用函数。
+
+\subt{任意有限网格的充要条件}
+每条轴取一个前缀理想，给这样的元组指定一个非负数 $H$。要求在每条树上重新排列兄弟节点不会改变它。同时，固定其他理想，只改变当前理想时要求
+\[
+ H(U)+H(V)\ge H(U\cap V)+H(U\cup V).
+\]
+这叫次模性。只需检查从一个理想可同时加入的两个不同节点。逐个加入节点，便得到一般情形。
+
+\panel{一张损失表可实现，当且仅当能找到这样的 $H$，使每个观察位置的损失都等于相应的路径元组上的值。没有观测到的位置保留为未知数。证明允许额外安排一个未截断的二进制坐标。}
+
+\head{7}{从真实列得到次模函数}
+给每个前缀一个标记。一列要求几个前缀，就要这些标记全部开启。把其他没有截断的坐标分别按真实和对齐的方式取平均，得到两函数 $R$ 和 $N$。
+
+固定已打开的标记，逐轴重排其余坐标可得 $N\ge R$。打开新标记时，已有的输入向量和新激活的列的总向量都不会随其他标记的增加而减少。由递增差分，$N$ 和 $R$ 都满足与第 6 节相反方向的不等式，即超模性。把两函数对树的全部对称变换取平均，不改变这些性质。
+
+\subt{用整层代替任意理想}
+设理想 $U$ 在第 $j$ 层含 $n_j$ 个节点，该层共有 $B_j$ 个节点，根处都取 1。比值 $n_j/B_j$ 随 $j$ 不增。取随机数 $J$ 满足
+\[
+                        \PP(J\ge j)=n_j/B_j .
+\]
+用到第 $J$ 层为止的完整理想 $C_J$ 代替 $U$。对各个轴独立操作，所得 $N$ 的平均值记为 $\overline N$。
+
+\subt{为什么这只会增加费用}
+在当前轴上列出 $U$ 的所有对称像，保留重数。每次把互不包含的两个理想换成它们的并与交。超模性保证费用总和不减，各节点的出现次数不变。理想大小的平方和严格增加，所以会停在一条包含链上。
+
+同一层的每个节点出现次数相同。在包含链上，这意味着该层必须整层出现或整层缺席。因此最后的分布正好是 $C_J$ 的分布。依次处理各轴，得到 $\overline N\ge N$。
+
+\panel{$H=\overline N-R$ 非负。固定其他轴后，$\overline N$ 是各层节点数的仿射函数，取并与交时总和不变。减去超模函数 $R$ 即得次模性。在路径上 $n_j=1$ 直到截断，$J$ 的分布正好是对齐后的匹配长度，故 $H$ 给出原损失。}
+
+\head{8}{从次模函数造回一组列}
+这一步保证判据没有偷偷放宽。对每个前缀标记给一列，它只要求其所在轴的这一前缀。另设两列，检查一个独立的辅助二进制位，一列要求零，一列要求一。每一列用单独的向量分量表示是否命中。
+
+当标记的开启集合为 $X$ 时，在各轴留下从根到自身的所有标记均开启的节点，所得最大理想记为 $I_i(X)$。记两辅助列的命中变量为 $y_0,y_1$，先试用
+\[
+             F(X,y)=-H(I_1(X),\ldots,I_k(X))\one_{\{y_0\ne y_1\}} .
+\]
+真实点上，辅助两列恰有一列命中，标记理想恰为路径。对齐后两列同进同退。故这个函数已经给出所需的损失表。
+
+\subt{修正费用而不改变损失}
+两列能在同一真实点上命中，就叫相容。相容的两列在不同轴上，或在同一条路径上。两列同时命中的概率在任何截断下都不因对齐而改变。
+
+不相容的两列只有两种可能。
+\begin{itemize}[leftmargin=1.5em,itemsep=3pt,topsep=0pt]
+\item 两辅助列的混合差为 $2H\ge0$。
+\item 同轴不可比的两个标记，分别添加后所得理想的并，恰好等于同时添加所得的理想。因为没有路径能同时经过这两个节点。两理想的交等于添加前的理想。故次模性使 $F$ 的混合差非负。
+\end{itemize}
+
+以 $M$ 表示 $H$ 的最大值。在 $F$ 中加上 $2M$ 乘全部分量之和，再加上 $2M$ 乘全部相容对的乘积之和。前者保证单调，后者补足所有相容对的混合差，两者都不改变损失。
+
+在单位立方体上作多重线性插值，偏导数和混合二阶偏导数都是这些非负差分的平均。超出立方体后将坐标先截在 1，再对超过的部分加足够大的线性费用。所得函数满足第 1 节的全部要求。
+
+
+\head{9}{用上集生成全部极端表}
+在每条轴都只有短、长两种截断的网格上，若集合 $S$ 入选则它的所有超集也入选，这样的一族集合叫上集。任意非负递增的 $M$，把不同的正值写成 $0<t_1<\cdots<t_a$，令 $t_0=0$，有
+\[
+                M=\sum_{j=1}^a(t_j-t_{j-1})\one_{\{M\ge t_j\}} .
+\]
+右侧每一项都来自一个上集。下面给出更一般的构造。
+
+\subt{任意截断网格上的一族方向}
+设第 $i$ 条轴的最大深度为 $d_i$，每一层的分支数为 $b_i$。取深度元组的非空上集 $\upset$，把它在第 $i$ 个坐标上的最小值记为 $j_i$。向量 $\mathbf j$ 自己不一定属于这个上集。则下表一定能实现
+\[
+     P_{\upset}(\mathbf e)=\one_{\{\mathbf e\in\upset\}}
+                  \prod_{i:e_i=j_i<d_i}\frac{b_i}{b_i-1} .
+\]
+在一组理想中，每轴各选一个深度为 $j_i$ 的已包含节点 $v_i$。若已在最深层，就给它权重 1。否则，给它权重
+\[
+          \frac{b_i-\#\{v_i\text{ 的已包含孩子}\}}{b_i-1}.
+\]
+在它下面沿理想最远能到达的深度记为 $t_i$。对所有这样的选法，只在 $\mathbf t\in\upset$ 时把各权重的乘积计入 $H$。
+
+固定其他轴，剩下的条件是 $t_i$ 至少达到某个深度，或恒真、恒假。恒真时，权重和是相邻两层节点数的线性组合。若要多走至少一步，则每一项是一个非负递减的模函数，乘以是否碰到指定后代集合的指示函数。分别看两个理想都碰到、只一个碰到、都没碰到，便得次模性。取路径后恰得上式。
+
+当 $d_i=1$ 时，乘以所有轴的 $r_i$，就得到第 5 节所需的 $\prod_{i\in S}r_i$ 乘上集指示函数。以最大元的 $M$ 值归一化，每个上集对应的零一表都是顶点。
+
+\head{10}{模四和一个三进制位}
+用 $(A,B,C)$ 表示完全不用三进制位时，在二进制轴上分别保留零位、一位和两位得到的损失。把有三进制位的对应损失\emphzh{先乘 $3/2$}，记为 $(A',B',C')$。
+
+分别检查每一行，需有 $A\ge0,\ 2B\ge A,\ 4C\ge A+2B$，带撇的一行同样。沿另一个轴，每一项还要有 $A\le A', B\le B', C\le C'$。
+
+\panel{\pa{完整判据}{除了上述条件，只需要补一条不等式}
+\[
+                 \boxed{4(B-C)\le 2B'-A'.}
+\]}
+
+\subt{从未观测的理想读出这条约束}
+固定一个二进制理想。把三个三进制节点从空集开始逐一并入，最后的值非负，而每次增量都不超过第一次。故该理想在不读三进制位时的值不超过读一位时的值乘 $3/2$。
+
+令 $D$ 是二进制理想包含两个奇偶节点、还没有第二位时的值，此时不读三进制位。按上段结论和次模性，得到 $D\le2B'-A'$。再把四个模四节点依次加入原来的二进制理想。每次的增量不超过只接在自己的父节点之后的增量 $C-B$。最终非负，故
+\[
+                          4(B-C)\le D\le 2B'-A'.
+\]
+
+\subt{一组不能拼在一起的边界值}
+取 $(A,B,C)=(0,2,1)$，$(A',B',C')=(4,2,2)$。两行各自都能实现，三列的单独检查也通过。但第一行要求 $D\ge4$，第二行要求 $D\le0$。同一个理想不能接受两种取值。
+
+第 11 节给出充分性和推广。程序的输入是原始损失值，所以这个例子的第二行要输入 $8/3,4/3,4/3$。
+
+\head{11}{任意深度只需从左到右扫一遍}
+第一条轴有 $0,\ldots,D$ 各个深度，从 $i$ 到 $i+1$ 的分支数为 $b_{i+1}$。第二条轴只有一步，分支数为 $q$。不用第二轴时的损失记为 $L_i$，使用时的损失除以 $1-1/q$ 后记为 $U_i$。令 $r_i=1-1/b_{i+1}$，最后一项 $r_D=1$。
+
+\subt{判定算法}
+从 $s_{-1}=c_{-1}=0$ 开始。在位置 $i$ 令
+\[
+ m_i=r_i(U_i-s_{i-1}),\qquad s_i=s_{i-1}+m_i .
+\]
+检查 $m_i\ge0$ 和 $c_{i-1}\le L_i\le U_i$，随后更新
+\[
+ c_i=\max\{r_iL_i+(1-r_i)c_{i-1},\ L_i-(1/r_i-1)m_i\}.
+\]
+通过全部检查就是充分必要条件。
+
+\subt{为什么一定要通过}
+沿用上页的两个理想函数，在深度 $i$ 的完整前缀树上分别求值，并除以该层的节点数，得到 $D_i^0,D_i^1$。第一个不超过第二个。对任一行，把相应的路径值记为 $Y_i$。逐个添加第 $i$ 层的节点得到
+\[
+           D_i^j\le D_{i-1}^j/b_i+Y_i-Y_{i-1},\qquad D_0^j=Y_0.
+\]
+由此 $0\le D_i^1\le m_i/r_i$，而 $D_i^0$ 还不能超过 $L_i-c_{i-1}$。取两个上界的小者，便有 $L_i-(1-r_i)D_i^0\ge c_i$。递推至下一步即可。
+
+\subt{怎样构造}
+在第 $i$ 步，上行的新质量 $m_i$ 首次按 $1/r_i$ 计价，以后每步按 1 计价。为下行补足 $L_i-c_{i-1}$ 时，先让可用的新质量按首次数值加入。若仍不足，从未加入的旧质量中按 1 补齐。$L_i\le U_i$ 保证够用。累计已加入量恰是 $c_i$。
+
+每份质量在上行从 $j$ 开始，在下行从某个 $t\ge j$ 开始，也可以始终不加入。每种选法都由第 9 节的一个上集实现。合计有 $(D+1)(D+4)/2$ 个极端方向。
+
+\head{12}{为什么模 36 需要整张表}
+二进制和三进制各取零、一、两位。用 $L_{ij}$ 表示相应损失，先写二进制深度。这里用实际损失，不作第 10 节的缩放。
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \i/\lab in {0/{1},1/{2},2/{4}}{
+\node[water] at (.65,3.1-1.06*\i){$\lab$};}
+\foreach \j/\lab in {0/{1},1/{3},2/{9}}{
+\node[water] at (1.85+1.51*\j,4.05){$\lab$};}
+\foreach \v/\i/\j/\k in {0/0/0/0,0/0/1/0,8/0/2/2,0/1/0/0,12/1/1/2,12/1/2/1,9/2/0/2,6/2/1/1,8/2/2/0}{
+\ifnum\k=0\def\cc{light}\else\ifnum\k=1\def\cc{sea!17}\else\def\cc{brick!12}\fi\fi
+\node[fill=\cc,rounded corners=3pt,minimum width=38pt,minimum height=26pt] at (1.85+1.51*\j,3.1-1.06*\i){$\v$};}
+\node[anchor=west,sea,font=\sffamily\bfseries] at (6.5,3.72){左侧的两项};
+\node[anchor=west] at (6.5,2.96){$48\cdot6+18\cdot12=504$};
+\node[anchor=west,brick,font=\sffamily\bfseries] at (6.5,1.98){右侧的三项};
+\node[anchor=west] at (6.5,1.20){$36\cdot12+9\cdot8+8\cdot9=576$};
+\end{tikzpicture}
+\end{center}
+上表任取两行或两列，六种联合检验都通过。然而整表必须满足
+\[
+ \boxed{48 L_{21}+18 L_{12}\ge36 L_{11}+9 L_{02}+8 L_{20}.}
+\]
+
+\subt{用两条轴的完整首层作中间量}
+记 $D_j$ 为两个奇偶节点同时存在、三进制取深度 $j$ 的路径时的理想值。类似地，$T_i$ 对应三个三进制节点同时存在、二进制取深度 $i$ 的路径。两边的第一层都完整时记为 $Z$。
+
+按第 10 节的方法，
+\[
+ D_1\ge4(L_{11}-L_{21}),\quad D_2\le2L_{12}-L_{02},
+ \quad T_2\le3L_{21}-2L_{20}.
+\]
+再用同一方法得到 $Z\ge9(D_1-D_2)$、$Z\ge4(T_1-T_2)$ 和 $Z\le2T_1$。末两项推出 $Z\le4T_2$，再把各项代回即可。
+
+\head{13}{完整性怎样复核}
+可以把第 6 节的全部未知理想值看成线性规划的变量。为节省空间，把树上仅差一个兄弟节点排列的理想归为同一类。分支数固定为 $b$ 时，高度 $h$ 的理想类型数满足
+\[
+             a_0=1,\qquad a_{h+1}=\binom{a_h+b}{b}.
+\]
+因为根下的每一个孩子要么缺席，要么带有一种较短的理想。孩子顺序无关，所以要数的是多重集合。
+
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+模数 & 观测数 & 理想变量 & 极射线 & 刻面\\\midrule
+$36=4\cdot9$ & 9 & 350 & 19 & 23\\
+$60=4\cdot3\cdot5$ & 12 & 240 & 49 & 30\\
+$72=8\cdot9$ & 12 & 2310 & 34 & 58\\
+\bottomrule
+\end{tabular}
+\end{center}
+极射线给出生成全部允许表的方向。刻面给出没有冗余的一组线性不等式。第 12 节的不等式正是第一行中的一个刻面。
+
+\subt{从两边夹住同一个集合}
+\pa{必要性}{每个候选不等式都给出一个有理数证书。把所列的局部次模约束乘以各自的非负系数再减去，剩下的每个理想值的系数都必须非负。}
+
+\pa{充分性}{从坐标射线开始，依次加入已证明的不等式。每次只对横跨边界的二维面求交，用整数得到新射线。对最终列表中的每条射线，按第 9 节的上集构造检查全部理想值，再检查它在可见坐标上恰好是所需方向。}
+
+程序还逐一核对每个刻面上等号样本的秩。三种网格共检查了 96,950 个理想函数值。求解器只参与寻找候选系数，读者复核时无需安装它。
+
+\panel{第 9 节的上集构造对任意网格都有效。表中三种网格的完整性另有整数证书。一般网格的结论是第 6 节的有限判据。}
+
+
+\head{14}{回到覆盖系统中的一笔费用}
+只取两个坐标，先保留真实二进制点 $x$。把所有用到 3 的列加回去时，实际费用的平均增量记为 $M(x)$，这一步对真实三进制坐标取平均。
+
+若先删去所有使用 2 的列，算出的增量 $M_0$ 就与 $x$ 无关。由于补入其他列时，原有背景和加回的向量都不会减少，所以 $M(x)\ge M_0$。把这张删减表的三进制标签对齐后，增量变成 $B$。
+
+\subt{把两种重排接在一起}
+先对齐 3，再对齐 2，得到的总损失为 $E$。换一下顺序，先对齐 2，则二进制首位有一半概率不匹配。此时第二步正好只看删减表，所以
+\[
+                         B-M_0\le 2E .
+\]
+若当前未用的非负密度为 $X(x)$，已知其均值 $\bar X\le a$，就有
+\[
+                 \int X(x)M(x)\,dx +2aE \ge \bar X B.
+\]
+在覆盖问题里，$X$ 可以来自为了保持逐点非负而降低的旧行系数。左边第一项原来被舍去。第二项要从先前没有花掉的重排损失中扣回。
+
+\subt{只有部分损失可用时}
+若 $M_0\ge P_0$，$B\ge P_1\ge P_0$，并且只有 $rE$ 可以取用，其中 $0\le r\le2a$，对 $X$ 的一部分用上式，另一部分直接用 $P_0$，便得
+\[
+     \int X(x)M(x)\,dx+rE
+      \ge\bar X\left(P_0+\frac r{2a}(P_1-P_0)\right).
+\]
+这里假定 $a>0$，否则两端可以取零。要在主比较中使用，必须同时核对三进制一步的误差，以及三进制命中和未命中两支上的二进制误差。只保留其中一项不能直接套用公式。
+
+\head{15}{把模四检查的一部分留给模八}
+假定一批旧行都指定了至少三个二进制位。新行只要求模四为 2 时，旧行的模八余数取 2 或 6 都可以相遇。新行若进一步指定模八为 6，就只剩一种可能。同一旧行在两次检查中保留同一个余数。
+
+\subt{截断到两位和三位}
+把旧行的密度分为两部分，平均质量分别至多为 $a,b$。第一部分只跟读到两位的新列比较，第二部分读到三位。在模四的一个格内，第一部分的条件均值至多为 $4a$。在模八的一个格内，第二部分的条件均值至多为 $8b$。由第 2 节的最优公式，
+\[
+       4aE_2+8bE_3\le \max\{8(a+b),16b\}\,E .
+\]
+总量 $a+b=1$ 时，下面画出需要预留的损失倍数。
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\fill[pale,rounded corners=3pt] (1.6,0.7) rectangle (7.2,4.05);
+\draw[slate,->] (1.6,.7)--(13.55,.7);
+\draw[slate,->] (1.6,.7)--(1.6,4.5);
+\foreach \i/\a in {1.6/0,7.2/{1/2},12.8/1}\node[below] at (\i,.65){$\a$};
+\foreach \y/\v in {2.28/8,3.86/16}{
+\draw[linegray,dashed] (1.6,\y)--(12.8,\y);
+\node[anchor=east] at (1.48,\y){$\v$};}
+\draw[water,dashed,thick] (1.6,2.28)--(12.8,3.86);
+\draw[sea,line width=1.6pt] (1.6,2.28)--(7.2,2.28)--(12.8,3.86);
+\fill[sea] (7.2,2.28) circle (2.5pt);
+\node[anchor=west,sea,font=\small] at(2.1,1.51) {总预算维持在 8};
+\node[anchor=west,water,font=\small] at(2.6,3.62) {分开收费};
+\node[anchor=west,sea,font=\small] at(9.1,1.89) {合并收费};
+\node at (13.88,.7){$b$};
+\end{tikzpicture}
+\end{center}
+
+若 $a=b=1/2$，两项分开会收 $4+8=12$，合并只收 8。用它时还要逐项检查可用系数，不能把省出的 4 当成直接扣减。一般地，从深度 $d$ 走到 $d+1$，二进制下都有这个半数区间。分支数大于 2 时，下一层的格内最坏倍率已经更大，这种区间就消失了。
+
+\head{16}{模 60 的四行为什么拼不起来}
+一列可用二进制前两位，以及 3 和 5 各一位。按第 1 节删列，记实际损失为 $L_{j,S}$，其中 $j$ 表示读取的二进制位数，$S$ 表示保留哪些奇素数位。能否从一批固定的列得到下表？
+
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+保留的奇素数位 & 不读二进制 & 奇偶 & 模四\\\midrule
+$\varnothing$ & 0&0&15\\
+$\{3\}$ &0&20&10\\
+$\{5\}$ &12&12&12\\
+$\{3,5\}$ &8&24&16\\\bottomrule
+\end{tabular}
+\end{center}
+
+沿着先加 3 再加 5 的路径可以。先加 5 再加 3 也可以。两条路径一起考虑就出问题了。把某个值记为 $b_S(1)$，它是两个奇偶节点各带一个孩子时的理想值，已按下节的规则归一化，再除以 15。
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[sea,thick,->] (1.35,1.30)--(5.3,2.48);
+\draw[brick,thick,->] (1.35,1.30)--(5.3,.12);
+\draw[slate,thick,->] (6.45,2.48)--(10.52,1.30);
+\draw[slate,thick,->] (6.45,.12)--(10.52,1.30);
+\foreach \x/\y/\lab in {.95/1.30/{\varnothing},5.9/2.48/{\{3\}},5.9/.12/{\{5\}},11.34/1.30/{\{3,5\}}}
+ \node[fill=light,rounded corners=3pt,inner sep=5pt] at(\x,\y){$\lab$};
+\node[anchor=west,sea]at(7.65,2.55){$b_\varnothing(1)\ge2$};
+\node[anchor=west,brick]at(7.65,.03){$b_{\{5\}}(1)\le1$};
+\end{tikzpicture}
+\end{center}
+
+第 18 节会说明两个界的来源。因 $b_\varnothing(1)\le b_{\{5\}}(1)$，没有共同解。直接用实际损失写出相同的矛盾，可得必要条件
+\[
+  8L_{2,\varnothing}+12L_{1,\{3\}}+5L_{0,\{5\}}
+                 \le24L_{2,\{3\}}+10L_{2,\{5\}}.
+\]
+代入后左边为 \textcolor{brick}{420}，右边为 \textcolor{sea}{360}。矛盾甚至不需要用到最后一行。
+
+\head{17}{模四配任意多个可选数位}
+保留两层主树。首层有两个孩子，第二层的分支数为 $q\ge2$，取 $q=2$ 就是模四。另有 $k$ 个可选数位，分支数为 $p_i\ge2$。每个可选数位可以单独删去。各行由保留的集合 $S$ 标记。
+
+\subt{先换算单位}
+对每行除以这些数位全部失配的概率
+\[
+ \pi_S=\prod_{i\in S}(1-1/p_i),\qquad
+ (A_S,B_S,C_S)=\frac{1}{\pi_S}(L_{0,S},L_{1,S},L_{2,S}).
+\]
+下文只比较换算后的同一列。第 16 节的四行再整体除以 15 就是
+\[
+     (0,0,1),\quad(0,2,1),\quad(1,1,1),\quad(1,3,2).
+\]
+
+\panel{\emphzh{充要条件}\quad $A,B,C$ 非负，都随集合包含关系不减，且逐行 $A\le2B$。再计算
+\[
+\begin{aligned}
+ D_S&=\min_{U\supseteq S}(2B_U-A_U),\\
+ F_S&=\min_{T\supseteq S}\big(qC_T-(q-1)B_T\big),\\
+ J_S&=\max_{R\subseteq S}2(C_R-F_R).
+\end{aligned}
+\]
+恰好还需每一行满足 $J_S\le D_S+2(C_S-B_S)$。}
+
+\subt{怎样计算}
+先把 $2B-A$ 放在每个子集上。依次处理每个数位 $i$，对不含 $i$ 的集合 $S$，用当前的 $S$ 和 $S\cup\{i\}$ 两处的小者更新 $S$。全部处理完就得到 $D$。同样求 $F$。求 $J$ 时反向取大者。
+
+表中有 $3\cdot2^k$ 个数。所需比较和加减乘除次数为 $O((k+1)2^k)$。同时记录取到极值的位置，失败时便可指出发生矛盾的至多四行。
+
+\head{18}{为什么这三个量都不能少}
+固定主树上的理想 $X$。按第 6 节的表示定理，在每个保留的额外坐标上只放一个标记，再把理想值除以 $\pi_S$，记为 $H_S(X)$。对一个可选数位，首个标记之后的增量只能减小，且全部放入后的值非负。因此
+\[
+                 R\subseteq S\quad\Longrightarrow\quad H_R(X)\le H_S(X).
+\]
+这对所有理想成立，即使 $X$ 没有直接出现在表里。
+
+\subt{两个看不见的数列}
+只保留一条奇偶分支，在其下取 $i$ 个孩子，值记为 $a_S(i)$。两条分支都保留，每条各取 $i$ 个孩子，值记为 $b_S(i)$。有 $a_S(0)=B_S$，$a_S(1)=C_S$。由次模性，
+\[
+             b_S(0)\le2B_S-A_S,\qquad
+             a_S(q)\le qC_S-(q-1)B_S .
+\]
+因两列都随 $S$ 增大，对所有超集取最小值得到
+$b_S(0)\le D_S$ 和 $a_S(q)\le F_S$。
+
+\subt{两次使用同一个边际比较}
+从每条分支各有 $i$ 个孩子开始，分别增加到 $j$ 个，每次的增量至多等于只有该分支时的增量。故
+\[
+           b_S(j)-b_S(i)\le2\big(a_S(j)-a_S(i)\big),\qquad i<j .
+\]
+在 $S$ 上从 0 增到 1，在 $R\subseteq S$ 上从 1 增到 $q$。再用 $b_R(q)\ge0$，得到
+\[
+       2(C_R-F_R)\le b_R(1)\le b_S(1)\le D_S+2(C_S-B_S).
+\]
+
+\panel{回看第 16 节。含 3 的那行迫使 $F_\varnothing=0$，所以 $b_\varnothing(1)\ge2$。含 5 的那行给出 $D_{\{5\}}=1$，且 $C_{\{5\}}=B_{\{5\}}$，从而 $b_{\{5\}}(1)\le1$。}
+
+\head{19}{通过检查后怎样同时实现}
+条件成立时，给每个 $S$ 取
+\[
+       E_S=\max\{(1-1/q)D_S,J_S\}.
+\]
+用下表补上第 18 节的两个数列，索引从 1 到 $q$ 之间线性插值。
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+孩子数 & 0 & 1 & $q$\\\midrule
+一条分支 $a_S$ & $B_S$ & $C_S$ & $F_S$\\
+两条分支 $b_S$ & $D_S$ & $E_S$ & 0\\\bottomrule
+\end{tabular}
+\end{center}
+
+取 $R=S$，并用 $F_S\le qC_S-(q-1)B_S$，得到 $2q(B_S-C_S)\le D_S$。这也说明 $F_S\ge0$。两行各自的增量不增，且
+\[
+                      a_S(i)-b_S(i)/2\quad\text{随 $i$ 不减。}
+\]
+后者只需在 $0,1,q$ 三处检查，正是 $E_S$ 的上下界。
+
+\subt{孩子数不同时的填法}
+两条分支分别有 $i$ 和 $j$ 个孩子时，取 $(b_S(i)+b_S(j))/2$。空理想的值仍为 $A_S$。同一分支上用增量不增，分属两支的孩子增量互不影响。增加一个孩子并补上另一条分支时，用上面的差值不减。两条分支同时从无到有时用 $D_S\le 2B_S-A_S$。至此检查了次模性的所有局部情形。
+
+\subt{一次还原所有额外数位}
+所得理想函数都随 $S$ 不减。若第 $i$ 个可选坐标现有 $n_i$ 个标记，在主树理想 $X$ 上取
+\[
+              \prod_{i:n_i>0}(1-n_i/p_i)\,H_{\{i:n_i>0\}}(X).
+\]
+对每一个额外数位，首个标记之后的增量相同，且不超过首次增量。由第 8 节的构造可得到整张实际损失表。
+\head{20}{哪些不等式不可删除}
+第 17 节的三次运算隐含了一批线性不等式。找出必需的那些，有助于知道检查失败时到底是哪几行出了问题。记
+\[
+                  P_U=2B_U-A_U,\qquad Q_T=qC_T-(q-1)B_T .
+\]
+展开极值，并把共同子集尽量扩大，得到
+\[
+   2C_{S\cap T}-2Q_T+2(B_S-C_S)\le P_U,\qquad S\subseteq U .
+\]
+以下五组就是全部刻面。每个不等式朝可行的一侧取，组成的锥满维。
+
+\begin{enumerate}[leftmargin=2em,itemsep=3pt,topsep=1pt]
+\item $A_\varnothing\ge0$。
+\item 每加一个数位，$A,B,C$ 分别不能下降。
+\item 每个 $U$ 上有 $P_U\ge0$。
+\item 每个 $S\subseteq U$ 上有 $2q(B_S-C_S)\le P_U$。
+\item 对互不包含的 $U,T$，在上面的展开式中保留 $S=U\cap T$，以及所有 $S\subseteq U$ 且 $S\not\subseteq T$ 的情形。
+\end{enumerate}
+
+\subt{为什么可删去其余各式}
+若 $T\subseteq U$，由第 4 组把 $S$ 与 $T$ 的式子分别乘 $1/q$ 和 $(q-1)/q$ 再相加即可。若 $U\subseteq T$，只需用 $2Q_T\ge A_T\ge A_U$ 和 $B_S\le B_U$。若 $U,T$ 不可比而 $S\subseteq T$，把 $S$ 放大到 $U\cap T$ 即可。
+
+\subt{到底有多少条}
+前四组共给出 $1+3k2^{k-1}+2^k+3^k$ 条。第五组的每对 $(U,T)$ 有 $1+2^{|U|}-2^{|U\cap T|}$ 种选法。按每个数位是否在 $U,T$ 中分别求和，再扣除可比的情形，合计
+\[
+ \boxed{6^k-2\cdot5^k+2\cdot4^k-3^k+(3k+4)2^{k-1}+1.}
+\]
+
+\head{21}{用三个额外数位核对任意多个数位}
+要说明某个不等式确定刻面，可以找一张只在它上面取等、在所有其他式子上都严格成立的表。这样的表附近，在该超平面内有一个开集仍然可行。
+
+\begin{center}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+额外数位数 $k$&0&1&2&3&4&5&6\\\midrule
+表格长度&3&6&12&24&48&96&192\\
+刻面数&3&9&30&120&606&3636&23574\\\bottomrule
+\end{tabular}
+\end{center}
+
+\subt{先核对前四列}
+证书给出 $3+9+30+120=162$ 张这样的表。每张形如 $v_0+(q-2)v_1$，两向量都取整数。代入各式得到次数不超过二次的多项式。目标行的所有系数为零。其余行的常数项为正，一次、二次系数非负。共核对 15,390 个多项式。
+
+\subt{从任意多位投影到三位}
+固定一个要取等的式子。若它是单步次序式，保留被加入的那一位。若属于第五组，从 $T\setminus U$ 和 $U\setminus T$ 各保留一位。后一位在 $S\setminus T$ 非空时从中选取。其他组无需预留数位。
+
+再逐一多保留一个数位。每次投影的目标仍是小表中的一条刻面。把小表沿投影拉回，再把所有拉回表相加。因每项都可行，另一条式子若也取等，它在每个投影下都只能变成零式或目标式的正倍数。
+
+\subt{怎样区分两条不同的式子}
+对第 4、5 组，$A$ 的唯一负系数确定 $U$。各次投影下，含给定数位 $i$ 的 $C$ 系数之和除以 2，等于 $q\one_{\{i\in T\}}+\one_{\{i\in S\setminus T\}}$，从而识别 $T$。再由 $B$ 系数识别 $S$。第 4 组在此取 $S=T$。其他各组由系数总和及所加数位即可区分。完整证明见 \code{FOUR_FLAGS.md}。
+
+\head{22}{模 420 出现了新的极射线}
+模 36、60 和 72 的每个极端方向都能用第 9 节的上集构造得到。这一规律在模 $420=4\cdot3\cdot5\cdot7$ 处失效。把三个可选数位写为 $a,b,c$，取以下已归一化的表。相邻字母表示同时保留相应数位。
+
+\begin{center}
+\begin{tabular}{@{}lccc@{\hspace{14mm}}lccc@{}}
+\toprule
+集合 & $A$&$B$&$C$&集合 & $A$&$B$&$C$\\\midrule
+$\varnothing$&0&0&0&$c$&0&0&0\\
+$a$&0&2&1&$ac$&0&2&1\\
+$b$&0&2&2&$bc$&4&2&2\\
+$ab$&0&2&2&$abc$&4&4&3\\\bottomrule
+\end{tabular}
+\end{center}
+
+\subt{先看它为什么可行}
+按左列从上到下，再按右列从上到下，计算第 17 节的量，
+\[
+\begin{aligned}
+ D &=(0,4,0,4,\ 0,4,0,4),\\
+ F &=(0,0,2,2,\ 0,0,2,2),\\
+ J &=(0,2,0,2,\ 0,2,0,2).
+\end{aligned}
+\]
+每一行都满足 $J\le D+2(C-B)$。例如 $ab$ 行要求 $2\le4$，只有 $a$ 的那行要求 $2\le2$。
+
+\subt{为什么它已经是极端方向}
+如果分解成若干可行表的和，每个分量都要在相同的零项及取等处满足等式。由包含关系，$a,b,ab,ac,bc$ 五行的 $B$ 都等于某个 $v$。在 $bc$ 处用第 20 节的第 3、4 组等式，得 $A_{bc}=A_{abc}=2v$，$C_b=C_{ab}=C_{bc}=v$。同理 $C_a=C_{ac}=v/2$。
+
+用第 4 组比较 $a$ 与 $abc$，得 $B_{abc}=2v$，最后 $C_{abc}=3v/2$。各项都由同一个数确定，故分量只能互相成比例。程序也独立核对了所有取等约束的秩为 23。
+
+\head{23}{与上集构造相差多少}
+把第 9 节的上集方向按可选数位归一化。每行都保留一个末段，可以为空。加入数位后，末段只能扩大。末段上用的是同一个三元组，至多差一个共同的正倍数。三个可能的三元组为
+\[
+                         (2,1,1),\quad (0,2,1),\quad (0,0,1).
+\]
+假定表是这些方向的非负和，令 $d_S$ 是第二类对 $B_S$ 的贡献。则 $d$ 和 $B-d$ 都不减，且 $2(B_S-C_S)\le d_S\le B_S-A_S/2$。
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \x/\y/\lab in {1/.65/a,5/2.25/ab,9/.65/b,13/2.25/bc}
+\node[fill=pale,inner sep=6pt,rounded corners=3pt] at (\x,\y) {$\lab$};
+\draw[sea,line width=1pt,->] (1.53,.84)--(4.45,2.03);
+\draw[sea,line width=1pt,->] (8.47,.84)--(5.55,2.03);
+\draw[sea,line width=1pt,->] (9.53,.84)--(12.45,2.03);
+\node[anchor=west,brick,font=\small] at(.4,2.25){$d_a\ge 2$};
+\node[anchor=west,brick,font=\small] at(11.5,.65){$d_{bc}\le0$};
+\node[slate,font=\small] at(6.78,2.98){$B$ 在四处都等于 2};
+\end{tikzpicture}
+\end{center}
+
+沿图中三条边，$d$ 和 $B-d$ 都不减而总和不变，所以 $d$ 也必须不变。两个端点却得到了相反的要求。令
+\[
+          \Theta=2(B_a-C_a)-(B_{ab}-B_b)-(B_{bc}-A_{bc}/2).
+\]
+上集混合必有 $\Theta\le0$，而第 22 节的表有 $\Theta=2$。
+
+\subt{一般可行表的最优界}
+令 $u=2(B_a-C_a)$，$v=A_{bc}/2$。由单行检验与次序条件，$\Theta\le u$ 且 $\Theta\le v$。比较 $a$ 和全集 $\Omega$ 得 $B_\Omega\ge u+v$。于是
+\[
+              C_\Omega\ge B_\Omega/2 + A_\Omega/4
+                           \ge u/2+v\ge 3\Theta/2 .
+\]
+故 $\Theta/C_\Omega$ 的最优值恰为 $2/3$。第 22 节取到这个值。
+
+\head{24}{模 420 的完整枚举}
+由第 20 节取 $k=3$，有 120 个刻面。以全部损失的非负正交锥为起点，逐条加入它们。与第 13 节一样，每次只需要找被切开的边。完整的中间列表最大为 8,111 条射线。
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\fill[sea] (0,1.28) rectangle (8.33,2.18);
+\fill[water] (8.33,1.28) rectangle (14,2.18);
+\node[white,font=\sffamily\bfseries] at (4.16,1.73){886};
+\node[white,font=\sffamily\bfseries] at (11.16,1.73){603};
+\node[sea,font=\small] at (4.16,.72){由上集构造得到};
+\node[water,font=\small] at (11.16,.72){其余方向};
+\node[font=\sffamily\bfseries] at (7,2.94){1,489 条极射线};
+\end{tikzpicture}
+\end{center}
+
+固定已有极射线 $x$，记其取等的约束集合为 $Z(x)$。与它相邻的射线 $y$ 恰好使 $Z(x)\setminus Z(y)$ 在所有候选中按包含关系极小。因为两点所在的最小面的取等集合就是 $Z(x)\cap Z(y)$。若这个面还含有其他极射线，从 $x$ 出发的某条边将给出严格更小的差集。
+
+\subt{第二层分支数改变以后}
+允许第二层分支数 $q\ge2$。交换三个额外坐标可将 1,489 个方向合成 350 类。每类只需一对整数向量，取 $x+(q-2)v$。将所有方向代入 120 条约束，共检查 178,680 个多项式。原来取等的恒为零，其余在 $q\ge2$ 时始终为正。
+
+因此每个旧面都有对应的新面。取该面各射线的正和，恰在旧有的约束上取等。完整的嵌套面链保持严格包含关系，故维数也保持。在一个有界截面上，相差一面的完整面链彼此连通，每处缺口恰有两种补法。因而上述对应不会漏掉新的面。详细证明和数据见 \code{BEYOND_UPPER.md}。
+\head{25}{自己核对一张表}
+解压后进入方法包根目录。使用 Python 3.10 或更新版本，运行以下命令即可重算本文的离散检验和三个较小网格的证书。
+\begin{flushleft}\small\ttfamily
+python3 -B verify\_losses.py
+\end{flushleft}
+
+\subt{一个有理数反例}
+第 10 节给出的反例可按原始单位输入。命令会报告最后一步要求损失至少为 2，但收到的是 1。
+\begin{flushleft}\small\ttfamily
+python3 -B proofs/chain\_and\_trit.py -{}-rows 0 2 1 8/3 4/3 4/3
+\end{flushleft}
+换成第二行 $0,4/3,2/3$ 就能实现。程序输出生成方向和质量。对超过两层的二进制词，可以在行数据之前给出 \code{--bases 2 2 2}。把附加坐标换成模 5，可用 \code{--extra 5}。
+
+\subt{查看全部不等式}
+\begin{flushleft}\small\ttfamily
+python3 -B proofs/grid\_rays.py -{}-list 36
+\end{flushleft}
+输出的第一行坐标说明中，$(i,j)$ 对应 $2^i3^j$。线性式一行列出九个整数，与九个损失相乘后求和应当非负。候选上界可把某个线性费用作用在每条极射线上，按最后一项归一化后取最大值。
+
+\subt{这些结果能用在哪里}
+这套工具用来判断不同截断下的重排费用能否来自同一组列。读者还可以把某些观测位置留空，用 \code{ideal_system.py} 输出完整的线性条件。英文证明文件给出了全部符号和复核算法。
+
+\head{26}{复核模四推广的两条路线}
+\subt{输入三列，核对是否可实现}
+在方法包内运行以下命令。反斜杠表示在同一条命令内换行。
+\begin{flushleft}\small\ttfamily
+python3 -B proofs/four\_flags.py -{}-bases 3 5 -{}-table \textbackslash\\
+\qquad 0 0 15 \quad 0 20 10 \quad 12 12 12 \quad 8 24 16
+\end{flushleft}
+每组三数是一行，行序依次为不取额外数位、只取 3、只取 5、两者都取。程序应报告 $30>15$。这是用第 17 节换算后的单位，和第 16 节不等式中的 $420>360$ 等价。
+
+取更多数位时，参数按从低到高的顺序列出，集合对应的二进制整数决定行号。不附加数据运行该文件，可以复核第 21 节用到的全部取等证书。
+
+\subt{从 120 个刻面重新枚举}
+\begin{flushleft}\small\ttfamily
+python3 -B proofs/flag\_rays.py -{}-enumerate
+\end{flushleft}
+需要支持有符号 128 位整数的 C++17 编译器。默认使用 \code{g++}，也可由环境变量 \code{CXX} 指定。重算结果应为 1,489 条。省略枚举选项时只检查列出的射线、取等关系与分支数改变时的多项式。
+
+\subt{核对局部代数}
+安装 Lean 4.37.1 后，可同时运行
+\begin{flushleft}\small\ttfamily
+python3 -B verify\_losses.py -{}-lean -{}-enumerate
+\end{flushleft}
+这将核对三个 Lean 文件。一般表示定理、由真实覆盖到费用的推导，以及枚举程序自身仍须人工审阅。
+
+\vfill
+{\small\color{slate}第 15 至 24 节为第二版新增。本文研究的方法可与一般上界的计算分开检查。对任意互异模数覆盖的一万上界仍未得到。}
+\end{document}

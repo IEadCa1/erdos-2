@@ -1,0 +1,177 @@
+\newpage
+\head{T53}{How far can a binary price be extended?}
+
+An old row in residue $2$ modulo eight agrees with residue $6$ modulo four. Its agreement stops there. A price on the extra binary digit can register this difference, provided we keep the part of the old price already charged at modulus four. Here we account for several such tests against one rearrangement loss.
+
+Let $E_j$ be the loss on retaining all columns through binary depth $j$, and $E$ the full loss in T40. More generally one can use a prefix of branching number $b$. Remove the longer columns altogether, with no change of the shorter labels. For $a_j\ge0$,
+\[
+  \sum_{j=0}^D a_j E_j \le E\max_{0\le i\le D}
+           \left(\frac{b}{b-1}a_i+\sum_{j>i}a_j\right).              \tag{T34}
+\]
+To prove this, arrange the prefix first in the unweighted error. Let $u_t$ denote the nonnegative error of its insertions at depth $t$. For the other coordinate write $v_i$ for its loss conditional on exactly $i$ initial digits in the nested prefix. The weights of $v_i$ in the full error are $(b-1)/b^{i+1}$. In $E_j$ they are unchanged at $i<j$, increased to $1/b^j$ at $i=j$ and zero at $i>j$. A price on $u_t$ receives at most $\sum_{j\ge t}a_j$. Every ratio of coefficients is therefore bounded by the displayed maximum. Finite truncation and the first-moment bounds suffice.
+
+\topic{An interval of equal costs}
+In the binary case, put masses $m-w$ and $w$ on adjacent cutoffs $d,d+1$. The worst conditional mean multipliers are $2^d$ and $2^{d+1}$. Thus (T34) gives
+\[
+ 2^d(m-w)E_d+2^{d+1}w E_{d+1}
+                    \le 2^{d+1}\max(m,2w)E .
+\]
+At $d=2$, every $0\le w\le m/2$ has the same cost $8mE$. This is exactly a passage from modulus four to modulus eight. With the corresponding conditional multipliers $b^j$, a branching number $b>2$ already charges more for any positive extension to the next level.
+
+\newpage
+\head{T54}{The actual assignments in that extension}
+Keep a support $T$ missing $3,5,7$ and put $H=T+3$. On the real binary line denote the ordered prices by $Y_{I,e}$ at depth $e$ for $I=H,T$. Include the base at $e=0$. Set
+\[
+       D_e=Y_{H,e}-Y_{T,e}/2,\qquad D_{\le j}=\sum_{e=0}^jD_e .
+\]
+Every $D_e$ is nonnegative on each of its own cells. A common insertion on the hit has all the predecessors on the miss, possibly with further predecessors. Columns reading 3 make additional nonnegative contributions. This uses the same order within a binary depth and the hit-to-miss probability ratio $1/2$.
+
+Write $M(x)$ for the true trit increase, averaged in the trit at the real binary point. Given an old assignment density $X\ge0$ with integral at most $m$, let $X_j$ denote its mean on cells modulo $2^j$. As in T40 we have
+\[
+           \int X M\ge \int X_jD_{\le j}-2^j m E_j .                \tag{T35}
+\]
+Indeed drop columns beyond $j$ inside $M$. Increasing differences guarantee this decreases the increment, which now depends only on the first $j$ digits. The pointwise shortfall from $D_{\le j}$ is at most the sum of the trit and two binary errors for this cutoff. Use $X_j\le2^jm$, and integrate those errors. Since the ordered prices are measurable at their own levels, $X_j$ may be replaced by $X$ on the right.
+
+\topic{Keep one family of densities}
+Choose $X^{(0)},\ldots,X^{(3)}$ nonnegative with sum $X$ and means at most $m_0,\ldots,m_3$. Combining (T34) and (T35) gives a lower price
+\[
+ \sum_{e=0}^3\int \left(\sum_{j\ge e}X^{(j)}\right)D_e-rE,\qquad
+ r=\max_{0\le i\le3}\left(2^{i+1}m_i+\sum_{j>i}2^jm_j\right).
+\]
+Each portion contributes on every earlier digit. The corresponding low bits remain attached to the original row at all of its occurrences.
+
+\newpage
+\head{T55}{Moving and restoring a deep coefficient}
+Let $\alpha$ be the common deep coefficient on $H$ after the clipping at 3. Write
+\[
+   X=\sum_{\substack{d_i>3\\S_i\perp H}}X_i,\qquad
+   V=\sum_i\delta_iX_i,\qquad 0\le\delta_i\le k_{Ti}-\alpha .
+\]
+Use $\delta_i=0$ on masks without their own vertex. Include \emph{all} deep assignments in $X$. For $0\le u\le\alpha$ replace $\alpha$ by $\alpha-u$ temporarily. In the two binary coefficients of Section 7b the change is
+\[
+                   C'_H=C_H+uX,\qquad C'_T=C_T-uX/2.                \tag{T36}
+\]
+The omitted real trit term now includes $(uX+V)M$. The no-three base before this trit comparison is unaffected, and all earlier trit contacts have their own original source. The fifth-prime transfer now sees $C'_H$ on the miss at 5.
+
+Let $\lambda_{i,e}$ be the requested fraction of the extra $\delta_i$ price at depths $e=1,2,3$. Define $t_{i,0}=1$, $t_{i,4}=0$ and
+\[
+                 t_{i,e}=\max_{e\le j\le3}\lambda_{i,j}.
+\]
+Allocate the portion $\delta_iX_i(t_{i,e}-t_{i,e+1})$ to cutoff $e$. This pays each requested fraction, even if the request at an earlier level was smaller. Use the entire $uX$ through cutoff three. In the notation of T54 the resulting masses are bounded by
+\[
+  v_j=\sum_i\delta_i q_i^+t_{i,j},\qquad \beta=\sum_iq_i^+,\qquad
+  m_j=v_j-v_{j+1}\ (j<3),\quad m_3=v_3+u\beta.
+\]
+The sum for $\beta$ includes pooled masks. The $uX D_e$ returned by T54 cancels the cost of (T36) on the base and through depth three, including the miss with its factor $1/2$. At greater depths the original deep-against-deep prices were omitted on these supports. Their coefficients are still nonnegative, so they may again be omitted. This last point is why we restrict the new positive-depth transfers to the indicated masks and supports.
+
+\newpage
+\head{T56}{Four simultaneous sign checks}
+Substituting the masses into T54 gives the following sufficient reserve.
+\[
+ r\ge\max\begin{cases}
+  2v_0+2v_2+4v_3+8u\beta,\\
+  4v_1+4v_3+8u\beta,\\
+  8v_2+8u\beta,\\
+  16v_3+16u\beta .
+ \end{cases}                                                       \tag{T37}
+\]
+Let $U^+$ be the sum of $2^{d_i}q_i^+$ over eligible shallow rows, and use the lower bound $R_1$ of T42 on the trit hit. The new pointwise lower bound there is $R_1+u(W_\varnothing-U^+)$. In the fifth-prime transfer reserve $r$ from this hit. One may lower-bound $C'_H-r$ by $C_H-r$ in the affine estimates.
+
+On the miss compute $R_2'$ by subtracting from $K_T$ the largest conditional load of the retained ordinary contacts on any one of the four depth groups. Use the minimal sufficient prices in the unused-price comparison of Section 9j, with the entire ordinary price at lesser depth one on live pairs. On an old depth $d$ and later depth $e$ use the conditional multiplier $2^{\min(d,e)}$. The additional load in (T36) before restoration is at most $2^{e-1}(v_e+u\beta)$ for $e=1,2,3$. Each is at most $r/4$. It suffices that
+\[
+ r\le R_1+u(W_\varnothing-U^+),\qquad 5r\le4R_2'.
+\]
+Thus the trit rearrangement and both binary comparisons can each reserve the same $r$, as required by their sum $rE$.
+
+Write the four lines of (T37) as $x_j+u z_j$. If $W_\varnothing-U^+>16\beta$, a candidate is obtained by rounding up the positive part of
+\[
+              \max_j\frac{x_j-R_1}{W_\varnothing-U^+-z_j}.
+\]
+Use billionths and check all inequalities again. If necessary the calculation reduces the requested fractions. The verifier recomputes the four mass bounds after every reduction.
+
+\newpage
+\head{T57}{One interpolation for two entries}
+Fix one eligible mask $i$ at old depth greater than three. For the hit and miss take the ordinary entries $p_H,p_T$ in integer off-diagonal units and put
+\[
+ N_I=\fl{\frac{q_i^- f_{I,e}^-}{2S}},\qquad I=H,T.
+\]
+Here both mass endpoints are in integer units and $S=2^{60}$. Let $s$ be the offered extra rate, bounded by $\delta_i$. The new entries for this offer are
+\[
+ p'_H=p_H+\fl{N_Hs},\qquad
+ p'_T=\min\big(p_T,\fl{N_T(B_{Ti}-s/2)}\big).
+\]
+Before the recovery retain at most $\alpha-u$ on the hit. On the miss allow the new price and the restoration $(s+u)/2$. Their sum is at most $B_{Ti}+u/2$, which fits (T36). T56 controls the mean on every cell used before the ordered substitution. After recovery the two displayed prices are therefore available together.
+
+\topic{The sign of rounding matters}
+Interpolate the new and original entries at the same fraction on the two supports. A signed change is rounded down, including when the change is negative. At a fraction $\lambda_{i,e}$ the extra positive-depth requirement in T55 is no greater than $t_{i,e}$. The unused part still gets the full restoration of $uX$.
+
+If the signed change is $h$ then each main form through the lesser depth changes by $h$ on both symmetric positions, the constant changes by $2h$ and the old vacancy allowance decreases by $2h$. This is just the expansion of the same agreement price through all its low digits. T41 still applies separately on the supports meeting 7 or lacking the required individual vertices.
+
+The auxiliary inequalities retain their own original offers, with no new marked labels. The coefficient movement is used only in the integrated price comparison. See \code{SHIFTING.md} and \code{prefix_shift.py} for the full-mask tests and the exact requests at the third digit.
+
+\newpage
+\head{T58}{Keep the quadratic term in the parity test}
+Let $s_i$ be the parity means including null mass. Put $y_i=1-a_i$ at old vertices, zero at later vertices. With the adjusted first contrast of T51 write
+\[
+                     z=|w\tr s|/S,\qquad 0\le z\le B_1.
+\]
+The adjustment uses the original parity contacts after the paired fifth-prime price has been protected. It is computed before applying T57. The first auxiliary form supplies $B_1$. We can also use the inequality preceding its diagonal estimate.
+
+Choose $b_i\le c_i-\mu$ and retention fractions on the nominal first-level cross prices, with $\mu=.0003$ as in T19. Use the less expensive direction on ties for the old pairs of this auxiliary calculation. Write $H$ for the retained sum over unordered pairs, $H_i$ for the incident sum and $A$ for the symmetric matrix with half the respective prices. With $L_i$ the sum of the original cross prices on that old vertex, the comparison before its diagonal estimate gives
+\[
+  R-z\ \ge\ H+s\tr A s+
+    \sum_{i\ {\rm old}}\big((c_i-\mu-b_i)q_i^- -L_i-H_i\big)y_i .    \tag{T38}
+\]
+The auxiliary price choices need not be those used to bound $B_1$. Multiply by $\rho\ge0$, rounding down the individual nonnegative prices in symmetric off-diagonal units before expanding them. Use primes for the resulting amounts. With
+\[
+ \xi=\sum_{i\ {\rm old}}\pos{H_i'+\rho\big(L_i-
+              \fl{S(c_i-\mu-b_i)q_i^-}/S\big)}
+\]
+the remaining consequence is
+\[
+                s\tr A' s\le \rho(R-z)-H'+\xi .
+\]
+The positive part uses $0\le y_i\le1$. The potentially indefinite form $A'$ can now be inserted into the main matrix. Its upper estimate, rather than any new unavoidable loss, enters the resulting fee.
+
+\newpage
+\head{T59}{Choose an interval after making the assignments}
+On $l\le z\le h$ insert $A'$ into the first matrix of T51, retaining its negative raw-parity square. For a new positive multiplier $a$ the total of the two new terms satisfies
+\[
+ \begin{aligned}
+      a^2 z^2+s\tr A's
+       &\le a^2 z^2+\rho(R-z)-H'+\xi\\
+       &\le\max_{v\in\{l,h\}}\big(a^2v^2+\rho(R-v)\big)-H'+\xi .
+ \end{aligned}                                                       \tag{T39}
+\]
+This is convexity on a closed interval. For a fixed $a$ the choice $\rho=a^2(l+h)$ equalizes the two endpoint tests. It need not minimize the total cost because the matrix prices change with $\rho$.
+
+\topic{Avoid a circular choice of order}
+The realized value $z$ is determined only after the first assignments. The order of those assignments depends on the available reserves. Choosing reserves under the assumption that $z$ belongs to a particular interval could invalidate the assumption.
+
+For each vertex take the smallest of the proposed first ordinary diagonal prices over all intervals. Use only these common amounts when increasing the reserves, forming the quadratic corrections and ordering the targets. All edges and all signed word choices are common to the intervals. Having fixed the assignments, $z$ now lies in at least one tested interval. Pay the full sum of the additional diagonal amounts of that interval. This bounds their realized costs since all genuine law coordinates have absolute value at most one. The scalar used for the negative square has a fixed diagonal. Its cost is unchanged.
+
+Take the largest of (T39) plus the interval-specific fees. The positive-form checks are required separately for every interval. This argument permits any finite number of intervals, with no regularity assumption on how the labels would vary with the coefficients. The computations here use two. See \code{SECANTS.md} for the auxiliary pricing rule.
+
+\newpage
+\head{T60}{Two intervals at minimum 12391}
+Keep the fourteen old primes through 43. Apply T46--T51 and T53--T59, with $L_0=.21904$, surplus $.0068$ and $\epsilon_0=.0011$. Use the original preliminary excess ceiling $.0113$. The initial and final tables both start at 12391. There is no deletion allowance for an earlier threshold. The controls are still read from \code{schedule12465.txt}.
+
+\begin{center}
+\begin{tabular}{@{}lcc@{}}\toprule
+Range of $z$ & $a$ & $\rho$\\\midrule
+$[0,17/4000]$ & $19/16$ & $3/512$\\
+$[17/4000,B_1]$ & $9/8$ & $13/1024$\\\bottomrule
+\end{tabular}
+\end{center}
+Check both endpoints of each interval using its actual $B_1$. The direct calculation uses the full proposed fractions at all 306 selected supports. The verifier reads the proposed fractions from \code{prefix-shares.gz} and the positive-form prices from \code{two-intervals.gz}.
+
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}\toprule
+ & Direct & Complementary\\\midrule
+\IntervalData
+\bottomrule
+\end{tabular}
+\end{center}
+There are six forms. The color matrix has order 10158. The auxiliary parity form and the two higher binary forms each have order 16384. Two matrices of order 18433 handle the parity intervals. T51 requires only the first auxiliary bound for this test. Each of the two recurrences is checked by integer panels and by explicit dense elimination. The two algorithms share the analytical reduction.
+
+\panel{The strictly positive separations exclude minimum 12391 and give $C_{90}\le12\,390$. This calculation uses no upper bound on the number of original moduli.}

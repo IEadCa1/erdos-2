@@ -1,0 +1,9 @@
+Twelve-cell representatives 119
+Path comparisons at depths 1 to 4 48
+Additional two-sided certificates 56
+Tree [2, 2, 2] digit 3 observations 24
+Non-singleton bundles 4 total LP variables 61
+Budget 4 sufficient for this witness 7/2
+Exact price 5/2 mean 5/48
+Upper witness and every boundary cut checked
+PASS tree and digit prices, both certificates and rejection controls

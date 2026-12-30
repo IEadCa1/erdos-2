@@ -1,0 +1,10 @@
+Supports of balanced vertices [(2, 8), (4, 24), (5, 16)]
+Orbit sizes 8 16 8 16
+Prices on the 16 choices 0 0 0 1 0 0 1 1 0 0 0 1 0 1 1 1
+Best complementary sum 1 balanced lower bound 3/2 average upper bound 3/2
+One optimal joint distribution [('0011', '1/4'), ('0110', '1/4'), ('1000', '1/4'), ('1101', '1/4')]
+Full joint price in the eight-cell example 3/2
+Four slots 0 choices 8503056 final search 288
+Four slots 1 choices 8503056 final search 0
+Five slots choices 459165024 after heavy 17049204 final search 54216
+PASS sharp 3/2 for balanced lifts of the twelve-cell inequality

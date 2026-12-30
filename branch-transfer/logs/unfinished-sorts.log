@@ -1,0 +1,22 @@
+Small obstruction ((3,), (3,)) initial 0 partial 4 complete 3
+Small obstruction ((2,), (2,), (2,)) initial 0 partial 3 complete 2
+three letters 64 operations 144 reachable 4495 orbits 198 terminal 19 orbits 2
+  ratio 1 attained tables 1
+  ratio 4/3 attained tables 18
+cube letters 64 operations 48 reachable 736 orbits 75 terminal 9 orbits 2
+  ratio 1 attained tables 1
+  ratio 3/2 attained tables 8
+mod12 letters 200 operations 1257 reachable 1193414 orbits 63482 terminal 439 orbits 21
+Strict threshold at orbit 17 successive restrictions [(763, 658), (574, 298), -10]
+  ratio 1 attained tables 1
+  ratio 1 strict tables 96
+  ratio 7/6 attained tables 6
+  ratio 5/4 attained tables 36
+  ratio 4/3 attained tables 276
+  ratio 4/3 strict tables 24
+flat letters 128 operations 584 reachable 298373 orbits 6074 terminal 205 orbits 5
+Strict threshold at orbit 3 successive restrictions [(324, 258), (218, 131), -2]
+  ratio 1 attained tables 1
+  ratio 4/3 attained tables 180
+  ratio 4/3 strict tables 24
+PASS separate sorting, exact factors, replayed instruction lines 2461

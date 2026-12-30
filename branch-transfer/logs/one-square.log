@@ -1,0 +1,42 @@
+Cutoff 10001 small primes 11 extended stages 114144 form direct
+Remainder upper 0.0004425319532284
+Odd roots 2098581 slope upper 8.2434624218600000
+Q lower 0.8124937169741419 odd survival lower 0.9471973973342602
+Finite interval 0.8891664831369458 0.8891739031194267
+Odd baseline with tail upper 0.1219419806082551
+Available coefficient lower 0.8499164017386045
+Gap upper 0.0771227180985131
+Active labels 8192 contacts [607712, 308069, 88550] clipped 0
+Constant lower -0.0033588468976687 absence correction upper 0.0000171869148476
+Mass-weighted expansion upper 0.0079056207666331 error upper 0.0017940521083796 scale 1.0110882860944980
+Actual digit 1 positive integer lower pivots 8192, smallest 101532614594116397, panel width 64, largest congruence factor 262144, pivot sum mod 2^64 14786906641180296284
+Actual digit 2 positive integer lower pivots 8192, smallest 22859755490069329, panel width 64, largest congruence factor 262144, pivot sum mod 2^64 12822244452101620996
+Actual digit 3 positive integer lower pivots 8192, smallest 6662724050108141, panel width 64, largest congruence factor 262144, pivot sum mod 2^64 8649715700279562756
+Active scalar upper 0.9083383878754334 tail upper 0.0004425319532284 avoidance lower 0.8124937169741419
+Active weighted gap lower -0.0034131867705386 upper before credits 0.0997003896250583
+Smooth roots 4326835 divisor counts 809
+Layers 60227 end 749993 bands 1126
+Degree 19 squarefree 9903434 one square 323812 total through degree 10227246
+Degree 18 squarefree 274503247 one square 15035571 total through degree 299766064
+Degree 17 squarefree 3879396152 one square 208139039 total through degree 4387301255
+Degree 16 squarefree 38430547792 one square 1990300481 total through degree 44808149528
+Degree 15 squarefree 300586634311 one square 15117246629 total through degree 360512030468
+Degree 14 squarefree 1957881930012 one square 96293855671 total through degree 2414687816151
+Degree 13 squarefree 10865025657451 one square 524579484775 total through degree 13804292958377
+Degree 12 squarefree 51857321631774 one square 2459991776755 total through degree 68121606366906
+Degree 11 squarefree 213908897045857 one square 9965687416047 total through degree 291996190828810
+Degree 10 squarefree 765006171237712 one square 35043678647059 total through degree 1092046040713581
+Degree 9 squarefree 2378852542710071 one square 107540253261162 total through degree 3578438836684814
+Degree 8 squarefree 6449759381912369 one square 289578740232020 total through degree 10317776958829203
+Degree 7 squarefree 15257833768135640 one square 688057487472907 total through degree 26263668214437750
+Degree 6 squarefree 29362760970710995 one square 1418972840761765 total through degree 57045402025910510
+Degree 5 squarefree 33888051037180874 one square 2041244324044172 total through degree 92974697387135556
+Degree 4 squarefree 15641277909060055 one square 1321187213110040 total through degree 109937162509305651
+Degree 3 squarefree 2172787231509154 one square 272200796328216 total through degree 112382150537143021
+All priced degrees by channel 106195261319706900 6186889217436121
+Net saving for degree 3 integer 13563017985695894 lower 0.0117640428524411
+Actual count from degree 3 through 19 at least 21481338489117
+Endpoint at twenty trillion upper 0.9993421535608476
+Net saving for degree 4 integer 13732626964215064 lower 0.0119111551908279
+Actual count from degree 4 through 19 at least 17037238783418
+PASS actual row count allowing one squared rough prime

@@ -1,0 +1,11 @@
+Cell floors at depths 1, 2, 3 and above 736611 584637 376186 661699 per million
+Full suffix 512 256 32 primes through 199 last miss product lower 0.6806591853958842
+Modulus 2 events 1110527 mass lower 0.0025602256255745 discounted lower 0.0025314040058757 proper pairs 705494
+Size core 26 at least [(1, 33646), (2, 33588), (3, 33383), (5, 31624), (8, 28156), (10, 25118), (15, 15657), (20, 7223), (25, 790)]
+Size chain 5 at least [(1, 33646), (2, 33588), (3, 30715), (4, 19757), (5, 5703)]
+Size doubling 4 at least [(1, 33646), (2, 19711), (3, 7201), (4, 1314)]
+Modulus 4 events 454871 mass lower 0.0011525008443126 discounted lower 0.0011473680408258 proper pairs 37464
+Size core 11 at least [(1, 3694), (2, 3506), (3, 3435), (5, 2586), (8, 1378), (10, 326)]
+Size chain 4 at least [(1, 3694), (2, 3506), (3, 2353), (4, 341)]
+Size doubling 3 at least [(1, 3694), (2, 1470), (3, 81)]
+PASS simultaneous original interiors and conditional pair counts

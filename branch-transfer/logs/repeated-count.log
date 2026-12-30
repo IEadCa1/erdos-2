@@ -1,0 +1,47 @@
+Smallest counting weight lower 0.4258641736190571
+Maximum old base rate upper 0.1311855294053613
+Finite scalar upper 0.9166855794903041 remainder upper 0.0004425319532284
+Recomputed gap upper 0.1046343944693904
+Earlier density upper 0.3581401728741219 old ratio denominator upper 1.0530484378401092
+Packed triples, quadruples and quintuples [46183, 30046, 744]
+Amounts over 2^60 [283674663272703, 109747138515528, 904796307832]
+Binary payment lower 0.0003420238034596
+Old reciprocal credit lower 0.0124188673049717
+Groups 1933 stages 60227 last 749993
+Test parts degree 3 full price lower 0.1055782861486684
+Smooth roots, stages, last prime and suffix classes [48366, 114144, 1499977, 135, 391]
+Net gain units 13143342838911451 lower 0.0114000326877356
+Required parts at degree 3 at least 3487086881
+Test parts degree 4 full price lower 0.1043970866305158
+Smooth roots, stages, last prime and suffix classes [48366, 114144, 1499977, 135, 391]
+Net gain units 13243805169388830 lower 0.0114871698693008
+Required parts at degree 4 at least 3186353316
+Smooth roots 4326835 divisor counts 809
+Layers 60227 end 749993 bands 1126
+Rough factors 19 credit units 10102898 cumulative 10102898
+Rough factors 18 credit units 280199223 cumulative 290302121
+Rough factors 17 credit units 3961706645 cumulative 4252008766
+Rough factors 16 credit units 39247953435 cumulative 43499962201
+Rough factors 15 credit units 306817105929 cumulative 350317068130
+Rough factors 14 credit units 1996407716659 cumulative 2346724784789
+Rough factors 13 credit units 11064251685926 cumulative 13410976470715
+Rough factors 12 credit units 52734661485237 cumulative 66145637955952
+Rough factors 11 credit units 217234655779507 cumulative 283380293735459
+Rough factors 10 credit units 775930453435450 cumulative 1059310747170909
+Rough factors 9 credit units 2410051583848977 cumulative 3469362331019886
+Rough factors 8 credit units 6527579423386546 cumulative 9996941754406432
+Rough factors 7 credit units 15466317832123220 cumulative 25463259586529652
+Rough factors 6 credit units 30760892722186919 cumulative 56224152308716571
+Rough factors 5 credit units 39475190982531247 cumulative 95699343291247818
+Rough factors 4 credit units 21420785520951601 cumulative 117120128812199419
+Rough factors 3 credit units 3605301393777718 cumulative 120725430205977137
+Test rows degree 3 full price lower 0.1047126189628540
+Smooth roots, stages, last prime and suffix classes [48366, 114144, 1499977, 135, 391]
+Net gain units 13939114788424977 lower 0.0120902548289081
+Required rows at degree 3 at least 7042787151964
+Endpoint upper at seven trillion 0.9999239947499704
+Test rows degree 4 full price lower 0.1015855184799749
+Smooth roots, stages, last prime and suffix classes [48366, 114144, 1499977, 135, 391]
+Net gain units 14078893446053163 lower 0.0122114934883222
+Required rows at degree 4 at least 5350637378454
+PASS marked repeated-power counts at minimum 10001

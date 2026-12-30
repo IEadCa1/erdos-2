@@ -1,0 +1,190 @@
+% Supplementary tests at minimum 10001.
+\newpage
+\head{W4}{Extending the list by a fixed number of primes}
+Use W1--W3 at minimum $10001$, now with the weighted trit comparison of T14--T17. The base horizon is still $4493$. At the two extra windows take
+\[
+ \begin{gathered}
+ E_o=0,\quad E^*=0.00054,\quad\epsilon_0=0.0014,\quad
+ L_0=0.2164,\\
+ \rho=0.17,\quad\ell=0.0032,\quad\eta=0.0067,\quad\tau=1/8.
+ \end{gathered}
+\]
+The raw total requirement in the first calculation is at least $0.6563974372$. After reducing to the proposed capacities it is still at least $0.6563922434$, above the requested $0.6559$. Keep the T5--T6 correction. The net trit gain is at least $0.0005746260$. The costs for the added prime ranges and tails are as follows.
+\begin{center}\small
+\begin{tabular}{@{}rrrr@{}}\toprule
+$a$ & $b$ & Direct & Complementary\\\midrule
+4547 & 250\,000 & .0004926812541058 & .0004927050487565\\
+4549 & 2\,000\,000 & .0005388361933560 & .0005388377715465\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+At the full allowance of $0.00054$, the final endpoints are at most $0.9999830146943977$ and $0.9999839795863995$. The calculations in \code{rank_total.py} give the following simultaneous consequences. The symbols are those of W3.
+\begin{center}\small
+\begin{tabular}{@{}rrrrrr@{}}\toprule
+$b$ & $s_b-d$ & $r_b$ & $t_b$ & $q$ & $M_{\le b}$\\\midrule
+250\,000 & 592 & 617 & 508 & 4549 & $2.595\cdot10^{1949}$\\
+2\,000\,000 & 593 & 618 & 509 & 4561 & $1.183\cdot10^{1953}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+We have used the certified seventh binary digit at 2. The fourth trit already occurs in the target powers and gives no further factor here. The number and size of primes above the specified endpoint are unrestricted.
+
+\newpage
+\head{W5}{A second finite table before the prime gap}
+Use the first table of W4 again, retaining its prices, and make a second table by adding precisely
+\[
+                 4507,\ 4513,\ 4517,\ 4519,\ 4523,\ 4547,\ 4549,\ 4561.
+\]
+Give each of these primes $\delta=0.57$. In this calculation the second table has a different linear slope. Only its own upper endpoints are used. The comparison after adding stages is increasing by Section 14f, and the cancellation in T13 only needs common support coefficients.
+
+Above 4561 omit all primes through 400000. Then retain every prime through two billion with $\delta=.48$. Use W1--W2 with 604 initial later stages and an unweighted tail. The computed total beyond the second table is below $0.000012$. For the two runs respectively allow $P=.000620,.000624$ and take $E^*=P+.000012$. The first upper bound on this change uses the new upper and old lower endpoints, support by support. In the integrated estimate substitute the smaller charge from T13.
+
+Use $L_0=.21635,.21634$ respectively in the weighted trit test, leaving the other W4 parameters fixed. Apply the three auxiliary forms of T18--T19 with their own prices. The original horizon has zero tail. All new exposure is allowed in $E^*$, also in the preliminary bounds.
+
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}\toprule
+ & Direct & Complementary\\\midrule
+\FinalWindowData
+\bottomrule
+\end{tabular}
+\end{center}
+By W3 the additional window gives $s_b\ge594+d$ at $b=400000$, with at least $510$ factors above 600 and a factor at least 4567. In particular
+\[
+           r_b\ge619,\qquad M_{\le b}>5.407\cdot10^{1956}.
+\]
+The program \code{rank_contrast.py} calculates the product using the target powers and exact integer multiplication.
+
+\newpage
+\head{P1}{Omit a prime and keep all its digits free}
+We now study the original system at minimum 10001. Erase all rows divisible by $p>31$, using the retained rows alone for the distortion kernels. The event $F$ missed by the retained system and its law do not depend on the $p$-coordinate.
+
+Use all initial primes through 31. For $37\le p\le61$ simply skip the prime in both finite recurrences with horizon $239999$. All other rates stay in place. A missing prime has no transition or pure load. With $\lambda=Q_P/s_P$ for this calculation, the scaled missed mass is at least $Q_P-J_p-T$, with $J_p$ the ordinary upper comparison. Use $T=0.001219$ from the full product. Restoring the missing multiplier in this upper tail can only increase it.
+
+\topic{Two more omissions}
+At 67 and 73 use the mixed comparison at $\lambda=Q_O/s_O$ and the rates \code{omit73.txt}. At 67 recalculate the tail without the multiplier at 67, using the upper bound $0.001224$. Allow missed mass $0.0011$, hence twice this increase in the contrast cap. The common-neighbor argument in Section 7d alone pays the parity term. Indeed the price there is a fraction of the cross payment plus a missing-mass charge no greater than the old deficit. Drop all old pairs, keeping the separate transfers.
+
+At 73 allow missed mass $0.000883$. Verify the three binary forms on 8192 vertices using \code{omit73.txt.gz}. The old block and the control inputs are the same as for the previous omission, but now skip 73 and keep 67. The two endpoints, including the allowance, are $\OmitDirect$ and $\OmitAlt$. The covered cells and the missed set must together cover every point, so the scaled missed mass exceeds the allowance.
+
+The single-row price estimates and the following stronger incidence tests use the law of the corresponding omission. They do not evaluate several omissions under a common probability distribution.
+
+\newpage
+\head{P2}{Two different coordinates of size 71}
+Remove the multiples of 71. Restrict the 73-axis to 71 symbols per digit by an injection from the new coordinate. Any nonempty inverse image with a factor $73^e$ now uses $71^e$ instead, and distinct moduli still give distinct images. Keep the \emph{original} 71-coordinate independent for the erased rows.
+
+An image can fall below the cutoff only for
+\[
+                        71^e d\le10000<73^e d,\qquad (d,71\cdot73)=1.
+\]
+There are four possibilities. Price the images by their off-support odd weight divided by the new modulus, times the rates on its distinct later primes. Avoid the first 73-digits of the two most expensive exceptions in the injection. The remaining total is at most $0.0002376038580730$. Apply P1 to the ordinary images, which now omit 73. After putting back the exceptions the missed set has scaled mass greater than $0.000645$. The program also checks that paying all four exceptions costs less than the P1 allowance.
+
+\vspace{137pt}
+\topic{The same set on every digit}
+Let $p$ be the erased prime. Rescale the measure down to have $\mu(F)=\beta$ with the lower input of P4. Write each erased modulus as $p^{1+r_i}d_i$, $p\nmid d_i$, with first digit $b_i$. On the retained coordinates the nonempty image is one cylinder $A_i$ of modulus $d'_i$. Except in the projection just described $d'_i=d_i$. Averaging over the higher erased digits gives
+\[
+           \sum_{i:b_i=b}p^{-r_i}\one_{A_i}\ge1
+                         \quad\text{on }F\text{ for every }b.     \tag{P1}
+\]
+The extra independent coordinate ensures (P1) even at 71.
+
+\newpage
+\head{P3}{Recursive incidence on cylinders}
+Assume at most $N$ erased rows. On any fixed subset $E$ of $F$, let $w_1,\ldots,w_N$ be decreasing upper order statistics of the individual integrated charges in (P1). Discarding the $j$ heaviest actual contacts leaves at least $p-j$ digits unaffected. Thus
+\[
+              \mu(E)\le \min_{0\le j<p}
+                      \frac{\sum_{i=j+1}^N w_i}{p-j}.             \tag{P2}
+\]
+
+For every $D$ supported on the remaining coordinates keep an upper bound $C_D$ for the mass of $F$ on any one cylinder of modulus $D$. Initialize it to the smaller of $\beta$ and
+\[
+                 w(D)=D^{-1}\prod_{q\mid D,\,q>31}c_q .
+\]
+This follows from the conditional densities. On a cylinder of modulus $D$, a contact with $r_i>0$ costs at most $C_D/p$. For $r_i=0$ write $g=(d'_i,D)$ and $a=d'_i/g$. Its cost is at most
+\[
+                 \min\{C_{Da},w(D)w(a)\}.
+\]
+Indeed the intersection is empty or a cylinder of modulus $Da$. For each $a$ use at most
+\[
+         \#\{g\mid D:\ ag\ge t,\ (D/g,a)=1\},\qquad
+                       t=\fl{10000/p}+1 .
+\]
+At 71 the image map is injective on the prime-free cofactors. A single factor 73 must have cofactor at least two before projection, so even the new index is at least $142>t=141$. Higher powers also suffice.
+
+Improve the bound using (P2), in descending $D$. At $a=1$ use the previous upper bound. At proper multiples any earlier improvement is already valid. For $a>A$ put $w(a)\le\max(2.1/A,1/32^2)$ by separating the cases with at most one and at least two later primes. Each rate satisfies $c_q\le2.1$ and $c_q/q\le1/32$.
+
+\newpage
+\head{P4}{From a cylinder bound to a row count}
+At $D=1$ use one copy per index $d'$ in $[t,T]$, with the final cylinder bound from P3. Retain no multiple of an omitted coordinate. Allow unlimited further prices of
+\[
+                   \max(\beta/p,\,2.1^2/T,\,1/32^3).
+\]
+This covers extra digits and the longer cofactors, separating those having at least three distinct later primes. Apply (P2) one more time. The last column is an upper bound under the indicated row-count hypothesis, strictly below the imposed $\beta$.
+
+\begin{center}\small
+\begin{tabular}{@{}rrrr@{}}\toprule
+Prime & $\beta$ & Hypothesis $N$ & Upper bound\\\midrule
+\IncidenceTable
+\bottomrule
+\end{tabular}
+\end{center}
+
+Use $T=30000,A=600$ through 61, then $60000,888$ at 67 and 73. At 71 use $105000,1200$. All individual bounds are rounded up to multiples of $10^{-14}$. The program \code{incidence_iter.py} skips an update when keeping its previous bound suffices. Its selected prices always dominate the necessary order statistics.
+
+\topic{Why two counts can differ}
+At 59 a single missed-set bound only asks for 62 multiples in the original system. Restricting the same set successively to cylinders controls how much of it any one row can cover. This gives 460 multiples. At 71 the projection incurs an error even before any contacts are tested. In this case we obtain 220 multiples. All counts refer to the original system.
+
+\newpage
+\head{P5}{A chain for a down-set of divisors}
+For $b$ supported on the initial block, delete all its multiples. Recompute the avoidance polynomial $Q'$ by removing each such old reciprocal mass. On an exact support $S$ containing all primes of $b$, remove
+\[
+           \frac1b\prod_{p\in S}\frac{p^{\one_{p\mid b}}}{p-1}
+\]
+less the contribution of the removed multiples below 10001. Check all the new weights. The ordinary scalar tail at scale $Q'_P/s_P$ is bounded by $0.001219Q'_P/Q_P$. Here the old comparison for the retained system can still use the entire original old list for its upper allowances.
+
+\topic{A replacement inside the sum}
+Write an old root $R=NM$, with $N$ the part over the primes of $b$. The allowed divisors of $N$ form a down-set $d_0<\cdots<d_{l-1}$ under divisibility. For a prime $q$ in the initial block with $q\nmid M$, use the surrogate $Mq^{l-1}$ if
+\[
+                   d_i\le q^i\quad\text{whenever }q^i\le B.
+\]
+Here $B$ covers all short exclusions, at least $\fl{10000/p_0}$ with $p_0$ the first later prime. Map $d_i$ to $q^i$, leaving the outside divisor unchanged. Every eligible input still meets the threshold, including when $q^i>B$. The map is injective. The largest prime of $b$ always works since a member with $a$ prime factors counted with multiplicity has at least $a$ strict predecessors.
+
+Keep the original support weight. This is an upper substitution at individual roots after rearrangement. In \code{chain.hpp} use the stronger of this discount and the original discount for odd part at most $10^{11}$ and binary exponent at most 18. Use the original elsewhere. Round extra discounts and their masses down. The exact count $l$ is the number of divisors of $N$ less the number of multiples of $b$ among them.
+
+\newpage
+\head{P6}{Recovering an actual first increment}
+For even $b$ keep the binary axis in the mixed comparison. Take 37 into the old set at 74, using the rates of P1 for 73 with 37 removed. Otherwise take the original rates and initial primes through 31. The odd-only base $A_J$ is unchanged by the restriction. Take its ordinary lower endpoint $A_J^-$ and the chain upper bound $\bar V_J$ on the total. Split the parity laws into masses
+\[
+                       f_J,\qquad \bar V_J-A_J^--f_J.
+\]
+For $4\mid b$ the first-depth increment is unchanged. Use its nonnegative lower endpoint $f_J$ from the unrestricted table. The same works on a support missing a prime of the odd part of $b$. Otherwise choose the largest unrestricted first-depth lower endpoint at $J-p$ divided by $p-1$, over odd $p\mid b$. The smaller support's columns all remain eligible. Increasing differences and the probability ratio prove this lower bound.
+
+\topic{Filling a law without using proxy labels}
+Check $2\sum_i B_{Ji}q_i\le K_J$ on each full mask for the retained old allowances. Use all old subtractions on the first increment, averaging the densities on parity cells. Its coefficient is nonnegative. Retain a submeasure of mass $f_J$ from its ordered upper law. On the rest and on all deeper increments use only old depth one. On $A_J-A_J^-$ keep only depth one as well and regard the remaining base as uniform parity mass. The last three pieces have total at most $\bar V_J-A_J^- -f_J$. Fill to this amount arbitrarily. The sign check permits the increase.
+
+Thus the first law meets all eligible old depths. The second meets only old depth one. At no stage have we attributed any low digits to a surrogate from P5. The tail cap at 74 is $0.001324$ from the recomputed weights with 37 old.
+
+\newpage
+\head{P7}{An incidence result at minimum 10001}
+Write $Q'$ for full old avoidance after deletion. With the tail cap $U$, define
+\[
+ \begin{aligned}
+  g_i^-&=\sum_{J\perp i}B_{Ji}A_J^-,\qquad c_i=1-g_i^- -U/Q',\\
+  G&=\sum_J K_J\bar V_J-\sum_i q_i g_i^-+U-Q'.
+ \end{aligned}
+\]
+Assume a scaled missed mass at most $H$. With old vacancy $y_i=1-a_i$, the P6 integrated test gives
+\[
+           G+H\ge \sum_i c_i q_i y_i+
+                 \sum_{ij}m_{ij}(a_i+s_i s_j).
+\]
+At a cross contact $m_{ij}$ is a lower bound on $q_i B_{Ji}$ times the later mass. Subtract its incident sums from both first weights as in T18. Check the old incident sum is at most $(c_i-U/Q')q_i$. If $e$ covers omitted weights and rounding, the adjusted first sum is bounded by $G+2H+U+e$.
+
+Apply the calculation of T19 to the integrated inequality, with $l_i=0$ and rank coefficient $1/16$. Group old rows by depth one, depths two and three together, and all depths above three. At equal depths one may use the better orientation by sorting by the fixed target rate divided by $W_{S_i}$. See \code{EVEN_BRANCHES.md} for the exact fees. The price exceeds $G+H$ for each tested $H$. The original row prices then give these lower counts.
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}\toprule
+$b$ & 72 & 74 & 76 & 78\\
+$H$ & .0164 & .0144 & .0181 & .0159\\
+Rows at least & 258 & 220 & 321 & 259\\\bottomrule
+\end{tabular}
+\end{center}
+For the remaining smooth $b$ between 39 and 78 use P5 alone. For the primes use P4. Every $d$ between 2 and 38 has a multiple in this interval. Thus every $2\le d\le78$ divides at least 220 original moduli.

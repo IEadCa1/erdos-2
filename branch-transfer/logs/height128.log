@@ -1,0 +1,57 @@
+Cutoff 10001 restrict v2 at most 6 permitted scaled uncovered mass 3/2000
+Odd roots 2098581 slope upper 5.2785495368500000
+Q lower 0.8263524107088278 odd survival lower 0.9471973973342602
+Finite interval 0.8305353421300037 0.8305396704566874
+Odd baseline with tail upper 0.1249243084076046
+Available coefficient lower 0.8488244158440257
+Gap upper 0.0055257192466064
+Extended sieve count 5761455 bit sum 141507824 least slack on 15j 31318
+After ten million, upper 0.0000228223366243 tail credit lower 0.0000179654777382
+Restricted scalar tail upper 0.0011770903647228
+Restricted tail saving lower 0.0001613691340240
+Minimum binary mass coefficient lower 0.9031249702499520 minimum deep ternary fraction 0.9548200660000000
+Later group 1 restricted supports 0 of 1024
+Later group 2 restricted supports 0 of 1024
+Later group 3 restricted supports 2 of 1024
+Later group 4 restricted supports 0 of 1024
+Mixed odd base upper 0.1234566267813377 mixed later upper 0.7052303052207967
+Combined finite upper 0.8286851268682300 interval saving lower 0.0000018051339043
+Minimum local coefficient lower 0.8717205644756063
+Mixed gap upper 0.0036711756581489
+Discarded later weight upper 0.0000036828425124 contrast rounding upper 0.0000000369573542
+Refined balance upper 0.0050133549567622
+Unused prices at 5 lower 0.0000091171761857
+Deep old and later payments applied at 5
+5-miss transfer by depth 0.0000129806916012 0.0000348245908197 0.0000403867011164 0.0000334280777930 0.0000248052217418 0.0000162176232868 0.0000109985905773 0.0000000000000000 0.0000000000000000 0.0000000000000000 0.0000000000000000 0.0000000000000000 0.0000000000000000 0.0000000000000000 0.0000000000000000 0.0000000000000000 0.0000000000000000
+5-miss old base lower 0.0000222599560476 supports repriced [128, 128, 128]
+5-miss extra deduction lower 0.0001959014529842
+Unused prices at 7 lower 0.0000163010641063
+7-miss transfer by depth 0.0000035350196040 0.0000104309856094 0.0000141265452994 0.0000125697974489 0.0000095185449637 0.0000065351570567 0.0000044090761980 0.0000000000000000 0.0000000000000000 0.0000000000000000 0.0000000000000000 0.0000000000000000 0.0000000000000000 0.0000000000000000 0.0000000000000000 0.0000000000000000 0.0000000000000000
+7-miss extra deduction lower 0.0000611251261805
+Parity-only cross amount 0.0095613925587075
+Common-neighbor parity payment lower 0.0005672659527197 first contrast cap upper 0.0074460890040424
+Sibling inequalities 98369 shared fee upper 0.0016294857005487
+Depth 3 vertices 8192 active prices [605682, 347883, 144635]
+Constant lower 0.0143904999207850 balance charge upper 0.0000518023173518
+Three-level inequalities 735 shared fee upper 0.0000116578293088
+Four-word inequalities 7046 shared fee upper 0.0002508741285744
+Digit 3 signed triples 19925 fee upper 0.0005709310942084
+Digit 2 signed triples 25603 fee upper 0.0013542468545930
+Digit 1 signed triples 45070 fee upper 0.0057314430566460
+Sibling reduction of initial shortfall 0.0008373237959582
+Linear reserve cost upper 0.0000904609603430 quadratic reserve cost upper 0.0000363277245295
+Deficit adjustment upper 0.0000363277245295
+digit1 positive integer lower pivots 8192, smallest 148375267, border removed at 1708, entries 15761079153
+digit2 positive integer lower pivots 8192, smallest 148374553, border removed at 2422, entries 7726113601
+digit3 positive integer lower pivots 8192, smallest 148373713, border removed at 3262, entries 1323509007
+Deduction lower 0.0051721269282138 required excess upper 0.0051711756581489
+Endpoint upper 0.9999990487299351
+Single deleted row upper 0.0001207399338789 gross rows lower 16
+Matching of compatible odd parts across bit 7 lower 8
+Distinct odd parts of 128-multiples lower 8
+Partner row count at most 16 vertex fee 34 edge fee 507158069 triangle credit 6407151409 flow upper 0.0006417211957390
+Partner row count at most 17 vertex fee 34 edge fee 517902814 triangle credit 6122503352 flow upper 0.0006798331459330
+Partner row count at most 18 vertex fee 34 edge fee 494000952 triangle credit 6764196101 flow upper 0.0007182227239700
+Rows at most 19 matching at least 8 adjusted vertex cost 0.0007040757552130 extra pair cost 0.0000397104661570 triangle credit 3729540388 flow upper 0.0007437862213700
+At least 20 original moduli divisible by 128
+PASS under the analytic reduction, restrictions on original rows divisible by 128

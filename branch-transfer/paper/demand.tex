@@ -1,0 +1,190 @@
+% T13 to T20. The inputs for all previous comparisons stay unchanged.
+\newpage
+\head{T13}{Use one enlarged table before taking intervals}
+We strengthen T12 in two steps. At first take minimum $12431$, then take $12428$. Use the original table at $K=12465$. In both cases exactly three additional possible moduli have only initial primes,
+\[
+ 12432=2^4\cdot3\cdot7\cdot37,\quad
+ 12441=3\cdot11\cdot13\cdot29,\quad
+ 12464=2^4\cdot19\cdot41.
+\]
+Remove these rows if present. Use $E=\sum W_{S_i}/m_i\le0.0002348623121809$ for the scaled missed mass and $E_o=\sum 1/m_i$ as a simpler price on real colors in T14. All other added moduli enter at their largest prime.
+
+\topic{Two uses of the increase}
+Let $V_J$ be the original fully nested integral, including the geometric support probability, and $V'_J$ the enlarged integral at the same horizon of $1\,500\,000$. Compute a second upper table at the smaller threshold. For preliminary estimates take
+\[
+     \sum_J(V_J^{\prime+}-V_J^-)\le P.
+\]
+Use $P=0.000410$ at $12431$ and $P=0.000450$ at $12428$. Charge $E+P$ in the excess and twice this in the contrast caps. Use the horizon argument of Sections 14i--14k with the second test of W1. It gives $X+Z\le0.0001436$ at either cutoff.
+
+In the integrated calculation of Section 14g, write $\Gamma_J$ for the upper increase of the coefficient on the two misses at 5 and 7. Before rounding, the original positive price is $\sum K_J V_J$. Add $(K_J+\Gamma_J)(V'_J-V_J)$ at each support. The two occurrences of $K_J V_J$ cancel exactly. Use
+\[
+             \sum_J[K_J V_J^{\prime+}+
+                  \Gamma_J(V_J^{\prime+}-V_J^-)]-\sum_i q_i^-g_i^- .
+\]
+Here $g_i$ refers to the original odd base before the transfer at 5. All positive increments, sign tests, assignment deductions and deficit coefficients follow Section 14g. Only the small $\Gamma$ term pays the original interval width. Replace the constant tail by $0.0001436$ in the last estimate.
+
+\newpage
+\head{T14}{Weighted demands for one color and for all}
+Set $H=T+3$ and $k_T=K_H$, distinct from $k_{Ti}$. Retain the actual quantities in T2--T4. When bounding the survivor cost on a real color, increase $w_T(x,y)$ to $W_H$ \emph{before} applying $L$. This is allowed by (5) with that color still real. Thus the earlier $U_T/2+M_{T,c}$ now carries coefficient $k_T$. On the later vertex at $T$ use raw mass $k_T M_{T,c}$ and capacity
+\[
+             d_T=k_T(V_H^+-V_T^-/2).
+\]
+By T3 the excess over this capacity is bounded by
+\[
+             k_T(\Delta_H+(V_T^++\Delta_T-U_T)/2).
+\]
+This pays for the loss in any single color and also the loss over the three colors together. The single-color lower bound before reducing to proposed capacities is now
+\[
+ L(\theta)=(\theta Q_A-J_0)/3-\tfrac12\sum_T k_T V_T^+-E_o-E^*.
+\]
+Use $E^*=0.00056$ at $12431$ and $0.00060$ at $12428$. Each covers the unweighted increases and scaled tail, including $hZ/Q<10^{-6}$.
+
+\topic{The additional inequality}
+At the upper bound of Section 7, still with the real ternary increment, increase both survival arrays to $W$. The miss coefficient on $U_T$ is $3(LW)_T/2=K_T+k_T/2$. Hence
+\[
+ Q+h\le\sum_T[(K_T+k_T/2)U_T+k_T M_T]+E_o+\text{scaled tail}.
+\]
+Adding the old assignments involving 3 to the left gives at least $\theta Q_A-J_*$ with $J_*=\sum_{i\ {\rm even},\,3\nmid m_i}q_i$. The difference is precisely the deficit on these latter rows. Clip the later masses as above. The coefficient left on $U_T$ in the upper charge is $K_T\ge0$. Use $U_T\le V_T^++\Delta_T$. The lower bound on total old and reduced later mass is therefore
+\[
+ L_\Sigma(\theta)=\theta Q_A-J_*-\sum_T(K_T+k_T/2)V_T^+-E_o-3E^*/2 .
+\]
+The single allowance on the missed set in this estimate is important.
+
+\newpage
+\head{T15}{Keep the largest three incoming requests}
+At a vertex $i$ let $u_{ic}$ be raw mass in color $c$ and $c_i>0$ its proposed capacity. A link $j\to i$ with fraction $r$ requires
+\[
+                     u_{ic}/c_i\ge r u_{jc}/c_j
+                         \quad\text{on each color}.
+\]
+Take links on an acyclic graph. If at every vertex the three largest incoming fractions sum to at most one, we can reduce to masses $v_{ic}\le u_{ic}$ of total $\min(c_i,\sum_c u_{ic})$ while keeping every link.
+
+Indeed, in topological order, reserve at the target on each color the largest of the incoming requests $rv_{jc}/c_j$, in units of its own capacity. Each fits the raw mass. Choose one maximizing parent for each positive request. At most three parents are chosen. A given parent's total contribution is at most its own fraction since its mass is at most its capacity. Thus the requests fit together. Fill the remaining required amount arbitrarily. This proof works for any number of colors, using that many largest fractions. It is sharp on a star by placing the largest parents each on a different color.
+
+\topic{The same columns at two supports}
+Use later links from $S$ to $T=S+p$ at any added old prime $p>3$. For the real ternary gain both the input without 3 and the vector being added increase at every positive exponent on $p$. The common columns keep their digits. Increasing differences and the probability ratio give
+\[
+       (p-1)M_{T,c}\ge M_{S,c}.
+\]
+For proposed capacities check $r(p-1)c_i k_S\le c_j k_T$. The old types have no links.
+
+As in T8 put $U=\sum_i(d_i-c_i)_+$, including all omitted vertices. Use the lemma once on the raw entries, applying the T14 loss bound plus $(d_i-c_i)_+$ at each vertex. There is no separate initial clipping which might destroy a link. The reduced mass in each color is at least $L(\theta)-U$, and the total is at least $L_\Sigma(\theta)-U$.
+
+\newpage
+\head{T16}{Keeping some excess and pricing its imbalance}
+Take $\epsilon_0=.0012$. At $1-\theta\ge\epsilon_0$, (T3) gives at least $\epsilon_0[3L(Q_O/Q_A)-U_o]$, where $U_o$ is the sum of the old allowances at 3. Otherwise require
+\[
+ \begin{aligned}
+   L(1-\epsilon_0)-U &\ge L_0>U_o,\\
+   L_\Sigma(1-\epsilon_0)-U&\ge 3L_0+\eta,\\
+   3L_0+\eta-U_o&\ge(\rho+1/3)Q_A.
+ \end{aligned}
+\]
+Use $\rho=.19$, $\eta=.0067$ and $L_0=.21859$ or $.21855$ at the two respective minima. The last inequality allows the earlier payments of T4.
+
+Choose $s_c\ge0$ summing to $\eta$ within the three excesses over $L_0$. Reduce all later masses of any one color by the same factor to reach $L_0+s_c$, keeping the old ones fixed. This preserves all links. With the notation of T8,
+\[
+          \left\|\sum_i c_i z_i\right\|\le\eta,\qquad
+                 \sum_i c_i t_i=V=\sum_i c_i-3L_0-\eta .
+\]
+The proof is just $\sum_i c_i z_i=\sum_c s_c e_c$ for the three unit directions $e_c$.
+
+\vspace{144pt}
+Keep the old edge rates of T7, with $k_{Ti}/k_T$ on later targets because the later masses include $k_T$. In the scheme of T9 use $\ell=.0037$ and $\tau=1/4$. The resulting vacancy and imbalance fee at fixed capacities depends on $\eta$ through $-\ell\eta+\tau\eta^2$. The displayed choices are fixed inputs.
+
+\newpage
+\head{T17}{The price of a residual color law}
+Use the following four nonnegative expressions. The last two use a verified link $j\to i$ of fraction $r$.
+\[
+\begin{aligned}
+ &1-(t_i+t_j)/2+2 z_i\cdot z_j,\\
+ &1-t_k/2+z_i\cdot z_j-z_i\cdot z_k-z_j\cdot z_k,\\
+ &(1-r)^2-(1-r)t_i+(2r-r^2)t_j-\|z_i-rz_j\|^2,\\
+ &1-r-t_i+r t_j+2(z_i-rz_j)\cdot z_k.
+\end{aligned}
+\]
+For the pair use $a_i a_j\le(a_i+a_j)/2$ in T8. For the triple use (T10) at full mass of $k$, and $1+z_i\cdot z_j\ge1/2$ when $k$ is empty. Interpolate at $k$.
+
+The residual $z_i-rz_j$ represents a nonnegative color measure of mass $w-t_i$ with $w=1-r+r t_j$. Its squared norm is at most $(w-t_i)^2\le w^2-w t_i$. Now $w\ge1-r$ and $w^2\le(1-r)^2+(2r-r^2)t_j$. Pairing the residual with a uniformly filled law at $k$ proves the final row.
+
+\topic{The modified test}
+Write these inequalities as $b_e-\sum_i A_{ei}t_i+\langle E_e,ZZ\tr\rangle\ge0$. Use them in (T11), with fees $f_e\ge0$. Exactly as for (T12), the lower price is
+\[
+\begin{aligned}
+ H-\sum_e f_e b_e-\sum_iD_i-\tau\eta^2-\rho B-\ell V\\
+ -\sum_i\pos{H_i-D_i-\rho c_i\one_{i\in I_0}
+                                  -\sum_e f_e A_{ei}-\ell c_i}.
+\end{aligned}
+\]
+Use the original $D_i$, since the link diagonal already has its own fee. Take the smaller of this price and the large-loss estimate. Apply the corrections of T5--T6. At $12431$ the 8339 vertices, 22212 links and 42092 residual contacts give net gain at least $0.0005255752840407$ in the first calculation. The endpoints are $\TotalDirect$ and $\TotalAlt$. This proves the intermediate bound $12\,430$.
+
+\newpage
+\head{T18}{Early contacts on the two children}
+Consider the three caps entering (13). Use the same actual assignments and labels throughout. Write $Z_1$ for the adjusted signed first sum in Section 7d and $Z_2,Z_3$ for the norms in (9). Write $s_i$ for each signed first mean, $a_i$ for its mass and $y_i=1-a_i$. Later vertices have full mass. Denote the preliminary cap, before common neighbors, by $R$. Put $\mu=.0003>U_\infty/Q$ and $C_i=(c_i-\mu)q_i$ for the actual old allowance and verified nominal deficit rate.
+
+\topic{First digit}
+Keep all the old-later coefficients $m_{ij}$ used to adjust the first cap. Write $L_i=\sum_jm_{ij}$. Section 7d gives
+\[
+ |Z_1|+\sum_{ij}m_{ij}(a_i+s_i s_j)
+          +\sum_i(C_i-L_i)y_i\le R .                           \tag{T13}
+\]
+The last subtraction covers replacing $a_i s_j$ by $s_j$ in the signed part. This preliminary step uses the full nominal transfers before protecting T2.
+
+\topic{The other two digits}
+Use the ordinary coefficients $B_{Ji}$ in (6). At each mask check
+$\sum_{d_i\le2,\ i\perp J}2^{d_i}B_{Ji}q_i\le K_J$.
+Keep only contacts of lesser depth one and \emph{greater} depth strictly below $t$. Drop the other subtractions on positive increments. This check makes the coefficient of the true increment nonnegative pointwise. Use the ordered upper law and the old retained lower masses.
+
+Each such product density depends on fewer than $t$ bits. Its integral against a choice of signed siblings at level $t$ vanishes. Remove that whole density from the excess before taking a difference. Its total is computed using just parity. Consequently at $t=2,3$,
+\[
+ Z_t+\sum_{ij}m^{(t)}_{ij}(a_i+s_i s_j)+\sum_i C_i y_i\le R .     \tag{T14}
+\]
+For example, a contact of depths one and two enters (T14) at level three only.
+
+\newpage
+\head{T19}{Three auxiliary first-digit forms}
+In each inequality retain a fraction $\eta_i\in[0,1]$ of the cross price at old endpoint $i$. Let $l_i=L_i$ for (T13) and zero for (T14). Use $b_i q_i y_i$ of the deficit on old contacts with lesser depth one, $0\le b_i\le c_i-\mu$. Section 9 allows $q_i^- u_j^- b_j$ on $a_i a_j+s_i s_j$ at an eligible later old target $j$, where $u_j^-$ is its lower reciprocal sum.
+
+At equal depths the final tie order is the one used in the integrated test. The key $(c_i-\beta_i)/W_{S_i}$ for its reserve $\beta_i$ lies between the two values at the initial and fully proposed reserves of Section 9c. Use a specific direction only when these intervals certify it. Otherwise use the smaller price.
+
+Write $h_{ij}$ for the retained coefficients on unordered pairs, $H=\sum h_{ij}$, $H_i=\sum_jh_{ij}$ and $A_{ij}=h_{ij}/2$ off the diagonal. With the adjusted first vector $w$ use three tests
+\[
+               A+\diag(d_i)+\tau_t ww\tr\succeq0,\qquad
+                   (\tau_1,\tau_2,\tau_3)=(1/4,0,1/4).
+\]
+Each test has its own rates and entries. Use $a_i a_j\ge1-y_i-y_j$ and $s_i^2\le1-y_i$. Taking the quadratic form on the first means proves
+\[
+ |Z_t|+P_t\le R+\tau_t |Z_1|^2,\qquad
+ P_t=H-\sum_i d_i-\sum_{i\ {\rm old}}
+        \pos{l_i+H_i-d_i-(c_i-\mu-b_i)q_i^-}.
+\]
+At pooled old coordinates with no paid edge only $|s_i|\le1$ is needed. Start with the first cap $B$ from Section 7d and four times replace it by the smaller of $B$ and $\pos{R-P_1+B^2/4}$. Bound $|Z_t|$ for $t=2,3$ by the smaller of $R$ and $\pos{R-P_t+\tau_t B^2}$. Use all three new caps in (13). No auxiliary lower price is added to the integrated deduction itself.
+
+\newpage
+\head{T20}{Combining the seven forms}
+At minimum 12428 use the second row of T13--T16, the local inequalities of T17 and the new caps of T18--T19. The initial comparison, the binary forms and their proposed edge entries are still taken at the original table. The gap includes the three initial deletions and the full preliminary increase. In the final integrated estimate replace the preliminary increase by the T13 expression, and take the new constant tail as in T13.
+
+\topic{A quantitative check on all three levels}
+The first recurrence gives the following certified upper bounds. The cost is the sum in (13) of the main rank fees.
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}\toprule
+ & Before T18 & After T19\\\midrule
+First contrast & .010481253 & .005606091\\
+Second contrast & .011451325 & .010775985\\
+Third contrast & .011451325 & .009737799\\
+Rank charges & .000104104 & .000056598\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each recurrence checks the 8339-dimensional trit form, three auxiliary forms of dimension 16384 and the original three binary forms of dimension 16384. Section 14 gives the two integer lower tests. The price tables are in \code{haar12465.txt.gz}, \code{joint-total.txt.gz} and \code{contrast12428.txt.gz}.
+
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}\toprule
+ & Direct & Complementary\\\midrule
+\SharpData
+\bottomrule
+\end{tabular}
+\end{center}
+\panel{Each upper endpoint is below one. Thus this calculation excludes 12428 as a minimum and gives $C_{90}\le12\,427$.}
+
+See \code{DEMAND.md} and \code{CONTRAST_BUDGET.md} for the explicit rounding conventions. The independent integer programs verify the inequalities conditional on the mathematical comparisons.

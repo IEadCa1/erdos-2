@@ -1,0 +1,277 @@
+\head{70}{A six-row obstruction with two sign groups}
+Take four rows of type $+$ and two of type $-$. Ask for the following probabilities on each distinct pair of residues modulo four.
+\begin{center}\begin{tabular}{@{}lcc@{}}\toprule
+& Equal parity & Equal residue\\\midrule
+Within one group & $2/5$ & $1/10$\\
+Across the groups & $3/5$ & $1/5$\\\bottomrule
+\end{tabular}\end{center}
+
+Write $b_i$ for the sign of the group and $X_i,Y_i\in\{\pm1\}$ for the two binary digits. Put
+\[
+ S=\sum b_i X_i,\qquad T_a=\sum_{i:X_i=a}Y_i.
+\]
+If $S\ne0$, its square is at least four. If $S=0$, each parity has group-sign sum one, so both contain an odd number of rows. Thus
+\[
+                     S^2+2(T_+^2+T_-^2)\ge4 .
+\]
+Yet the table gives $\E X_iX_j=-b_i b_j/5$ and $\E[\one_{X_i=X_j}Y_iY_j]=-1/5$ for $i\ne j$. Each square on the left would have expectation zero.
+
+\topic{Why comparing the two layers matters}
+Each contrast table separately comes from a random vector of signs. Uniformly permute three plus and three minus signs, then multiply by the prescribed group signs for the first table. Even every restriction to five rows has a simultaneous realization, as shown below. The full six-row inequality is one of 512 distinct facets with this separation property.
+
+\newpage
+\head{71}{Integer weights at several depths}
+Select any $m$ levels, with arities $k_1,\ldots,k_m$ and cumulative products $P_l$. Put $P_0=1$ and $Q=P_m$. First retain just those digits. On the reduced tree let $A_l$ indicate agreement through depth $l$, $A_0=1$, and $g_l=k_l A_l-A_{l-1}$. Take integer coefficients $a_{li}$ and an integer $B$. For every terminal word $z$ form
+\[
+       M_z=Q^{-1}\left(B+\sum_l P_{l-1}\sum_i a_{li}g_l(x_i,z)\right).
+\]
+The necessary and sufficient conditions for integer counts on \emph{all} assignments are
+\[
+ B\equiv\sum_i a_{1i}\pmod Q,\qquad
+ a_{li}\equiv a_{l+1,i}\pmod{Q/P_l}\quad(l<m).
+\]
+Start all rows differing from $z$ on the first digit. Moving row $i$'s first difference from $l$ to $l+1$ changes the numerator by $P_l(a_{li}-a_{l+1,i})$. From the last difference to equality the change is $Qa_{mi}$. These moves prove both implications.
+
+\topic{Balancing signed counts}
+The $M_z$ sum to $B$ and can be negative. Integer square sums are minimized by values differing by at most one. Orthogonality of the contrast levels gives, for $r=B\bmod Q$,
+\[
+ \sum_l P_{l-1}\left((k_l-1)\sum_i a_{li}^2+
+          2\sum_{i<j}a_{li}a_{lj}g_l(i,j)\right)\ge r(Q-r). \tag{S}
+\]
+Indeed summing the product of two level-$l$ kernels over $z$ gives $Qg_l(i,j)/P_{l-1}$. At skipped digits compress by independently permuting the symbols at every original selected parent. The expected selected contrasts are the original ones. Equality now requires balanced counts for every compression.
+
+\newpage
+\head{72}{A signed facet criterion}
+Take $a_{li}=b_i=\pm1$ and $B=\sum b_i$. Use both signs on $n\ge3$ vertices. Negate the signs together so the plus count $u$ is at least the minus count $v$. Write $s_t$ for the product of selected arities strictly after an omitted digit $t$.
+
+\panel{\textbf{Signed facet theorem.} In the joint agreement space, (S) is a facet exactly under the following conditions.
+\begin{itemize}
+\item Require $r\ne0$ for one selected level. For two or more require $2\le r\le Q-2$.
+\item At each omitted digit require $u\ge s_t$.
+\item Exclude one selected level with an omitted predecessor, $u=Q$, $v=1$, $Q\ge3$.
+\end{itemize}
+The conclusion persists on adjoining individual word indicators. If the last selected digit is binary, its signs may be chosen separately.}
+
+The flat background includes the hypermetric inequalities of \href{https://www.sciencedirect.com/science/article/pii/0166218X93E0175X}{Chopra and Rao (1995)}. Here the extra issue is full dimension in the observations at other levels.
+
+\topic{Cancelling signs}
+On freezing omitted digits, the $M_z$ are ordinary signed counts. A balanced assignment can always be formed by cancelling opposite pairs in single leaves and distributing $B$ surplus positives evenly.
+
+For $r\ne0$, if $\sum_i f_i(x_i)$ is constant on balanced assignments, each function is constant. Swap two surplus rows amongst different leaves. Their functions have identical differences. Permute the unequal counts to show this common function is constant. With just one surplus row, vary it directly. Any positive can be surplus. Finally vary each cancelling pair together. This argument also covers an all-positive remaining list with nonzero remainder.
+
+\newpage
+\head{73}{Removing opposite pairs}
+First work on the reduced tree with no omitted digits. Suppose there is an affine identity on all balanced assignments, with edge coefficient vectors $L_{ij}$. Put a positive $i$ and a negative $j$ in the same leaf $z$. Every balanced assignment on the others extends to a tight one.
+
+Average over $z$. The coefficients on the remaining edges give a tight identity on the smaller face. Instead subtract two values of $z$. By Section 72 the resulting one-position terms are constant separately. Thus the pair cost summed over the two edges to any other $h$ has zero rectangular differences. Symmetry and its constant diagonal make it constant. Hence $L_{ih}+L_{jh}=0$.
+
+\topic{One negative}
+If $B>Q$, cancel the negative against any positive. The unsigned theorem of Sections 53--60 applies to the remaining $B$ positives. The surviving edge sets overlap, so the coefficients have a common proportion to the signed inequality. The cancellation relation determines the rest.
+
+If $B<Q$, average out the same opposite pair. The remaining $B$ positives may occupy any distinct symbols. For multiple levels $2\le B\le Q-2$. In two sibling cells at any internal depth choose two leaves in each, separating immediately at the next digit. Hold the other $B-2$ positives outside these four leaves. Compare the four ways to put the two varying rows at the first and second marked positions of either cell. Rectangular differences eliminate the internal coefficient at that depth.
+
+Only final agreements remain. Place just one positive with the negative. Then place any two positives with it. Leave the others separate. Comparing these tight identities forces equal mixed coefficients and their negatives on positive pairs.
+
+\topic{Induction}
+With more negatives cancel successively. Any positive pair survives a cancellation. Its coefficient is prescribed up to the common proportion by induction. Proportions agree by overlapping pairs. For $u=3,v=2$ use the cancellation relation directly to identify the positive edges. The relation determines all remaining edges.
+
+\newpage
+\head{74}{Reintroducing omitted digits}
+Subtract the determined multiple. Full dimension on the reduced tree leaves only terms $d_{ij,t}(A_{t-1}-A_t)$ on omitted digits. Vary just one such digit. Put $p$ equal to the selected product before it, $s=Q/p$.
+
+\topic{When $p>1$}
+Separate one cancelling pair together at this digit. It can be assigned any selected prefix, so the sum of $d_{ih,t}+d_{jh,t}$ over all other rows $h$ in each such prefix is zero. Permute the remaining balanced terminal classes arbitrarily. Every $s$-subset sum of their weights vanishes. Since $s<Q$, every weight is zero. Section 72 applied to membership in any one slot now gives the cancellation relation. Thus $d_{ij,t}=c b_i b_j$.
+
+A tight split with nonzero product of the signed totals forces $c=0$. If $B>Q$, start with an evenly filled assignment. In a prefix with more than $s$ surplus rows, separate one positive per suffix. If $B<Q$, place $h=\min(B,s-1)$ surplus positives in one prefix and the others outside. Use $s-h$ cancelling pairs there, possible since $u\ge s$ and $v\ge1$. Split the $s$ positives from the $s-h$ negatives. Distribute each side injectively on suffixes. Every compression still has counts zero or one. This includes $s=1$.
+
+\topic{When $p=1$ and $v\ge2$}
+Cuts isolating any cancelling pair, or two such pairs, are tight. Write $d_i$ for the incident sum. The first tests give $2d_{ij}=d_i+d_j$ on opposite signs. Subtracting the two individual cuts from a double cut gives $d_{ik}+(d_i+d_k)/2$ constant on positive pairs, with the opposite constant on negative pairs. Taking degree differences gives $B(d_i-d_k)=0$ within signs. Hence the same-sign and mixed values $x,y,z$ satisfy
+\[
+        (u-1)(x+z)+(v-1)(y+z)=0,\quad x+y+2z=0 .
+\]
+Again $d_{ij}=c b_i b_j$. Isolate $Q$ positives and balance each side separately. This tight split has nonzero product $Q(B-Q)$.
+
+\newpage
+\head{75}{The exception and the necessity tests}
+For $p=1,v=1$ and $u\ge Q+2$ write $z_i$ for the edge to the negative and $Z=\sum z_i$. The pair cuts give positive-only degrees $z_i-Z$. Cutting each $Q$-subset of positives gives
+\[
+       \sum_{i<j\in S}d_{ij}=\sum_{i\in S}z_i-QZ/2.
+\]
+Hence $d_{ij}=(z_i+z_j-Z)/(Q-1)$ on positive pairs. After subtracting this answer, swap one vertex of any $Q$-set. All sums of $Q-1$ differences among $u-2>Q-1$ available entries vanish. Thus every difference vanishes, and then every entry. The degree formula forces $z_i=Z$ and hence $Z=0$. For $u=Q=2,v=1$ the available cuts isolate all three singletons.
+
+\topic{When another equation is forced}
+Zero remainder forces identical counts. With multiple levels and remainder one or $Q-1$, just one terminal count differs from the others. In all three cases the first retained digit alone must satisfy its own equality. At a single level with zero remainder the signed agreement sum incident with any one row is fixed.
+
+At an omitted digit at most one child of each parent can have signed total nonzero modulo $s$. Otherwise independently permuting the suffix tree in two such children makes a terminal count vary over a range at least two. If $u<s$ all but one child thus have signed total zero. The signed first-difference sum vanishes there. In the exceptional case of the theorem, the first omitted digit can only split off a cancelling pair or the unique negative. This supplies at most $Q+1$ cut directions among $\binom{Q+1}2$ edges.
+
+\topic{Extensions}
+Average a tight identity over the common tree symmetries, then use the one-position test of Section 72. The nonzero splits in Section 74 join slices with different omitted digits. A last binary sign can be flipped row by row. Higher unselected digits can be varied on any pair placed together through the last selected level. The details, including outside vertices, are in \code{SIGNED.md}, Sections 4--6.
+
+\newpage
+\head{76}{A different separating table for every facet}
+Return to modulo four. Let $n\ge4$ be even and take two sign vectors $b,c$ with $\sum b_i\equiv2\bmod4$. Write $U=2A-1$ and $V=2B-A$ for the two signed pair observations from equal parity $A$ and equal residues $B$.
+
+\panel{\[
+       \sum_{i<j}(b_i b_j U_{ij}+2c_i c_j V_{ij})\ge2-3n/2 .
+\]
+There are $2^{2n-3}$ such facets. The choices in each vector are identified up to an overall sign.}
+
+Both signs of $b$ are treated by Section 72. For constant $b$ use the unsigned criterion and flip the indicated second digits. Put $t=n-1$ and prescribe
+\[
+                  U_{ij}=-b_i b_j/t,\qquad V_{ij}=-c_i c_j/t .
+\]
+The two signed squared totals vanish. Thus the displayed inequality fails by two. Against any other direction differing on $h,k$ positions respectively, the left side of (S) becomes
+\[
+              \frac{4h(n-h)+8k(n-k)}{n-1}.
+\]
+It is at least four unless both changes are overall signs or no change. Therefore just the selected direction fails in this family.
+
+\topic{Even the unsigned totals can hold}
+Let $h,k$ now count the negative signs. The desired unsigned squared totals are $X=4h(n-h)/t$ and $Y=4k(n-k)/t$. If $b$ is nonconstant, mix even parity-group sizes to realize $X\ge4$. Then mix balanced and constant second signs to obtain any $Y$ from zero to $(n^2+X)/2$. For constant $b$ use equal odd parity sizes. The second total can range from two to $n^2/2$, sufficient whenever $c$ is nonconstant. This gives a joint law on the totals except for the unsigned direction itself.
+
+\newpage
+\head{77}{Repairing any deleted row}
+For the two tables of Section 76 with arbitrary first signs, a joint law exists exactly when $4\mid\sum b_i$. Necessity is (S). Remove $c$ by flipping the second digits. Let the first-sign groups have sizes $a\ge d$, so $4\mid a-d$.
+
+\topic{One balanced block}
+Use $d$ plus and $d$ minus rows. Draw the products $b_i X_i$ uniformly balanced. With probability $\binom di^2/\binom{2d}d$ there are $i$ rows from each group on one parity and $j=d-i$ from each on the other. Choose the sums of second signs within the positive rows of these two parities to be $(i\bmod2,j\bmod2)$ or $(i,j)$. Use the negatives of these sums in the minus group. Assign uniformly at each count.
+
+Mix to give mean squared length $d^2/(2d-1)$. The low choice has expectation one for odd $d$, at most two for even $d$, and exactly $4/3$ when $d=2$. The high choice is at least $d^2/2$, or one if $d=1$. The cross sum of second products is now $-d^2/(2d-1)$. The within-group ordered sum is $d^2/(2d-1)-d$. These are the required pair means after division.
+
+\topic{Combining blocks}
+Alternatively use $d$ opposite pairs, each with equal parity and opposite second signs. Fill the excess $a-d$ in uniform four-row blocks using all four residues. Use independent fair common flips on each block and digit. Uniformly permute each sign group.
+
+For $d>0$ choose the balanced block with probability $(2d-1)/(a+d-1)$ and the opposite pairs otherwise. The desired total cross weight $ad/(a+d-1)$ is precisely this mixture of $d^2/(2d-1)$ and $d$. Unit incident weights give the within-group values. With $d=0$ only four-row blocks are needed.
+
+If the sum of signs is two modulo four, flip the coefficient on any row to be deleted. Apply the construction, then forget that row. All other observations remain unchanged.
+
+
+\newpage
+\head{78}{A different question about a single entry}
+Let $n\ge4$ be even, $t=n-1$ and $\sum b_i\equiv2\bmod4$. Scale the two orders separately. On distinct rows prescribe
+\[
+ U_{ij}=-\lambda b_i b_j,\qquad V_{ij}=-\mu c_i c_j,\qquad
+ \delta=\tfrac12(4-3n+nt(\lambda+2\mu)).
+\]
+Take $\lambda,\mu\ge0$. Say the data admit \emph{repairs} if a law exists after each possible deletion of one signed entry on one pair. Different deletions can use different laws.
+
+\panel{Work in the square $0\le\lambda,\mu\le1/t$. The full data are realizable exactly at $\delta\le0$. For both signs present in $b$, repairs exist exactly at $\delta\le1+\lambda-2\mu$, with the further condition $2\lambda+9\mu\le3$ when $n=4$. For constant $b$, repairs exist exactly at $\delta\le\min(1+\lambda,1-\lambda+2\mu)$.}
+
+Outside the square one layer violates a positive form and stays intact on deleting an observation from the other. In the square, (S) gives the full-data necessity. Remove $c$ by flipping second digits. Deleting a first entry requires movement at least $\delta$ along $b_i b_j$. For opposite signs, $|V|\le(1+U)/2$ gives the mixed bound. For equal signs $U\le1$ gives $1+\lambda$. A second entry on equal signs must move by at least $\delta/2$, giving the other bound.
+
+At four labels the extra condition follows from one of the 316 tests, with $b=(+,+,+,-)$, ignoring $U_{34}$,
+\[
+ \begin{aligned}
+ 0\le{}&6+U_{13}-U_{14}+U_{23}-U_{24}\\
+ &+2V_{12}+4V_{13}+2V_{14}+4V_{23}+2V_{24}+4V_{34}.
+ \end{aligned}
+\]
+All 256 assignments are checked directly. The deletion coordinates are $U,V$. Deleting an original probability can impose different conditions.
+
+\newpage
+\head{79}{An exact region at six rows}
+Take the signs of Section 70. The origin gives independent uniform labels. On the first axis, $t\lambda=1$ is attained by balancing the $b_iX_i$ and using fair independent second signs. On the second axis, $t\mu=1$ is attained by choosing the first signs uniformly with even group sizes and balancing the second signs within each parity. The latter parity law is independent on each pair.
+
+\topic{Two scales with the same sign groups}
+For $\lambda=\mu=1/5$ we obtain the example of Section 70. Deleting a row preserves all observations away from that row. For a smaller pair of parameters we can delete just one observation of any pair. Take
+\[
+           \lambda=1/8,\qquad\mu=3/16,\qquad\delta=1/2.
+\]
+The corresponding probabilities are $(7/16,2/16)$ on equal signs and $(9/16,3/16)$ on opposite signs. This example separates the two boundaries. It is outside the region of full laws. Each of the 30 single deletions has a solution. The exact denominator argument in Section 83 shows why 16 is special here.
+
+\topic{Reading the figure}
+The axes are the magnitudes of the two signed observations. In the shaded region beyond the full-law boundary every single deletion succeeds. The point at the upper right admits all row deletions but fails the single-entry test.
+
+\newpage
+\head{80}{Realizing the full-data boundary}
+At $\delta=0$, $\mu=1/t$, flip one randomly chosen coefficient of $b$ and use Section 77. Each first pair changes sign with probability $2/n$, giving $\lambda=(n-4)/(nt)$. At the other endpoint use $\lambda=1/t$ and $\mu=(n-2)/(nt)$.
+
+Choose the $b_iX_i$ uniformly balanced. Both parity classes have odd sizes. In each give the second signs total one. For a constant $b$ uniform choices give the desired pair moments by exchangeability.
+
+\topic{When both signs occur}
+Let $a\ge d>0$ count plus and minus coefficients, with $a-d\equiv2\bmod4$. The two parity classes contain $r,d-r$ negative rows. The positive rows in each class exceed these numbers by $(a-d)/2$, a positive odd integer. For the negative rows choose any two possible sums $z,w$ of their second signs. The positive ones can supply $1-z,1-w$. Uniformly permute the signs within each of the four sets.
+
+The group moments give the required pair means if
+\[
+        \E(z+w)=2d/n,\qquad \E(z^2+w^2)=D=d-\mu d(d-1).
+\]
+Choose either the two smallest nonnegative magnitudes or the largest ones. For the former the expected sum of magnitudes is also their expected square sum $J$. It is one for odd $d$. For even $d$ the alternating hypergeometric sum gives
+\[
+                 J=1-(-1)^{d/2}\binom{n/2}{d/2}/\binom nd.
+\]
+The quotient is at most $1/(n-1)$ by the ratio of successive even cases. Thus $J\ge2d/n$. Also $J\le D$, directly at $d=1,2$ and by $2\le(d+1)/2\le D$ thereafter. The largest choice has sum $d$ and square sum at least $d$. In either choice randomize the common sign to achieve the required mean. Interpolate to get the second moment. This proves the full assertion by convexity.
+
+\newpage
+\head{81}{Mark only the two affected rows}
+For the new corners of the repair region write $(\lambda,\mu,\delta)=(l,q,e)/L$. The following table together with the axes in Section 79 suffices for the convex hull. Use $t=n-1$.
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}\toprule
+Case & $L$ & $l$ & $q$\\\midrule
+Mixed, right & $t(nt+2)$ & $nt+2$ & $t^2+1$\\
+Mixed, top, $n\ge6$ & $t(nt-2)$ & $(n-2)t-4$ & $nt-2$\\
+Mixed, extra, $n=4$ & 17 & 3 & 5\\
+Constant, right & $t(n+1)$ & $n+1$ & $n$\\
+Constant, top & $t(n+1)$ & $n-1$ & $n+1$\\
+Constant, diagonal & $3nt-2$ & $3n-2$ & $3n-2$\\\bottomrule
+\end{tabular}
+\end{center}
+
+Mark the pair of the erased entry, with signs $u,v$ from $b$. Count the unmarked plus and minus positions by $a,d$ respectively. Recover a missing $U$ by adding $uv\delta$, a missing $V$ by adding $\delta/2$, after removing $c$. Within each unmarked group permute uniformly.
+
+\topic{Seventeen components}
+Use a constant one. At the first level take $x_1,x_2=X_1,X_2$ and let $I,J$ be the two unmarked sign sums. At the second replace each sign by $Y_i$ on its parity axis and zero on the other. In both layers record the eight products
+\[
+       x_1x_2,\ x_1 I,\ x_1 J,\ x_2 I,\ x_2 J,\ I^2,\ IJ,\ J^2.
+\]
+The second layer uses dot products. At the first set $(f,g,s,z)=(u,v,-1,l)$, at the second $(1,1,1,q)$. The target scaled by $2L$ is
+\[
+ \begin{aligned}
+  &fg(-2z+p),\ -2zfa,\ -2zfsd,\ -2zga,\ -2zgsd,\\
+  &2a(L-(a-1)z),\ -2szad,\ 2d(L-(d-1)z).
+ \end{aligned}
+\]
+Here $p$ is zero except at the deleted layer, where it is $2e$ or $e$ respectively. Exchangeability makes these products sufficient.
+
+\newpage
+\head{82}{A finite certificate for arbitrary row counts}
+Reduce each unmarked size to itself if below four and otherwise to its representative from four through seven modulo four. Write $x,y$ for the extra sizes. They are multiples of four. Call the target vector of Section 81 at the full sizes $T(x,y)$.
+
+Subtract a vector $R$ supported only on the final three entries of each layer, equal there to $2xy(l,l,l)$ and $2xy(q,-q,q)$. We check
+\[
+                   T(x,y)-R(x,y)=\sum_{i+j\le3} x^i y^j M_{ij}.
+\]
+Each $M_{ij}$ is a nonnegative rational sum of outcomes on the small representatives. The target has degree at most three in each variable, since $L-nl$ and $L-nq$ have degree at most two. Equality on the grid $0,4,8,12$ in each growing variable proves the identity. A representative below four does not grow. The leading entry supplies total weight $2L$.
+
+\topic{Putting back the cross products}
+Let $w=\min(x,y)>0$. Make $w/4$ groups of four opposite pairs. In each pair parity is equal and the second signs are opposite. Choose four equal fair first signs for the four positive rows with probability $xyl/(4wL)$, otherwise use two of each. With probability $xyq/(wL)$ choose independent fair second signs, otherwise balance them within each parity. The probabilities fit since $l/L,q/L\le1/(n-1)$.
+
+The first sums added to the two populations coincide and have expected square $xyl/L$. The second vectors are negatives of one another and have expected squared norm $xyq/L$. All means vanish. The remaining additions are groups of four rows using every residue exactly once. This supplies $R$ after scaling. Uniformly permute the two enlarged groups separately.
+
+\panel{The exact reader checks 122 cases, 626 nonempty coefficient blocks, 6790 positive rational atoms and 872 vector identities. See \code{PAIR_REPAIR.md} for the complete sampling algorithm.}
+
+\newpage
+\head{83}{Two meanings of minimum denominator}
+In the family of Section 78 ask for $\delta>0$ and every single signed entry repairable. Neither parameter can vanish. For signed denominator less than $n$ both would have to equal $1/(n-1)$ by the two axis bounds. This gives $\delta=2$, too large for a repair. Taking $\lambda=\mu=1/n$ gives $\delta=1/2$ and all repairs. The signed minimum is exactly $n$.
+
+\topic{The denominator of the original probabilities}
+Write $l=T\lambda$ and $q=T\mu$ for an ordinary agreement denominator $T$. The integrality conditions on $A,B$ are
+\[
+            T-l\equiv 2q\bmod4,\qquad
+            l\equiv0\bmod2\quad\text{if $b$ is mixed}.
+\]
+The minimum is given in the table, still deleting one signed coordinate.
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}\toprule
+Sign pattern and size & $T$ & $l$ & $q$\\\midrule
+Four rows & 14 & 4 & 3\\
+Six rows & 16 & 2 & 3\\
+Constant, $n\ge10$ & $3n-1$ & 3 & 3\\
+Mixed, $n\ge8$ & $4n$ & 4 & 4\\\bottomrule
+\end{tabular}
+\end{center}
+
+All displayed choices satisfy the tests in Section 78. For $n\ge16,T<4n$ let $k=\fl{T/(n-1)}\le4$. If $l+2q\le3k-1$ a violation requires $n<4k$. Thus $l=q=k$, and
+\[
+             k(n-1)<T<kn+\frac{kn}{3n-4},\qquad T\equiv3k\bmod4.
+\]
+For mixed signs $k$ must be even. Neither two nor four permits a smaller denominator. For constant signs $n\equiv2\bmod4$, and $k=1,2$ fail while $k=3$ first allows $3n-1$. The program \code{repair_tests.py} exhausts the small cases and checks 398 individual repairs directly on histograms. The denominator restriction applies to the proposed input data alone.

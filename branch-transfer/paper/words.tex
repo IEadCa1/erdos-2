@@ -1,0 +1,476 @@
+% Compile with XeLaTeX. The optional running heads and diagrams use build_words.py.
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=27mm,right=27mm,top=25mm,bottom=24mm]{geometry}
+\usepackage{amsmath,amsthm,booktabs,mathtools,fontspec,unicode-math,xcolor}
+\usepackage[unicode,colorlinks=true]{hyperref}
+\setmainfont{texgyrepagella-regular.otf}[BoldFont=texgyrepagella-bold.otf,ItalicFont=texgyrepagella-italic.otf,BoldItalicFont=texgyrepagella-bolditalic.otf]
+\setsansfont{texgyreheros-regular.otf}[BoldFont=texgyreheros-bold.otf,ItalicFont=texgyreheros-italic.otf]
+\setmonofont{texgyrecursor-regular.otf}[Scale=.96]
+\setmathfont{texgyrepagella-math.otf}
+\definecolor{ink}{HTML}{182F45}
+\definecolor{sea}{HTML}{245787}
+\definecolor{slate}{HTML}{215A55}
+\definecolor{brick}{HTML}{974028}
+\hypersetup{urlcolor=sea,linkcolor=sea,pdftitle={Agreement laws for residue words},pdfsubject={Joint distributions on prefixes and mod-four obstructions}}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{1.2em}
+\linespread{1.115}
+\raggedbottom
+\newcommand{\head}[2]{\phantomsection\pdfbookmark[1]{#1. #2}{part#1}{\sffamily\bfseries\color{sea}\Large #1\quad #2\par}\vspace{3pt}}
+\newcommand{\topic}[1]{\par\vspace{3pt}{\sffamily\bfseries\color{slate}#1\par}\nobreak}
+\newcommand{\panel}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\colorbox{sea!5!white}{\begin{minipage}{\dimexpr\linewidth-18pt\relax}#1\end{minipage}}\endgroup\par}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\pos}[1]{\left(#1\right)_{+}}
+\newcommand{\fl}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\card}[1]{\left|#1\right|}
+\newcommand{\odd}{\mathrm{o}}
+\newcommand{\tr}{^{\mathsf T}}
+\newcommand{\qq}{\mathcal W}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\vtx}{\mathcal V}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\barx}{\overline{x}}
+\newcommand{\clamp}{\operatorname{clip}}
+\newcommand{\basis}{\mathbf e}
+\newcommand{\sh}{\hspace{7pt}}
+\newcommand{\repo}{https://github.com/IEadCa1/erdos-2/tree/52f907582de7ee0c6eed0a1bc4497803ee452b6e}
+
+\begin{document}
+\color{ink}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\setlength{\abovedisplayshortskip}{2pt}
+\setlength{\belowdisplayshortskip}{3pt}
+\setlength{\jot}{3pt}
+\phantomsection\pdfbookmark[1]{Results}{front}
+{\sffamily\bfseries\color{sea}\small COVERING SYSTEMS\quad /\quad LOCAL CONSTRAINTS\par}
+\vspace{11pt}
+{\fontsize{28}{34}\selectfont Agreement laws for residue words\par}
+\vspace{5pt}
+{\sffamily\large\color{slate}How many digits and how many labels must be compared?\par}
+\vspace{10pt}
+A list of random residues determines a probability of agreement for each pair at each depth. We ask which tables of such probabilities can come from one joint law. The problem arises when a congruence class must keep the same low digits across several parts of a covering argument.
+
+\panel{\textbf{Fixed number of words.} On three binary words at depth $D\ge2$ the agreement polytope has dimension $3D$ and
+\[
+  1+\frac{3D(D+1)}{2}\ \text{ vertices},\qquad
+  \frac{4^D+8}{3}+3D\ \text{ facets}.
+\]
+Membership takes a linear number of arithmetic operations. For every $D\ge3$ there are impossible data that become possible upon deleting any one level, whether expressed in agreements or in signed products.}
+
+\topic{Fixed number of digits}
+For four words modulo four we give all 316 facets, including 272 beyond the ordinary pair and triangle tests. At every size $N\ge4$ we construct inconsistent data on $N$ words. Every proper subset admits a joint law. Each agreement row and each sign matrix also admits its own law on the full set. We describe all $2N-2$ facets through one face for $N\ge6$.
+
+\topic{Finite populations and computation}
+For three words with arbitrary alphabet sizes we decide feasibility on exactly $q$ equally weighted samples. If $q$ is the least common denominator, either $q$ or $2q$ samples suffice whenever a real law exists. For four words modulo four the sharp uniform multiplier is four. A table of denominator three can require twelve samples.
+
+\topic{Many words and digits at once}
+With permutation symmetry the least denominator in Section 35 grows linearly. Without it, 1000 always suffices. We classify symmetric clique facets and give a four-vertex exception to [5, Conjecture 1]. For given word marginals, maximal overlap at every binary prefix has an exact three-row test. Sections 84--95 give a signed obstruction with every scalar essential on a complete divisor table.
+
+\vfill
+{\small\color{slate}Research draft for review\quad /\quad 28 December 2026\par
+Prepared with OpenAI Codex in connection with Taiheng Zhou's work on distinct covering systems. These local results have no dependence on a numerical covering bound.\par}
+
+\newpage
+\head{1}{What an agreement table records}
+Read a word from its least significant digit. The alphabet at level $t$ has size $k_t\ge2$. Write $M_t^*=\prod_{s\le t}k_s$. Agreement through level $t$ means equality modulo $M_t^*$. In the problem of interest the words are jointly distributed. They need not be independent.
+
+For a pair $r$ of words put
+\[
+  A_{r,0}=1,\qquad
+  A_{r,t}=\Prb(\text{agreement through level }t),\qquad
+  g_{r,t}=2A_{r,t}-A_{r,t-1}.
+\]
+The score $g$ is the mean of $+1$ for equal children, $-1$ for different children of the same parent, and zero for different parents. The triangular change of coordinates $A_t=(A_{t-1}+g_t)/2$ is invertible.
+
+\topic{The first two binary digits}
+Modulo four, let $a_i$ denote the first bit and let $x_i\in\{1,-1\}$ record the second bit. Then
+\[
+    u_{ij}=g_{ij,1}=\E(-1)^{a_i+a_j},\qquad
+    v_{ij}=g_{ij,2}=\E\big[\one_{a_i=a_j}x_ix_j\big].
+\]
+For a general law, $v$ is a correlation tested on an event. Losing the event changes the question. Pairs $0,2$ and $0,1$ have second scores $-1$ and $0$ respectively.
+
+\vspace{121pt}
+\topic{Projection to selected binary levels}
+Choose any levels in order. At each chosen level independently flip the digit with probability $1/2$ at each true parent, using a common flip within that parent. Retain only the chosen digits. On a pair sharing a parent the previous chosen digits agree and the current product is preserved. On different parents the conditional expected product is zero, even after the earlier flips are known. Thus all selected signed scores are preserved in expectation. This allows an inequality on two consecutive levels to be used on any two binary levels.
+
+\newpage
+\head{2}{Three words need one state variable}
+Use the pair order $12,13,23$. The possible prefix partitions are $A$ (all together), $B_r$ (only pair $r$ together), and $Z$ (all distinct). Write
+\[
+ m_{r,t}=A_{r,t-1}-A_{r,t},\qquad
+ M_t=\sum_r m_{r,t}.
+\]
+Assume each sequence $A_{r,t}$ decreases weakly and stays nonnegative. At the step from $t-1$ to $t$ write $x,x'$ for the amounts in state $A$ before and after the step. Before it the $B_r$ amounts are $A_{r,t-1}-x$, and the amount in $Z$ is $1-\sum_r A_{r,t-1}+2x$.
+
+\vspace{125pt}
+\topic{An exact transition}
+Write $w=x-x'$. From a feasible earlier state this transition is possible exactly when
+\[
+ \begin{aligned}
+ 0\le x'&\le\min(x,\min_r A_{r,t}),\\
+ w&\le \min(M_t/2,M_t-\max_r m_{r,t}),\\
+ x+2x'&\le\sum_r A_{r,t} \qquad\text{if }k_t=2 .
+ \end{aligned}\tag{1}
+\]
+Indeed the amount sent from $A$ to $B_r$ must lie in the interval $[(w-m_{r,t})_+,A_{r,t}-x']$. The old $B_r$ can supply the rest or lose it to $Z$. The sum of the three lower endpoints is at most $w$ exactly when the second line of (1) holds. To see this, consider the sums over subsets of one, two and three of the terms before taking positive parts.
+
+At a binary split all of $w$ must enter the three intervals, so their upper endpoints must sum to at least $w$, giving the last line of (1). With more children any excess can go directly from $A$ to $Z$. Filling the intervals consecutively realizes the required flows. Each split can be performed by actual digits at the corresponding parent.
+
+\newpage
+\head{3}{Exact populations and a linear decision test}
+At each step take the smallest feasible new $x'$. This is safe because a smaller starting $x$ can only lower the next minimum and makes the extra binary upper test easier. Starting from the full mass, induction gives the least common-state mass at every step, or proves infeasibility.
+
+\topic{Prescribed sample size}
+In units of one sample, use integer input counts $qA_{r,t}$ and $x_0=q$. Use $m,M$ in those same units. Set
+\[
+       x_t=\max\{0,x_{t-1}-\min(\lfloor M_t/2\rfloor,
+                                      M_t-\max_r m_{r,t})\}.
+\]
+Check (1) at each step. The interval construction is integral, so this is necessary and sufficient for a population of size $q$. For a real law omit the floor. If $q$ is the least common denominator of feasible probabilities, the real recursion uses only multiples of $1/(2q)$ in probability units. Thus the minimum population is $q$ or $2q$. For one binary level with all pair agreements $1/2$, the all-together probability is $1/4$ and four samples are needed.
+
+\topic{Eliminating the state variable}
+Write $\sigma_r$ for the sign vector positive at $r$ and negative at the other two pairs. Put $\sigma_+=(1,1,1)$ and
+\[
+ L_r(m)=\sigma_r\cdot m,\qquad
+ e_t=\max(0,\max_r L_r(m_t)),\qquad E_t=\sum_{s\le t}e_s .
+\]
+\panel{\textbf{Criterion.} In addition to pair monotonicity and nonnegativity, require
+\[
+                  1+\sigma\cdot g_t\ \ge\ E_{t-1}. \tag{2}
+\]
+Use all $\sigma_r$, and at each binary level also $\sigma_+$. Take $E_0=0$.}
+When $x>0$ the greedy rule has put exactly $E_{t-1}$ in state $Z$. Indeed it has moved $(M_s-e_s)/2$ at each previous step. Substitution gives slacks $2(A_{r,t-1}-x-L_r(m_t))$ and $2(\sum_r A_{r,t}-x)$ in (2). If $w<x$, the first slacks allow any excess $e_t$ to be paid from the dominant pair, leaving an ordinary two-way split. If $w=x$, the binary slack is exactly the remaining capacity test. At $x=0$ simply separate pairs as required.
+
+\newpage
+\head{4}{The facets in all depths}
+For necessity of (2) independently of the greedy choices, an excess $e_s$ requires at least that much mass to move from a one-pair state to $Z$. A first split from $A$ always breaks at least two pairs. Mass stays in $Z$ thereafter. On $Z$ each score in (2) has zero contribution from $g_t$, and on every other state the signed expression including one is nonnegative by inspection.
+
+The polytope is the convex hull of the deterministic indicator vectors. These zero-one points are extreme. A first split into a surviving pair may be followed by the loss of that pair at any later level, or no further change. Direct separation into three is also possible at a nonbinary first split. This gives
+\[
+          1+3D(D+1)/2+\#\{t:k_t\ge3\}
+\]
+vertices, including the all-together path.
+
+\topic{A nonredundant list of inequalities}
+The tests at the first digit give $e_1=0$ and imply $m_{r,1}\ge0$ by addition. With $L_0=0$, take all choices $\alpha_s\in\{0,12,13,23\}$ for $2\le s<t$. Expand (2) as
+\[
+           1+\sigma\cdot g_t-\sum_{2\le s<t}L_{\alpha_s}(m_s)\ge0. \tag{3}
+\]
+Add $m_{r,t}\ge0$ for $t\ge2$ and $A_{r,D}\ge0$. Omit the last three tests in the one-digit binary case. There they follow from the two kinds of signed tests.
+
+For $D\ge2$ and $b_t=\one_{k_t=2}$ the number of facets is
+\[
+       3D+(3+b_1)+\sum_{t=2}^D (3+b_t)4^{t-2}.
+\]
+Section 5 verifies that every row defines a different facet. The dimension is $3D$. At one digit there are four facets for binary and six for larger alphabets. In the all-binary case at $D\ge2$ the formula gives $(4^D+8)/3+3D$.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrrr@{}}\toprule
+Depth & 1 & 2 & 3 & 4 & 5 & 6 & 7 \\\midrule
+Vertices & 4 & 10 & 19 & 31 & 46 & 64 & 85\\
+Facets & 4 & 14 & 33 & 100 & 359 & 1386 & 5485\\\bottomrule
+\end{tabular}
+\end{center}
+
+\newpage
+\head{5}{One equality at a time}
+An interior point establishes full dimension. For each listed inequality we will then give a point satisfying that one with equality and all others strictly. A relatively open neighborhood within its hyperplane is feasible, so this proves the facet assertion.
+
+Put $\epsilon=1/(100D)$. The interior point has $m_1=(1/2,1/2,1/2)$ and all later entries equal to $\epsilon$. For a target at level $t$ keep these rows until $t$, with the following adjustment for (3). At $2\le s<t$ put $3\epsilon$ instead of $\epsilon$ at pair $\alpha_s$ if this choice is nonzero. Each chosen term is now the unique maximum. Its advantage over any other choice is at least $\epsilon$.
+
+Just before the target let $x$ be the amount still together and $b_r=A_{r,t-1}-x$. For a first-level target $x=1,b_r=0$. Otherwise after the first level $x=b_r=1/4$ and subsequently each of these amounts decreases by at most $3\epsilon$ per step. Thus $x>1/5$ and every $b_r>1/5$ before a later target.
+
+\topic{The four types of targets}
+For a signed test with $\sigma_r$ set $m_{r,t}=b_r+2\epsilon$, both other entries $\epsilon$. The slack formulas of Section 3 show that precisely this test is tight. At the new state $x'=x-2\epsilon$, and one pair state has mass zero.
+
+For $\sigma_+$ set each $A_{r,t}=x/3$. Only the all-positive test is tight. The new common mass is zero and each pair retains positive mass.
+
+For a step inequality use zero at the indicated entry of $m_t$ and $\epsilon$ at the other two. This is a later level so all $b_r$ are positive, and the signed tests are strict.
+
+For a final nonnegativity test put the indicated $A_{r,D}=0$ and set the other two entries of $m_D$ to $2x/3$. The indicated signed slack is $2x/3$. If present, the all-positive test is strict since the other two $b$'s sum to more than $x/3$.
+
+At all levels after the target use equal changes $\epsilon$. The signed tests are strict there even at an empty pair state, since $L_r=-\epsilon$. If $x$ has become zero, the actual $Z$ mass is at least the accumulated $E$ and all remaining pair masses stay positive. This finishes the claim.
+
+\newpage
+\head{6}{Deleting any one level hides a violation}
+At $D\ge3$ alternate $r_s=12,13,12,13,\ldots$ starting at $s=2$. Take (3) with $t=D$, $\sigma=\sigma_{r_D}$ and $\alpha_s=r_s$. In agreement coordinates its normal is
+\[
+       -\sigma_{r_2},\qquad
+       \sigma_{r_s}-\sigma_{r_{s+1}}\ (2\le s<D),\qquad 2\sigma_{r_D}.
+\]
+In signed coordinates substitute $A_s=(A_{s-1}+g_s)/2$. At the first level the component on pair 23 is at least $1/4$. For $2\le s<D$ the component on $r_s$ is at least $1/2$, since it is $1/2$ plus an alternating tail starting positively. The last vector is $\sigma_{r_D}$.
+
+\topic{An explicit perturbation}
+Start at the isolated witness in Section 5. Reduce $A_{r_D,D}$ by $\delta=\epsilon/64$. The target inequality now fails by $2\delta$. In either coordinate system, leave out any one row. To restore equality change one entry of that unobserved row by $2\delta$ divided by its normal coefficient, choosing an absolute coefficient at least $1/4$.
+
+All other inequalities had slack at least $\epsilon$ at the witness. Changing one agreement entry by $a$ in absolute value changes each left side by at most $4a$. A change to one signed entry by $a$ changes a geometric sequence of agreements of total size at most $a$. Hence the two changes together consume at most $4\delta+32\delta<\epsilon$. Each projected table now has a genuine completion. This holds separately for the two coordinate systems.
+
+\topic{A four-level example}
+\begin{center}\small
+\begin{tabular}{@{}crrr@{}}\toprule
+Modulus & Pair 12 & Pair 13 & Pair 23\\\midrule
+2 & $1/2$ & $1/2$ & $1/2$\\
+4 & $197/400$ & $199/400$ & $199/400$\\
+8 & $49/100$ & $49/100$ & $99/200$\\
+16 & $1203/5120$ & $39/80$ & $197/400$\\\bottomrule
+\end{tabular}
+\end{center}
+The deficit in (3) is $1/12800$. The program \code{triple_facets.py --depth 4} prints all eight completions. The conclusion is stronger than failure of a particular test on consecutive windows. Even exact tests on every proper collection of rows admit these data.
+
+
+\newpage
+\head{7}{Four words already differ at modulus four}
+For three words at depth two the first split has $e_1=0$. Thus the usual signed triangles at each digit, together with pair consistency, suffice. For four words order the pairs $12,13,14,23,24,34$ and consider
+\[
+       u=(0,0,1,1,0,0),\qquad v=(1,-1,0,0,-1,-1)/2.
+\]
+Every triple passes (2). The matrices at the two digits, each with diagonal one, are positive semidefinite. For $u$ they come from two independent signs copied within the pairs $14,23$. For $v$ the off-block entries between those pairs form a matrix with both singular values $1/\sqrt2$.
+
+\topic{The event that forces the four signs}
+Pairs $14$ and $23$ must each agree in the first digit. All four first digits agree with probability $1/2$. A cross-pair second score has absolute value at most this probability. All four attain it, so the four second products are forced on the very same event. Their signs around the cycle multiply to $-1$, an impossibility for actual signs.
+
+\vspace{158pt}
+\topic{The inequality}
+For example, an inequality valid even when these two first-bit agreements are not guaranteed is
+\[
+      4+u_{12}-u_{14}-u_{23}+u_{34}
+      +2(-v_{12}+v_{13}+v_{24}+v_{34})\ge0.
+\]
+It gives $-2$ on the proposed table. Section 8 places it in a complete list. The small obstruction uses products on a single shared event. This feature also allows us to construct examples needing arbitrarily many words.
+
+\newpage
+\head{8}{A complete list for four words}
+There are 36 different vectors of pair scores among the $4^4$ deterministic assignments modulo four. Their convex hull has dimension 12 and 316 facets. Use the following list of $C+a\cdot u+b\cdot v\ge0$.
+
+First use the four signed triangles on each triple at each of the two levels, and the pair conditions $1+u_r\pm2v_r\ge0$. This gives 44 tests. The remaining ones form these four families.
+
+\begin{center}\small
+\begin{tabular}{@{}rllr@{}}\toprule
+$C$ & $a$ & $b$ & Count\\\midrule
+4 & $(1,0,-1,-1,0,1)$ & $(-2,2,0,0,2,2)$ & 48\\
+4 & $(-1,1,1,0,0,1)$ & $(2,-2,2,-2,2,0)$ & 96\\
+6 & $(-1,-1,0,0,1,1)$ & $(-2,-2,-4,2,4,4)$ & 96\\
+4 & $(1,-1,1,-1,1,-1)$ & $(-2,-2,-2,2,2,2)$ & 32\\\bottomrule
+\end{tabular}
+\end{center}
+Permute the four indices. Independently flip the second digits of any words, sending $b_{ij}$ to $\varepsilon_i\varepsilon_j b_{ij}$ without changing $a$. Each test can be verified directly on the 36 vectors. The separate enumeration of facets is as follows.
+
+\topic{Exact enumeration}
+Prepend one to each deterministic vector. Consider the cone of coefficient vectors that give nonnegative evaluations. Select 13 independent evaluations and compute their rational dual basis. This verifies full dimension of the original affine hull and gives the rays of a pointed simplicial cone.
+
+Intersect the cone with each remaining half-space. A newly created ray must be a slice of an old two-dimensional face, since one equation lowers the dimension of the smallest old face by at most one. Two rays span such a face precisely when their common tight inequalities are not tight on any third ray. Indeed those equalities determine their smallest common face, and a pointed two-dimensional cone has two extreme rays. Form the positive combination with zero new evaluation on each crossing pair, remove common factors and retain the allowed old rays.
+
+The program \code{quadruples.py} performs these operations with integers after the initial rational basis computation. It checks exact equality with the listed families, including all orbit sizes. Its extreme rays correspond to the facets of the original full-dimensional polytope.
+
+\newpage
+\input{samples}
+\newpage
+\head{9}{No fixed number of words suffices}
+There are $n=2s+1\ge5$ left words and $m=\binom n2$ right words. Index each right word by an edge $e=ij$ on the left, oriented from $i$ to $j$ when $i<j$. Set $W_{ie}=1$ at the first endpoint, $-1$ at the last and zero otherwise. Write $a_i,b_e$ for the first bits on the two sides.
+
+\panel{\textbf{Theorem.} For every such $n$ there is an inconsistent mod-four table on $n+m$ words for which every proper subset is realizable. Both signed matrices on the full set are separately matrices of expectations of ordinary sign products.}
+
+\topic{A test with two reference words}
+Fix any $i_0,e_0$. Every joint law satisfies
+\[
+\begin{aligned}
+ \sum_{i<j}(v_{i,ij}-v_{j,ij})
+  &\le \frac{n^2-1}{2}\Prb(a_{i_0}=b_{e_0})\\
+  &\quad+(n-1)\sum_i\Prb(a_i\ne a_{i_0})
+         +2\sum_e\Prb(b_e\ne b_{e_0}).
+\end{aligned}\tag{4}
+\]
+Indeed, change every first-bit indicator to the common reference indicator. The discrepancy at an incidence is at most the sum of the two indicated first-bit discrepancies. When the reference bits agree, the remaining deterministic sum is $\sum_{i<j}(x_i-x_j)y_{ij}$ with signs $x,y$. With $k$ positive $x_i$ this is at most $2k(n-k)\le(n^2-1)/2$. This last sign inequality is the known $Z_n$ inequality of Vértesi and Pál [1, equation (17c)].
+
+\topic{The data}
+Let $M$ be the least even integer at least $m$. Put
+\[
+       \lambda=1/M,\quad \eta=1/10,\quad
+       c_0=(s+1)/n,\quad c=c_0+\eta/m.
+\]
+Use $u=1$ and $v=0$ for distinct words on the same side. Across the sides use
+\[
+                 u_{i,e}=2\lambda-1,\qquad v_{i,e}=\lambda cW_{ie}. \tag{5}
+\]
+The discrepancy sums vanish and (4) fails by $2\lambda\eta$. To finish the proof we construct all the promised laws.
+
+\newpage
+\head{10}{The 15-word example and the two separate laws}
+At $n=5$ there are ten right words. The first bits within each side agree. The first bits across the two sides agree with probability $1/10$. For the second scores the array below lists all the cross entries, with $c=61/100$. Within a side the second scores are zero.
+
+\vspace{176pt}
+Each row meets four oriented edges. In (4) the two incidences of each column contribute $122/1000$. The total $1.22$ exceeds $1.20$. All 105 pair entries, in agreement coordinates, are supplied in \code{examples/wide15.json}.
+
+\topic{One ordinary sign law for each level}
+Return to arbitrary odd $n\ge5$. For $u$, take one common bit in each group with agreement probability $\lambda$ across the groups. For $v$, index the left words modulo $n$. For each offset $1\le d<n$ match word $i$ with right word $\{i,i+d\}$. No right word occurs twice in that matching since $2d\not\equiv0\bmod n$. The matchings partition the incidences.
+
+Choose each matching with probability $\lambda c$ and take the empty matching with the remaining probability. Give each matched pair sign product $W_{ie}$ using a fresh uniform sign at each pair. Give independent uniform signs to the singletons. This realizes $v$ on every entry, so both matrices pass every ordinary sign inequality.
+
+\topic{What the joint construction must do}
+Choose an arbitrary incidence $(i_*,e_*)$. We will change just this entry of $v$ by $-2\lambda\eta W_{i_*,e_*}$ and realize the entire modified table. Any omitted word has an incident edge. Choosing it gives the desired law on the remaining words.
+
+\newpage
+\head{11}{The left signs on a parity agreement}
+The two sides have common first bits within each side. We first work on the event that the two common bits agree. On this event we need cross products $cW_{ie}$, with just the chosen entry changed to $(c-2\eta)W_{i_*,e_*}$.
+
+Let $\mu_0$ be the uniform law of a vector $X$ with exactly $s$ positive left signs. The probabilities of $++$, $--$, and a split on the special edge $e_*$ are
+\[
+        A_0=\frac{s-1}{2n},\qquad B_0=\frac{s+1}{2n},\qquad C_0=\frac{s+1}{n}.
+\]
+Preserve the conditional law in each case, and use the new probabilities
+\[
+ C=c-\eta,\qquad A=(n-2)(c-C/2)-s(1-C),\qquad B=1-A-C.
+\]
+Write $\mu$ for this law. The split probability on $e_*$ is $C$, and the split probability at any adjacent edge is
+\[
+                  \frac{A(s+1)+Bs}{n-2}+\frac C2=c .
+\]
+By permutation symmetry the disjoint edges all have the same split probability. Each outcome splits exactly $s(s+1)$ edges, and $C+(m-1)c=s(s+1)$, so the disjoint edges also split with probability $c$.
+
+\topic{Room to change conditional means}
+Direct substitution gives
+\[
+ \begin{aligned}
+ A-A_0&=\frac{\eta}{m}\left(n-2-\frac{m-1}{2}\right)
+                         \in[-\eta/2,0],\\
+ B&\ge B_0,\qquad C\ge C_0/2.
+ \end{aligned}
+\]
+As $A_0\ge1/10$, the new measure dominates $\mu_0/2$. At a right edge $e=ij$ begin with conditional mean $(X_i-X_j)/2$ for its sign. The expected product with $X_k$ is
+\[
+             \Prb(X_k\ne X_j)-\Prb(X_k\ne X_i).
+\]
+This gives the split probability at the first endpoint, its negative at the other and zero at all unrelated positions except possibly the other special endpoint when the two edges are adjacent.
+
+\newpage
+\head{12}{Completing all entries but one}
+Adjust a right conditional mean by adding a signed measure $\nu_e$ divided pointwise by $\mu$. We use only events on which the initial mean was zero.
+
+\topic{The special edge}
+Put $\beta=-\eta W_{i_*,e_*}$. Take $\nu_e$ to be $-\beta/2$ times $\mu_0$ conditioned on $++$ at this edge and $-3\beta/2$ times $\mu_0$ conditioned on $--$. Both endpoint expectations change by $\beta$. The other left signs have conditional means $-3/(n-2)$ and $1/(n-2)$, so these corrections cancel at every other entry. The absolute masses $\eta/2$ and $3\eta/2$ fit in $A_0/2$ and $B_0$.
+
+\topic{Each adjacent edge}
+Let $i'$ be the common endpoint and $k$ the other special endpoint. The unwanted entry is $\eta W_{i',e}$ at $k$. Put $\beta=-\eta W_{i',e}$. Take $-\beta/2$ times each uniform law conditioned on $++$ or $--$ at $e$ and $X_k=-1$. This changes the expectation at $k$ by $\beta$ and both endpoints by zero. The remaining corrections vanish by symmetry and $\sum X_i=-1$. Each conditioning event has $\mu_0$ probability
+\[
+            \frac{s^2-1}{2n(2s-1)}\ge1/10.
+\]
+Hence $\eta/2$ fits within half the original mass. All modified means lie in $[-1,1]$. Use the original mean for every disjoint edge. Sample the right signs independently given $X$ using the resulting conditional means.
+
+\topic{Within-side correlations}
+With probability $\lambda$ use these signs and equal first bits. Otherwise use opposite first bits and the same sign law, multiplying each side by the corresponding initial segment of a fresh uniform balanced sign mask of length $M$. Two distinct mask coordinates have expected product $-1/(M-1)$. Their contributions within a side cancel because $\lambda-(1-\lambda)/(M-1)=0$. Across sides the second scores vanish on this event. We have obtained (5) with only the stated exception. This proves the theorem.
+
+At $n=5$ the verifier also constructs 40\,480 weighted assignments of actual residues for one completion, and checks their joint table entry by entry.
+
+
+\newpage
+\input{anchor}
+\newpage
+\head{13}{Several primes at once}
+With more than one retained prime, the natural indices are the divisors of a common modulus. Here is a four-word example with $M=12$. The entries are probabilities of equality modulo the indicated divisor.
+\begin{center}
+\begin{tabular}{@{}crrrrrr@{}}\toprule
+$d$ & 12 & 13 & 14 & 23 & 24 & 34\\\midrule
+2 & $1$ & $3/4$ & $3/4$ & $3/4$ & $3/4$ & $1$\\
+3 & $1/2$ & $0$ & $0$ & $0$ & $0$ & $1/2$\\
+4 & $1/2$ & $1/2$ & $0$ & $0$ & $1/2$ & $1/2$\\
+6 & $1/2$ & $0$ & $0$ & $0$ & $0$ & $1/2$\\
+12 & $0$ & $0$ & $0$ & $0$ & $0$ & $0$\\\bottomrule
+\end{tabular}
+\end{center}
+Here is one construction for the binary data. With probability $1/4$ use a common parity and let $12,34$ be the two classes modulo four. With probability $1/2$ use a common parity and the classes $13,24$. Otherwise take two different parity classes $12,34$ that stay intact at the next digit.
+
+In a triple of words just one of the pairs $12,34$ remains. Give the pair equal ternary symbols precisely in the second outcome, keeping all other ternary pairs different. This realizes the whole table on that triple. The program \code{product_lp.py} also constructs separate laws for all three maximal chains of divisors.
+
+\topic{An event that the chains miss}
+All parities agree with probability $3/4$. On this event, the zero entries at $14$ and $23$ modulo four force the two classes to be either $12,34$ or $13,24$. The latter case has probability at most $1/2$. Thus with probability at least $1/4$ the pairs $12,34$ both agree modulo four. Neither may then agree modulo three, since all entries at 12 vanish. No other ternary pair is allowed either. This would require four distinct symbols in a three-symbol alphabet.
+
+The combined test has $36\cdot14=504$ patterns of equalities. These are also verified by fixing the first residue to zero by translation and checking the remaining $12^3$ assignments. The next section explains how to use smaller sets of patterns on sparse graphs.
+
+\newpage
+\head{14}{Finding a test on a sparse graph}
+Take a finite list of agreements modulo divisors of $M$. A term $(i,j,d,b)$ contributes $b$ if $w_i=w_j\bmod d$. We want the minimum of a sum of these terms and a constant over all tuples $w$. Coefficients can have either sign.
+
+\topic{An exact reduction of each table}
+For every set of indices retain only the list of $\gcd(w_i-w_j,M)$ for its pairs. Two assignments have the same list exactly when they are related by permutations of the children at individual nodes of each prime-power tree. Indeed common prefix lengths determine the occupied blocks. Match these blocks by permutations, first at the root and then at each occupied child. Combine the resulting transformations by the Chinese remainder theorem.
+
+Use variable elimination [2]. Initially there is a table on each pair. Choose an index $i$ and gather all tables involving it. Let $B$ consist of their indices. For each possible pattern on $B$ add the table values. At each fixed pattern on $B\setminus\{i\}$ retain the minimum and an attaining extension. The symmetry just proved allows this extension to be used on any representative of that boundary pattern. Replace the tables by the new table and continue.
+
+Back substitution gives actual residues. Their original objective is evaluated again. At 100 indices arranged in a path with one term at 3 and another at 4 on each edge, the supplied example needs 594 pattern visits. The complexity depends on the sizes of the sets $B$, which can grow during elimination.
+
+\topic{Constructing or separating a law}
+For a list of proposed agreement probabilities, maximize the total mass of a mixture on a subset of tuples. Impose a unit bound and upper bounds $p,1-p$ on both outcomes of each specified event. Mass one gives a law. Otherwise let $y_0,y_e^+,y_e^-$ be the dual prices of those bounds. Minimize
+\[
+        y_0-1+\sum_e y_e^- +\sum_e(y_e^+-y_e^-)\one_e
+\]
+by the preceding procedure. A negative minimum supplies a new tuple. A nonnegative minimum certifies an inequality that the input violates by one less the optimum mass. The finite procedure in \code{word_oracle.py} uses rational arithmetic. It checks every law or separating certificate.
+
+\newpage
+\head{15}{From a local test to a quadratic certificate}
+For a probability law of a binary word let $z_t$ list the differences between the masses of the two children of each parent at level $t-1$. For two independent words the signed score at level $t$ is $\langle z_{i,t},z_{j,t}\rangle$. A missing word may be filled independently and uniformly, as may the remaining digits of a short word. Such a fill gives zero expected product at each newly filled digit.
+
+In the covering-system comparison [3,4], the vectors may also represent normalized differences of probability laws, when one is known to dominate a fixed fraction of the other. Each resulting row is again a law. Separate occurrences of a law in a test use independent draws. This is why inequalities valid for arbitrary joint words apply here.
+
+\topic{One constant for several levels}
+Suppose a valid test is $C+\sum b_{ij,t}g_{ij,t}\ge0$ and a price of $h$ integer units is assigned to it. The certificate multiplies its level-$t$ quadratic form by $2^{t-1}$. To use this test subtract $hb_{ij,t}/2^t$ at both symmetric positions for that pair before forming the quadratic bound. Pay $hC$ once. Indeed the quadratic term removed is $h\sum b_{ij,t}g_{ij,t}\ge-hC$. For linear combinations of coordinate laws expand the two outer products. The program requires the proposed pair multipliers to be integral.
+
+The optional input \code{--word-prices} to \code{proofs/haar.py} allows new tests of this type. For the forms of Section 12c the verifier checks the weights and all coefficients. Other rows are minimized using Section 14. An invalid test is rejected. The sample \code{examples/extra-cuts.json} contains (4) at five left words and a four-level facet of (3). The main numerical proof uses separate compact records.
+
+\topic{Scope}
+The construction is a way to verify and use additional constraints. A cut that separates a relaxed table need not improve a numerical endpoint after accounting for the other prices. The consistency tests alone also do not supply all conditions on actual moduli, which must be distinct and must cover every integer.
+
+\newpage
+\input{lattice_word}
+\input{roots_words}
+\input{sharp_words}
+\input{resistance_words}
+\input{cliques_words}
+\newpage
+\input{ordered_words}
+\newpage
+\input{signed_words}
+\newpage
+\input{divisor_words}
+\newpage
+\head{96}{Verification and sources}
+Run in \code{branch-transfer} with Python 3.10 or later. The optional minimum test at modulus nine also uses C++17.
+\begin{flushleft}\small\ttfamily
+python3 -B verify\_all.py words entries network\\
+python3 -B proofs/triple\_facets.py --depth 4\\
+python3 -B verify\_all.py nine-opt\\
+python3 -B proofs/linear\_prices.py examples/extra-cuts.json
+\end{flushleft}
+
+\topic{What is checked}
+The triple program isolates 3471 sample facets, verifies ranks on small instances and compares fixed-size feasibility with enumeration on 23\,100 arrays. It also checks 984 row-deletion completions through depth 64. The general statements in Sections 2--6 follow from the proofs there.
+
+The Lean file \code{Population.lean} proves the equivalence of the greedy integer decision and the existence of the five-state flows at arbitrary depth. \code{Sharp.lean} proves the large-size lower arithmetic from the stated moments. See \code{Resistance.lean} and \code{Clique.lean} for local parts of Sections 50 and 57. The full computation remains external to Lean.
+
+\topic{Sources and context}
+{\small
+[1] T. Vértesi and K. F. Pál. \href{https://arxiv.org/pdf/0712.4225\#page=4}{Generalized Clauser-Horne-Shimony-Holt inequalities maximally violated by higher dimensional systems}. Version 2, 2008. Equation (17c) is the sign inequality used in Section 9.
+
+[2] R. Dechter. \href{https://ics.uci.edu/~dechter/publications/r76A.pdf}{Bucket elimination. A unifying framework for reasoning}. Artificial Intelligence 113 (1999), 41--85. The tables in Section 14 specialize variable elimination to prefix patterns.
+
+[3] T. Zhou. \href{\repo}{Distinct covering systems and the minimum modulus}. Research archive, revision \code{52f907582de7}. In particular see the mod-four and dyadic-balance notes.
+
+[4] \emph{Residue contrasts in distinct covering systems}. Companion research draft, Sections 8 and 9. See also \code{FULL_LEVELS.md} and \code{DIVISORS.md}.
+
+[5] J. Fairbrother, A. N. Letchford and K. Briggs. \href{https://doi.org/10.1007/s10589-017-9967-9}{A two-level graph partitioning problem arising in mobile wireless communications}. Computational Optimization and Applications 69 (2018), 653--676.
+
+[6] J. Edmonds. \href{https://doi.org/10.1007/3-540-36478-1_2}{Submodular Functions, Matroids, and Certain Polyhedra}. LNCS 2570 (2003), 11--26. The greedy rule in Section 22 is a prior method.
+
+[7] M. Imase and M. Itoh. \href{https://doi.org/10.1109/TC.1981.1675809}{Design to Minimize Diameter on Building-Block Network}. IEEE Transactions on Computers C-30 (1981).
+}
+\vfill
+{\small\color{slate}These results are provided for review. The elementary sign bound and the general elimination method are prior tools. No claim of bibliographic priority is made.\par}
+\end{document}

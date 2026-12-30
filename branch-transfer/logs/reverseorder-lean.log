@@ -1,0 +1,6 @@
+'C90.ReverseOrder.splitSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.ReverseOrder.nonnegMass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.ReverseOrder.allCutoffs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.ReverseOrder.singleLevel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.ReverseOrder.twoDigits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.ReverseOrder.localCharge' depends on axioms: [propext, Classical.choice, Quot.sound]

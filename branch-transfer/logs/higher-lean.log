@@ -1,0 +1,5 @@
+'C90.Higher.markPrice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.Higher.finite_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.Higher.binary_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.Higher.debit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.Higher.integrated' depends on axioms: [propext, Classical.choice, Quot.sound]

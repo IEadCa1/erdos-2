@@ -3,4 +3,5 @@
 *.zip binary
 proofs/** -text
 dyadic/** -text
+branch-transfer/** -text
 archive/C90-dyadic-replay.txt -text

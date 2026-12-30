@@ -1,0 +1,38 @@
+Initial primes (2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37) retained prime 2, increasing order
+Q upper 0.7808070099686358 minimum weight lower 0.5526728636187052
+10 groups done
+20 groups done
+30 groups done
+40 groups done
+50 groups done
+60 groups done
+70 groups done
+80 groups done
+90 groups done
+100 groups done
+110 groups done
+120 groups done
+130 groups done
+140 groups done
+150 groups done
+160 groups done
+170 groups done
+180 groups done
+190 groups done
+200 groups done
+210 groups done
+220 groups done
+230 groups done
+primes 6481, odd roots 168525, groups 239
+initial adjustment / S = -25920531068708065 / 1152921504606846976
+through 113 cumulative signed price / S = 294674623072847973 / 1152921504606846976
+through 353 cumulative signed price / S = 569109829944899721 / 1152921504606846976
+through 997 cumulative signed price / S = 741726721790687612 / 1152921504606846976
+through 4999 cumulative signed price / S = 863230237035052594 / 1152921504606846976
+through 9973 cumulative signed price / S = 884943637622104942 / 1152921504606846976
+through 64997 cumulative signed price / S = 905264227466599873 / 1152921504606846976
+uniform lower numerator = 905264227466599873
+Price after old-later and transported allowances lower 0.7851915536741595
+Old-old allowance upper 0.0037063459129190
+Enlarged budget residual lower 0.0006781977926048
+PASS for the stated method only. This gives no lower bound on C90.

@@ -1,0 +1,348 @@
+% XeLaTeX, two passes. The figures are drawn directly in TikZ.
+\documentclass[UTF8,12pt,a4paper,fontset=fandol,scheme=plain]{ctexart}
+\usepackage[left=27mm,right=27mm,top=25mm,bottom=24mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,booktabs,array,enumitem,xcolor}
+\usepackage[unicode,colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{182F45}
+\definecolor{sea}{HTML}{006B63}
+\definecolor{pale}{HTML}{EAF4F2}
+\definecolor{slate}{HTML}{466174}
+\definecolor{brick}{HTML}{934221}
+\hypersetup{urlcolor=sea,linkcolor=sea,pdftitle={从模四到任意二进制深度},pdfsubject={Erdős 第 2 题的计算机辅助研究草稿}}
+\setmainfont{texgyrepagella-regular.otf}[BoldFont=texgyrepagella-bold.otf,ItalicFont=texgyrepagella-italic.otf]
+\setsansfont{texgyreheros-regular.otf}[BoldFont=texgyreheros-bold.otf]
+\setmonofont{lmmono10-regular.otf}[Scale=.95]
+\usepackage{fancyhdr,tikz}
+\definecolor{water}{HTML}{356B91}
+\definecolor{light}{HTML}{F5F8FA}
+\definecolor{linegray}{HTML}{D3E1E6}
+\setlength{\headheight}{18pt}
+\setlength{\headsep}{10pt}
+\setlength{\footskip}{35pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\color{sea}\sffamily\scriptsize 二进制路径与加权重排}
+\fancyhead[R]{\color{slate}\sffamily\scriptsize ERDŐS 2 \quad / \quad 90a}
+\fancyfoot[L]{\color{slate}\sffamily\scriptsize 加权重排\qquad 研究草稿}
+\fancyfoot[R]{\color{sea}\sffamily\bfseries\small\thepage}
+\renewcommand{\headrulewidth}{0.2pt}
+\renewcommand{\footrulewidth}{0.2pt}
+\newcommand{\en}[1]{{\sffamily\bfseries\small\color{sea}#1}}
+\newcommand{\pa}[2]{\emphzh{#1}\quad #2}
+\newcommand{\bit}[1]{\mathsf{#1}}
+\newcommand{\loss}{\mathcal L}
+\newcommand{\upset}{\mathcal U}
+\newcommand{\freq}{\operatorname{ht}}
+\newcommand{\card}[1]{\lvert#1\rvert}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7pt}
+\setlength{\emergencystretch}{2em}
+\linespread{1.29}
+\raggedbottom
+\newcommand{\head}[2]{\newpage\phantomsection\pdfbookmark[1]{#2}{sec#1}{\Large\sffamily\bfseries\color{sea}#1\hspace{.75em}#2\par}\vspace{4pt}}
+\newcommand{\subt}[1]{\par\vspace{3pt}{\sffamily\bfseries\color{slate}#1}\par\nobreak\vspace{-2pt}}
+\newcommand{\panel}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\colorbox{pale}{\begin{minipage}{\dimexpr\linewidth-18pt\relax}#1\end{minipage}}\endgroup\par}
+\newcommand{\emphzh}[1]{{\sffamily\bfseries\color{sea}#1}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\pos}[1]{\left(#1\right)_{+}}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\fl}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\repo}{https://github.com/IEadCa1/erdos-2/tree/52f907582de7ee0c6eed0a1bc4497803ee452b6e}
+
+\begin{document}
+\color{ink}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\setlength{\jot}{3pt}
+
+
+\newcommand{\Ct}{C}
+\newcommand{\Ptt}{P}
+\newcommand{\patt}[1]{\bigl(#1\bigr)}
+\newcommand{\law}{\mathcal Z}
+\newcommand{\meet}{\cap}
+\newcommand{\join}{\cup}
+\newcommand{\real}{R}
+\newcommand{\nest}{N}
+\newcommand{\pospart}[1]{(#1)_+}
+
+\newcommand{\arm}[3]{%
+ \begin{scope}[xshift=#1cm]
+ \node[text=slate] at (3.1,3.65){#2};
+ \foreach \x/\u in {1.6/1,4.6/3}{
+ \draw[linegray,very thick](3.1,2.94)--(\x,1.95);
+ \draw[linegray,very thick](\x,1.95)--(\x-.73,.78);
+ \draw[linegray,very thick](\x,1.95)--(\x+.73,.78);
+ \node[draw=slate,fill=white,rounded corners=2pt,text=slate] at (\x,1.95){$\u\bmod 4$};
+ }
+ \node[draw=slate,fill=white,rounded corners=2pt,text=slate] at (3.1,2.94){奇数};
+ \foreach \x/\y/\a/\tone in {#3}{
+ \path[draw=\tone,fill=\tone!9,rounded corners=2pt] (\x-.49,.40)rectangle ++(.98,.76);
+ \node[text=\tone] at (\x,.78){$\a$};
+ \node[text=ink] at (\x,.02){$\y$};
+ }
+ \end{scope}}
+\thispagestyle{empty}
+\phantomsection\pdfbookmark[1]{从模四到任意二进制深度}{front}
+\en{ERDŐS 2\qquad /\qquad 优化常数 90a\qquad 方法札记}
+\vspace{14pt}
+
+{\sffamily\bfseries\fontsize{24}{32}\selectfont 从模四到任意二进制深度\par}
+\vspace{5pt}
+{\sffamily\bfseries\fontsize{15}{22}\selectfont\color{sea} 两种逐轴顺序都失效时，怎样保住正的下界\par}
+\vspace{9pt}
+
+每个偶数行在模三的第 $0,1$ 两格各有一份权重。每个奇数行只有一份，落在第 $0$ 或 $2$ 格。重排预算为 $1$。下面按低位在先画出奇数一侧，框里的数是模三标签，框下的数是模八余数。
+
+\begin{center}
+\begin{tikzpicture}[font=\small,x=1cm,y=1.1cm]
+\arm{0}{按第三位分配}{.87/1/0/sea,2.33/5/2/water,3.87/3/0/sea,5.33/7/2/water}
+\arm{7.15}{按第二位分配}{.87/1/0/sea,2.33/5/0/sea,3.87/3/2/water,5.33/7/2/water}
+\draw[linegray] (6.67,-.90)--(6.67,3.9);
+\node[sea,font=\bfseries] at (3.1,-.70){联合最优总量 $1$};
+\node[slate,font=\bfseries] at (10.25,-.70){联合最优总量 $0$};
+\end{tikzpicture}
+\end{center}
+
+\panel{\emphzh{两张表只交换了一对标签。}\quad 只看行和、列和与奇偶支总量，两者完全相同。逐轴法先看哪一边都只能保证零。左图中，模四的两个奇数支里都出现了两种颜色，这一点能把平均下界从零提高到 $1/24$。}
+
+\subt{本文证明了什么}
+保留任意多位二进制数字，另一坐标可取任意素数幂。只要每个奇偶支上至多有两个带权的完整列，最优价格就能沿树用加法和取小算出。允许单格权重超过预算。这里的最优性指第 1 节所列的局部费用模型。
+
+与前一份十二格札记相比，模八已经没有逐轴法与联合法之间的统一倍数界。第 7 节给出精确的最大加法差值。
+
+\head{1}{两个费用与一笔重排预算}
+一棵树读 $d\ge1$ 位二进制数字，另一棵树有 $n$ 个等可能的叶子，例如 $n=3^b$。每层的分支数相同是指该层的所有父节点都有一样多的子节点。两棵树都从最低位开始读。
+
+\subt{状态}
+每个非根节点是一个标记。保留某个标记时，须保留其所有非根祖先。这样的集合叫作理想。一对理想 $(X,Y)$ 是一个状态。$P_x,Q_y$ 是走到叶子的路径，$O$ 是两边都空，$C_i,T_j$ 是两边分别保留前 $i,j$ 层全部标记的状态分量。
+
+\subt{费用}
+$R$ 表示后续坐标保留真实标签时的费用，$N$ 表示后续坐标对齐后的费用。要求每个状态上 $D=N-R\ge0$。固定其中一棵树的理想，另一棵树上的 $F=R,N$ 都满足
+\[
+ F(U)+F(V)\le F(U\cap V)+F(U\cup V).
+ \tag{1}
+\]
+这就是逐轴的超模性。它保证把同一费用下的两份理想换成交集和并集时，总费用不减。
+
+若第一棵树对齐，二进制恰好连续命中 $i$ 位的份数为 $b_i=2^{d-i-1}$，最后一层 $b_d=1$。若第二棵树第 $j$ 层有 $n_j$ 个节点，令 $n_0=1$，相应份数为 $t_j=n/n_j-n/n_{j+1}$，末层取 $1$。定义
+\[
+ L(N)=\sum_{i,j} b_it_j N(C_i,T_j)-\sum_{x,y} N(P_x,Q_y).
+\]
+分别在两棵树上排序给出 $L(N)\ge0$。
+
+\panel{给定预算 $a\ge0$ 及非负权重 $h_{xy}$。本文求使得
+\[
+ aL(N)+\sum_{x,y}h_{xy}D(P_x,Q_y)\ \ge\ cD(O)                       \tag{2}
+\]
+对所有上述费用都成立的最大 $c$。换成平均系数时要除以 $2^dn$。}
+
+覆盖系统中，一列只有在它要求的所有标记都保留时才参与费用。非负插入量与递增差分给出式 (1)。$D(O)$ 是删除依赖这两棵树的列后，下一坐标的重排损失。
+
+\head{2}{只要两个数就能向上传递}
+先把每个权重截成 $w_{xy}=\min(h_{xy},a)$。假设每个奇偶支上，正权重只可能出现在该支指定的两列中。两支的列对允许不同。先讨论最有意思的情形。
+
+\subt{两个列对不同，而且同一对的两列在第一位就分开}
+在一个奇偶支中，称两列为 $A,B$。对从该支根节点开始的每个节点 $v$，记
+\[
+        U_v=\sum_{x\text{ 在 }v\text{ 下}} w_{xA},\qquad
+        V_v=\sum_{x\text{ 在 }v\text{ 下}} w_{xB},\qquad
+        m_v=\min(U_v,V_v).
+\]
+只给 $m_v$ 还不够。再记一个数 $p_v$，它在叶子上等于 $m_v$。对两个子节点 $l,r$，用下面的公式。
+\panel{\emphzh{路径定理}\quad 从叶子往上计算
+\[
+      p_v=\min(p_l+m_r,\,m_l+p_r),\qquad
+      c=\min(p_{\text{偶}},p_{\text{奇}}).
+\]
+最后的 $c$ 就是式 (2) 中的最优总量。只需对每个节点计算一次。}
+
+\subt{另一种读法}
+从该奇偶支的根走向一个叶子。每次，把没有走进去的子树整个留在一旁。最后再把走到的叶子单独算一份。每一份都取两列总权重中的较小者，全部相加。遍历所有路径，最小的和正是 $p_v$。递推式中的两种选择就是第一次向左或向右走。
+
+\subt{其他情形}
+如果任一支所有正格子都共用第二棵树的同一个第一位，最优总量为零。若某支没有正格子，同样为零。
+
+若两支的列对相同，且两列第一位不同，取两个奇偶支与两列组成的四个小计中最小的一个。先按每一列删去较重的奇偶支，再从两个剩余量中取小，就给出这个数。第 6 节说明如何取等。
+
+
+\head{3}{一棵树里有多少对能同时得到}
+先设所有份数都是整数。在同一叶子，把不同颜色的份数尽量两两配完，共有 $m_x$ 对。向上走，把未配的部分交给父节点。在每个分叉点继续配对。在节点 $v$ 会新配出
+\[
+                       d_v=m_v-m_l-m_r\ge0
+\]
+对。每对的两片叶子分别属于左右两支。配完以后交上去的只剩一种颜色，总量为 $|U_v-V_v|$。
+
+\subt{一条路径的代价}
+在一个奇偶支的根 $s$ 处，令 $H_s$ 为一条向下的路径上所有 $d_v$ 之和的最大值。叶子不计入这个和。于是
+\[
+             H_v=d_v+\max(H_l,H_r),\qquad p_s=m_s-H_s .             \tag{3}
+\]
+第二式可从叶子往上归纳。把第一个等式代入 $m_v-H_v$，正好得到第 2 节的两项取小。
+
+\begin{center}
+\begin{tikzpicture}[font=\small]
+\foreach \x/\z in {3/1.45,9/7.45}{
+ \draw[very thick,linegray] (6,3.5)--(\x,2.15)--(\z,.72);
+ \draw[very thick,linegray] (\x,2.15)--({\z+3.1},.72);
+}
+\draw[sea,very thick] (6,3.5)--(9,2.15)--(7.45,.72);
+\foreach \x/\y/\z in {6/3.5/{1},3/2.15/{2},9/2.15/{1},1.45/.72/{0},4.55/.72/{1},7.45/.72/{3},10.55/.72/{0}}{
+ \node[draw=slate,fill=white,rounded corners=2pt,minimum width=9mm] at (\x,\y){$\z$};
+}
+\foreach \x/\y/\z in {6/3.5/{1},3/2.15/{2,3},9/2.15/{2},4.55/.72/{4},7.45/.72/{3,4,5}}{
+ \node[anchor=west,text=water,font=\footnotesize]at (\x+.51,\y+.06){\z};
+}
+\node[text=slate,font=\footnotesize]at (6,-.14){框内是新配对数，框外是批次编号。绿色路径上的总数为 $5$。};
+\end{tikzpicture}
+\end{center}
+
+\subt{怎样分批}
+同一分叉点上的新配对先后编号。编号从这条路径上所有严格祖先的新配对数之和再加一开始。这样一共使用 $H_s$ 批。每批中的分叉点互不为祖先，这正是反链。
+
+图中有八个新配对，分成五批。第 $2,3,4$ 批各有两对，第 $1,5$ 批各有一对。下节说明为什么每批能保住“批内配对数减一”，而同一个叶子直接配出的部分全部保留。
+
+\head{4}{反链让两种颜色得到相同的交集}
+将第一个函数 $R$ 的带权份数摆在各格。每次只在一棵树上做式 (1) 的交并替换，另一棵树的理想必须完全相同。
+
+\subt{一批有 $k$ 对}
+记配对为 $(x_j,A)$ 与 $(x'_j,B)$。每一对走到自己的分叉点之前，二进制路径完全相同。现在在 $A$ 列把这 $k$ 个二进制理想排序，再在 $B$ 列独立排序。排序指不断把互不包含的两个理想换成交与并，直至它们构成包含链。这个过程必然停止，因为每一步都使基数平方和严格增加。
+
+\panel{排好后，第 $r$ 大的理想恰好由原来出现至少 $r$ 次的节点组成。两列中除最大者外，所有理想都逐个相同。}
+
+为什么相同？每个配对所在的节点以下，其他配对的叶子都进不去，所以每色至多有一条路径经过。其余地方，每一对的两条路径经过的节点都一样。于是出现次数至少为二的各级集合完全相同。
+
+两边已有 $k-1$ 个共同的二进制理想。在这些位置改为对第二棵树做交并。两列第一位已经不同，所以每一次都能留下一个空的第二理想。每个叶子上直接配出的两份也能这样做。
+
+\subt{从每个奇偶支到全空状态}
+在支 $s$ 上共有 $m_s$ 对，每批只暂时搁置一对，因而得到 $m_s-H_s=p_s$ 份第二理想为空的状态。二进制理想仍在本支内。两支在第二理想为空的那些位置两两配对，二进制交集也为空。于是得到 $\min(p_{\text{偶}},p_{\text{奇}})$ 份 $O$。
+
+\subt{回到封面}
+左图把 $(1,0)$ 与 $(5,2)$ 配成一对，把 $(3,0)$ 与 $(7,2)$ 配成另一对。两个分叉点互不包含，所以在同一批。第 $0$ 列的两条路径相交只留奇标记，第 $2$ 列也一样。对这两个奇标记再做一次模三交并就得到了空的模三理想。偶数支任取一行即可与它配合。
+
+\head{5}{为什么保留的份数真的可以使用}
+把当前所有 $R$ 换成 $N$，因为 $N\ge R$，仅在 $O$ 上的费用增量就至少有 $cD(O)$。加回每格最初留下来的 $a-w_{xy}$ 份 $N$。接下来必须把所有状态排成式 (2) 里完整层的分布。
+
+\subt{第一步，在原叶子找另一种颜色}
+同一叶子最早已经把能配的全部配完。若某色还剩 $u-v$ 份，其中 $u\ge v$，则另一色的保留份数为 $a-v\ge u-v$。所以第一遍中每一份参加分批的叶子，都能在原叶子找到一份相反颜色的备用份数。
+
+\subt{第二步，再排一遍同样的批次}
+把这些备用份数按原来各批的名单重新排序，两种颜色互换。上一次搁置的两个最大理想，现在各自都找到了相同理想的另一种颜色。新排出的其余 $k-1$ 个小理想也能相配。剩下没有用过的叶子份数，两色恰好同样多，在本叶子互相配完即可。
+
+\subt{第三步，让第二棵树的每一层恢复原计数}
+每个奇偶支使用的两列都已经变成空理想和两列路径的并。只在空理想那边跨过奇偶支。在并的那边，每个二进制标记的总出现次数等于本支每个原二进制叶子各取 $a$ 份时的次数。其他未选的列也满足同样的计数。
+
+因此，可以把并这一组和其他各列分别按二进制理想排序。排序后的每一列都有完全相同的二进制理想序列。取相同位置，把另一坐标排成链。两条被合并路径没有共同标记，所以另一坐标各标记的出现次数与所有列各出现一次时相同，只少一个空理想。这个空理想正是前面先提出来的那一份。
+
+\panel{最后在每一个完整的第二层状态分别排二进制理想，包括此前提取的空状态。最终每个 $(C_i,T_j)$ 恰有 $ab_it_j$ 份。这证明了所求的下界。}
+
+有理权重先通分。一般实数权重由连续性得到。整个过程只用式 (1) 和 $N\ge R$，没有要求两棵树之间的混合差分有固定符号。
+
+
+\head{6}{用一条路径构造取等费用}
+选出价格较小的奇偶支，称为本支。把本支的列写成 $\alpha,\beta$，让 $\beta$ 在另一支上没有正权重。这可以做到，因为两列对不同。记 $e(X)$ 表示二进制理想中是否有另一支的奇偶标记，$u(Y),v(Y)$ 分别表示第二棵树的两个末端标记 $\alpha,\beta$ 是否在。
+
+选出第 2 节的一条最小路径。沿途的标记记为 $z_1,\ldots,z_d$。第 $r$ 份是走过 $z_r$ 后留在旁边的子树，最后一份是最末叶子。若第 $r$ 份中 $\alpha$ 列较小，则取 $a_r=1$，否则取 $a_r=0$。平手时可以任选。令 $a_0=0$，
+\[
+             A(X)=\sum_{r=1}^d(a_r-a_{r-1})\one_{z_r\in X}.
+\]
+由于理想保留所有祖先，这个和恰是最后一个保留标记的 $a_r$，没有保留标记时为零。
+
+\panel{取
+\[
+               H=(1-e)(1-u)+ev+A(X)(u-v).
+\]
+$H$ 在每个轴上都是模函数，亦即交并不改变两项之和。$H(O)=1$，在所有理想对上只能取 $0$ 或 $1$。}
+
+在另一支的真实路径上，$H=v$，没有带权的格子被计入。在本支的第 $r$ 份上，两列的 $H$ 分别是 $a_r,1-a_r$，恰好计入较小的那一列。若所有权重都不超过预算，取 $R=-H,N=0$ 即达到等号。
+
+\subt{两列对相同的情形}
+若最小的四格小计属于本支 $\alpha$ 列，取 $H=(1-e)(1-v)$。它只计入本支的 $\alpha$ 列。若本支只有一个活跃的首位，用同一式子，让 $v$ 表示该首位是否在即可得到零。若预算为零，直接取 $N$ 为空状态的指示函数，$R=0$。
+
+\subt{原始权重超过预算时}
+对本支每个被 $H$ 计入且原权重大于预算的叶子做标记。还要对 $N$ 作一次修正，才能只按预算收费。下一页给出这个修正以及最大可能改进。
+
+\head{6a}{截去超额权重为什么仍然最优}
+对任意二进制理想 $X$，找最小路径上最后一个保留节点的序号 $r$。只有第 $r$ 份里出现已标记的末端叶子，且 $a_r=1$ 时，才令 $q_\alpha(X)=1$，其余均取零。$q_\beta(X)$ 改为要求 $a_r=0$。若没有路径节点在 $X$ 中，两者都为零。
+
+\subt{检查次模性}
+从当前理想外，任选两个现在就能添加的节点。若都不会延长选定路径，检查的只是有没有碰到某个固定集合，边际增加量不升。若一个节点恰好会延长路径，另一个节点就不可能是它的后代。延长路径后，新检查的部分已经完全在刚进入的子树里，另一个节点的边际贡献变成零，原来则非负。
+
+所以两个 $q$ 都满足式 (1) 的反向不等式。取
+\[
+      Q=q_\alpha u(1-v)+q_\beta v(1-u).
+\]
+对第二棵树，其唯一的交叉项系数是 $-(q_\alpha+q_\beta)$，也满足次模性。若 $(u,v)=(1,0)$，$H=A$；若 $(u,v)=(0,1)$，$H=1-A$。由此在每个状态上都有 $0\le Q\le H$。两个末端标记深度相同，故 $Q$ 在完整层上恒为零。
+
+\panel{令 $R=-H,N=-Q$。在每个带权路径对上，$Q$ 只在被标记的收费格取一。这些格的 $D=0$，而 $aL(N)$ 恰好为每格付出 $a$。其余格仍按原权重计算。}
+
+若两支列对相同，只需把 $q_\alpha$ 取成“另一支奇偶标记不在，且出现了一个待截断叶子”的指示函数，令 $q_\beta=0$。加上另一支奇偶标记只会压低叶子标记的边际贡献，因而仍次模。
+
+\subt{最优性的范围}
+用一对要求相反辅助数字的列，可以把上述两个函数实现为抽象插入费用之差。构造见《十二个余数格》第 12 节。具体的覆盖系统还会固定模数与筛法，这里没有宣称它们一定能取到同样的等号。
+
+\head{7}{可以多保留多少总权重}
+假设两支的列对不同，每对的第一位都不同。在第一种顺序下，一列要删去较重的奇偶支。至多只有一个共同列能留下正数，再删掉那个列的第一位即可全部清零。反过来，先按每一行的两个数取小，再按奇偶支取小，得到
+\[
+                  B=\min_{s}\sum_{x\in s}m_x .
+\]
+任意拆分也只能达到 $B$。前一种顺序在每张更小的表上都是零，后一种顺序的结果在加表时超可加。
+
+\subt{最大加法差}
+对每个叶子，在两列同时减去较小的量 $m_x$。每一条路径的总价都恰好减去所在支的叶子小计。剩余每行至多一个非零权重，把这些权重增加到预算 $a$，价格只会上升。
+
+当 $a>0$ 时，缩放到预算 $1$。每支有 $2^{d-1}$ 个叶子，至多配出 $2^{d-2}$ 对。如果确有配对，至少有一个分叉点产生新配对，最大路径和至少为 $1$。由式 (3)，取原先叶子小计较小的一支，得到
+\[
+                    c-B\le (2^{d-2}-1)a \qquad(d\ge2).
+\]
+
+\begin{center}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{lrrrrr}
+\toprule
+二进制模数 & $4$ & $8$ & $16$ & $32$ & $64$\\
+\midrule
+逐轴法的总量 &0&0&0&0&0\\
+联合最优总量 &0&1&3&7&15\\
+平均系数 &0&$1/24$&$1/16$&$7/96$&$5/64$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+表中取预算 $1$，另一轴用单个模三数字。每个偶数行的第 $0,1$ 列均为 $1$。每个奇数行只用一列，按所读的最后一位决定用 $0$ 还是 $2$。所有新配对都在最底层，任何一条路径最多经过其中一对。这个例子达到上界。
+
+\panel{从模八起，逐轴法给零的时候也能有严格正的联合下界。这组例子里的平均系数趋于 $1/12$。}
+
+\head{8}{为何恰有 1,416 张改进表}
+在一个奇偶支上固定两列，每格权重为 $0$ 或 $1$。子树高度为 $j$ 时，叶子数为 $m=2^j$。每片叶子有四种写法，记其中令路径价格为零的表数为 $z_j$。
+
+若一列完全是零，另一列可以任意填写。减去全零表的重复计数，两个列总量的较小者为零的表数是
+\[
+                     u_j=2\cdot 2^m-1 .
+\]
+由递推式，父节点价格为零，等价于一边路径价格为零且另一边较小总量为零。两种方向同时成立，等价于两边较小总量都为零。容斥给出
+\[
+                    z_0=3,\qquad z_{j+1}=2u_j z_j-u_j^2.
+\]
+模八的奇偶支各有四片叶子。因此 $z_1=9,\ z_2=77$。每支的 $256$ 种表中，联合价格为正的有 $179$ 种，逐轴价格为正的只有 $256-3^4=175$ 种。两支都为正时最终价格才为正，差值恰为 $179^2-175^2=1416$。
+
+四叶的零一表上，路径价格要严格超过行内直接配对数，必须两个底层分叉点都能新配一对。这样四行都只用一色，直接配对数必为零。因此这 $1416$ 张也是全部严格改进表。
+
+\subt{复算}
+在包中执行
+\begingroup\small\par
+\code{python3 -B proofs/path_prices.py examples/path-eight.json}\\
+\code{python3 -B proofs/path_prices.py}\\
+\code{lean -DwarningAsError=true lean/PathPrices.lean}
+\endgroup
+
+第一条直接算封面左图。第二条另做所有 $65536$ 张表的核对，并追踪两遍排序、完整层计数和超额权重的取等构造。第三条使用 Lean 4.37.1 与 Std，检查任意有限二叉树上两种递推的等价性和加法界的算术部分。排序与取等的普遍证明在正文中。
+
+{\small\color{slate}输入的每一行按该奇偶支指定的列对排列。行号按通常的整数余数排列。两棵树都先读低位。}
+\end{document}

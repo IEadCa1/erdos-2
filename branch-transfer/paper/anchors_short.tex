@@ -1,0 +1,24 @@
+\newpage
+\head{C4}{Two complete layers may still miss a constraint}
+Here is a family independent of the endpoint calculation. Use $n+1$ labels modulo four with one distinguished label 0. Write $A,B$ for the two rows of agreements and $u=2A-1$, $v=2B-A$. Put
+\[
+ \begin{aligned}
+ R_{ij}&=(1-A_{0i}-A_{0j}+A_{ij})/2,\\
+ L_i&=1-A_{0i}+\sum_{j\ne i,\,j\ne0}
+              (1+v_{ij}-v_{0i}-v_{0j}-R_{ij}).
+ \end{aligned}
+\]
+Every joint distribution satisfies
+\[
+                         \sum_i L_i\ge\max_i |L_i| .
+\]
+To check this, in an actual tuple subtract the distinguished residue. Give the $k$ odd labels signs $+1,-1$ at residues 1 and 3. Write $D$ for their sum and $h$ for the number at 2. Each odd $L_i$ equals $\sigma_iD+2h$. A label at 2 gives $2k+4(h-1)$ and a label at zero gives zero. Weight the sum by ones with a single weight changed to zero or two. The resulting signed majority cannot have opposite sign to $D$, proving every linear inequality asserted.
+
+\topic{All proper subsets can be feasible}
+Take $n\ge3$, $p=1/n$, $r=p/(n-2)$, and specify
+\[
+ A_{0i}=B_{0i}=1-p,\quad A_{ij}=1-2p+2r,\quad B_{ij}=1-2p+r.
+\]
+Then $\sum_i L_i=-1/(n-2)$. Deleting one ordinary label gives an actual law. With probability $(n-1)/(2n)$ move two of those remaining to distinct odd residues and set the others to zero, using all zeros otherwise. Choose the pair uniformly. Deleting 0 gives another law, moving one random label to 1 with probability $1-1/(n-2)$ or to 2 with probability $1/(2(n-2))$.
+
+The companion \emph{Agreement laws for residue words}, Sections 12a--12d, gives separate laws for both full matrices and a facet proof. For $n\ge5$ exactly these $2n$ facets contain the face $\sum_i L_i=0$. The verifier can price them in quadratic time. Sections 8a--8c of that note also give a sharp factor four for equal sample sizes on four labels.

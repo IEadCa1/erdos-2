@@ -1,0 +1,21 @@
+\newpage
+\head{A3}{One charge per rough part}
+We give a second form of (16) that prices a whole rough part at once. Fix a squarefree $m=p\prod_{r\in J'}r$, with $p$ its largest prime and $j=|J'|\ge2$. At a history including $J'$ there are exactly $t$ possible smooth divisors $d\mid N$ in this group. Take the same $\theta$ for all of them. Their total unthinned weight is $t\theta_{\ell j}(t,T_+)$. No upper bound on $N$ is needed.
+
+\topic{The new source constraint}
+The activation factor is now $1/D_m$ with $D_m=\prod_{r\mid m}(r/c_r)$. The conditional expected weight is bounded above by
+\[
+ U_j\ \ge\ \E\left[\omega(\supp N)\tau(N)
+                  \,\theta_{Z+j,j}(\tau(N),T_-)\right].
+\]
+Use the same fresh hit count domination as in Section 11b. Subtract a lower value of the complementary moment, with $1-\theta$ in place of $\theta$, from the exact weighted first moment. Use $\lambda_1=2^{-38}$ and $D_m^-=2^{\min(5248,\,\sum b_r)/128}$, where the bin cap preserves $D_m^-\le D_m$. Use $b_j$ as in Appendix A1 for these bands. Raise $U_j$ to at least $1/2$ when $p_0\le2000$. Multiply the weight by $\min(b_j,\lambda_1 D_m^-/U_j)$. Each rough part now costs at most $\lambda_1$. Even when just one row of the group occurs, allow the group its entire charge.
+
+\topic{A different convolution}
+The bands end at the first prime $p$ with $400p\ge401p_0$ or the final prime. For $x_r=c_r/r$, form the polynomial
+\[
+ \prod_{37\le r<p}\left(1+\frac{x_r}{1-x_r}u+
+           \frac{x_r}{1-x_r}v z^{b_r}\right).
+\]
+Clamp $z$-exponents at the last bin. The coefficient of $u^i v^j z^b$, multiplied by $\prod(1-x_r)$, counts histories with $i$ unselected hits and $j$ selected hits at bin $b$. Use $i+j\le18$. The coefficient table uses scale $2^{56}$, the remaining probabilities scale $2^{60}$. For the smooth moment use the lower sublaw from Section 14 with weights $\omega$ restricted to $t\le100000$.
+
+The total credit is at least $0.1055782861486684$ and the subtotal with $j\ge3$ is at least $0.1043970866305158$. Use $\lambda_1$ in the strengthened form of (16) from Appendix A6, with the adjusted gap at most $0.0962163465959579$. This gives at least $2\,573\,390\,350$ distinct rough parts, including at least $2\,248\,704\,698$ with four or more prime factors. These tests are applied separately from the individual-row test.

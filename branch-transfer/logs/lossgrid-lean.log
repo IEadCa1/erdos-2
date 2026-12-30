@@ -1,0 +1,6 @@
+'C90.LossGrid.mixedFour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.LossGrid.mixedThirtySix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.LossGrid.exampleFails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.LossGrid.stepCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.LossGrid.move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.LossGrid.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,6 @@
+'C90.Variable.room' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.Variable.fifthReserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.Variable.normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.Variable.surplus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.Variable.squared' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.Variable.absence' depends on axioms: [propext, Classical.choice, Quot.sound]

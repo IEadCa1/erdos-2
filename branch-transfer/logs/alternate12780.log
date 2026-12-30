@@ -1,0 +1,25 @@
+Alternative recurrence at 12780
+Tilted remainder upper 0.0012976568696182
+Discount state count 102973494
+Odd roots 1546009 upper slope 5.2485725636900000
+Q lower 0.8354061372628628 Q_odd lower 0.9543788634836478
+Finite interval 0.8380617001330799 0.8380724578459181
+Odd interval 0.1218830200600000 0.1218881116908897
+Tail upper 0.0012976568696182 odd baseline upper 0.1189872700084012
+Available coefficient lower 0.8560162279006919
+Future weight lower 0.7190775298313629
+Gap upper 0.0039639774526733
+Capped prices 57173
+Odd-only total upper 0.1218890374420588 extra capacity upper 0.0000342776351636
+Discarded later weight upper 0.0000134779601370 contrast rounding upper 0.0000008342168659
+Refined balance upper 0.0053102241344577
+Four-residue edges 168106 cost before diagonal payments 0.0093629739225566
+Mass shortfall upper 0.0000159832791119 branch imbalance upper 0.0053102241344577
+Signed triples 12890 price upper 0.0014214014615105
+Link fees upper 0.0016045029832481 diagonal cost upper 0.0022859976631991
+first positive integer lower pivots 6144, smallest 115319178, border removed at 1415, entries 4888180544
+second positive integer lower pivots 6144, smallest 115329802, border removed at 2320, entries 691053129
+Deduction lower 0.0040245141053528
+Upper endpoint 0.9999394633473205
+Separation lower 0.0000605366526795
+PASS under the analytic reduction, C90 <= 12779

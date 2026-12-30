@@ -1,0 +1,5 @@
+All four-row supports 4096
+Weighted certificates 392 LP comparisons 64
+Leaves 4 budget 3 stock cost 2
+Lower price 3/2 deletion cost 2
+PASS sharp 4/3 comparison with whole-cell erasure

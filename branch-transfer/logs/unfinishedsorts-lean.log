@@ -1,0 +1,6 @@
+'C90.UnfinishedSorts.fourMerges' depends on axioms: [propext, Classical.choice]
+'C90.UnfinishedSorts.noCompletion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.UnfinishedSorts.gridCosts' depends on axioms: [propext, Classical.choice]
+'C90.UnfinishedSorts.threeMerges' depends on axioms: [propext, Classical.choice]
+'C90.UnfinishedSorts.blockedBox' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.UnfinishedSorts.boxCosts' depends on axioms: [propext, Classical.choice]

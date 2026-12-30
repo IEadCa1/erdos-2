@@ -1,0 +1,84 @@
+Checked support coefficients 8192 maximum 1.0000000000000000
+Sieve prime count 98222287 bit sum 2833551430 blocks 39527
+Horizon change upper 0.0001431666440733
+Cubic moment numerator 304818564566950668343119562500 denominator 18014398509481984
+Remainder beyond two billion upper 0.0000003577316863
+Horizon and remainder upper 0.0001435243757596 cap 0.0001450000000000
+Cutoff 12465 small primes 14 extended stages 114141 form discount
+Remainder upper 0.0001960228097947
+Odd roots 11114936 slope upper 6.3527678237800000
+Q lower 0.7435102914287773 odd survival lower 0.9222487079286610
+Finite interval 0.7556182121219416 0.7556344075179365
+Odd baseline with tail upper 0.1002936092490389
+Available coefficient lower 0.8651079744218359
+Gap upper 0.0123201388989538
+Possible initial deletions [12441, 12464] upper 0.0001556420081800
+First allowed with inherited prices 12433
+Minimum binary mass coefficient lower 0.8607080108103830 minimum deep ternary fraction 0.9287198810000000
+Later group 1 restricted supports 0 of 8192
+Later group 2 restricted supports 5 of 8192
+Later group 3 restricted supports 93 of 8192
+Later group 4 restricted supports 0 of 8192
+Mixed odd base upper 0.1000041018698157 mixed later upper 0.6532017201847075
+Combined finite upper 0.7531980164855879 interval saving lower 0.0000078055689352
+Minimum local coefficient lower 0.8952311878495432
+Mixed gap upper 0.0098837478666052
+Discarded later weight upper 0.0000142421004927 contrast rounding upper 0.0000001892833754
+Refined balance upper 0.0100942020602678
+Unused prices at 5 lower 0.0000444230772446
+Deep old and later payments applied at 5
+5-miss transfer by depth 0.0000135328622411 0.0000360266002645 0.0000441328493766 0.0000383760843919 0.0000278476927748 0.0000167888944266 0.0000092270360998 0.0000030149795306 0.0000004032816450 0.0000000247867752 0.0000000005826425 0.0000000000025075 0.0000000000000000 0.0000000000000000 0.0000000000000000 0.0000000000000000 0.0000000000000000
+5-miss old base lower 0.0000184515345243 supports repriced [1024, 1024, 1023]
+5-miss extra deduction lower 0.0002078271872010
+Unused prices at 7 lower 0.0000272043642060
+7-miss transfer by depth 0.0000035131477435 0.0000096018990048 0.0000139862247297 0.0000126522869204 0.0000078619334500 0.0000029691469064 0.0000004672580694 0.0000000197586977 0.0000000002741061 0.0000000000001935 0.0000000000000000 0.0000000000000000 0.0000000000000000 0.0000000000000000 0.0000000000000000 0.0000000000000000 0.0000000000000000
+7-miss extra deduction lower 0.0000510719298219
+Unweighted increase upper 0.0003895863921062 nominal 0.0004100000000000
+New weighted total upper 0.7568758676544257 old assignments lower 0.0033117390446735
+Miss correction upper 0.0000000063978563 new finite excess upper 0.0102498663886257
+Integrated replacement increase upper 0.0003661185220206
+Weighted color requirement lower 0.2187195359336745 threshold 0.2186000000000000
+Large-loss price lower 0.0005595166135988
+Clipping loss per color upper 0.0000217819887634 available lower 0.2186977539449112
+Vacancy upper 0.0220588705587803 extra anchor capacity upper 0.0000000000000001
+Weighted vertices 8339 requests 1035343 effective price lower 0.0012753891122738
+Request clipping upper 0.0000000000003011
+Local pairs 9939 triples 11837 fees upper 0.0002832772580435
+Inherited links 22212 maximum three 999 of 1000 fee upper 0.0001094306296274
+Residual pairs 41762 fee upper 0.0000816124182802
+Unaugmented diagonal upper 0.0002679507301972
+Static fee upper 0.0000551471763970 vacancy excess upper 0.0000000000000000
+Inherited color price before pivots lower 0.0004779708997288
+weighted ternary positive integer lower pivots 8339, smallest 14209663032526, largest congruence factor 4096
+Fifth credit with protection lower 0.0002069658938532 seventh 0.0000506090541752
+Nominal transfers less protected transfers upper 0.0000013241689945
+Fifth overlay replacement upper 0.0000045718708811
+Net ternary gain lower 0.0004720748598533
+Higher transfers at the successive old primes 0.0000001380188082 0.0000000466251062 0.0000000158707658 0.0000000060775319 0.0000000022616620 0.0000000008952741 0.0000000003878910 0.0000000001495171 0.0000000000502437 0.0000000000000000
+Higher assignment credit lower 0.0000001914893900
+Higher total deduction lower 0.0000004018261905
+Priced masks per depth 2047 plus one pooled cell per side
+Parity-only cross amount 0.0138536504066925
+Common-neighbor parity payment lower 0.0009704510704613 first contrast cap upper 0.0102550350061664
+Sibling inequalities 286514 shared fee upper 0.0014134575949171
+Depth 3 vertices 16384 active prices [6799623, 4389165, 1961950]
+Constant lower 0.0215671868665693 balance charge upper 0.0000998371981101
+Three-level inequalities 39322 shared fee upper 0.0000806928042959
+Four-word inequalities 30932 shared fee upper 0.0001919371597417
+Digit 3 signed triples 21761 fee upper 0.0003444068983786
+Digit 2 signed triples 54767 fee upper 0.0017303934528999
+Digit 1 signed triples 69112 fee upper 0.0080405575028322
+Sibling reduction of initial shortfall 0.0011339040348805
+Ternary target reserves checked 3296
+Linear reserve cost upper 0.0002689838796262 quadratic reserve cost upper 0.0000073184110027
+Deficit adjustment upper 0.0000073184110027
+Charged comparison gap upper 0.0104493898747852
+Recovery in the integrated estimate lower 0.0000438814779794
+Replacement of original tail lower 0.0000510228097946
+digit1 positive integer lower pivots 16384, smallest 2604483567450, largest congruence factor 32768
+digit2 positive integer lower pivots 16384, smallest 1227189496939, largest congruence factor 32768
+digit3 positive integer lower pivots 16384, smallest 964358243532, largest congruence factor 32768
+Final deduction lower 0.0104848659352325
+Final endpoint upper 0.9999645239395526
+Final separation lower 0.0000354760604474
+PASS under the inherited color comparison, C90 <= 12432

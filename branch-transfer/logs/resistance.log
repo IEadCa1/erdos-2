@@ -1,0 +1,8 @@
+Signed density bounds 448 2188/7 1556/7 all strict
+Enumerated conditional sign allocations 22218
+Reconstructed table 347 words, 6 nonroot pair types, 1000F = -2
+Local product corrections checked on both cell sizes
+Latent phase tests 768 joint assignments
+Exact unit flows 1231 maximum tested squared norm 417283349429/34359738368
+Graph repairs 44 single omissions in the two coordinate systems
+PASS fixed-denominator mod-four checks and flow identities

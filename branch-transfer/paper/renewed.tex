@@ -1,0 +1,355 @@
+\newpage
+\head{T61}{When the smallest weight is zero}
+Let $X$ be a random subset of finitely many indices. A weight $0\le h\le a$ on the same space may depend on the outcome. Write $p_i=\Prb(i\in X)$, $H=\E h$, $b_i=\E[h\one_{i\in X}]$ and $A_z(t)=\{i:z_i\ge t\}$. Take supermodular functions $f\le g$ on all subsets. Put
+\[
+ D=g-f,\qquad S_g=\int_0^1g(A_p(t))\,dt-\E g(X).
+\]
+Then
+\[
+ aS_g+\E[hD(X)]\ \ge\ \int_0^H D(A_b(t))\,dt
+        \ \ge\ (H-\max_i b_i)D(\varnothing).                    \tag{T40}
+\]
+The empty maximum is zero. We do not need $D$ to increase on adding a column.
+
+\topic{Proof by dividing a finite measure}
+For a measure of mass $m$ with inclusion masses $z_i$, insert the members of a sampled set in decreasing order of $z_i$. Each marginal of a supermodular function $F$ is bounded above by its marginal with all earlier indices present. Summing gives the upper bound $\int_0^m F(A_z(t))\,dt$, including $mF(\varnothing)$. This applies even to signed $F$.
+
+Order the part of weight $h$ for $f$ and the part of weight $a-h$ for $g$. Change $f$ to $g$ on the first ordered part at cost $\int_0^H D(A_b(t))\,dt$. The union of the two ordered measures has mass $a$ and inclusion masses $ap$. One more application for $g$ gives the first inequality. Above the largest $b_i$ every set is empty. Elsewhere $D\ge0$.
+
+\topic{Sharpness and a four-residue test}
+With one index, $g=1$ and $f(A)=\one_{1\in A}$, both inequalities are equalities. Constant $h=H$ realizes every $0\le b_1\le H$ by choosing the inclusion probability.
+
+On the uniform residues $0,1,2,3$ take weights $4,0,2,1$. A column reading the first bit takes at most $6/4$ of total weight $7/4$. Thus (T40) retains at least $D(\varnothing)/4$. Requiring two bits leaves at least $3D(\varnothing)/4$.
+
+\newpage
+\head{T62}{Remove one child, then pass to the parent}
+Fix a later coordinate $q$. On another real axis $r$, let $X$ be the indices reading that axis which are active at its current word. Include unrestricted columns in the base. For each possible subset take the cost averaged over $q$, with real labels for $f$ and nested ones for $g$. Increasing differences give supermodularity and ordered insertion gives $f\le g$, even at subsets never observed as $X$.
+
+Write $E_q$ for the loss at $q$, $E_q^0$ for the loss with all $r$-columns removed, and $S_r$ for the loss at $r$ with $q$ nested. The last error uses the full mean, including the miss at $q$. Every active index prescribes a first child. By (T40),
+\[
+ aS_r+\E_r[hE_q]\ge(\mathcal T_r h)E_q^0,\qquad
+ \mathcal T_r h=\min_{c\bmod r}\E_r[h\one_{x_r\ne c}].             \tag{T41}
+\]
+Here $x_r$ in the indicator is the first digit. The cap $a$ may depend on the remaining exterior data.
+
+\topic{Deleting several axes}
+Apply (T41) in decreasing order of intervening primes. At each step use the preceding output as the new weight. Each minimum can depend on the unprocessed earlier digits. The surviving part of the product has uniform probability $\pi=\prod_r(1-1/r)$ for every such decision rule. For $0\le h\le B$ this gives a final coefficient at least $\pos{\E h-(1-\pi)B}$, with the mean conditional on any common exterior data.
+
+This also bounds the price of deleting one prescribed cylinder from the survivors. At each unspecified digit at most $1-1/r$ remains. At a specified digit the surviving mass is at most the full probability of its required word. Multiply by backwards induction, first conditioning on all earlier digits. A choice made after learning a later digit would invalidate the argument.
+
+\panel{For example, deleting one branch at 5 and one at 3 leaves $8/15$ of uniform probability. Reducing the weight by at most $L$ just before these two steps can cost at most $8L/15$ at the end.}
+
+\newpage
+\head{T63}{Two ceilings for the same error}
+Fix an axis $r$ as in T62. Write $S=S_r$, $E=E_q$, $E_0=E_q^0$. Suppose $E\le E_0+G$ for a nonnegative quantity $G$ that also has other uses. Let $d\ge0$ depend on the real $r$ word. For $0\le a\le b$ independent of that word,
+\[
+\begin{aligned}
+ bS+\E_r[dE+\pos{a-d}G]
+ &\ge a(S+\E_r E)\\
+ &\quad+\big(\E_r\min(b,d)-a-(b-a)/r\big)E_0 .
+\end{aligned}\tag{T42}
+\]
+Thus only the lower ceiling $a$ needs full protection against a possible shortage of $G$.
+
+\topic{Separating the two contributions}
+Use $dE+\pos{a-d}G\ge aE+\pos{d-a}E-\pos{a-d}E_0$. Apply (T41) with cap $b-a$ and weight $\pos{\min(b,d)-a}$. A child removes at most $(b-a)/r$. The difference of this weight and $\pos{a-d}$ equals $\min(b,d)-a$. The displayed lower bound may be negative on the last term.
+
+\topic{Allow a previous outgoing price}
+At 5 use $r=3$. Let $V-V_0+E=G+E_0$, with $V-V_0\ge0$, as in the joint increment calculation. Before using (T42) let $w$ be a price taken for the mark. Then
+\[
+ w(V-V_0)+dE+\pos{w-d}G
+ \ge wG+\pos{d-w}E+\min(w,d)E_0.
+\]
+There is equality for $d\ge w$. Otherwise the excess equals $(w-d)(V-V_0)$. Use (T42) on the remaining error with $d'=\pos{d-w}$. The two terms $\min(b,d')+\min(w,d)$ dominate $\min(b,d)$.
+
+If $b,d\le B$ and $\bar d=\E_r d\le R\le B$, add $(R-\bar d)E_0$. The chord $\min(b,d)\ge bd/B$ leaves coefficient at least $2(b-a)/3-B+R$. The case $B=0$ is immediate. This estimate applies with the same fraction of all the supplies.
+
+\newpage
+\head{T64}{Count the divisors left after marking}
+For $b=5,7$ delete the later columns divisible by $3b$. Consider an initial root $n=3^u b^v n'$ with $u,v>0$ and $(n',3b)=1$. Retain its original probability. Its remaining divisors form a downward closed family
+\[
+ {\cal D}=\{d\mid n:3b\nmid d\},\qquad h=|{\cal D}|=(u+v+1)\tau(n').
+\]
+If either exponent vanishes nothing is removed. For $D(k)=|\{d\in{\cal D}:d\le k\}|$, a set $L$ of previous later hits and $k\le k_r=\fl{(K-1)/r}$ at the next later prime $r$,
+\[
+                  D_L(k)=D(k)+\sum_{p\in L}D(\fl{k/p}).
+\]
+Indeed $47^3>K$. Two previous later factors, counted with multiplicity, cannot enter a short divisor. For a hit of exponent $a$ multiply the current height by $1+a$. At $r$ the input is $h/(r-1)-D_L(k_r)/r-D_L(\fl{k_r/r})/r^2$ with this updated height.
+
+\topic{When can the family be forgotten?}
+Let $M(t,k)$ bound short divisors of an ordinary root of height $t$. At height $h\le300$ maximize
+\[
+ \sum_{i=0}^u M(h/d,\fl{k/3^i})+\sum_{i=1}^v M(h/d,\fl{k/5^i})
+\]
+over $d\mid h$, $d=u+v+1$, $u,v\ge1$. Using 5 also covers 7. Cap by $\min(k,h)$ and use $k$ above 300. Test the nonlinear branch with these two short counts and retain the largest still relevant cutoff over this and greater heights. For the affine steps beyond that cutoff the adjusted recurrence depends only on height. Until then include all relevant power indicators, previous hits and the identity of the removed divisor in the key.
+
+Accumulate the restricted lower cost and the extra discount $(U-U^0)_+$ from full and restricted upper costs. In the marked calculation use the better of this discount and the chain estimate. Their underlying full cost is the same. See \code{IDEAL_TABLES.md} for the finite ranges.
+
+\newpage
+\head{T65}{How much can an overwritten digit cost?}
+Fix exterior coordinates and prescribe a digit of mass $m\in(0,1)$. Among the original first assignments let $u$ be the probability of those that still force a hit at every suffix after overwriting. A disjoint group has conditional mass $r(z)\le m$ at suffix $z$. Its positivity forces a hit there. Put $b=\E_z r(z)$, so $0\le u\le1-b$. Define
+\[
+ D=b+(1-u-b)\frac{r-b}{1-b}
+    =\frac{ub+(1-u-b)r}{1-b}.                                    \tag{T43}
+\]
+This convex combination has mean $b$. If $u=0$ it is $r$. Thus $u+D>0$ forces a hit. Moreover
+\[
+ 1-u-D=\frac{(1-u-b)(1-r)}{1-b}\ge0,\qquad
+ D\le m(1-u)+(1-m)b .
+\]
+For the second inequality use $(r-b)/(1-b)\le m$.
+
+\topic{The change along an edge}
+On discarding assignments, keep their places vacant. If $u',b',r'$ are the new smaller inputs, then
+\[
+                D(u',b',r')-D(u,b,r)\le m(u-u').
+\]
+First reduce $u$. The increase is $(u-u')(r-b)/(1-b)$. In the formula $D=r+u'(b-r)/(1-b)$ a reduction of $b$ cannot help, and the remaining change of $r$ has nonpositive effect by convexity of the combination. The intermediate triples need only meet the numerical conditions.
+
+\topic{No smaller uniform coefficient works}
+Take $r=m$ on a set of probability $b/m$ and zero elsewhere. At $u=0$, every nonnegative mean-preserving rule vanishing when $u=r=0$ must have conditional mean $m$ on that set. At $u=1-b$, respecting $u+D\le1$ forces $D=b$ almost surely. Thus a uniform price per unit drop of $u$ is at least $(m-b)/(1-b)$. Let $b$ tend to zero. Even uniform finite suffixes of increasing length give the bound $m$.
+
+\newpage
+\head{T66}{Four later types at the prime three}
+Let $T$ omit 2 and 3, $H=T+3$. At fixed exterior digits and a prescribed first trit take $u=a+s_o+s_e$ in (T43). Here $a$ counts eligible even assignments ignoring 3. The $s$ terms count odd and even assignments reading just the prescribed trit. The group $r$ reads more trits and starts there. Eligibility means avoiding $T$ after removing 3 from the old support.
+
+Use $s_o+\sigma_T(s_e+D)$ in addition to $a$, with $0\le\sigma_T\le1$ decreasing weakly along edges. A drop of $a$ releases at least $\alpha_T=1-\sigma_T/3$ per unit. The shallow terms pay their own edge costs. For the part $D$, keep only the later increase from no trit to one. This depends just on the prescribed digit, so averaging over suffixes recovers $b$. Use both increases for the shallow terms. Increasing differences give nonnegative support transposes on each batch.
+
+\begin{center}
+\begin{tabular}{@{}lcc@{}}\toprule
+Later increase & No binary digit & Positive depth\\\midrule
+No trit to first trit & 5 & 7\\
+First trit to all trits & 1 & 6\\\bottomrule
+\end{tabular}
+\end{center}
+Write $k_T$ for the support weight. For eligible old mask $S_i$ let
+\[
+ k^\sigma_{Ti}=\sigma_T+\sum_{T\to T+p}a_p
+   (\sigma_T-\one_{p\notin S_i}\sigma_{T+p}).
+\]
+This is the support transform of eligibility times $\sigma$. Write $k_{Ti}$ for the value at constant rate one. Divide the following rates by $k_T$. A shallow odd row gets $k_{Ti}$ on all four types. A deep odd row gets $k^\sigma_{Ti}$ on 5 and 7. Shallow even rows get $2k^\sigma_{Ti}$ on 1 and 5, deep even rows on 5 alone. Indeed, after the support transpose, omit the binary columns for even assignments by increasing differences. The factor two cancels the mass of binary depth zero. The resulting increment is independent of the real binary point.
+
+\newpage
+\head{T67}{Pay for the change of order only once}
+For each binary group write $V_T,V_H$ for the nested contributions, including group probabilities. Write $V_1$ for the value on $H$ restricted to the first trit. The two later capacities before truncation are bounded by $k_T(V_1-V_T/2)$ and $k_T(V_H-V_1)$ by ordered insertion. Reweight the exponent-one slice by $3/2$ since $\Prb(\nu_3=1)=2/9$ and $\Prb(\nu_3>0)=1/3$. Its error is bounded by $3/2$ times the full enclosure width in that binary group.
+
+Let $E_T$ be the full two-axis loss at the long horizon. Nesting the binary labels first increases the whole cost at each trit. The subtracted no-trit cost also increases. Thus the sum of positive differences in the three color increments is at most $E_T$, or $3E_T/2$ at the first-trit cutoff by (T34). At each old odd vertex take $p_{iT}$ to be the largest price per unit mass product among the parts, restoring the triangle normalization. Compare the whole eligible increment once at this price, then lower the separate rates. Reserve
+\[
+ k_T\left(\sum_{i\ {\rm shallow}}c_i p_{iT}
+       +\frac32\sum_{i\ {\rm deep}}c_i p_{iT}\right) E_T
+\]
+with the actual offered vertex capacities $c_i$. Even sources already use only the binary-free value.
+
+\topic{The total demand also changes}
+Let $U_T$ be the real miss contribution, $D^-_T=V_T^{\rm long}-U_T\ge0$. For real and binary-first trit increments $M_T,N_T$ before support weights, $M_T\le N_T+3D^-_T/2$. Substitute this into $(K_T+k_T/2)U_T+k_T M_T$. Replacing $U_T$ by $V_T^{\rm long}$ leaves an extra cost at most $\pos{k_T-K_T}D^-_T$. A single color uses the whole cost and incurs no such deficit.
+
+The three floors remain available. Reduce the intended surplus by at most the total deficit, with the imbalance still bounded by the intended surplus. With vacancy slope $\ell$, add $\ell\pos{k_T-K_T}$ to the reserve at each mask. Reserve the combined coefficient on all three errors in T56.
+
+\newpage
+\head{T68}{An upper bound at each starting height}
+With $h=\prod_{p\le43}(1+\nu_p)$, consider the increase $\Delta$ at one fully nested root from extending the finite comparison to two billion. Before averaging over any initial prime the continuation estimate bounds this increase by a scalar function of $h$. At knots $h_j$ let its ceiling values and final slope be $x_j,l$ in units $2^{-54}$, with $h_0=0$. Check
+\[
+ 10^9 x_j\le 5\cdot2^{54}(h_{j-1}+1)^3,\qquad
+ 10^9 l\le5\cdot2^{54}(h_{\rm last}+1)^2 .
+\]
+Rounding the argument up to the next knot proves $\Delta\le\gamma h^3$, $\gamma=5\cdot10^{-9}$, including the linear tail. Retain the sharper aggregate calculation for the main extension charge.
+
+\topic{Attach this to a vertex before averaging}
+For the miss and hit of a geometric exponent set
+\[
+ c_{p,0}=(p-1)/p,\quad
+ c_{p,1}=\frac{p(p^2+4p+1)}{(p-1)^3}-c_{p,0}.
+\]
+These are its two contributions to $\E(1+\nu_p)^3$, by differentiating the geometric series. In binary group $n=0,1$ take
+\[
+ \Gamma_{T,n}=\gamma c_{2,n}c_{3,1}
+                  \prod_{5\le p\le43}c_{p,\one_{p\in T}} .
+\]
+Both batches of T67 grow by nonnegative amounts by entrywise monotonicity of the extension on nested insertions. Before the support weight their increases sum to $\Delta_H-\Delta_T/2\le\Gamma_{T,n}$. Hence each selected capacity $c_i$ suffices if $c_i\ge d_i+k_T\Gamma_{T,n}$, using its own nominal upper endpoint $d_i$.
+
+Keep all these masses initially. For the demand test one can trim a copy to nominal capacities. Its overhang costs at most the sum of both increases. This copy is dominated by the retained masses in every color. A single scaling per color on all later vertices then reaches the required totals and preserves every raw dominance inequality.
+
+\newpage
+\head{T69}{Retain the full parent inequalities}
+A link of fraction $r$ from parent $j$ on $S$ to child $i$ on $T=S+p$ uses
+\[
+               0\le r\le1,\qquad r c_i k_S(p-1)\le c_j k_T.
+\]
+Extension by $p$ preserves every parent column with its predecessors. There is also a link between the two binary groups at the same support. In each color the positive group dominates the zero group since their probabilities are equal and all positive exponents augment both background and inserted vectors. For this link set $p=2$, $S=T$.
+
+T68 proves that every such inequality survives the last scaling at adequately supplied vertices. Hence their fractions can sum to more than one even over the three largest parents. There is still only one vacancy variable at a vertex.
+
+\topic{A correction if some capacities fall short}
+At a selected later vertex with $c_i>0$ write
+\[
+             \epsilon_i=\min(1,\pos{d_i+k_T\Gamma_{T,n}-c_i}/c_i).
+\]
+Trim to $c_i$ before the common scaling. For the demand calculation extend a trim to $c_i<d_i$ to a measure at the nominal cap whenever possible, or trim further to $d_i$ if $c_i\ge d_i$. The former comparison loses at most $(d_i-c_i)_+$ after the usual horizon charge.
+
+Subtract $r$ times the final parent law from the child. Its signed coefficients have positive and negative masses $P\le1,N\le\epsilon_i$, since trimming the parent helps. With $b=P-N=1-r-y_i+ry_j$, where $y$ denotes vacancy, the squared triangle norm is at most
+\[
+ P^2+PN+N^2=b^2+3PN
+ \le(1-r)^2+(2r-r^2)y_j-(1-r)y_i+4\epsilon_i .
+\]
+Indeed with $u=b+y_i$ use $b^2=u^2-uy_i-by_i$, $b\ge-\epsilon_i$, and the chord for $u^2$. Against a second law completed by uniform mass the triple overlap is at least $-3\epsilon_i$. Charge these two corrections with the actual multipliers at the child. No adjustment of the vacancy slopes is needed.
+
+\newpage
+\head{T70}{The binary labels of a marked difference}
+Fix an odd root and a binary depth. Use one order on the full list and its restriction after deleting the mark $15\mid m$. Attach each marginal to the original binary label of its column. At a surviving column the smaller predecessor list gives a smaller or equal price. Thus the ordered measures satisfy $0\le Y^0\le Y$. The difference $A=Y-Y^0$ includes increases on surviving columns too.
+
+Take $T$ avoiding 3 and 5 and put $H=T+3$, $J=T+5$, $U=T+3+5$. Inheritance on the restricted list gives each of the following nonnegative measures:
+\[
+      Y_U-A_U,\qquad Y_U-A_U-Y_J/2,\qquad Y_U-A_U-Y_H/4 .
+                                                                    \tag{T44}
+\]
+The last two are separate inequalities. One parent subtraction could overlap the other. A projection onto fewer low bits uses the original mass of every depth group concerned.
+
+\topic{An exclusion already visible at parity}
+Write $F,P,a$ for the full, scaled parent and marked masses. With parity means $z_U,z_p,z_A$ the appropriate residual in (T44) gives
+\[
+                  |Fz_U-Pz_p-a z_A|\le F-P-a.
+\]
+Take masses $10,3,6$ and means $0,1,0$. Each single subtraction works, yet both together would require $3\le1$. A marked mean $-1/2$ would satisfy the joint test. Upper endpoints for $F$ and lower ones for $P,a$ only add nonnegative measures. Normalize each nonzero residual by its mass to get a probability law and use the norm inequalities on these same variables.
+
+\topic{Extension to a longer list}
+At the longer horizon both ordered measures increase, so $A_{\rm long}\ge A-\Delta^0$ using the restricted increment. Summing all depths, that increment is at most the full extension by monotonicity in the initial input. Parity agreement uses at most twice the largest incident old price when charging this loss. At depth zero the marked insertion increases and needs no such charge.
+
+\newpage
+\head{T71}{A price passed along the support tree}
+On $J=T+5$ put $U=J+3$ and use a common $\sigma$ there. Let $\alpha=1-\sigma/3$, $\beta=2\sigma/3$. Integrating (T43) for the extra debit $Z$ of T66 gives
+\[
+ Z\le Z^{\rm abs}-\sigma A/3+\beta E,\qquad
+ Z^{\rm abs}=\epsilon_0+\alpha Q_0+\beta Q_2+\sigma/3 .
+\]
+Here $Q_0,Q_2$ are shallow and deep odd allowances. Eligible even assignments avoiding 3 have density $A$, and those involving 3 have total density $E$. This uses $s_o+\sigma(s_e+D)\le \sigma(1-a)/3+\alpha s_o+\beta(s_e+b)$ before integration.
+
+For old even assignments avoiding 3 and 5 choose fractions $\gamma_i$ independent of $T$. Increase the potential $\eta_T$ on the 15 mark by
+\[
+          P_T=\alpha\sum_{S_i\cap T\ne\varnothing}\gamma_i X_i .
+\]
+On adjoining $p$, T65 pays the new increment from assignments just ceasing to be eligible. Keep the unpropagated remainder as a direct transfer. The resulting price per unit on this edge is $\alpha(\gamma_i a_p+(1-\gamma_i)/(p-1))$. Use $\gamma_i=1$ at binary depth one and zero otherwise.
+
+\topic{Which part must be protected?}
+Let $m_T$ be the original outgoing cap, $g$ the additional outgoing price and $z$ the direct incoming exposure. The cap in the tree proof is $l=m_T+g+P_T\sum_pa_p$. After applying the support operator, only $m_T+g$ is required for the marked difference. This distinction enters T63.
+
+For $\sigma=.30$, $P_T+z\le .90P$ with $P$ disjoint from $A,E$. Since $A+E+P\le W_\varnothing$, the available coefficient before subtracting $\eta_T$ and outgoing terms is at least
+\[
+ W_U-Z^{\rm abs}-.90(A+P)-.20 E\ge W_U-Z^{\rm room}-W_\varnothing ,
+\]
+where $Z^{\rm room}=\max(r_J,Z^{\rm abs}-.10W_\varnothing)$ and $r_J$ is the reverse-order reserve. Use the absolute debit for individual slopes. The uniform saving requires disjointness of all three groups.
+
+\newpage
+\head{T72}{How much can be left for seven?}
+Keep the notation of T71. Use $\theta=17/20$ of the available errors and reserve the rest for T73. Let $r$ include both T56 and T67 on $H=T+3$. In (T42) at 5 take $b=\min(C'_H-r,R^*_U-m_T-g-r_J)$. The ordinary payment before protection has constant part
+\[
+ s^{\rm free}=\min\big\{W_J-W_U/3-2(m_T+r_J)/3,\;
+                       2(K_H-r)/3-W_U+W_J\big\}.
+\]
+For the protected part put $P^*=Z^{\rm room}+\eta_T+m_T+.10W_\varnothing$. Take the two restrictions together:
+\[
+ s_T=\min\left\{s^{\rm free}-D_5^+/\theta,\ 2(W_U-P^*)/3\right\}.
+\]
+Here $D_5^+$ includes the early assignment prices. The first condition leaves the fifth-prime payment. The second ensures $a\le R_U^*-Z-\eta_T-P_T-z-l$ for the protected ceiling $a$ after the linear loads. Indeed $P^*\ge Z^{\rm abs}+\eta_T+m_T$, and the ordinary loads $2/3$ on $A$ and one on $E$ cover the two slopes $2(.90)/3$ and $2(.20)/3$. Include the incoming and outgoing terms in those loads.
+
+\topic{Ordinary and marked increases at seven}
+Now use $J=T+7$ with 5 absent. The ordinary intercept after (T42) is $z=W_J-W_{J+3}/3-2W_{J+3+5}/15$. For the mark take $y=W_{J+3}-W_{J+3+5}/5-Z_J^{\rm abs}-\delta_J$, with the original incoming debit $\delta_J$. The two protected intercepts $s_1,s_2$ are taken on the two supports of 7. For positive intercepts put $g=3\theta\min(s_1,s_2)z/(2W_{J+3+5})$. The ordinary term is capped by $d_7$ in $g\pos{1-L}^2$, with $L$ the maximum normalized load by mask.
+
+For the mark include $y$ in the load. Choose $0<\lambda\le1$ with $(1-\lambda)^2g\ge d_7$. Up to the source cap one may retain $\min(3g\lambda^2/2,gy/z)\pos{1-L/\lambda}^2$ by $(1-L)^2-(1-\lambda)^2\ge(\lambda-L)^2$ for $0\le L\le\lambda$. See \code{RENEWAL.md} for the two-support correction.
+
+\newpage
+\head{T73}{Transport to the primes above seven}
+For an initial prime $q>7$ take a support $T$ above it and $J=T+q$. Let $A_q$ consist of the smaller odd initial primes, $\pi=\prod_{r\in A_q}(1-1/r)$ and $\pi_{r,q}=\prod_{r<p<q}(1-1/p)$. As in the seventh-prime comparison, write $V_0,Y_0$ for the real and nested increments at $q$ after deletion of $A_q$. The base transfer supplies
+\[
+      (D_{>q}R)_J V_0+(R_J-\bar d)(Y_0-V_0) .
+\]
+Here $\bar d$ is mean survival after deleting $J$, conditional on the binary point. Start (T41) with weight $\beta_{q,T} C s_T$ on the error, with $s_T$ the actual survival after deleting $T$ and $C\le1$ independent of the smaller odd digits.
+
+For $r\ge7$ the arriving weight is bounded by $\beta_{q,T}$ times the smaller of the two conditional survival coefficients on $T,J$ after deleting $r$. Indeed it is bounded by the conditional mean over the intervening digits, and dropping more requirements increases this mean. Each error carries the extra probability $\pi_{r,q}$ of intervening misses. At 5 subtract up to $\beta_{q,T}C\cdot.061$ before continuing. At 3 use $\beta_{q,T}C$ times the normalized error on each support. The raw weight arriving there is at most $\beta_{q,T}C\pi_{3,q}$.
+
+\topic{Cost of restoring a row}
+Set $U=J\cup A_q$, $\pi_i=\prod_{r\in A_q\setminus S_i}(1-1/r)$. With $N_i=2^{d_i}\one_{C_i}/m_i$ for the binary cylinder $C_i$, put
+\[
+ Z=R_J-(1-\pi)R_U-
+    \sum_{\substack{q\mid m_i\\S_i\cap T=\varnothing}}\pi_iN_i
+           -(8/15)\cdot.061.
+\]
+Before restoring rows meeting $q$, discarded mass costs at most $(1-\pi)R_U$. T62 gives the sum for restoration and the final term. Using up to $R_J-\bar d$ on the error replaces $\bar d$ by $R_J$. Consequently $\min((D_{>q}R)_J,\beta_{q,T}C\pos{Z})Y_0$ is available.
+
+\newpage
+\head{T74}{How to pay for all the slopes}
+Let $d_q(T)$ be the constant lower price for $(D_{>q}R)_J$ and $d_q^*$ its maximum over the supports used. Take $b_q=220,154,105,105$ at $11,13,17,19$, respectively, and 30 thereafter. Use
+\[
+ \beta_{q,T}=\frac{3}{20}\pi_{5,q}
+                 \frac{b_qd_q(T)}{\sum_{p>7}b_p d_p^*}.
+\]
+For fixed $q$ each support occurs in at most one pair. Thus $\sum_q\max_T\beta_{q,T}/\pi_{5,q}\le3/20$ covers all earlier requests including the one at $q$ itself. For $C$ take the common available trit price on the two supports after T67 and T56, capped at one.
+
+Using the two trit intercepts and the one in $Z$, take the maximum of the normalized loads on each mask to form $L$. Use actual assignment masses except on rows containing $q$, where the cylinder bound requires full nominal masses. With $g$ the product of the smaller trit intercept, the intercept of $Z$ and $\beta_{q,T}$, the payment is at least $\min(d_q(T),g\pos{1-L}^2)$.
+
+\topic{Use unspent pair prices}
+For $g,u>0$ one has $g\pos{1-L}^2\ge\pos{1-L-1/(4gu)}/u$ by completing the square. Lowering one load by $\gamma_iX_i$ raises the latter expression by at most $\gamma_iX_i/u$. Since $Y_0=(F_J-F_T/(q-1))/\pi$, an unspent rate $\gamma_i/(\pi u)$ on $X_iF_J$ suffices. Rows meeting $q$ cannot pay here. For shifted terms withhold half the offered positive-depth increase times its fraction as in T57. Use the best separately certified conditional mean at each depth.
+
+The same argument with the marked difference bounded by the whole insertion applies at 7. At every support $T$ the program checks
+\[
+ K_T+\sum_{5\le q<\min T}
+           \frac{d_q(T)}{(q-1)\prod_{3\le r<q}(1-1/r)}\le1
+\]
+over initial primes, also when $T=\varnothing$ with minimum infinity. This bounds the total horizon coefficient after all transfers.
+
+\newpage
+\head{T75}{Two tests of the weighted calculation}
+The tests at $\WeightedFirst$ and $\StairFirst$ have the same rates and different requests for the eight types. Both use the older interpolation. In T65 with $m=1/3$ let $t=\pos{1-3a/2}$, $D=(1-t)b+tr$. Here $a$ is the eligible mass ignoring trits, $s=s_o+s_e$, $s+b\le1/3$. When $a\ge2/3$ disjointness gives $a+s+D\le1$. Otherwise $a+s+D\le a+1/3+t/3\le1$. A drop of $a$ costs at most half that drop on an edge.
+
+Take $\sigma=.048$ if 5 is present, $.20$ if only 7 of these two is present and $.65$ otherwise. At 5 the edge coefficient is $.976$. Bound the debit by $\epsilon_0+Q_0+\sigma/3$ plus $\sigma$ times the shallow eligible even sum reading 3. Use this full amount in individual loads. Set $\epsilon_0=.00123$, floor $.21909$ and surplus $.00670$. Apply the earlier three-largest-parent test after trimming.
+
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}\toprule
+Minimum $\WeightedFirst$ & Direct & Complementary\\\midrule
+\WeightedData
+\bottomrule
+\end{tabular}
+
+\medskip
+\begin{tabular}{@{}lrr@{}}\toprule
+Minimum $\StairFirst$ & Direct & Complementary\\\midrule
+\StairData
+\bottomrule
+\end{tabular}
+\end{center}
+Each first row is a component of its net trit term. The net term and the further prime term are included in deductions. The two endpoints in each test have separate grids. One accepted endpoint suffices. See \code{WEIGHTED_PRICES.md} for the full slope and reserve choices.
+
+\newpage
+\head{T76}{Separate first-bit prices after fixing the order}
+Keep the assignment order and the two intervals of T59. A possible choice of $z$ is known only after the assignments. The ordinary rebates used to fix their order must therefore remain common. There is more flexibility in paying for probability laws whose validity is already established on the resulting assignments.
+
+Let $s$ be the vector of first-bit means. A normalized residual law with coefficient row $l$ has $|l^\mathsf T s|\le1$. For price $w\ge0$ insert $wll^\mathsf T$ and pay $w$. More generally take the signed first-level bounds of the earlier binary calculation with their own constants. Once a row has been proved, every nonnegative multiplier is admissible. Vary it between the two intervals, paying each interval for all its own terms.
+
+\topic{Which prices may depend on the interval?}
+Use a common list of edges, a common choice of reserves and the smaller ordinary diagonal at each vertex. Keep the multipliers on sums using more than the first level fixed throughout. In each interval verify from the expanded signed rows that the new terms have zero entries on both higher levels. Add the ordinary first-level residual norms of that interval. The marked norms of T70 have their own interval charges. None of these supplies a further vacancy rebate.
+
+If $f_j$ is the ordinary norm and signed charge in interval $j$ and $g_j$ is its remaining cost, set $f_*=\min_j f_j$. Then
+\[
+             \max_j(g_j+f_j)=f_*+\max_j(g_j+f_j-f_*).
+\]
+Move $f_*$ to the common fee before comparing the remaining rank charge with its bound. In the calculation at $12\,384$, $f_*=.0056090527124350$ to the precision shown.
+
+\panel{One assignment fixes a single value of $z$. Each interval bound covers every such assignment in its range, at the actual multiplier prices of that interval. Taking the maximum covers their union. The two first-level matrices may differ even on the same list of signed rows.}
+
+\newpage
+\head{T77}{Full inheritance at minimum 12384}
+The extra initial modulus $12\,384=2^5\cdot3^2\cdot43$ changes the avoidance polynomial. Recompute both finite tables, the marked lists and the tail estimate at this cutoff. Use $\epsilon_0=.00154$, floor $.21905$, surplus $.00672$, old odd coefficient $.601$ with reservations $.152,.055$, vacancy price $.0038$ and imbalance price $1/4$. Check the initial gap at $.0114$ and the smallest coefficient at $.895$.
+
+Use (T43) and $\sigma=.30$ on supports containing 5, $.48$ on those containing 7 alone of the two, and one otherwise. Apply T71--T74. In the marked load at 7 a mask meeting 3 receives $.32$, one avoiding 3 and meeting 5 receives $.84$, and one avoiding both receives $.64$ after the fifth-prime subtraction.
+
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}\toprule
+ & Direct & Complementary\\\midrule
+\RenewedData
+\bottomrule
+\end{tabular}
+\end{center}
+Both cubic tests in T68 attain their largest finite ratio at height 79, below $4.642\cdot10^{-9}$. At all $10\,373$ selected later vertices the supplied capacity exceeds the enlarged bound by at least $10^{-8}$. There is no excess charge in T69. The $57\,116$ links include three parents with fractions summing to $1.137$.
+
+For each grid, integer panels and dense elimination check the color matrix of order 15330, the auxiliary and two higher binary forms of order 16384, and both interval forms of order 18433. See \code{joint_renewal.py} for the full computation. The first three displayed rows are intermediate quantities, with the same convention as in T75.
+
+\panel{Both endpoints lie strictly below the required value one. Thus minimum $12\,384$ is excluded, giving $C_{90}\le12\,383$ without a bound on the number of moduli.}

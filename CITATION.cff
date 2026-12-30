@@ -1,15 +1,15 @@
 cff-version: 1.2.0
 message: "Please cite the paper and identify the exact Git revision used for the numerical replay."
-title: "Dyadic balance in distinct covering systems"
-date-released: 2026-12-22
+title: "Residue contrasts in distinct covering systems"
+version: "3"
+date-released: 2026-12-30
 type: software
 authors:
   - family-names: "Zhou"
     given-names: "Taiheng"
-    alias: "周泰亨"
     website: "https://github.com/IEadCa1"
-repository-code: "https://github.com/IEadCa1/covering-systems-c90"
-abstract: "A proposed computer-assisted bound of 12899 on the least modulus of a distinct covering system, with integer certificates, a second finite recurrence and structural conditions at 10001. OpenAI Codex assisted with the derivations, code, numerical checks and writing."
+repository-code: "https://github.com/IEadCa1/erdos-2"
+abstract: "Unrefereed computer-assisted proposal of 12375 as an upper bound on the least modulus of a distinct covering system. Includes two finite recurrences, integer matrix checks, structural tests at 10001 and the earlier mod-four and dyadic drafts. OpenAI Codex assisted with mathematics, software, replays and writing."
 keywords:
   - covering systems
   - number theory

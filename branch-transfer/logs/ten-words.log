@@ -1,0 +1,4 @@
+One-word and one-level deletions 13 individual rational entries checked 1350
+Normalized values of the two three-level tests -1/3 -1/3
+Rare-event sample sizes 16 64 256 1024
+PASS every proper signed level and word restriction works, the full table fails

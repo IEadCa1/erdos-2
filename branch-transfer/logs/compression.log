@@ -1,0 +1,9 @@
+Small floor tests 90760 prefix encodings 9366
+If the largest prime is forced above 4493 the first projection yields
+  at least 586 distinct primes above 100, including at least 502 above 600
+  largest prime at least 4507 and large-prime product above 3020e1880
+Target exponents beyond the first power {2: 6, 3: 4, 5: 3, 7: 2, 11: 2, 13: 2}
+At least 586 plus the number of deficient small primes exceed 100
+At least 611 distinct prime factors in all
+Consequent lower bound for the LCM of every such system > 1505e1924
+PASS arithmetic of the prime projection and coding

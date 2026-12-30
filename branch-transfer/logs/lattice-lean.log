@@ -1,0 +1,5 @@
+'C90.Lattice.parent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.Lattice.pigeon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.Lattice.together' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.Lattice.cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.Lattice.gap' depends on axioms: [propext, Classical.choice, Quot.sound]

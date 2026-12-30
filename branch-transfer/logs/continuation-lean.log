@@ -1,0 +1,6 @@
+'C90.Continuation.twoLines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.Continuation.delta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.Continuation.kernelMonotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.Continuation.growing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.Continuation.low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.Continuation.firstHit' depends on axioms: [propext, Classical.choice, Quot.sound]

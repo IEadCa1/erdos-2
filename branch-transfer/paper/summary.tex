@@ -1,0 +1,36 @@
+\newpage
+\head{9k}{From a price list to an upper bound}
+At $K=\MainK$ use the initial primes through $\LastOld$ and the next $\MainStages$ primes through $1\,500\,000$. Use (6)--(13), the first-digit adjustments in Sections 7c--7d, the joint inequalities in Sections 9b--9f and the transfers through Section 9j.8, with the last saving of Section 14d. The parameters of the balance terms are
+$(\alpha_1,\alpha_2,\alpha_3)=\ActiveRank$.
+
+\topic{One payment for all levels}
+Each of the three forms has $16\,384$ vertices, with $2047$ retained masks and one pool on each side at each depth group. New edges count entries of $A_t$ above the diagonal. Fees include the factor $2^{t-1}$.
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}\toprule
+Level & New edges & Signed triples & Level fee upper\\\midrule
+\EdgeData
+\bottomrule
+\end{tabular}
+\end{center}
+The constant is at least $\MainConstant$. Section 7d lowers the first cap to $\FirstCap$. The additional costs are
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}\toprule
+Type & Entries & Fee upper\\\midrule
+Sibling constraints & $\SibCount$ & $\SibFee$\\
+Three-level constraints & $\TreeCount$ & $\TreeFee$\\
+Four-word constraints & $\QuadCount$ & $\QuadFee$\\
+Balance terms & 3 & $\RankFee$\\
+Reserve adjustment & & $\ReserveFee$\\\bottomrule
+\end{tabular}
+\end{center}
+
+\topic{Two recurrences at the same cutoff}
+The second calculation caps the prices at its own capacities and rechecks the forms.
+\begin{center}\small
+\renewcommand{\arraystretch}{.94}\begin{tabular}{@{}lrr@{}}\toprule
+ & Direct calculation & Complementary calculation\\\midrule
+\ResultsData
+\bottomrule
+\end{tabular}
+\end{center}
+The endpoint is $1+G_*+E$ less the total deduction, before display rounding. Coverage requires at least one. Both tests exclude minimum $\MainFirst$. Section 14k extends this test. Appendix T completes Theorem A.

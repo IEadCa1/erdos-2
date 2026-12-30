@@ -1,0 +1,5 @@
+Small divisor-law comparisons 42 exact bins 3465
+Checked 23 moduli including deletion, two tilted factors [(12455, 47), (12449, 59)]
+Price file mutations rejected 10 valid controls 2
+Clipping ledgers 175 simplex triples 175616
+PASS malformed prices, two cut types, partial colors and column histories

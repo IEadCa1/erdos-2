@@ -1,0 +1,7 @@
+'C90.OneSquare.increase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.OneSquare.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.OneSquare.retained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.OneSquare.monotoneNet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.OneSquare.rebate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.OneSquare.histories' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.OneSquare.count' depends on axioms: [propext, Classical.choice, Quot.sound]

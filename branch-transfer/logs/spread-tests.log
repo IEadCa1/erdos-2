@@ -1,0 +1,5 @@
+Valid binary embeddings 1288 failed unguarded example (3, 1, 1, 2)
+Extra-power bounds 5000 strict and positive 355
+Marked histories checked at final stage 625
+Real cells and group rankings 840 positive tests 72
+PASS pressure tests on real residues and exact moments

@@ -1,0 +1,359 @@
+% XeLaTeX, two passes. The figures are drawn directly in TikZ.
+\documentclass[UTF8,12pt,a4paper,fontset=fandol,scheme=plain]{ctexart}
+\usepackage[left=27mm,right=27mm,top=25mm,bottom=24mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,booktabs,array,enumitem,xcolor}
+\usepackage[unicode,colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{182F45}
+\definecolor{sea}{HTML}{006B63}
+\definecolor{pale}{HTML}{EAF4F2}
+\definecolor{slate}{HTML}{466174}
+\definecolor{brick}{HTML}{934221}
+\hypersetup{urlcolor=sea,linkcolor=sea,pdftitle={任意余数树与三色混合},pdfauthor={Taiheng Zhou},pdfsubject={Erdős 第 2 题的计算机辅助研究草稿}}
+\setmainfont{texgyrepagella-regular.otf}[BoldFont=texgyrepagella-bold.otf,ItalicFont=texgyrepagella-italic.otf]
+\setsansfont{texgyreheros-regular.otf}[BoldFont=texgyreheros-bold.otf]
+\setmonofont{lmmono10-regular.otf}[Scale=.95]
+\usepackage{fancyhdr,tikz}
+\definecolor{water}{HTML}{356B91}
+\definecolor{light}{HTML}{F5F8FA}
+\definecolor{linegray}{HTML}{D3E1E6}
+\setlength{\headheight}{18pt}
+\setlength{\headsep}{10pt}
+\setlength{\footskip}{35pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\color{sea}\sffamily\scriptsize 任意余数树与三色混合}
+\fancyhead[R]{\color{slate}\sffamily\scriptsize ERDŐS 2 \quad / \quad 90a}
+\fancyfoot[L]{\color{slate}\sffamily\scriptsize 离散数学笔记\qquad 研究草稿}
+\fancyfoot[R]{\color{sea}\sffamily\bfseries\small\thepage}
+\renewcommand{\headrulewidth}{0.2pt}
+\renewcommand{\footrulewidth}{0.2pt}
+\newcommand{\en}[1]{{\sffamily\bfseries\small\color{sea}#1}}
+\newcommand{\pa}[2]{\emphzh{#1}\quad #2}
+\newcommand{\bit}[1]{\mathsf{#1}}
+\newcommand{\loss}{\mathcal L}
+\newcommand{\upset}{\mathcal U}
+\newcommand{\freq}{\operatorname{ht}}
+\newcommand{\card}[1]{\lvert#1\rvert}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7pt}
+\setlength{\emergencystretch}{2em}
+\linespread{1.29}
+\raggedbottom
+\newcommand{\head}[2]{\newpage\phantomsection\pdfbookmark[1]{#2}{sec#1}{\Large\sffamily\bfseries\color{sea}#1\hspace{.75em}#2\par}\vspace{4pt}}
+\newcommand{\subt}[1]{\par\vspace{3pt}{\sffamily\bfseries\color{slate}#1}\par\nobreak\vspace{-2pt}}
+\newcommand{\panel}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\colorbox{pale}{\begin{minipage}{\dimexpr\linewidth-18pt\relax}#1\end{minipage}}\endgroup\par}
+\newcommand{\emphzh}[1]{{\sffamily\bfseries\color{sea}#1}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\pos}[1]{\left(#1\right)_{+}}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\fl}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\repo}{https://github.com/IEadCa1/erdos-2/tree/52f907582de7ee0c6eed0a1bc4497803ee452b6e}
+
+\begin{document}
+\color{ink}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\setlength{\jot}{3pt}
+
+
+\phantomsection\pdfbookmark[1]{问题与结果}{start}
+{\small\sffamily\bfseries\color{sea}模四及其推广 \quad / \quad 第六册\par}
+\vspace{13pt}
+{\fontsize{25}{32}\selectfont\sffamily\bfseries 任意余数树与三色混合\par}
+\vspace{5pt}
+{\small\color{slate}\sffamily Taiheng Zhou \quad / \quad 2026 年 12 月 30 日\par}
+\vspace{14pt}
+
+假如每个余数只能使用一次，把三种颜色装进若干组，只有五种集合划分。允许半份时，就可以各取半份红蓝、蓝绿、绿红。每种颜色都恰好用完，但三个组两两相交。上一册按划分压缩的算法不再直接适用。
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\small]
+\foreach \x/\a/\b/\txt in {0/brick/water/红蓝,4/water/sea/蓝绿,8/sea/brick/绿红}{
+ \fill[light,rounded corners=5pt] (\x,0) rectangle (\x+3.6,2.1);
+ \fill[\a] (\x+.86,1.33) circle (.25);
+ \fill[\b] (\x+1.5,1.33) circle (.25);
+ \node[ink] at (\x+2.58,1.33){$\tfrac12$};
+ \node[ink] at (\x+1.8,.48){\txt};
+}
+\end{tikzpicture}
+\end{center}
+
+把第一坐标的低位余数按前缀排成一棵树，第二坐标有三种颜色。起点 $S$ 给每种颜色相同的路径分布。终点 $C$ 把两轴分别排成嵌套的集合。表 $T$ 只要求保留规定的频数，允许实数权重。对逐坐标超模的费用 $f$，希望控制
+\[
+                       f(T)-f(S)\le L\bigl(f(C)-f(S)\bigr).
+\]
+
+\panel{\emphzh{本册的三个界}\par
+任意有限树都有 $L=15/11$ 的保证。均匀的单层字母表可以取 $4/3$，三个或更多字母时达到等号。对更深的树，若三种单色中有两种遵循起始频数的大小次序，也可以取 $4/3$。}
+
+差距只有 $1/33$，但一个九平面的例子说明，只保留超可加性和三色不等式就无法再缩小它。要认出真实余数树，还得利用链积分按什么次序变成线性的。
+
+\vfill
+{\small\color{slate}本册独立讨论局部费用。这些因子没有加入一般上界的数值证书。推导、算例、程序和写作由 OpenAI Codex 协助完成，仍待独立审阅。}
+
+\head{1}{把一张表写成八个向量}
+树上除根以外的每个点称为标记。一个理想包含它所选标记的所有非根祖先。一条叶路径就是一个理想。第二坐标允许取颜色集合 $J=\{1,2,3\}$ 的任意子集。一张表给每个理想与颜色子集的组合指定非负实数权重。
+
+\subt{哪几种频数必须保留}
+把表的总质量、每个标记的质量、每种颜色的质量和每个标记与每种颜色同时出现的质量都固定为起点的数值。称这样的表为平衡表。只沿一轴作交并，另一轴保持不变，就会保留全部这些数据。反过来，我们无需假设平衡表一定能这样得到。
+
+用根的分量代表总质量。一个向量 $v$ 能由理想的分布实现，当且仅当各分量非负且沿树向下不增。取 $0<t\le v_{\rm root}$，把满足 $v_x\ge t$ 的标记收进同一个理想，沿 $t$ 作积分就得到一条实现 $v$ 的链。超模函数在这条链上取得相同频数下的最大值。
+
+最后一句也可直接核对。按分量从大到小排列标记，相等时祖先优先。以逐个加入时的函数增量作权重，得到一个模函数，即常数加各标记权重之和。加入标记时，更多前驱使增量更大。因此这个模函数处处在原函数上方，在所用的链上取等。
+
+\subt{平衡关系}
+设 $r$ 是一种颜色在起点的路径质量向量。按颜色集合分组，在 $T$ 中记
+\[
+ A_i\longleftrightarrow J\setminus\{i\},\qquad
+ B_i\longleftrightarrow\{i\},\qquad U\longleftrightarrow J .
+\]
+第八组是空色集。每个不同的 $i,j,k$ 都满足
+\[
+                  r=U+B_i+A_j+A_k .
+\]
+终点 $C$ 取三份向量 $r$ 的链，其中两份带空色集，一份带全色集。这个构造保留所有混合频数。
+
+\head{2}{先去掉所有平衡表共有的费用}
+函数 $f$ 逐坐标超模，指固定另一个坐标以后，两个集合的费用之和不超过交集与并集的费用之和。
+
+对每种单色 $i$，取一个模下界 $M_i$。每个标记的权重等于只放入它的祖先后再加入该标记的增量，常数是空理想的函数值。这样每条路径上都取等。对空色集和全色集则用第 1 节的模上界 $U_0,U_*$，都在起点质量 $r$ 的链上取等。
+
+在色集 $Y$ 上减去
+\[
+                   \sum_{i\in Y}M_i+(1-|Y|)U_0.
+\]
+各平衡表被减去相同的量。仍把剩余费用叫作 $f$。现在 $f(S)=0$，空色费用非正，单色费用非负，全色费用至多为
+\[
+                     H=U_*+2U_0-\sum_i M_i .
+\]
+写 $F_i(v)$ 为单色 $i$ 在第 1 节的链上的积分，$G_i(v)$ 为缺色 $i$ 的对应积分，$H(v)$ 则是模函数在线性频数上的值。直接对颜色集合应用超模性，再在同一条链上积分，得到
+\[
+\begin{aligned}
+ F_i+G_i&\le H,\\
+ F_j+F_k&\le G_i,\\
+ G_j+G_k&\le H+F_i.
+\end{aligned}
+\]
+因此 $G_i,H$ 也都非负。$F_i,G_i$ 一次齐次且超可加。例如把 $v,w$ 的两条链合在一起，再排成 $v+w$ 的一条链，积分只能上升。
+
+\panel{把每个色集内的理想分布分别排成链，得到
+\[
+ f(T)\le X+Y_0+H(U),\quad
+ X=\sum_i F_i(B_i),\qquad Y_0=\sum_i G_i(A_i).
+\]
+终点值恰为 $H(r)$。下面只需处理七个非空色集。}
+
+\head{3}{五个非负量给出 15/11}
+令 $D=r-U$，定义
+\[
+ S_i=A_j+B_k=A_k+B_j,\qquad V=S_i+B_i .
+\]
+由 $B_i-A_i$ 与 $i$ 无关可知 $V$ 也与 $i$ 无关，且 $D=A_i+S_i$，$D+B_i=V+A_i$。简记
+\[
+ R_0=H(D),\quad A=\sum_iH(A_i),\quad Z=\sum_iF_i(S_i),
+ \quad P_0=\sum_i F_i(D),\quad P'=\sum_iF_i(V).
+\]
+下面五个量都非负。
+\[
+\begin{aligned}
+ d_1&=A-Y_0,\\
+ d_2&=Z-2(X+Y_0)+3R_0-A,\\
+ d_3&=P_0-2Y_0-4X+3R_0,\\
+ d_4&=P'-X-Z,\\
+ d_5&=6R_0-2A-P_0-X-Y_0-2P'.
+\end{aligned}
+\]
+第一个由 $G_i\le H$ 得到。第二个用 $G_j(S_i)\ge G_j(A_j)+F_k(B_k)$，交换 $j,k$ 再加一次，上界为 $H(S_i)+F_i(S_i)$。对三个 $i$ 求和即可。
+
+第三个用 $G_i(D)\ge G_i(A_i)+F_j(B_j)+F_k(B_k)$。这里对 $S_i$ 采用两种拆法，分别保留 $F_j$ 和 $F_k$。再用 $2\sum_iG_i(D)\le3R_0+P_0$。
+
+第四个直接拆开 $V$。第五个在 $D+B_i=V+A_i$ 上用 $F_i+G_i\le H$，左边分别按等式的左右两种写法拆开，再用 $\sum_iG_i(V)\ge2P'$。
+
+\panel{现在把五行乘开。
+\[
+ 15R_0-11(X+Y_0)=4d_1+2d_2+d_3+2d_4+d_5 .
+\]
+加回 $H(U)\ge0$，所求的 $15/11$ 界就成立。}
+
+\head{4}{九个平面说明这条证明的极限}
+只要求第 2 节末尾的三个比较、非负性、一次齐次和超可加性时，$15/11$ 是最好的常数。取锥
+\[
+     u_i\ge0,\quad 0\le v\le u_1+u_2+u_3,
+\]
+其中 $A_i=(e_i,0)$，$B_i=(e_i,1)$，$U=0$，$H=3\sum_i u_i+2v$。定义 $F_1,G_1$ 为下表各列的九个线性式的最小值。每行四个数依次乘 $u_1,u_2,u_3,v$。求其他颜色时，把相应坐标换到首位。
+\begin{center}
+\begin{tabular}{@{}cc@{}}\toprule
+$F_1$ & $G_1$\\\midrule
+$(0,0,0,3)$ & $(3,0,0,4)$\\
+$(0,0,1,2)$ & $(3,0,2,2)$\\
+$(0,1,0,2)$ & $(3,2,0,2)$\\
+$(1,0,0,2)$ & $(3,1,2,1)$\\
+$(1,0,1,1)$ & $(3,2,1,1)$\\
+$(1,1,0,1)$ & $(3,5,6,-3)$\\
+$(2,0,2,0)$ & $(3,6,5,-3)$\\
+$(2,2,0,0)$ & $(4,2,2,0)$\\
+$(4,2,2,-2)$ & $(4,6,6,-4)$\\\bottomrule
+\end{tabular}
+\end{center}
+任意锥内向量都能由六个 $A_i,B_i$ 非负组合得到，只需把 $v$ 分到三个不超过 $u_i$ 的份额中。每行在这六个向量上的值都非负。取线性式的最小值就具有所需的超可加性。
+
+对三个比较式右边的每一行，在左边两列分别选若干行的凸组合。只要组合之和在六个向量处都不超过右边这行，整个锥上就有比较式。程序 \code{trit_cone.py} 用有理数核对了全部 114 项。代入得 $X=6,Y_0=9,H(D)=11$。
+
+\emphzh{适用范围。} 此例证明了放宽模型的极限。它是否能作为真实余数树上的链积分，前面的计算并未证明。
+
+\head{5}{在真实的树上，先按起点频数排序}
+对于任一链积分 $F$，令
+\[
+          \widehat F(v)=\lim_{t\downarrow0}
+                    \frac{F(r+t v)-F(r)}{t}.
+\]
+把标记按 $r$ 降序排，同值时再按 $v$ 降序排。链积分是相邻分量的差乘相应初段的函数值再求和。因此在次序不变的区间内它是线性的。上式的右导数存在。
+
+\subt{三条不需要分层间距的性质}
+由超可加性、齐次性和凹性分别得到
+\[
+ \widehat F(v)\ge F(v),\qquad
+ \widehat F(r+v)=F(r)+\widehat F(v),\qquad
+ \widehat F(v+w)\ge\widehat F(v)+\widehat F(w).
+\]
+第二条从 $r+t(r+v)$ 中提出 $1+t$。第三条取 $r+2tv$ 和 $r+2tw$ 的中点，再令 $t$ 趋于零。
+
+\subt{什么时候可以直接走到给定的步长}
+若两个互不可比的标记质量不等，要求较大者至少是较小者的 $1+\kappa$ 倍。对 $0\le v\le r$，较小者走到 $r+\kappa v$ 也不能越过较大者。祖先次序则由可行性保证。所以
+\[
+                F(r+\kappa v)=F(r)+\kappa\widehat F(v).
+\]
+单层均匀表中可以任取 $\kappa>0$。模四的两层频数分别为 2 和 1，只保证到 $\kappa=1$。
+
+\begin{center}
+\begin{tikzpicture}[x=3.25cm,y=1.16cm,font=\sffamily\small]
+\draw[->,slate] (0,.65)--(2.25,.65) node[right]{$t$};
+\draw[water,thick] (0,2)--(2.05,2) node[right]{上层标记 $2$};
+\draw[brick,thick] (0,1)--(2,3) node[right]{另一支的叶子 $1+t$};
+\draw[dashed,slate] (1,.65)--(1,2);
+\fill[sea] (1,2) circle (1.7pt);
+\node[below] at (0,.65) {0};
+\node[below] at (1,.65) {1};
+\end{tikzpicture}
+\end{center}
+同时包含两个标记的指示函数，链积分为 $\min(2,1+t)$。它在 $t=1$ 转折，所以不能把二进制树直接当成单层表。
+
+\head{6}{对同一个量作两次估计}
+本节起把全色集也算入起始值，令
+\[
+ R=H(r),\quad C_0=H(U),\quad P=\sum_i F_i(r),\quad Q=\sum_iG_i(r).
+\]
+由三色比较式，$s=Q-2P$ 与 $t=3R+P-2Q$ 都非负，且 $2s+t=3(R-P)$。设
+\[
+ \widehat Z=\sum_i\widehat F_i(S_i),\quad
+ v=\tfrac12\sum_{i\ne j}\widehat F_i(B_j),\quad
+ u=\tfrac12\sum_{i\ne j}\widehat G_i(B_j).
+\]
+第 3 节的 $d_2\ge0$ 加上导数不小于原值，给出
+\[
+             \widehat Z\ge Z_0=2(X+Y_0)-3(R-C_0)+A.
+\]
+
+\subt{把三色比较移到右边}
+在 $r+\kappa S_i$ 上写 $G_j+G_k\le H+F_i$。按第 5 节的线性区间展开。把 $S_i=A_j+B_k$ 代到左边，得到
+\[
+  \widehat G_j(S_i)\ge G_j(A_j)+\widehat G_j(B_k).
+\]
+交换 $j,k$，再对 $i$ 求和。起点比较式的总余量恰为 $t$。所以
+\[
+           \widehat Z\ge 2Y_0+2u-3(R-C_0)+A-t/\kappa.
+\]
+再在 $r+\kappa B_k$ 上用 $G_i\ge F_j+F_k$。对六个有序的 $i\ne k$ 求和并除以二，每个起点的余量用了两次。得到
+\[
+           u\ge v+\sum_k\widehat F_k(B_k)-s/\kappa\ge v+X-s/\kappa .
+\]
+
+\panel{代回上式，得到第二个下界。
+\[
+              \widehat Z\ge Z_0+2v-3(R-P)/\kappa .
+\]
+两次都在同一组质量上比较。符号 $u,v$ 是辅助和，不代表额外可以领取的费用。}
+
+\head{7}{消去交叉项，得到 4/3}
+对 $i\ne j$ 用 $r+B_j=V+A_j+U$，其中 $V=B_i+S_i$。导数的三条性质给出
+\[
+\begin{aligned}
+ F_i(r)+\widehat F_i(B_j)
+  &=\widehat F_i(r+B_j)\\
+  &\ge\widehat F_i(V)\\
+  &\ge F_i(B_i)+\widehat F_i(S_i).
+\end{aligned}
+\]
+先对 $j$ 取平均，再把三个 $i$ 加在一起，就有 $P+v\ge X+\widehat Z$。将第 6 节的两个下界各取一半，$v$ 消去，得到
+\[
+ 3(X+Y_0+C_0)\le
+      4R-(A-Y_0)-\left(1-\frac3{2\kappa}\right)(R-P).
+\]
+由于 $A\ge Y_0$ 且 $R\ge P$，只要 $\kappa\ge3/2$ 就得到 $4/3$。特别地，单层均匀表、第一层以后每层至少三分支的均匀正规树都适用。若只能取 $\kappa=1$，当 $2(A-Y_0)\ge R-P$ 时仍有同一结论。
+
+\subt{达到等号的九格}
+选三片不同的叶子和三种颜色。按照下图合并四个同字母的对子。用 $J=\{1,2,3\}$，只看所选的末端标记 $X$ 和色集 $Y$。
+\[
+ \begin{array}{ccc}
+ A&A&B\\ D&\cdot&B\\ D&C&C
+ \end{array}\qquad
+ \begin{aligned}
+ f(\varnothing,Y)&=0,\quad f(J,Y)=|Y|,\\
+ f(\{i\},Y)&=\one_{J\setminus\{4-i\}\subseteq Y},\\
+ f(J\setminus\{i\},Y)&=\one_{i\in Y}+\one_{J\setminus\{i\}\subseteq Y}.
+ \end{aligned}
+\]
+固定任意一轴，另一轴上的函数是若干个包含指定集合的指示函数之和。起始费用为零，四次合并各产生一，终点费用为三。未选的叶子都不影响计算。由此在上述均匀树上，只要至少有三片叶子，常数就不能缩小。
+
+\head{8}{允许一种颜色打乱次序}
+还有一种情形可以直接得到 $4/3$，不必检查层与层的比值。若标记 $p,q$ 满足 $r_p>r_q$ 时总有 $(B_j)_p\ge (B_j)_q$，就说单色 $j$ 保留了次序。此时 $B_j$ 与 $r$ 可以共用一种排列，因而每个 $i$ 都有
+\[
+                          \widehat F_i(B_j)=F_i(B_j).
+\]
+
+\panel{只要三种单色中至少有两种保留次序，就有
+\[
+             3(X+Y_0+C_0)\le4R-(A-Y_0)-(R-P).
+\]
+模四时，只需在这两种单色上分别检查，最大的末位频数是否不超过两个奇偶频数中较小的一个。}
+
+回到第 3 节的第二个比较。用 $G_j(B_k)\ge F_i(B_k)+F_k(B_k)$，把两个项都保留下来。令 $W=\sum_{i\ne j}F_i(B_j)$，于是 $\widehat Z\ge Z_0+W$。
+
+对每个 $i$，选择一个保留次序且不同于 $i$ 的 $j$。第 7 节第一式给出
+\[
+                F_i(r)+F_i(B_j)\ge F_i(B_i)+\widehat F_i(S_i).
+\]
+所选三项在 $W$ 中的位置不同，其余三项非负。相加得 $P+W\ge X+\widehat Z$，所以 $P\ge X+Z_0$，整理即得结论。
+
+\subt{一个确实用到例外的模四例子}
+在余数 0 合并第一和第二种颜色，在余数 2 合并第一和第三种颜色。其余不动。第一种单色的偶支频数降为零，但奇支还保留着末位频数一。第二和第三种单色各缺一格，两者都保留了次序。
+
+此法尚未判定任意深二进制树上全部实数混合的最优常数。对任意树仍有第 3 节的统一保证。整数备用量则是第五册的另一个问题。
+
+\head{9}{怎样复核这些不等式}
+从研究仓库的 \code{branch-transfer} 目录运行。数值例子只需 Python 标准库，另两条命令使用 Lean 4。
+\begin{flushleft}\small\ttfamily
+python3 -B proofs/trit\_cone.py\\
+python3 -B proofs/trit\_layers.py\\
+lean -DwarningAsError=true lean/TritCone.lean\\
+lean -DwarningAsError=true lean/TritLayers.lean
+\end{flushleft}
+
+\subt{哪些地方使用有限计算}
+第一条命令验证九平面例子。凸组合直接保存在程序中，逐一在六个生成向量上作有理数比较。同一程序还检查 1,800 组代数算例。一般上界的五行恒等式可以直接手算。
+
+第二条命令检验 140 组平衡混合，使用逐坐标超模的试验费用和有理数步长。另有一个在二进制树上次序交换的例子，以及第 8 节只有一种颜色不保序的例子。普遍结论来自第 5 到第 8 节的推导。
+
+第三条命令核对超可加比较中的代数步骤。第四条命令核对分层时的次序判据、两个下界的消元和只有一种例外的推论。两份形式化都把相应的分析性质作为已知条件。
+
+\subt{用于其他计算前还要检查什么}
+首先核对费用对每个坐标是否超模，核对每个混合频数是否保留。其次判断所需的是一个费用不等式，还是一套能逐步合并到指定终点的整数操作。若需要后者，费用系数本身不能给出执行顺序。
+
+\panel{\raggedright 英文推导见 \code{TRIT_CONE.md} 与 \code{TRIT_LAYERS.md}。\par 九格反例和整数备用量见 \code{UNFINISHED_SORTS.md} 与 \code{PARTITION_ROWS.md}。}
+\end{document}

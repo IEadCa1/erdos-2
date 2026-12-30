@@ -1,0 +1,141 @@
+\newpage
+\head{62}{Maximal overlaps at specified residues}
+We now prescribe the marginal distribution of each word. For every prefix $v$ let $S_v$ be the random set of words having that prefix. Write $x_{iv}=\Prb(i\in S_v)$. We ask for one law attaining
+\[
+            \Prb(i,k\in S_v)=\min(x_{iv},x_{kv})\quad
+                         \text{for every }i,k,v.                 \tag{21}
+\]
+At a single $v$ the membership events must be nested in decreasing order of their probabilities. Thus $S_v$ has the law of $\{i:x_{iv}\ge t\}$ for a uniform $t\in(0,1]$. These are constraints on the individual cells, much more specific than the unlabelled agreement data in Section 1.
+
+\topic{A distinction at modulus four}
+In two equally weighted samples, take row $A$ equally likely to be 0 or 2, row $B$ equally likely to be 0 or 1, and row $C$ equally likely to be 2 or 3. The two tuples $(0,0,3)$ and $(2,1,2)$ attain all maxima on the four individual residues.
+
+\vspace{140pt}
+The even prefix has three local alternatives, classes 0 and 2 and the event of going outside this prefix. The events $A=B=0$, $A=C=2$ and $B,C$ both odd are mutually disjoint. Yet (21) would give each probability $1/2$. For the last of these, use the complements of the two even events.
+
+\panel{\textbf{Theorem.} On any finite binary tree condition (21) is feasible precisely when the three-row test in Section 64 holds everywhere. On a ternary tree at most four rows at a time suffice, and four are needed in general. Both tests preserve any common sample denominator.}
+
+\newpage
+\head{63}{One problem at each parent}
+At a node $v$ the alternatives are its children and the outside of $v$. The probabilities $p_{ia}$ on these alternatives are $x_{i,va}$ on child $a$ and $1-x_{iv}$ outside. The outside events are nested if and only if the incoming events at $v$ are nested.
+
+\topic{An exact gluing rule}
+Solve all the local problems with these marginals and with nesting on each alternative. In the local law at $v$ the set of incoming rows, the complement of the outside packet, has the unique distribution determined by $x_{iv}$. The preceding node prescribes this same distribution. Condition on identical incoming sets to join the two laws. Refine successively from the root. On $D$ equally likely samples, simply match the occurrences of each incoming set by a permutation. Necessity follows by restriction.
+
+\topic{Packets}
+At alternative $a$, take the sets $P_a(t)=\{i:p_{ia}\ge t\}$ on the positive intervals of constancy for $0<t\le1$. Their weights are the lengths of these intervals. Retain the empty packet when its weight is positive. Two packets conflict if they have the same alternative or share a row. Each alternative has unit total weight. Each row belongs to packets of total weight one.
+
+Assigning time sets of the specified weights, disjoint on every conflict, is equivalent to the local problem. Indeed at almost every time each alternative uses just one packet, and each row occurs exactly once.
+
+\topic{The clique condition}
+Every clique in this graph must have weight at most one. Equivalently choose some alternatives and positive thresholds $t_a$ for them. If for each pair $a,b$ some row $i$ satisfies $p_{ia}\ge t_a,\ p_{ib}\ge t_b$, require
+\[
+                            \sum_a t_a\le1.                       \tag{22}
+\]
+In each alternative take the smallest packet of the clique and include all larger packets. Their total weight gives the corresponding threshold. Conversely each pair of chosen threshold packets intersects, and their larger packets still do. Single-alternative cliques always satisfy the test.
+
+\newpage
+\head{64}{Three medians at any binary depth}
+At each parent with children $0,1$ and outside symbol $*$, test every triple $i,j,k$ by
+\[
+ \boxed{\quad\sum_{a=0,1,*}\operatorname{med}
+              (p_{ia},p_{ja},p_{ka})\le1.\quad}                   \tag{23}
+\]
+For each $a$ choose the two rows with largest marginals. Their joint event would have probability equal to the median. The three events are disjoint, proving necessity. Conversely, in (22) with three alternatives choose a witness for each pair. If a row witnesses two pairs it meets all thresholds. Otherwise the three medians dominate the thresholds, so (23) implies (22).
+
+\topic{Why this suffices}
+An induced cycle of length at least four would use two packets of the same alternative. Two such vertices are adjacent and have comparable closed neighborhoods since their sets are nested. Nonconsecutive occurrences give a chord. At consecutive occurrences an outside cycle neighbor of the smaller would also neighbor the larger. This too gives a chord.
+
+A graph without such cycles has an order in which the remaining neighbors of the next vertex form a clique. For completeness, every noncomplete graph of this kind has two nonadjacent vertices with clique neighborhoods. Take a minimal separator of two nonadjacent vertices. Every separator vertex touches the two components containing those endpoints. If two separator vertices were nonadjacent, shortest paths between them through the two components would give an induced cycle. Thus the separator is a clique. Apply induction in each component together with the separator. A complete piece allows any vertex outside the separator, and otherwise one of the two inductive choices is outside it. Removing one such vertex and repeating gives the order.
+
+Insert vertices in reverse order. The already inserted neighbors are a clique, leaving enough free time by (22). Use any sufficient part. For denominator $D$ all cuts can be made at multiples of $1/D$. Section 63 now gives the result. The program \code{ordered_labels.py} works with lengths of runs even when $D$ exceeds $10^{15}$.
+
+\newpage
+\head{65}{Four alternatives and a sharp example}
+For four alternatives the condition (22) is again sufficient. First take weights with denominator $D$. Replace each packet by a clique of identical copies, one per unit of $1/D$. A cycle of length at least five contains two vertices from the same alternative. They have comparable closed neighborhoods. In the complement their open neighborhoods are comparable. Neither relation is possible among vertices of an induced cycle of length at least five in the respective graph.
+
+The \href{https://annals.math.princeton.edu/2006/164-1/p02}{strong perfect graph theorem} of Chudnovsky, Robertson, Seymour and Thomas therefore gives a coloring with $D$ colors, by (22). This is the required schedule. For real weights, the bounded polytope of nonnegative vectors satisfying the clique bounds has rational vertices. Each vertex belongs to the convex hull of independent-set indicators by the rational case. The required unit totals at the alternatives and rows force exact coverage on every positive atom.
+
+\topic{Sharp at four rows}
+Here are four histograms at denominator 15.
+\[
+                 \begin{pmatrix}
+                    4&4&4&3\\
+                    5&3&3&4\\
+                    3&5&3&4\\
+                    3&3&5&4
+                  \end{pmatrix}
+\]
+Thresholds $(4,4,4,4)/15$ violate (22). The first row covers the three pairs among the first three alternatives. Each further row covers one of the pairs with the fourth. The algorithm in \code{four_packets.py} verifies that all four single-row deletions lift on exactly 15 samples.
+
+For five alternatives take a pentagon with one row per edge, choosing either end equally. The five nonempty packets have weight $1/2$ and form a pentagon. All clique tests pass but at most two nonempty packets can occur simultaneously. Their required expected number is $5/2$. Thus the clique argument has a precise limit.
+
+\newpage
+\head{66}{Reducing six witnesses to four}
+Assume a violation of (22) on four alternatives requires more than four rows. All four thresholds are positive, since otherwise at most three witnesses suffice. No row meets three thresholds, since this covers three of the six pairs and at most three further rows would be needed. Choose one row $R_{ab}$ per unordered pair. They are distinct. Increase each $t_a$ to the minimum at $a$ among its three incident rows. The violation persists. Write $\sum t_a=1+\epsilon$.
+
+Put $x_{ab}=p_{R_{ab},a}-t_a$. These numbers are nonnegative, with at least one zero at each fixed $a$. For a label $c$ off the edge put $d_{ab,c}=t_c-p_{R_{ab},c}$. Then for distinct $a,b,c,d$,
+\[
+ d_{ab,c}\ge\epsilon,\qquad
+ x_{ab}+x_{ba}=d_{ab,c}+d_{ab,d}-\epsilon\ge\epsilon .
+\]
+Indeed otherwise decreasing $t_c$ to the entry on $R_{ab}$ would leave a violation with three thresholds met by one row. A zero threshold permits its alternative to be omitted. The equality is the row sum.
+
+Suppose $a$ has just one zero, on $ab$. Choose the smaller of the other two entries there, say $x_{ac}=m_a>0$. Raise $t_a$ by $m_a$ and lower $t_b$ to the entry on $R_{ac}$. All pairs can now be witnessed without $R_{ab}$. A violation on five rows would require a row witnessing two pairs, which again reduces to four rows. Hence
+\[
+                 d_{ac,b}\ge\epsilon+m_a,\qquad x_{ca}\ge\epsilon.
+\]
+
+If $v$ vertices have a unique zero, there are at least $8-v$ zeros and at most $v-2$ doubly positive edges. Each such vertex uses a doubly positive edge at its smaller positive entry. Thus $v\le2(v-2)$, forcing $v=4$ and a matching of two doubly positive edges. The other four edges form a cycle oriented away from the zero ends, one outgoing edge at each vertex. For a matching edge $ac$ the two zero neighbors $b,d$ are distinct. Applying the last bound twice gives $d_{ac,b}+d_{ac,d}\ge2\epsilon+x_{ac}+x_{ca}$, contradicting the row sum.
+
+\newpage
+\head{67}{Which allowed lists always lift?}
+Let each row have a prescribed nonempty set of allowed leaves. A leaf need not receive positive probability. At a node draw the bipartite graph of rows and local alternatives, joining a row to every alternative available from its list.
+
+\panel{\textbf{Theorem.} For arbitrary finite branching, every choice of row marginals on the allowed leaves admits (21) if and only if every simple cycle in every such graph has length divisible by four. One may insist on the input denominator.}
+
+\topic{An obstructing two-point sample}
+On a cycle of length $2s$ with $s$ odd, give each of its rows half its mass on a leaf realizing each adjacent alternative. Ignore any chords. At every alternative nesting forces equality of the two adjacent half-events. Along a row they are complements. Going around the cycle would identify a half-event with its complement up to null sets. Other rows can be deterministic.
+
+\topic{The packet matrix}
+For the converse add a private symbol for each alternative to all its packets, even the empty one. Form the incidence matrix $A$ of packets as columns and rows or private symbols as rows. We prove total unimodularity by determinants. For background see \href{https://doi.org/10.1016/j.disc.2005.12.033}{Conforti, Cornuéjols and Vušković on balanced matrices}.
+
+Take any square submatrix. Within each alternative, subtract the preceding smaller column from each column but the first, starting at the largest end. This preserves the determinant. The new columns within an alternative have disjoint supports. Every private symbol has degree at most one. A simple cycle in the bipartite support graph of the resulting square matrix projects to a closed trail with no repeated edge in the original incidence graph. Splitting this trail into simple cycles shows that its length is divisible by four.
+
+At a binary node the criterion amounts to excluding three different rows respectively able to use both children, the first child and the outside, and the second child and the outside. No search through longer cycles is needed at that node.
+
+\newpage
+\head{68}{An integral lift and a local charge}
+If the square submatrix of Section 67 after differencing has no perfect matching, its determinant is zero. Otherwise fix one matching $M$. Distinct simple $M$-alternating cycles must be vertex-disjoint. Indeed an excursion of one off the other begins and ends on nonmatching edges, so it has odd length and distinct endpoints. The two arcs between its endpoints on the other cycle are also odd. If all three pairwise sums of path lengths were multiples of four, twice the excursion length would be a multiple of four. This is impossible.
+
+Every other matching is obtained by switching on a subset of these disjoint alternating cycles. Switching on a cycle of length $4k$ changes the sign, being a cyclic permutation on $2k$ matched edges. Thus the terms cancel in pairs, or there is a unique matching and the determinant is $\pm1$.
+
+Consequently the nonnegative solutions of $Az=\one$ form a bounded polytope with integral vertices. The packet weights constitute one solution. At denominator $D$, take an integral solution supported on the positive coordinates, subtract one copy from the multiplicities, and repeat. The remaining weights divided by the remaining denominator are feasible. Then glue as in Section 63.
+
+\topic{Putting a price on a failed median test}
+For increasing supermodular costs on $S_v$, the common threshold gives the ordered upper bound at each node by insertion after all predecessors. If the medians in (23) have excess $\sigma>0$, the three chosen pairs have total overlap shortfall at least $\sigma$. For the outside pair its shortfall equals that of the same pair inside the parent.
+
+If those three pair indicators each have coefficient at least $\lambda$ in the sense that every mixed difference on that pair is at least $\lambda$, subtract $\lambda$ times each indicator at its node. The remainders are still supermodular. Applying ordered insertion to them lowers the combined bound by $\lambda\sigma$. Several such charges may be used if the total subtracted on each pair stays below the available mixed differences.
+
+\newpage
+\head{69}{A common price for two real branches}
+Let $F,G$ be normalized increasing supermodular costs on subsets of the same finite row set $I$. Each may sum many different historical costs. One real orientation uses $F(S)+G(I\setminus S)$ and no cardinality bound is imposed. For a permutation $\pi$ write $f^\pi_i$ for the marginal in $F$ after all predecessors of $i$. Use $g^{\bar\pi}_i$ for $G$ in reverse order.
+
+\[
+ \max_{S\subseteq I}[F(S)+G(I\setminus S)]=
+ \min_{\lambda}\sum_i\max\left\{\sum_\pi\lambda_\pi f^\pi_i,
+                                  \sum_\pi\lambda_\pi g^{\bar\pi}_i\right\},
+\]
+where $\lambda$ ranges over distributions on orders. This is the greedy marginal rule [6] applied to both branches, followed by minimax.
+
+Indeed for any $x\in[0,1]^I$ take a uniform threshold $t$ and let $S=\{i:x_i\ge t\}$. The expected total price equals
+\[
+                 \min_\pi\sum_i
+                    [x_i f^\pi_i+(1-x_i)g^{\bar\pi}_i].
+\]
+Every order gives an upper bound by supermodularity. Decreasing order of $x_i$ attains equality for both terms by telescoping. The maximum over $x$ is therefore the deterministic maximum. Exchange maximum and minimum after allowing mixtures of orders by finite minimax. Every vector $x$ is a mixture of deterministic incidence vectors. Maximizing on each individual row gives the displayed formula.
+
+\topic{Rational certificates}
+The program \code{ordered_price.py} adds the decreasing order of a trial solution whenever that order violates the current linear bound. The final certificate is one deterministic set and a distribution on orders with equal values. The two witnesses alone suffice. In \code{examples/common-prices.json} a single natural order gives $3/2$, but the equal mixture of the two orders gives the sharp value one.
+
+This argument does not replace the additional balance conditions for a covering by real congruences. The coupling results are exact for their stated marginal problem.

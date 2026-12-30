@@ -1,0 +1,63 @@
+\newpage
+\head{2}{A comparison on a finite product}
+We recall the ingredients from the distortion and joint comparisons [1--5], specifying where the hypothesis of distinct moduli enters. Work in the Chinese remainder product for the least common multiple. Unused primes and additional digits may be adjoined freely. Every residue class specifies a string of low digits at each prime in its support.
+
+Let $P$ comprise all primes through $\LastOld$ in A and through $\RankOld$ in B and through 31 in C. Put $O=P\setminus\{2\}$. Call a row \emph{old} when its modulus is $P$-smooth. Expose the other prime coordinates in increasing order, charging a later row to its largest prime. On the coordinate at $p$, select a rational rate $c_p=1/(1-\delta_p)$ with $1\le c_p<p$. Write
+\[
+ g_c(x)=\pos{1+c(x-1)},\qquad \kappa_c(x)=1/(1-\min(x,\delta_p)).
+\]
+In a fibre whose actual covered fraction at this step is $x$, use density $\kappa_c(x)$ on the good part and spread the remaining mass $g_c(x)$ uniformly on the bad part. At the endpoints take the uniform law. This preserves earlier marginals. Every density is at most $\kappa_c(x)$.
+
+\topic{An ordered column inequality}
+Write $u_m$ for the number of active projections with remaining modulus $m>1$. A column contributes a nonnegative vector when its current prefix is hit. For an increasing function $V$ with increasing differences, insert columns in increasing order of prefix length, with any order for ties. On each outcome a hit contributes at most its increment after \emph{all} preceding columns have been inserted. Indeed, for $x\le y$ and $h\ge0$ the property is
+\[
+             V(x+h)-V(x)\le V(y+h)-V(y).
+\]
+If a submeasure of mass $s$ assigns at most $s'p^{-e}$ to a length-$e$ prefix, the integral is therefore bounded by
+\[
+ s V_0+s' B_p(V),\qquad
+ B_p(V)=\sum_{e\ge1}p^{-e}(V_e-V_{e-1}),\tag{2}
+\]
+where $V_e$ includes all columns through depth $e$. The unrestricted base is $V_0$. Equivalently $B_p=\sum_{e\ge1}(p-1)p^{-e-1}(V_e-V_0)$.
+
+\topic{Where coverage is used}
+An old point avoiding the old rows must have conditional bad masses summing to at least one. The statement is true on every subset of old points. This lets us test different binary branches of the same putative cover. The prime tail is integrated separately. Its bound uses the same rates at the preceding stages.
+
+\newpage
+\head{3}{Joint and scalar recursions}
+At stage $p$ let $a=\sum_{j\ge1}u_{p^j}/p^j$, an upper bound on $x$. At depth $e$ the next input has coordinate $\sum_{j=0}^e u_{mp^j}$ for each $m>1$ supported on later primes. Apply the next function to this vector to obtain $V_e$. From zero terminal cost, define $K_r V=V_0+rB_p(V)$ and use
+\[
+ \Phi_p=\max\{g_c(a)+K_{\kappa_c(a)}V,\ 1+c(a-1)+K_c V\}.\tag{3}
+\]
+In (2) the true marginal is bounded by $\kappa_c(x)p^{-e}$. The first expression in (3) therefore suffices for the local bound. The maximum ensures that the next application of (2) is valid.
+
+\topic{Increasing differences}
+Inductively $B=B_p(V)$ is increasing in all later column counts. In each difference $V_e-V_0$ both the starting vector and the increment increase. At fixed $a$ the two expressions in (3) are positive averages of the next function plus constants. Their difference, second minus first, is increasing in the later inputs. The maximum of two such functions retains increasing differences. To check a mixed choice, compare the increment of the first function at the smaller point with the increment of the second function there, then use increasing differences of the second at the larger point.
+
+For $a<\delta_p$ the part beyond $V_0$ is the larger of $B/(1-a)$ and $1+c(a+B-1)$. They switch at $B=1-a$. At $a=\delta_p$ the incoming slope is at most $c$. Above that level the affine expression applies even for $a>1$. At fixed $B$ the left derivative can jump only upwards, since the switch occurs with $1/(1-a)\le c$. Thus the result is increasing and convex in $a$ and the coefficient of $B$ increases with $a$. This proves the remaining mixed differences by splitting nonnegative directions into coordinates. The scalar alternative $g_c(a)+K_cV$ is itself valid throughout, with no dependence of the kernel on $a$.
+
+\topic{Complete columns}
+For (3) complete every missing allowed later modulus by one row. Distinctness gives at most one row per full exponent vector. First complete at bounded exponents, then take increasing limits using the scalar linear bound in Section 12. When the nested history is $n$, the complete count at $m$ is $\#\{d\mid n:dm\ge K\}$. Write $F(n)$ for (3) from the first prime after $P$ through $L$, at the specified cutoff $K$. We use $L=1500000$ in A and C, and $L=\RankLast$ in B. For Theorem C the scalar comparison is applied to the actual list first. The difference from completion is essential there.
+
+\newpage
+\head{4}{The initial comparison}
+For $I\subseteq P$ write $R_I$ for avoidance of old rows supported in $I$ and $s_I=\Prb(R_I)$ under the uniform law. For a nonempty support $A$ let $w_A$ be the sum of $1/d$ over $d\ge K$ with support $A$. Subtract the terms below $K$ from $\prod_{p\in A}(p-1)^{-1}$. Put $Q_\varnothing=1$ and, for $j\in I$, set
+\[
+ Q_I=Q_{I-j}-\sum_{j\in A\subseteq I}w_A Q_{I\setminus A},\qquad Q=Q_P.
+\]
+This alternating sum over disjoint supports is independent of $j$. All $Q_I$ are checked positive. A union bound and independence off $A$ give the same recurrence with $\ge$ for $s_I$. Dividing by $s_{I-j}$ and applying the result inductively on the smaller sets gives $s_I/s_J\ge Q_I/Q_J$ for $J\subseteq I$. Indeed each ratio $s_{I\setminus A}/s_{I-j}$ in a subtraction is at most the corresponding $Q$ ratio by a chain of smaller deletions.
+
+Let $R$ have independent geometric exponents on $P$, with $\Prb(p^e\mid R)=p^{-e}$. Write $N$ for its odd part, $T=\supp N$, and $W_T=Q_{O\setminus T}$. For $V\subseteq P$ put $U=P\setminus V$ and
+\[
+ \qq(V)=Q_U-\sum_{j\in P,\ j<\min V}
+   \frac{Q_{U-j}-Q_U}{j\prod_{p\in P,\ p\le j}(1-1/p)}.
+\]
+Throughout, a single symbol subtracted from a set denotes removal of that element. The empty minimum is infinity. These weights are checked positive. Define
+\[
+ J=\E[\qq(\supp R)F(R)],\qquad
+ J_{\odd}=\tfrac12\E[(\qq(T)+W_T)F(N)],\qquad M=\E F(N).
+\]
+Use $U_\infty$ for an upper bound on the weighted scalar tail. Our excess is $G=J+U_\infty-Q$.
+
+\topic{Why the subtractions occur}
+Process the old axes in descending order. Suppose the larger axes have been nested and their positive support is $V$. For $I=P\setminus V$ apply (2) with conditional masses $s=\Prb(R_I\mid x_{\ne j})$, $s'=\mathbf1_{R_{I-j}}$. This equals the geometric average retaining $R_I$ on a miss and $R_{I-j}$ on a hit, less $(s'-s)V_0/j$. The latter base is at least the cost using the larger nested factors alone. Restrict the geometric depths through $j$ to zero to write that deduction in the final law, dividing by their joint miss probability. This gives the displayed weights after substituting the $Q$ bounds. Section 6 supplies the positive expansion that justifies the substitution. The values $J,G$ use the ordinary order. The two-coordinate proof recomputes its own excess $G_*$.

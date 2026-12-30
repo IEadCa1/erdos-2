@@ -1,0 +1,153 @@
+% The count-cut argument is independent of the three supplemental caps.
+\newpage
+\head{S1}{Column splits in a near-extremal system}
+Suppose that every modulus is at least $12401$. Use T13 with this new threshold. In addition to its three initial deletions remove $12420$ and $12427$, both old. Keep $P=.000830$, $E^*=.00098$, $L_0=.21799$. All other parameters of T14--T17 are unchanged. Use the preliminary cap of Section 7d. The upper bounds on excess after all these deductions are $\SplitDirect$ and $\SplitAlt$. Thus every further simultaneous payment is at most $B=.0006$.
+
+\topic{A price left in ordered insertion}
+For $n$ insertions in the same remaining coordinate $m$ at a full predecessor $u$, write $f(s)=\Phi(u+s e_m)-\Phi(u)$. Its successive differences are nondecreasing. For a split into groups of sizes $z_b$ summing to $n$ we have
+\[
+\begin{aligned}
+ f(n)-\sum_b f(z_b)
+ &=\sum_{a=1}^{n-1}\big[f(a+1)-2f(a)+f(a-1)\big]\\
+ &\hspace{40pt}\cdot\left[\sum_b\min(a,z_b)-a\right].
+\end{aligned}
+\]
+Expand in the linear term and the hinges $(s-a)_+$. The linear term cancels. For two groups the bracket is $\min(z_0,z_1,a,n-a)$. A weighted version holds for a single hinge with arbitrary positive row lengths.
+
+\topic{A concrete diagnostic}
+At threshold 12431 consider the odd root $N=3^7$ and the first binary depth, with the bundle at 47 inserted first. The eligible full moduli for the first power of 47 are $22842,68526,205578$. The odd pure load is $8/46-6/47-2/47^2$. On a nontrivial split the direct one-bundle test in \code{count_cuts.py} charges more than $7.52\cdot10^{-7}$. These three labels could all be equal. The next argument keeps the original rows explicit and derives conditions that apply even when the splitting cost vanishes.
+
+\newpage
+\head{S2}{A single test for a stack of depths}
+Use supports $H$ containing 3. The transfers at 5 and 7 change the final binary coefficients only on supports missing 3. For a true increment at depth $e$, discard the assignment subtractions with $d_i,e>3$. No retained price uses these deep pairs on $H$. By Section 7b the mean coefficient on a depth-$e$ cell is at least
+\[
+ C_{H,e}=\pos{K_H-\sum_{i\perp H,\ \min(e,d_i)\le3}
+                                  2^{\min(e,d_i)} q_i k_{Ti}} .
+\]
+We used $T=H-3$, $B_{Hi}\le k_{Ti}$ and the original nonnegative sign. The minima after flooring to millionths, at depths one, two, three and above three, are $.736611,.584637,.376186,.661699$.
+
+Fix an odd geometric root $N$ of support $H$, and a prefix length $j$. Let $U$ consist of all columns below depth $j$. Denote by $X_{e,b}$ the vector of columns of depths $j$ through $e$ in class $b\bmod 2^j$. For the full enlarged joint function write
+\[
+ \Delta_e=\Phi(U+\sum_b X_{e,b})-\Phi(U)-
+                     \sum_b[\Phi(U+X_{e,b})-\Phi(U)],\qquad
+ \Delta_{j-1}=0.
+\]
+The excess $L_e$ of the ordered over the true integrated increment is nonnegative and at least $2^{-e}(\Delta_e-\Delta_{e-1})$. Indeed at a real point insert each new column with all of $U$ and the earlier columns on its branch present. Increasing differences give an upper bound. Each column is counted on a proportion $2^{-e}$, and the upper costs telescope within a branch.
+
+Take running minima $c_e$ of the floors of $C_{H,e}$ from $j$ through 12, and $c_{13}=0$. We may charge
+\[
+       \sum_{e=j}^{12} C_{H,e}L_e\ge
+       \sum_{e=j}^{12} 2^{-e}(c_e-c_{e+1}/2)\Delta_e .
+\]
+Multiply by the root probability. Different $j$ give separate tests of the same budget.
+
+\newpage
+\head{S3}{The fourth corner of a joint recursion}
+For two packets $A,B$ added to a common input use $\mathcal D$ for the alternating sum on $AB,A,B,\varnothing$, with signs $+,-,-,+$. At a prime $p$ write Section 3 as $V=V_0+\phi(a,b)$, with pure load $a$, second argument $b=B_p(V)$ and fixed rate $c$. While $b$ is increasing, its mixed difference can have either sign.
+
+Put $b^\#=b_A+b_B-b_\varnothing$. At $a_{AB}$ take the secant slope $r$ of $\phi$ in its second argument between $b^\#$ and $b_{AB}$, using any $r\in[1,c]$ at equality. Then
+\[
+\begin{aligned}
+ \mathcal D V&=(1-r/p)\mathcal D V_0+
+      r\sum_{l\ge1}(p-1)p^{-l-1}\mathcal D V_l+J,\\
+ J&=\phi(a_{AB},b^\#)-\phi(a_A,b_A)-\phi(a_B,b_B)
+                                +\phi(a_\varnothing,b_\varnothing).
+\end{aligned}
+\]
+Indeed $b_{AB}-b^\#=\mathcal D b$. In $J$ the second arguments now come from two nonnegative additive increments at a single base. By increasing differences of $\phi$ the price only decreases if we drop both increments.
+
+If $b_\varnothing\le B^*$, the function
+\[
+       x\longmapsto \phi(x,b_\varnothing)
+                  -c\pos{1-cB^*}\pos{x-\delta_p}
+\]
+is convex. For $cB^*<1$ the left derivative at $\delta_p$ is at most $c^2B^*$ and the right derivative is $c$. Otherwise no subtraction is made. Hence we may keep the mixed difference of the indicated hinge.
+
+For many packets add each packet against the preceding union at the same base. The hinge losses telescope. The child mixed differences are nonnegative. Drop the positive-depth children and propagate the miss at the lower coefficient $1-c/p$. This prices the pure hinge at each tested $p$ with factor $\prod_{47\le q<p}(1-c_q/q)$.
+
+\newpage
+\head{S4}{A family indexed by original moduli}
+Use $N\le10^6$ supported on the old odd primes, with $3\mid N$, $h=\tau(N)$ and $jh\le105$. Test primes $47\le p\le199$. On a miss at all intervening primes the pure load of one depth $l$ is
+\[
+ A_l=\frac h{p-1}-
+       \frac{\#\{d\mid N:2^lpd<k\}}p-
+       \frac{\#\{d\mid N:2^lp^2d<k\}}{p^2},\qquad k=12401 .
+\]
+All higher powers pass. The background has height $jh$ and pure load $a=\sum_{l<j}A_l$. Put $W=\sum_{l=j}^e A_l$, $t=\delta_p-a$. Retain only $0<t<W$. For $B^*$ use the full scalar upper envelope $U_0$ and its linear slope $\Lambda$ after $p$ through two billion, as in Section 14h. This gives
+\[
+        B^*=\frac{p-1}{p^2}U_0(2jh)
+                        +\frac{\Lambda jh}{p^2}(3+1/(p-1)).
+\]
+The heights at the probes are exact grid knots.
+
+Take the $n\ge2$ distinct members of
+\[
+            E=\{2^l p d:\ j\le l\le e,\ d\mid N,\ 2^l p d\ge k\}.
+\]
+Their individual pure weights are $1/p$. Let $C$ be the product of the root probability, the S2 coefficient, the S3 miss product and $c_p(1-c_p B^*)_+$. Write $T=\min(t,W-t)$. If these members split modulo $2^j$, we can charge $C\min(1/p,T)$.
+
+Indeed if all packets have weight below $t$, the hinge loss is $W-t$. Otherwise it is at least the smaller of $t$ and the weight outside the largest packet. This includes at least $1/p$ in a split. This reasoning permits every assignment to the higher pure powers. See \code{COUNT_CUTS.md} for a description in terms of cuts on the row vertices.
+
+\newpage
+\head{S5}{Real rows and simultaneous agreements}
+Call an event complete when every member of $E$ is an actual modulus and their original labels agree modulo $2^j$. Denote by $w_E$ the S4 price floored to units of $10^{-18}$. Assign one independent uniform label to each missing modulus, reusing it in every event. For every incomplete event the probability of a split is at least $1-2^{-j}$. Consequently the sum of prices on complete events is at least
+\[
+                   \sum_E w_E-B/(1-2^{-j}).
+\]
+No independence of events is needed. Sort prices to get the least possible count. Each complete event supplies $n-1$ proper-divisibility pairs with the stated common digits. Its largest member $2^e p N$ determines the event uniquely, so no pair is repeated. Divide its price equally among those pairs, rounding the shares up, and sort again.
+
+\topic{A second way to spend the same budget}
+Let $R_n$ be the maximum number of disagreeing pairs among $n$ labels in $2^j$ bins, found by balancing bin sizes. With maximum occupancy $m$, there are at most $(n-1)(n-m)$ disagreeing pairs. The S4 argument thus allows price $C\min(1/(p(n-1)),T/R_n)$ per disagreement. If no event has $l+1$ actual members on a common residue, the expected number of disagreeing pairs in an event is at least $(1-2^{-j})n(n-l)_+/2$. Test the resulting total against $B$.
+
+\begin{center}\small
+\begin{tabular}{@{}rrrr@{}}\toprule
+Modulus & Complete events & Divisibility pairs & In one event\\\midrule
+\CutResults
+\bottomrule
+\end{tabular}
+\end{center}
+
+Each entry is a lower bound on the corresponding count. The last column requires that many actual members in one event on a single residue. The pairs need not be disjoint. They agree on the indicated low digits only. All tested full moduli are at most $2^{12}\cdot199\cdot10^6$.
+
+
+\newpage
+\head{S6}{Use one missing row to split many events}
+At fixed $p$ and $b=2^j$, order the candidates divisible by $bp$ by divisibility. Each event in S4 contains every eligible divisor of its center in that order. A member is \emph{minimal} if it has no proper eligible divisor. Call the other members the interior.
+
+Give the missing minimal rows independent uniform labels modulo $b$. Then process all other missing rows in increasing order. Give each one a label different from one fixed proper eligible divisor. Every event containing the missing row contains that divisor. This one choice splits all those events.
+
+\panel{In an unsplit event the entire interior belongs to the original system. All its members have the same label modulo $b$.}
+
+\topic{A seven-member example}
+Take $b=4$, $p=53$, $N=81$, $e=5$. The eligible members are exactly the divisors of $137376$ divisible by $212$ and at least $12401$. The three minimal members are $15264,17172,22896$. The other four include a doubling chain. If $45792$ is absent, it can be assigned a label different from $22896$.
+
+\topic{Conditional expectations}
+An event that can still be unsplit has a known center label. With $q$ missing minimal members its expected unsplit fee is $w_E b^{-q}$. Assign one row at a time. In each affected fee the right color multiplies the fee by $b$, the others set it to zero. Choose a color minimizing the sum of the resulting fees. The conditional mean cannot increase. This gives a deterministic completion attaining at least the expected split cost. The program \code{poset_completion.py} checks 18,571 partial assignments.
+
+\newpage
+\head{S7}{Many actual pairs in partially observed sets}
+Let $r_E$ count the present proper members agreeing with a present center, with $r_E=0$ when the center is absent. To avoid a split in S6 all $n-1-r_E$ other proper members must be missing minimal rows taking one prescribed label. Thus
+\[
+ \Prb(\text{split})\ \ge\ 1-b^{-(n-1-r_E)}
+     \ \ge\ (1-b^{1-n})\left(1-\frac{r_E}{n-1}\right).
+\]
+The second inequality uses the endpoint chord of a concave function. With $v_E=\fl{w_E(1-b^{1-n})}$ in integer units, we obtain
+\[
+                \sum_E\frac{v_E r_E}{n_E-1}\ge\sum_E v_E-B.
+\]
+Use $n=n_E$ in each summand and the same units for $B$. The larger endpoint identifies the event. Apply the sorting argument of S5 with the new weights.
+
+\topic{Interiors with long chains}
+Write $u=2^{e-j}N$, $L=\fl{(12401-1)/(bp)}$. An interior member corresponds to a divisor $d>1$ of $u$ with $d/p_{\min}(d)>L$. Divide successively by the smallest prime that remains. No sequence of $t$ strict divisibilities retains a larger quotient. The number of divisions staying above $L$ is the number of vertices in a longest interior chain ending at the center. For doublings use the initial factors two and count the last vertex only if it is interior.
+
+On any chosen subfamily the unsplit price is at least the sum of its prices less $B$. Sort again on the indicated subfamilies. The two tests in \code{core_cuts.py} give the following lower counts at minimum $12401$.
+
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}\toprule
+Structure & Modulo 2 & Modulo 4\\\midrule
+\InteriorRows
+\bottomrule
+\end{tabular}
+\end{center}
+
+The last three rows count distinct centers. The chains may intersect. Only the displayed digits agree. No agreement at an odd prime is asserted.

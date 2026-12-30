@@ -1,0 +1,15 @@
+Two-level patterns 91738 verified projection cuts 437
+Through denominator 1 boxes 11 candidates 0
+Through denominator 2 boxes 132 candidates 0
+Through denominator 3 boxes 657 candidates 0
+Through denominator 4 boxes 3801 candidates 0
+Through denominator 5 boxes 15563 candidates 0
+Through denominator 6 boxes 62333 candidates 0
+Through denominator 7 boxes 198952 candidates 0
+Table 8 3 3 3 5 4 5 5 3 3 3 2 2 2 2
+Table 8 4 3 3 5 5 5 5 4 3 3 2 3 2 2
+Table 8 4 3 3 6 5 5 5 4 3 3 3 3 2 2
+Table 8 2 4 4 5 5 4 5 2 4 4 3 2 2 3
+Through denominator 8 boxes 620552 candidates 4
+Exhausted all eight denominators
+PASS denominator eight, four symmetric tables and all 448 single omissions

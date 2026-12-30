@@ -1,0 +1,57 @@
+\newpage
+\head{C1}{Matching a full common divisor}
+The following extensions are separate from the numerical proof. Fix a present old even target $j$ with $m_j=2^{d_j}M$, $M$ odd, and a binary point on its cylinder. Call an earlier even row compatible if its label agrees with $j$ modulo $\gcd(m_i,m_j)$. For $g\mid M$ put
+\[
+ A_g=\sum_{\substack{i<j,\ \text{compatible}\\\gcd(m_i,M)=g}}2^{d_i}x_i,
+ \qquad \mu_g=\varphi(M/g)/M .
+\]
+For any nonempty upper set $U$ of divisors, closed under taking multiples dividing $M$, we have
+\[
+ m_j\ell_j\ge W_{S_j}-\lambda s_{O\setminus S_j}
+                     +\frac{\sum_{g\in U}A_g}{\sum_{g\in U}\mu_g}.
+\]
+Indeed overwrite the low odd digits specified by $j$. The output is uniform on that condition and still avoids odd rows off $S_j$ if the input did. Every compatible earlier assignment still gives a hit, including when its prescribed digits extend beyond the overwritten prefix.
+
+The output event of avoiding odd rows off $S_j$ but failing assignment to $j$ has scaled mass $\lambda s_{O\setminus S_j}-m_jx_j$. It is independent of the overwritten input digits $Z\bmod M$. An assignment counted in $A_g$ lies in its preimage and has $Z\equiv r_j\bmod g$. Thus the inputs in the numerator lie in that event with $\gcd(Z-r_j,M)\in U$, a restriction of probability $\sum_{g\in U}\mu_g$. Count disjoint preimages.
+
+\topic{Why unions help}
+For residues zero modulo $66,130,60$, in this order, the first two conditional masses are $1/33$ and $32/2145$. The last row has $M=15$. Either divisor alone gives at most $1/11$. Use the union of multiples of 3 and 5, of probability $7/15$. It yields $97/1001$ against actual loss $23/143$.
+
+The maximum ratio is exactly the least $b$ allowing flow from demands $A_g$ to capacities $b\mu_h$ along $g\mid h$. Every upper set is necessary. A failed flow produces a violated upper set of reachable cells. The program \code{projection.py} returns both an attaining set and a feasible flow. This local optimization leaves further CRT constraints open.
+
+\newpage
+\head{C2}{When the same two rows agree twice}
+On the finite allowed list $12p$, for the thirteen primes from 5 to 47, the minimum total deficit is exactly $1/24252$. Use no other old rows and allow omissions. A missing row costs more. Otherwise a pair agrees modulo 12. For the later target use the multiples of 3 in Section C1. This gives $\ell_j\ge12 x_i/m_j$ and $\ell_i+\ell_j\ge12q_i/m_j$. Equality is attained by using the twelve residues once, then repeating the residue on the two largest moduli. Every pair shares the odd prime 3, so the original disjoint-support prices vanish.
+
+\topic{Against a later column}
+Keep the notation of Section 7. On avoiding the old $A$-only rows first assign to old odd rows involving 3, then use the unchanged even assignments. The former have $d_i=0$ and $X_i=x_i$. Write $\theta=\lambda s_A/Q_A\le1$ and $f_i,\beta_i$ for the ternary depth and label of row $i$. On $y\equiv b\bmod 3^f$ let $\bar w_T$ be the mean of $w_T$ on that cell, with $x$ fixed. Let $M_f$ consist of assigned rows meeting 3 and satisfying $\beta_i\equiv b\bmod 3^{\min(f_i,f)}$. Then
+\[
+ \bar w_T+\sum_{i\in M_f,\ i\perp T}X_i
+    \le\theta W_H-\sum_{j\perp H,\ d_j>0}X_j .
+\]
+Overwrite just the first $f$ ternary digits. All selected rows on both sides are still hits. Their input assignments are disjoint subsets of avoidance of the old rows on $A\setminus T$, of scaled mass at most $\theta W_H$. That event is unchanged by the operation.
+
+Write $v_{T,f}$ for the actual marginal from inserting depth $f$ at 3. It is constant on the indicated cell. Use (5) on each cell with the new upper bound. In place of $(LR^*)_H$ in Section 7 we now have
+\[
+ (LR^*)_H-D_{T,f},\qquad D_{T,f}=(1-\theta)K_H+
+                \sum_{i\in M_f,\ i\perp T} k_{Ti}X_i.
+\]
+Only clip the first term. The additional amount $\sum_{T,f}\E_y D_{T,f}v_{T,f}$ can be subtracted from (6). Use an actual lower price for this product.
+
+\newpage
+\head{C3}{A measure on the two labels of one column}
+At a geometric root $N$ on $A$ take all base columns $dm$ with $d\mid N$ and $dm\ge K$, where $m>1$ is the remaining modulus. They avoid 2 and 3. Give each its insertion price in a common order, averaging within ties as in Section 8. The prices sum to $F(N)$. Copy each column to $2^e3^fdm$, $e\ge0,f\ge1$, retaining the two actual labels of that copy. At any binary and ternary point where it is active, its marginal contribution at step $f$ is at least the base price. The whole base was already present.
+
+For support $T$ average those prices on the pair of copied labels, including the support probability. Denote the resulting measure by $b_T\nu_{T,e,f}$, with $b_T=3A_T/2$ and $\nu$ a probability law. Let $E_i$ mean agreement through $\min(e,d_i)$ binary digits and $\min(f,f_i)$ ternary digits. Integrating the extra term of Section C2 gives a further deduction of at least
+\[
+ \sum_{T,e,f}\frac{b_T}{2^e3^f}\!
+ \left[(1-\theta)K_H+
+ \sum_{\substack{i\perp T\\f_i>0}}k_{Ti}x_i2^{\min(e,d_i)}
+                       \nu_{T,e,f}(E_i)\right].
+\]
+Only one probability is used for the two matches. The factor $2^{\min(e,d_i)}$ comes from integrating $X_i$ over the binary cell. Finite selections of copies suffice. The full sum follows by the first-moment bound.
+
+\topic{A local test at 12}
+Use one old row $0\bmod 12$, later moduli 13 and 156 and the linear continuation $u_{13}/13$. The upper bound (6) is $1/13$. If 156 has tag zero modulo 12 the new term pays $1/468$ and the actual cost is $11/156$. Tags 4 and 6 match only one of the two coordinates. The extra term is zero and the actual cost equals $1/13$.
+
+The example is a finite comparison. The joint prices, their links to the two marginal laws, their extensions to more copies and the restrictions on combining them with the transfers at 5 and 7 are proved in \code{JOINT.md}. See also \code{PROJECTION.md} and the exact tests in \code{joint_labels.py}.

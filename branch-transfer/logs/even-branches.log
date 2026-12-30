@@ -1,0 +1,36 @@
+Full tail upper 0.0012187821180224 cap 0.0012190000000000
+Nested old roots 2098581 slope 518324856367 groups 7
+Modulus 72 combined gap upper -0.0130601350286006 contrast cap upper 0.0211360846974659
+Form 3813 vertices 329052 edges net lower 0.0035264799718429 deduction lower 0.0034985590920717 tested allowance 0.0164000000000000
+positive integer lower pivots 3813, smallest 67834939773218, border removed at 3615, entries 7893802507
+Original multiple 72 rows 258
+Modulus 76 combined gap upper -0.0148083118678207 contrast cap upper 0.0227406101957738
+Form 3364 vertices 269385 edges net lower 0.0034479185345894 deduction lower 0.0034155975750846 tested allowance 0.0181000000000000
+positive integer lower pivots 3364, smallest 84854973151591, border removed at 3343, entries 6226900502
+Original multiple 76 rows 321
+Modulus 78 combined gap upper -0.0127131706570148 contrast cap upper 0.0204457525468522
+Form 3474 vertices 284235 edges net lower 0.0033858836691202 deduction lower 0.0033597568692947 tested allowance 0.0159000000000000
+positive integer lower pivots 3474, smallest 70134099094014, border removed at 3259, entries 5786874169
+Original multiple 78 rows 259
+Modulus 84 combined gap upper -0.0027582818436774 contrast cap upper 0.0110722478040305
+Form 3596 vertices 309887 edges net lower 0.0036637537423908 deduction lower 0.0036560915754262 tested allowance 0.0062300000000000
+positive integer lower pivots 3596, smallest 69852775841832, border removed at 3405, entries 6598708409
+Original multiple 84 rows 73
+Modulus 90 combined gap upper 0.0015821277901175 contrast cap upper 0.0060768368193390
+Form 3799 vertices 328581 edges net lower 0.0033401182144220 deduction lower 0.0033378102178139 tested allowance 0.0015500000000000
+positive integer lower pivots 3799, smallest 86382780553714, border removed at 3668, entries 8234397939
+Original multiple 90 rows 16
+Modulus 96 combined gap upper 0.0012172256442574 contrast cap upper 0.0069288125223112
+Form 3804 vertices 328425 edges net lower 0.0035722198092604 deduction lower 0.0035692192815748 tested allowance 0.0021600000000000
+positive integer lower pivots 3804, smallest 69828632818758, border removed at 3612, entries 7874351184
+Original multiple 96 rows 23
+Modulus 102 combined gap upper 0.0017133865259283 contrast cap upper 0.0061673905622440
+Form 3485 vertices 284621 edges net lower 0.0034498245975365 deduction lower 0.0034474473033898 tested allowance 0.0015500000000000
+positive integer lower pivots 3485, smallest 63753259407519, border removed at 3264, entries 5825914384
+Original multiple 102 rows 16
+Nested old roots 3613187 slope 511739653415 groups 1
+Modulus 74 combined gap upper -0.0111987667763133 contrast cap upper 0.0191931237915518
+Form 5185 vertices 512908 edges net lower 0.0033405755023389 deduction lower 0.0033175520022840 tested allowance 0.0144000000000000
+positive integer lower pivots 5185, smallest 71664743306147, border removed at 5110, entries 22241630156
+Original multiple 74 rows 220
+PASS under the restricted parity comparison

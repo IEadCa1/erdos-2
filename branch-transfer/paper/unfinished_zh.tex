@@ -1,0 +1,659 @@
+% XeLaTeX, two passes. The figures are drawn directly in TikZ.
+\documentclass[UTF8,12pt,a4paper,fontset=fandol,scheme=plain]{ctexart}
+\usepackage[left=27mm,right=27mm,top=25mm,bottom=24mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,booktabs,array,enumitem,xcolor}
+\usepackage[unicode,colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{182F45}
+\definecolor{sea}{HTML}{006B63}
+\definecolor{pale}{HTML}{EAF4F2}
+\definecolor{slate}{HTML}{466174}
+\definecolor{brick}{HTML}{934221}
+\hypersetup{urlcolor=sea,linkcolor=sea,pdftitle={局部合并何时能够完成},pdfsubject={Erdős 第 2 题的计算机辅助研究草稿}}
+\setmainfont{texgyrepagella-regular.otf}[BoldFont=texgyrepagella-bold.otf,ItalicFont=texgyrepagella-italic.otf]
+\setsansfont{texgyreheros-regular.otf}[BoldFont=texgyreheros-bold.otf]
+\setmonofont{lmmono10-regular.otf}[Scale=.95]
+\usepackage{fancyhdr,tikz}
+\definecolor{water}{HTML}{356B91}
+\definecolor{light}{HTML}{F5F8FA}
+\definecolor{linegray}{HTML}{D3E1E6}
+\setlength{\headheight}{18pt}
+\setlength{\headsep}{10pt}
+\setlength{\footskip}{35pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\color{sea}\sffamily\scriptsize 局部合并何时能够完成}
+\fancyhead[R]{\color{slate}\sffamily\scriptsize ERDŐS 2 \quad / \quad 90a}
+\fancyfoot[L]{\color{slate}\sffamily\scriptsize 离散数学笔记\qquad 研究草稿}
+\fancyfoot[R]{\color{sea}\sffamily\bfseries\small\thepage}
+\renewcommand{\headrulewidth}{0.2pt}
+\renewcommand{\footrulewidth}{0.2pt}
+\newcommand{\en}[1]{{\sffamily\bfseries\small\color{sea}#1}}
+\newcommand{\pa}[2]{\emphzh{#1}\quad #2}
+\newcommand{\bit}[1]{\mathsf{#1}}
+\newcommand{\loss}{\mathcal L}
+\newcommand{\upset}{\mathcal U}
+\newcommand{\freq}{\operatorname{ht}}
+\newcommand{\card}[1]{\lvert#1\rvert}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7pt}
+\setlength{\emergencystretch}{2em}
+\linespread{1.29}
+\raggedbottom
+\newcommand{\head}[2]{\newpage\phantomsection\pdfbookmark[1]{#2}{sec#1}{\Large\sffamily\bfseries\color{sea}#1\hspace{.75em}#2\par}\vspace{4pt}}
+\newcommand{\subt}[1]{\par\vspace{3pt}{\sffamily\bfseries\color{slate}#1}\par\nobreak\vspace{-2pt}}
+\newcommand{\panel}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\colorbox{pale}{\begin{minipage}{\dimexpr\linewidth-18pt\relax}#1\end{minipage}}\endgroup\par}
+\newcommand{\emphzh}[1]{{\sffamily\bfseries\color{sea}#1}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\pos}[1]{\left(#1\right)_{+}}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\fl}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\repo}{https://github.com/IEadCa1/erdos-2/tree/52f907582de7ee0c6eed0a1bc4497803ee452b6e}
+
+\begin{document}
+\color{ink}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\setlength{\jot}{3pt}
+
+
+\newcommand{\before}{S}
+\newcommand{\after}{C}
+\newcommand{\moves}{\longrightarrow}
+\newcommand{\rt}{R_T}
+\newcommand{\far}{\mathcal F}
+\newcommand{\dab}[4]{\fill[#3,rounded corners=2.4pt] (#1,#2) rectangle +(#4);
+}
+\phantomsection\pdfbookmark[1]{走了四步，却再也到不了终点}{front}
+{\en{加权重排 \quad 第五册}\par}
+\vspace{6pt}
+{\fontsize{24}{31}\selectfont\sffamily\bfseries 局部合并何时能够完成\par}
+{\sffamily\color{slate}从九个格子里的反例，到模四与模三的精确补偿\par}
+
+把九个格子看作九张卡片。两张卡片若有一边相同，就保留这一边，把另一边的集合换成交集和并集。两张卡片各拿一个结果。
+
+\begin{center}
+\begin{tikzpicture}[x=.97cm,y=.97cm]
+\foreach \a in {1,2,3}{
+\node[above,text=slate]at(\a-.5,3){\a};
+\node[left,text=slate]at(0,3.5-\a){\a};}
+\fill[sea,rounded corners=3pt](.04,2.04)rectangle(1.96,2.96);
+\fill[water,rounded corners=3pt](2.04,1.04)rectangle(2.96,2.96);
+\fill[sea,rounded corners=3pt](1.04,.04)rectangle(2.96,.96);
+\fill[water,rounded corners=3pt](.04,.04)rectangle(.96,1.96);
+\foreach \x/\y/\a in {.5/2.5/A,1.5/2.5/A,2.5/2.5/B,2.5/1.5/B,1.5/.5/C,2.5/.5/C,.5/.5/D,.5/1.5/D}
+\node[text=white,font=\sffamily\bfseries]at(\x,\y){\a};
+\node[text=slate]at(1.5,1.5){$\bullet$};
+\draw[thin,white,dashed](1,2)--(1,3) (2,0)--(2,1) (0,1)--(1,1) (2,2)--(3,2);
+\node[below,text=slate,font=\small] at(1.5,-.2){中心保持不动};
+\begin{scope}[shift={(5,0)}]
+\foreach \y/\name/\k/\tone in {2.55/初始表/0/slate,1.5/四次合并后/4/brick,.45/完整重排后/3/sea}{
+\node[anchor=west]at(0,\y){\name};
+\draw[linegray,line width=1pt](2.95,\y)--(7.8,\y);
+\fill[\tone] (2.95,\y-.14)rectangle(2.95+\k,\y+.14);
+\node[text=\tone,anchor=west,font=\bfseries]at(3.04+\k,\y){\k};}
+\node[below,text=slate,font=\small]at(4,-.2){同一个函数在全表上的总和};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
+按图中相同字母配对，每一对都能合并。我们会写出一个函数，保证任何一次允许的合并都不会降低总和。做完这四步，总和已经到了四。可完整重排的总和只有三。因此，哪怕接下去允许任意多步，也到不了指定终点。
+
+\panel{在模四与模三的十二格问题上，这个差别有两个精确答案。代价不等式最坏要乘 $4/3$。若同一张中间表有 $h$ 份，要靠实实在在的合并走到终点，最坏恰好要再加 $\lfloor h/3\rfloor+1$ 份原始表。}
+
+\subt{和覆盖系统的关系}
+
+研究 Erdős 第 2 题时，一条模数选定的低位余数会在许多重排中反复出现。先挑几格合并可以产生有用的损失项。支付这几步的代价却需要一个全局理由。下面给出自动成立的范围、失败的例子和可复核的补救办法。
+
+\head{1}{先固定原始表和目标表}
+
+\subt{余数树}
+
+按最低位到最高位记录数位。每个非根节点给出一个标记。若一个集合包含某个标记，就要包含它所有非根祖先。下文把这种集合叫作理想。两个理想的交和并仍是理想。
+
+\begin{center}
+\begin{tikzpicture}[x=1.06cm,y=.98cm,
+every node/.style={font=\small}, v/.style={circle,draw=sea,text=sea,fill=pale,minimum size=22pt}]
+\draw[slate,thick](3,3)--(1.5,1.75)--(.65,.35)
+(1.5,1.75)--(2.35,.35)(3,3)--(4.5,1.75)--(3.65,.35)(4.5,1.75)--(5.35,.35);
+\node[circle,fill=ink,inner sep=2.5pt]at(3,3){};
+\node[v]at(1.5,1.75){偶};\node[v]at(4.5,1.75){奇};
+\foreach \k/\lab in {.65/0,2.35/2,3.65/1,5.35/3}\node[v]at(\k,.35){\lab};
+\node[anchor=west,font=\sffamily\bfseries,text=slate]at(6.6,2.85){模四的一侧};
+\node[anchor=west]at(6.6,1.98){初始为四条路径。};
+\node[anchor=west]at(6.6,1.25){目标为两个空集，};
+\node[anchor=west]at(6.6,.62){一份奇偶两点，一份全树。};
+\end{tikzpicture}
+\end{center}
+
+每张卡片有若干个坐标，每个坐标写一个理想。原始表 $S$ 取每个坐标各一条到叶子的路径，把所有组合各放一张。两张卡片只能改变一个坐标，其余坐标必须完全相同。若改变的两个集合本来就相互包含，这一步没有效果，直接略去。
+
+\subt{目标有唯一的频数说明}
+
+在每个坐标上，按每个标记出现的次数 $a_v$，把路径表替换为
+\[
+      \{v:a_v\ge1\},\quad\{v:a_v\ge2\},\quad\ldots,\quad
+      \{v:a_v\ge n\}.
+\]
+这里 $n$ 是该坐标的叶子数，空集也要保留。所有集合依次包含，称为链。各坐标所得链的乘积就是目标表 $C$。
+
+模三的一侧有两个空集、一份全集。因此十二格的目标，是上图右侧所列四个集合与这三个集合的全部组合，仍有十二张卡片。
+
+\panel{从头开始时，沿一个坐标在每个平行切片上做相同的排序，再换下一坐标，一定能到 $C$。这一事实没有保证任意走了几步之后还做得到。}
+
+\head{2}{一笔代价和一个整数问题}
+
+设函数 $F$ 给每张卡片一个实数。把全表上这些实数的和写成 $F(S)$。在每个坐标上，固定其余坐标时都要求
+\[
+          F(U)+F(V)\le F(U\cap V)+F(U\cup V).
+\]
+这称为逐坐标超模性。用 $L(F)=F(C)-F(S)$ 表示完整重排的代价。按上一节的固定顺序重排，得到 $L(F)\ge0$。
+
+\subt{第一问\quad 不等式究竟要花多少}
+
+设从一份 $S$ 到达了中间表 $T$。对所有逐坐标超模函数都要求
+\[
+                       F(T)-F(S)\le \lambda L(F).
+\]
+记能用的最小 $\lambda\ge1$ 为 $\lambda(T)$。这允许把多条不等式分别证明，再相加消去中间项。
+
+\subt{第二问\quad 能否真的走完}
+
+拿 $h$ 份完全相同的 $T$，再放入 $r$ 份未改动的 $S$，看能否做到
+\[
+                          hT+rS\moves(h+r)C.
+\]
+用 $R_T(h)$ 表示最少要加的 $r$。如果做得到，把每一步的不等式相加，就有 $hF(T)+rF(S)\le(h+r)F(C)$。所以
+\[
+                         R_T(h)\ge h\big(\lambda(T)-1\big).
+\]
+
+\panel{假如三份 $T$ 加一份 $S$ 能走完，就推出价格不超过 $4/3$。从价格恰是 $4/3$ 推回这张排程，会在某些终局上失败。}
+
+\subt{为什么只需检查终局}
+
+对一张表，把每张卡片在每个坐标的集合大小取平方，再全部相加。若两集合各有 $a,b$ 个对方没有的元素，合并使总和增加 $2ab>0$。这个量有上界，继续做有效合并终会停止。能从 $T$ 走到 $U$ 时，$U$ 的两种代价都不会低于 $T$ 的相应代价。
+
+\head{3}{哪些树的乘积永远能接着走}
+
+每层分支数固定，允许不同层的分支数不同，要求每个非叶节点至少有两个孩子。忽略只有根节点的坐标。
+
+\panel{任意一段合并都能走到目标，当且仅当只剩一个或零个坐标，或者恰有两个坐标且其中一个只有两个叶子。}
+
+\subt{每一步保留了什么}
+
+任取若干个不同坐标，在每个坐标上各指定一个标记。数一数有多少张卡片同时含这些标记。改变的坐标至多涉及其中一个标记，而它在两张卡片里合计出现的次数不变。因此每一种这样的计数都保持不变。选零个标记时，计数就是全表大小。
+
+把所有这些数都与原始表完全相同的表称为平衡表。单坐标的平衡表能直接排成唯一的链。
+
+\subt{二值坐标给出了一个配对方法}
+
+设第二坐标是一个只有两种颜色的数位。按它把第一坐标的理想分成四堆。
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=.93cm]
+\foreach \x/\k in {0/{\varnothing},3.15/{\{1\}},6.3/{\{2\}},9.45/{\{1,2\}}}{
+\fill[light,rounded corners=3pt](\x,0)rectangle(\x+2.6,1.26);
+\node at(\x+1.3,.63){$\k$};}
+\draw[very thick,sea] (3.2,1.38)--(3.2,1.55)--(8.85,1.55)--(8.85,1.38);
+\node[above,text=sea,font=\small]at(6.025,1.58){标记数相同，可以一一配对};
+\end{tikzpicture}
+\end{center}
+
+中间两堆各加上最右的一堆，便分别得到含颜色一、含颜色二的全部卡片。按平衡条件，它们有相同的大小，每个第一坐标标记的出现次数也相同。减掉最右的一堆，中间两堆仍有这些相等关系。
+
+分别把中间两堆的第一坐标排成链，就得到完全相同的两条链。让相同位置的单色卡片配对合并，所得卡片全部进入最左和最右两堆。最后在两堆内各排一次第一坐标，目标表就形成了。
+
+这一方向的证明甚至适用于原始频数整体乘同一个正整数的情形。两个坐标各有三个叶子，或者至少有三个坐标，情况就变了。
+
+
+\head{4}{九宫格为什么只会越走越远}
+
+取两个坐标各三个叶子，各自编号 $1,2,3$，记 $J=\{1,2,3\}$。只记录卡片里这几个叶子的标记，形成一对集合 $(X,Y)$。删去其余标记不会改变我们读到的交与并。
+
+\subt{把封面上的函数写出来}
+
+用 $[P]$ 表示条件 $P$ 成立时取一，否则取零。对第一坐标分四种情形。
+\[
+\begin{aligned}
+ f(\varnothing,Y)&=0,\\
+ f(\{i\},Y)&=[J\setminus\{4-i\}\subseteq Y],\\
+ f(J\setminus\{i\},Y)&=[i\in Y]+[J\setminus\{i\}\subseteq Y],\\
+ f(J,Y)&=|Y|.
+\end{aligned}
+\]
+固定 $X$ 时，右边都是若干个“包含指定子集”的指示函数之和。每一项都超模。如果两个集合都包含指定子集，交与并也都包含。只有一个包含时，并一定包含。
+
+固定 $Y$ 时也一样。$Y=\{i\}$ 时，函数为 $[J\setminus\{i\}\subseteq X]$。若 $Y=J\setminus\{i\}$，函数为
+\[
+                 [4-i\in X]+[J\setminus\{4-i\}\subseteq X].
+\]
+另外两种情形为零函数与 $|X|$。由此，任意坐标上的允许步骤都不会减小全表总和。
+
+\subt{四步各挣一，却只准花三}
+
+封面的 A 把矩阵第一行的前两格合并，产生 $(\{1\},\{1,2\})$，价值为一。B、C、D 的两格也分别产生价值一的卡片。初始表的价值为零，所以合并后的价值是四。
+
+而目标表只有当两个坐标的最深一层都出现时才会有贡献。这样的组合恰好一张，价值是三。
+
+\panel{模四一侧可选余数 $0,1,2$，让中间一行与两边的奇偶性不同。三列取模三余数。其余一行保持原样，以上计算直接适用。}
+
+\head{5}{八个顶点里的三条棱}
+
+三个坐标各取两个叶子。编号 $1,2$。在下图的正方体里选择三条棱，分别沿三个方向。每条棱上的两个顶点各做一次合并。
+
+\begin{center}
+\begin{tikzpicture}[x=.92cm,y=.86cm]
+\foreach \i in {1,2}\foreach \j in {1,2}\foreach \k in {1,2}{
+\coordinate(p\i\j\k)at({3.2*(\i-1)+1.35*(\j-1)},{2.6*(\k-1)+1.18*(\j-1)});}
+\foreach \i in {1,2}\foreach \j in {1,2}{
+\draw[linegray,thick](p1\i\j)--(p2\i\j) (p\i1\j)--(p\i2\j) (p\i\j1)--(p\i\j2);}
+\draw[sea,line width=4pt](p111)--(p112);
+\draw[brick,line width=4pt](p211)--(p221);
+\draw[water,line width=4pt](p122)--(p222);
+\foreach \i in {1,2}\foreach \j in {1,2}\foreach \k in {1,2}{
+\fill[ink](p\i\j\k)circle(2.5pt);}
+\foreach \p in {111,211,121,221}\node[below,font=\scriptsize]at(p\p){$\p$};
+\foreach \p in {112,212,122,222}\node[above,font=\scriptsize]at(p\p){$\p$};
+\foreach \y/\k/\name in {3.25/sea/{(1,1,*)},1.99/brick/{(2,*,1)},.72/water/{(*,2,2)}}{
+\draw[\k,line width=4pt](6.6,\y)--(7.85,\y);
+\node[anchor=west]at(8.2,\y){$\name$};}
+\node[anchor=west,font=\small,text=slate]at(6.6,-.31){星号取两个值。};
+\end{tikzpicture}
+\end{center}
+
+在卡片 $(X,Y,Z)$ 上，数一数长方体 $X\times Y\times Z$ 完整包含了几条彩色棱，把这个数和二取较小值。这就是我们需要的函数。
+
+\subt{检验逐坐标超模性}
+
+任意两条彩色棱放在一起，每个方向上都有两个不同的编号。于是，除完整正方体以外的任何长方体至多包含一条彩色棱。
+
+固定两个方向。若其中一个没有取满，那么余下方向取两个单点时至多有一个能得分。若两个方向都取满，余下方向的两个单点分别得一分，合起来得两分。两种情况下都满足超模不等式。
+
+\subt{再一次超过了终点}
+
+初始的单点都得零分。每条选中的棱产生一分，总和到了三。完整表中只有全取满的那一张能得分，而且只有两分。因此这里的代价系数至少是 $3/2$。
+
+若还有其他坐标，在其余坐标的每个初始切片上重复同样的三步，让函数忽略那些坐标就行。九宫格也能这样扩展。结合第 3 节，所有乘积的自动完成问题已经分类完毕。
+
+\head{6}{模四与模三的完整终局表}
+
+\subt{先保留奇偶标记}
+
+模四一侧用六个二进制位记录集合。最低两位表示偶、奇，随后四位依次表示余数 $0,1,2,3$。例如余数二的路径包含偶标记和余数二标记，写成 $1+16=17$。模三一侧三种单色写成 $1,2,4$。
+
+奇偶两个分支上各有五种理想。或者整个分支为空，或者放入父标记，再从两个孩子中任选一个子集。两侧合起来有 $5^2\cdot2^3=200$ 种卡片。枚举后有 1,257 种有效的两卡操作。
+
+\panel{从一份原始表出发，能到达 1,193,414 张不同的表。再也做不了有效合并的有 439 张，按对称性分为 21 类。只有一张是目标表。}
+
+\begin{center}
+\begin{tabular}{@{}ccrr@{}}
+\toprule
+价格 $\lambda$ & 等号能否排出 & 终局张数 & 备用表的最少份数\\
+\midrule
+$1$   & 能 & 1 & $0$\\
+$1$   & 不能 & 96 & $1$\\
+$7/6$ & 能 & 6 & $\lceil h/6\rceil$\\
+$5/4$ & 能 & 36 & $\lceil h/4\rceil$\\
+$4/3$ & 能 & 276 & $\lceil h/3\rceil$\\
+$4/3$ & 不能 & 24 & $\lfloor h/3\rfloor+1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+这里“等号”指 $r=h(\lambda-1)$，只在右边是整数时比较。最后一行的 24 张表彼此对称。三份这样的终局按代价计算只应补一份，真正排程却至少要补两份。
+
+\subt{另一个容易忽略的现象}
+
+第二行有 96 张终局，已经满足每一个允许函数的总代价上界。它们仍然没有任何一步可以走。多放一份备用表就能接着做。无论原先有多少份相同的终局，这一份备用表都够用。
+
+\head{7}{第 17 类终局怎样借表}
+
+各类终局按编码的字典序排列，从零开始编号。下列十二张卡片代表第 17 类。每一对数字的意义见上一节。
+\[
+\begin{array}{rrrr}
+ (0,0)&(0,0)&(0,3)&(1,0)\\
+ (2,4)&(5,5)&(10,3)&(17,6)\\
+ (31,0)&(39,2)&(42,4)&(51,1)
+\end{array}
+\]
+把这张表记作 $T$。先在一份原始表上做两个合并。第一步把 $(5,1)$ 与 $(34,1)$ 合并，第二步把 $(17,2)$ 与 $(34,2)$ 合并。所得表记作 $M$。
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,
+tab/.style={rounded corners=3pt,fill=light,minimum height=26pt,minimum width=36pt},
+arr/.style={->,slate,thick}]
+\node[tab](s)at(0,2.8){$S$};
+\node[tab,fill=pale](m)at(3,2.8){$M$};
+\draw[arr](s)--node[above,font=\small]{两步}(m);
+\node[tab](a)at(3,.98){$3T+S$};
+\node[tab,fill=ink,text=white,minimum width=66pt](op)at(6.45,1.9){57 条指令};
+\node[tab,fill=pale](mm)at(9.9,2.8){$M$};
+\node[tab](c)at(9.9,.98){$4C$};
+\draw[arr](m)--(op);\draw[arr](a)--(op);
+\draw[arr](op)--(mm);\draw[arr](op)--(c);
+\draw[arr,sea](mm.north)--++(0,.56)-|node[pos=.24,above,font=\small]{原样归还，下轮继续}(m.north);
+\node[below,text=slate,font=\small]at(6.45,.45){一条指令可以把同一个操作重复几次。};
+\end{tikzpicture}
+\end{center}
+
+若 $h=3k+j$，$j=0,1,2$，把上图中的循环走 $k$ 次。每次再投入一份新表与三份 $T$，得到四份目标表。借到的 $M$ 始终保持可用。
+
+最后还有三条收尾路线。$M$ 单独变成 $C$ 用 15 条指令，$M+T$ 变成 $2C$ 用 26 条，$M+2T$ 变成 $3C$ 用 39 条。所以总共只需补 $k+1$ 份原始表。
+
+\panel{把循环中每一步对应的不等式相加，两端的 $F(M)$ 正好消去。得到 $3F(T)+F(S)\le4F(C)$。这就是为什么代价系数只需 $4/3$，哪怕第一次启动还要用一张表。}
+
+\head{8}{为什么多复制几份也救不了等号}
+
+要排除
+\[
+                          3T+S\moves4C
+\]
+以及它的任意正整数倍，可以依次缩小可能用到的操作。每一步都保留所有真正可行的排程。
+
+\subt{第一道筛选\quad 总和必须一直不变}
+
+给 200 种卡片各一个整数分值。检查每种操作的得分增量非负，并核对上式两端的得分相等。这样所有增量为正的操作都不能用。第一组分值还满足 $F(C)>F(S)$，由等式就得到 $\lambda(T)\ge4/3$。
+
+\subt{第二道筛选\quad 两头都要能出现}
+
+从左边可能出现的卡片种类出发。只要两种输入已经在集合里，就把两个输出也放进去。允许用过的卡片以后无限复用，直到集合不再增加。这个集合包含任何实际排程中可能出现的卡片。
+
+再从右边倒过来做一次，把每条操作的输入和输出互换。需要的输入只要有一种没被正向过程找到，或者输出只要有一种没被反向过程找到，这条操作就可以排除。
+
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+分值表 & 开始时的操作数 & 零增量 & 两头筛选后\\
+\midrule
+第一组 & 1,257 & 763 & 658\\
+第二组 & 658 & 574 & 298\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+换分值时只需在剩余的操作上保证不下降。这一点让第二组和第三组分值都更容易构造。
+
+\panel{第三组分值在最后 298 种操作上仍不下降，右端总和却比左端少了 10。把等号情形复制 $k$ 遍，种类筛选结果不变，矛盾则扩大到 $10k$。}
+
+前两节合起来证明 $R_T(h)=\lfloor h/3\rfloor+1$。三组分值和整张排程都放在整数证书里。复核时只需看有限个整数，没有数值容差。
+
+
+\head{9}{从叶子路径做出任意指定的理想表}
+
+前面枚举的是从 $S$ 真的可以走到的表。若只给各个标记和跨坐标的出现次数，是否还可以使用相同的上界？当一边是任意余数树，另一边只有一个数位时，答案是肯定的。
+
+\subt{先看一棵树}
+
+给定若干条完整路径，允许重复。另有一份理想表，大小、每个标记的出现次数都与这些路径相同。可以只靠合并把路径变成这份指定的表。
+
+给目标表的每个位置编一个号。从叶子向上，在节点 $v$ 处理各个孩子。对每个孩子 $u$，已经按要求做出了所有含 $u$ 的目标位置投影到这棵子树的部分，连同它们通往根的路径。
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=.85cm]
+\foreach \x/\col in {0/water,2.45/sea,6.2/sea,8.9/brick}{
+\coordinate (v) at (\x+1,1.5);
+\draw[linegray,line width=2pt](\x+.3,.32)--(v)--(\x+1.7,.32);
+\draw[ink,thick](v)--(\x+1,2.38);
+\fill[ink](v)circle(2.4pt);
+\node[right,font=\small]at(v){$v$};}
+\draw[water,ultra thick](.3,.32)--(1,1.5) (6.5,.32)--(7.2,1.5);
+\draw[sea,ultra thick](4.15,.32)--(3.45,1.5)(7.9,.32)--(7.2,1.5);
+\draw[->,ink,thick](4.69,1.1)--(5.92,1.1);
+\node[below,font=\small,text=slate]at(2.2,-.07){同一位置的两个部分};
+\node[below,font=\small,text=sea]at(7.2,-.07){合成一份};
+\node[below,font=\small,text=brick]at(9.9,-.07){多出一条到 $v$ 的路径};
+\end{tikzpicture}
+\end{center}
+
+若同一个位置在几个孩子下都有部分，就依次把它们合并。并集把这些部分凑在了一起，每次的交集只留下到 $v$ 为止的那条路径。
+
+含 $v$ 的位置总数等于所有孩子出现次数之和，因为原来的数据是完整路径。因此在做好所有含孩子的位置后，剩下的路径恰好够填那些只到 $v$ 的位置。
+
+\panel{把根也看作每个位置都含有的节点。最后在根处留下的短路径就是空集。这样逐层归纳到根，便精确做出了所要的每一个位置。}
+
+\head{10}{为什么只知道频数也够用}
+
+设第一坐标是一棵树，第二坐标有 $q$ 种颜色。给出一份平衡表 $T$，与 $k$ 份原始表具有完全相同的频数。先把 $T$ 中颜色集合为空的那些卡片的第一坐标排成链，其余卡片不动。称所得的表为 $T^*$。
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[rectangle,fill=light,rounded corners=3pt,minimum width=38pt,minimum height=28pt](s)at(0,1.8){$kS$};
+\node[rectangle,fill=light,rounded corners=3pt,minimum width=38pt,minimum height=28pt](t)at(0,0){$T$};
+\node[rectangle,fill=pale,rounded corners=3pt,minimum width=42pt,minimum height=32pt](c)at(9.5,.9){$T^*$};
+\draw[slate,->,thick](s)--(6.55,1.8)--(c);
+\draw[slate,->,thick](t)--(6.55,0)--(c);
+\node[above,text=slate,font=\small]at(3.68,1.8){按颜色准备理想，再把颜色合并};
+\node[below,text=slate,font=\small]at(3.68,0){仅整理无颜色的卡片};
+\end{tikzpicture}
+\end{center}
+
+\subt{沿着上方的箭头}
+
+固定颜色 $j$。在给定的 $T$ 中，只取颜色集合含 $j$ 的卡片，把它们的第一坐标列成一张表。由平衡性，这张表的大小和每个标记的出现次数都与 $k$ 份完整路径表相同。第 9 节保证可以在单色 $j$ 上把它做出来。各颜色独立完成这一步。
+
+接着逐张查看 $T$ 中的 $(X,Y)$，其中 $Y$ 非空。已经为 $Y$ 里的每种颜色准备了一份对应的 $X$。把这些单色合成 $Y$，多出的 $|Y|-1$ 份空色卡片暂时放在一旁。
+
+做完以后，非空色卡片全部准确到位。由于每次合并保留所有频数，其余卡片的第一坐标的标记次数也已确定。把它们排成链，就得到了 $T^*$。
+
+\panel{每份平衡表都能接着走到一份可达表。特别地，一份已经无路可走的平衡表，必然从原表可达。}
+
+取 $k=1$，模四与模三的 439 张终局也就覆盖了只有频数保证的完全整数情形。取 $k>1$ 时，不能直接套用一份表的枚举结果。
+
+\head{11}{任意行数为什么能压到五种}
+
+现在暂时去掉第一坐标的父标记，使它成为一个有 $n$ 种符号的单层数位。第二坐标有三种颜色。只看与一份 $S$ 频数相同的表。
+
+每个行符号出现三次。每个颜色与这个符号恰好同现一次。因此，对给定行收集含它的所有非空颜色集合，恰好得到三种颜色的一个划分。
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=.92cm]
+\foreach \y/\nam/\k in {4/A/1,3/B/2,2/C/3,1/U/4,0/V/5}{
+\node[left,text=slate]at(0,\y+.4){$\nam$};
+\foreach \x in {0,1,2}\fill[light,rounded corners=2pt](\x+.03,\y+.05)rectangle(\x+.97,\y+.77);}
+\foreach \x/\y/\c in {0/4/sea,1/4/sea,2/4/water,0/3/sea,1/3/water,2/3/sea,0/2/water,1/2/sea,2/2/sea,0/1/water,1/1/sea,2/1/brick,0/0/sea,1/0/sea,2/0/sea}{
+\fill[\c,rounded corners=2pt](\x+.08,\y+.12)rectangle(\x+.92,\y+.7);
+\node[text=white]at(\x+.5,\y+.4){\x};}
+\foreach \y/\txt in {4/{\{0,1\},\,\{2\}},3/{\{0,2\},\,\{1\}},2/{\{1,2\},\,\{0\}},1/{\{0\},\,\{1\},\,\{2\}},0/{\{0,1,2\}}}
+\node[anchor=west]at(3.7,\y+.4){$\txt$};
+\foreach \y/\n in {4/1,3/1,2/1,1/0,0/2}\node at(9.8,\y+.4){\n};
+\node[above,font=\small,text=slate]at(1.5,4.93){同色属于同一块};
+\node[above,font=\small,text=slate]at(5.68,4.93){非空颜色集合};
+\node[above,font=\small,text=slate]at(9.8,4.93){空集出现次数};
+\end{tikzpicture}
+\end{center}
+
+把划分相同的行放在同一个组，非空组数记作 $d$，于是 $d\le5$。每组当作一个新行。还原时把新行换回整组原行。各组互不相交，因此这一替换同时保留交集和并集。
+
+\subt{任意多种颜色}
+
+同样的道理，若有 $q$ 个颜色，组数不会超过 $q$ 元集合的划分数，即贝尔数 $B_q$。这把任意行数的问题缩成有限多个输入。随 $q$ 增大，这个上界会迅速变大。
+
+\panel{模四的奇偶父标记会记录同一组内或不同组间的交集。压缩结论直接用于单层字母表。真正的模四问题保留父节点，由第 6 节单独处理。}
+
+\head{12}{多余的行放在哪里}
+
+先在每个固定颜色集合 $Y$ 上把第一坐标排成链，再对第一坐标为空的卡片整理颜色。把这两个动作称为整理。
+
+\subt{整理的结果只取决于各行的划分}
+
+对于非空的 $Y$，每个行符号最多出现一次。所以整理后至多有一个非空的第一坐标，它恰好是所有使用 $Y$ 这一块的组的并。
+
+在 $Y=\varnothing$ 处，每个行符号出现的次数等于 $q$ 减去它的块数。整理的结果是由这个次数确定的一条链。
+
+还剩下第一坐标为空的卡片。总张数和每个颜色的频数都已确定，整理后仍是一条唯一的链。
+
+\subt{同时处理原表、中间表和目标表}
+
+把 $d$ 行表还原为原来的各组，记这个操作为 $I$。用 $E$ 表示第一坐标为空的一份完整颜色链，内有一个颜色全集和 $q-1$ 个空集。在小表每一行上先合出指定的颜色划分，再整理，把结果记作 $U$。
+\[
+\begin{aligned}
+       T&\moves I(U)+(n-d)E,\\
+       S_n&\moves I(S_d)+(n-d)E,\\
+       C_n&= I(C_d)+(n-d)E .
+\end{aligned}
+\]
+第一行来自上面的频数说明。非空第一坐标全部相同，留下的空行处多出 $(n-d)q$ 张卡片，每种颜色多出 $n-d$ 次。第二行只要在每个单色处合并同一组里的行，再整理空行即可。最后一行直接读目标表。
+
+\panel{三处都多了完全相同的 $E$。在小表上找到的每个步骤都能还原成大表上的步骤。额外的卡片放在旁边即可，最后会正好进入目标表。}
+
+对于不等式也一样。先对 $F(T)+(\lambda-1)F(S_n)$ 分别用上面的前两行，再对限制到小表上的函数使用价格 $\lambda$。额外的总和为 $\lambda(n-d)F(E)$，正好是最后一行所需的额外部分。
+
+
+\head{13}{所有单层行数的精确答案}
+
+只剩五种行时，四种或更少的情形可由小表枚举解决。恰好五种时，除了交换行的次序，只剩下一个输入。用 $1,2,4,8,16$ 表示五行，次序取第 11 节的 $A,B,C,U,V$。整理后得到
+\[
+\begin{array}{rrrrr}
+ (1,3)&(2,5)&(4,6)&(9,4)&(10,2)\\
+ (12,1)&(16,7)&(23,0)&(16,0)&(0,7)\\
+ (0,0)&(0,0)&(0,0)&(0,0)&(0,0).
+\end{array}
+\]
+第五行用三个颜色合成一块，有两次要出现在空颜色集合处。因此在 $(23,0)$ 与 $(16,0)$ 都能看到它。
+
+\subt{一条循环，三条收尾路线}
+
+把上面的表记作 $T_5$。附录的 149 条指令给出
+\[
+\begin{aligned}
+ 3T_5+2S_5&\moves 4C_5+S_5,\\
+ jT_5+S_5&\moves(j+1)C_5\qquad(j=0,1,2).
+\end{aligned}
+\]
+循环后归还的是一整张原始表。把等式两边这张原始表对应的函数值消去，就得到了代价系数 $4/3$ 的证明。
+
+\begin{center}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+单层行数 $n$ & 最坏代价系数 & 最坏的整数补充份数\\
+\midrule
+$1$ 或 $2$ & $1$ & $0$\\
+$3$ & $4/3$ & $\lceil h/3\rceil$\\
+至少 $4$ & $4/3$ & $\lfloor h/3\rfloor+1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+三行的下界由封面例子给出。上界用 4,495 张可达表的检查，其中有 19 张终局，除目标外的 18 张都等价。四行单层表有 298,373 张可达表，205 张终局，共五类。对所有更大的行数，前一节证明了表中最后一行的上界。
+
+\panel{下界还要防止一种可能。额外的行会不会刚好提供缺少的卡片，使原本受阻的循环顺利启动？}
+
+\head{14}{让额外的行自由使用，仍然不够}
+
+在第一坐标里任选四个叶子，忘记其余叶子和全部祖先。只看这四个标记时，每步操作仍是一条合法合并，或者什么也没有改变。
+
+\subt{在这四个叶子上制造困难}
+
+按第 11 节的前四种划分分别合并颜色。再把各个单色处对应的叶子集合合并，最后合并空色处的前三个叶子。只看第一坐标投影非空的卡片，所得为
+\[
+             (1,3),\ (2,5),\ (4,6),\ (9,4),\ (10,2),\ (12,1),\ (7,0).
+\]
+这七张卡片正好是单层四行表中第 3 类终局的非空行部分。
+
+\subt{把容易受额外卡片影响的两处都放宽}
+
+第一，选择的三组分值在所有 $(0,Y)$ 上都为零。无论投影后有多少张这样的卡片，都不会改变各组分值的总和。
+
+第二，做第 8 节的两头筛选时，直接把八种 $(0,Y)$ 全部加入两端的起始集合。允许它们一开始就无限使用。实际能追加的卡片一定都在允许范围内。
+
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+分值表 & 原操作数 & 零增量 & 放宽后保留\\
+\midrule
+第一组 & 584 & 324 & 258\\
+第二组 & 258 & 218 & 131\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+第三组分值在剩下的操作上不会下降，目标总分却比出发时少两分。和前面一样，重复任意正整数次，这个矛盾仍然成立。
+
+\panel{这证明了 $n\ge4$ 时单层表的精确下界。论证还适用于任意至少有四个叶子的第一棵树，因为所有额外的祖先信息在投影时都被忘掉。}
+
+对任意深度的树，我们因此知道了最坏情形至少有多难。对二进制深度二的树，第 6 节已经给出相同的上界。
+
+\head{15}{一般的树怎样给出安全排程}
+
+第一坐标任取有限余数树。第二坐标有 $q$ 个颜色。现在允许给出的平衡表 $T$ 具有 $k$ 份原表的频数，里面的卡片可以相互混用。下面给出一个直接可算的充分条件。
+
+\subt{把需要的单色补到相同的位置}
+
+在每个叶子外再接一条通往空节点的边。看边 $e=(v,u)$。把根视为在所有理想内，空节点则永远在外。令 $d_e$ 为经过 $v$ 却不经过 $u$ 的完整路径数。令 $b_{eY}$ 为表里含 $v$ 而不含 $u$、且颜色集合为 $Y$ 的卡片数。
+
+给每张至少有两个颜色的卡片补齐缺少的单色。每种单色都要放在完全相同的第一坐标上。若有 $r$ 份备用原表，只需检查
+\[
+          \boxed{\quad r d_e\ \ge\
+                  \sum_{\substack{|Y|\ge2\\j\notin Y}} b_{eY}
+                         \quad\text{对每条边和每个颜色 }j.\quad}
+\]
+
+扣掉要补的位置后，备用单色在每个节点上的剩余次数沿树向下不增加，而且非负。用第 1 节的链实现这些剩余次数。连同要补的位置，合起来与原始路径数据完全相符。第 9 节保证可以做出来。
+
+\subt{剩余的单色自己就能配对}
+
+把刚刚补到位的颜色同多色卡片合并。所有多色卡片都变成全色或空色。由平衡性，剩余的各单色在第一棵树上有完全相同的标记次数，分别排成链即可配对。再合成全色和空色，最后整理第一棵树，就能完成。
+
+\panel{固定缺少的颜色 $j$。右侧每张卡片至少使用两种其他颜色，每种其他颜色的总出现次数为 $kd_e$。因此 $r=\lceil k(q-1)/2\rceil$ 一定足够。直接看各边的数值有时能少用很多。}
+
+\head{16}{把代价放回覆盖系统的计算}
+
+保留前面若干个坐标，先在其中挑出想合并的一批格子。与下一次重排相关的两个函数分别记为 $R,N$，前者记录真实位置，后者记录对齐后的位置。设它们逐坐标超模，且在每一个理想组合上都满足 $D=N-R\ge0$。
+
+若选中的合并产生了至少 $c$ 份全空卡片 $O$，把合并后的 $R$ 替换为 $N$ 至少增加 $cD(O)$。把没改动的格子以 $N$ 的价格放回，所得中间表记作 $T$。对一份原始表上的选中格子集合 $A$，便有
+\[
+\begin{aligned}
+ cD(O)&\le\sum_{z\in A}D(z)+N(T)-N(S)\\
+ &\le\sum_{z\in A}D(z)+\lambda(T)\big(N(C)-N(S)\big).
+\end{aligned}
+\]
+这个写法把先前付出的重排代价明确计入了同一条不等式。
+
+\subt{如何选择可以使用的系数}
+
+\begin{itemize}[leftmargin=1.5em,itemsep=5pt]
+\item 若给出了到达完整表的第二段排程，系数一就够。第一册的十二格最优定价按每个代表例子提供了两段完整排程。
+\item 若新选了一段中间操作，允许的总预算需要重新检查。在一份模四与模三的表上，最坏的通用系数是 $4/3$。
+\item 若只需要不等式，可以使用两端都有的辅助表，把对应项抵消。若要把排程接进另一段离散构造，还得落实辅助表从哪里来、用完后能去哪里。
+\end{itemize}
+
+\panel{本册的 $4/3$ 描述任意局部合并的代价。第四册的 $4/3$ 比较整格删除与联合价格。两者的证明和使用条件各自独立。}
+
+这些结论给出的是局部重排规则。对最小模数给出数值界，仍须在具体的覆盖比较中证明适用条件，核对每一笔预算。
+
+\head{17}{复算与再利用}
+
+\subt{两个例子}
+
+在配套资料的根目录，用 Python 3.10 或更高版本运行。以下命令都只使用标准库。
+\begin{flushleft}\small
+\code{python3 -B proofs/unfinished_sorts.py}\\
+\code{python3 -B proofs/unfinished_sorts.py --case mod12}\\
+\hspace{1.5em}\code{--orbit 17 --copies 15 --write plan.json}
+\end{flushleft}
+第二条命令的两行需连在一起输入。十五份第 17 类终局需要六份备用表。程序列出初始表、目标表、卡片编号和操作。按输入编号取两张卡片，保留相同一侧，另一侧分别取交、并。
+
+\begin{flushleft}\small
+\code{python3 -B proofs/partition_rows.py}\\
+\code{python3 -B proofs/partition_rows.py examples/flat-trit.json}\\
+\hspace{1.5em}\code{--copies 18 --write rows.json}
+\end{flushleft}
+第二组的例子有六行，其中两行的颜色划分相同。命令把十八份这样的表整理、压缩、完成，用了七张备用表。程序给出一个足够的排程，对具体输入未必最省。
+
+\subt{核验边界}
+
+第一份程序从头枚举四种有限乘积，逐条复算 2,461 条合并指令。第二份另核对五种划分同时出现时的 149 条指令，以及额外空行可以自由使用的投影。两者都在每一步检查实际可用的卡片数。对于重复区段，每个中间位置的库存随重复序号仿射变化，查首尾两轮即可。
+
+\begin{flushleft}\small
+\code{lean -DwarningAsError=true lean/UnfinishedSorts.lean}
+\end{flushleft}
+Lean 4.37.1 文件证明九格和八个顶点的具体合并、代价不等式与不可完成性。大表枚举和一般树上的证明分别由整数程序与数学推导承担。
+
+{\small\color{slate}研究草稿。与 Taiheng Zhou 的\href{\repo}{模四和二进制覆盖系统研究}配套。OpenAI Codex 辅助推导、编程、复算与整理。}
+\end{document}

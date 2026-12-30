@@ -1,0 +1,11 @@
+Groups 1933 stages 60227 last 749993
+Smallest counting weight lower 0.4258641736190571
+Maximum old base rate upper 0.1311855294053613
+Finite scalar upper 0.9166855794903041 remainder upper 0.0004425319532284
+Scalar gap upper 0.1046343944693904
+First-power prefix contributions over 2^60 [6400460836512446, 2313761070395002, 805759261909020, 164225123919174, 19637707613746, 1504419740969]
+Joint saving lower 0.0084180478734325
+Gap after joint saving upper 0.0962163465959579
+Rough degree >= 4 price lower 0.1043970866305158 different rough parts 2248704698
+Rough degree >= 3 price lower 0.1055782861486684 different rough parts 2573390350
+PASS under the analytic reduction.

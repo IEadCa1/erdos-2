@@ -1,0 +1,5 @@
+'C90.Compression.floorDrop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.Compression.remaining' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.Compression.badRange' depends on axioms: [propext]
+'C90.Compression.uniqueLength' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.Compression.lengthBounds' depends on axioms: [propext, Classical.choice, Quot.sound]

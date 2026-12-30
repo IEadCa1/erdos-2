@@ -1,0 +1,9 @@
+'C90.Transfer.mixedTriangle' does not depend on any axioms
+'C90.Transfer.triangleWeight' depends on axioms: [propext]
+'C90.Transfer.signedLink' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.Transfer.offers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.Transfer.blockBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.Transfer.addBlocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.Transfer.fractionMono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.Transfer.sourceCharge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.Transfer.countBarrier' depends on axioms: [propext, Classical.choice, Quot.sound]

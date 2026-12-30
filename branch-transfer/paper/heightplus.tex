@@ -1,0 +1,88 @@
+\newpage
+\head{H5}{A larger missing mass from the same matrices}
+Repeat the restricted proof at $K=10001$ with $E=163/100000$. Keep the rates through $239999$. Use $\delta=1/2$ from there through $M=2\,000\,000\,000$ and $\delta=511/1000$ afterwards.
+
+\topic{The price of the longer comparison}
+Apply Sections 14e--14k with no new column at 103. Use the capped heights of H1. The support test of Section 14g holds on all 1024 masks. Thus if $G_{37}$ bounds the increase starting at 37, the horizon charge is at most
+\[
+       X=\E\, W_{\supp N}G_{37}((1+\min(r,6))\tau(N))
+\]
+for the old odd root $N$ and binary exponent $r$. Use its upper linear moment less a lower discount as in Section 14, now taking the upper value at the next grid knot. This controls the weighted expectation with rounded lower probabilities.
+
+\topic{A second sufficient test for the low branch}
+In Section 14j maintain also a full scalar envelope $V$, paying at every later prime and ignoring all exclusions. At the first prime $p$ of a block use this envelope at the start of the block, or just past the prime for a singleton. Take the linear slope $\Lambda$ at the same point. The future increment at height $t$ anywhere in the block is at most
+\[
+           V(2t)/p+\Lambda t(3+1/(p-1))/p^2 .
+\]
+This follows as in Section 14h, dropping the miss and increasing the price for the first hit. When this plus $t/(p-1)$ is at most one, the low branch is available below the pure threshold.
+
+Use the full third moment for $Z$ after $M$. At relative width $1/2048$ with mantissas 512 and 256, $X+Z$ is at most $0.0010426427332514$ and $0.0010426620191432$, respectively. Keep the original allowance for the old deficit and the new contrast test. For the integrated bound replace the entire tail by $1043/10^6$. The deduction is at least $\PartnerCost$ against at most $\PartnerGap$. Both factorizations give endpoint at most $\PartnerEnd$.
+
+\newpage
+\head{H6}{Why the shortest prefix must take priority}
+Use the two sides of H2 at the new lower bound $E$. For index $i=m/128$ put $d_i=\nu_2(i)$ and let $o_i$ be its odd part. At a base point of the projected missing set assign each lift to the first covering row in order of increasing $d_i$, breaking ties consistently. On its own side row $i$ has conditional probability $p_i\le2^{-d_i}$.
+
+\topic{A simultaneous restriction}
+Let $f_{ij}$ be the integral of $p_i p_j$ for opposite sides against the half measure, zero for the same side. Write $f_i=\sum_j f_{ij}$. If index $j$ is even, then
+\[
+                      2^{d_j} f_{ij}\le\sum_{l\text{ even}}f_{il}.
+\]
+Indeed an active odd index on the opposite side wins for every suffix. If there is none, the whole probability there lies on even indices. Multiply the conditional inequality by $p_i$ and integrate.
+
+\vspace{118pt}
+
+\topic{The original odd avoidance condition}
+Write $S_i$ for the old odd support. With $w_i$ of H3 we may use
+\[
+   f_i\le v_i=W_{S_i}w_i,\qquad
+   f_{ij}\le C_{ij}=W_{S_i\cup S_j}\frac{w_iw_j}{w_{\gcd(o_i,o_j)}} .
+\]
+All contributing points avoid the old odd rows disjoint from the prescribed support. This condition is independent of the specified old digits, and the ratio argument of Section 4 supplies the factor $W$.
+
+The first eight possible vertex prices sum to less than $0.000804$. We need a flow strictly greater than $0.000815$. Thus the matching bound gives at least nine disjoint pairs. Summing the geometric price bounds at each distinct odd part as in H3 shows that at least nine odd parts occur.
+
+\newpage
+\head{H7}{Paying for an ordered list of vertices}
+Suppose at most 27 rows participate. The smaller side has size $l$ between 9 and 13. Use budgets $n_0=l$, $n_1=27-l$. For a vertex $i$ on side $s$ choose nonnegative $\alpha_{si},\eta_{si},b_{si}$ and prices $\beta_{sij}\ge0$ for even neighbors satisfying
+\[
+                 \eta_{si}+\sum_{j\ {\rm even}}\beta_{sij}\le\alpha_{si}.
+\]
+Use fractions $A_s(i,j)=\alpha_{si}$ for odd $j$, and $\eta_{si}+2^{d_j}\beta_{sij}$ for even $j$. The priority constraint gives
+$\sum_j A_s(i,j) f_{ij}\le\alpha_{si}f_i$. Thus if $i$ is on side zero and $j$ on side one the amount left to pay on this edge is at most
+\[
+                         C_{ij}\pos{1-A_0(i,j)-A_1(j,i)} .
+\]
+
+\topic{A useful freedom in paying for a cut}
+Take any ordered list of distinct vertex indices with price $q\ge0$. Subtract $q$ from the required amount on every pair from the list. Pay $\fl{a/2}q$ at the vertex in position $a$, starting at one. If $r$ of the vertices occur, their payments sum to at least the sum of the first $r$, namely $\fl{r^2/4}q$. This pays for all pairs crossing the cut among those vertices.
+
+Use any number of lists simultaneously. Also subtract a uniform fee $\rho$ and $b_{0i}+b_{1j}$ on each edge. Split any positive remainder between its endpoints. Let $D_{si}$ be $\alpha_{si}v_i+n_{1-s}b_{si}$ plus the vertex's ordered-list charges and splits for all possible opposite neighbors.
+
+\topic{One modulus can take only one side}
+For two thresholds $T_0,T_1$ the following upper bound on flow results
+\[
+  n_0 T_0+n_1 T_1+n_0n_1\rho+
+              \sum_i\max(0,D_{0i}-T_0,D_{1i}-T_1).
+\]
+The maximum is sufficient since an individual modulus occurs at most once. The local priority and list calculations are checked in \code{Partners.lean}.
+
+\newpage
+\head{H8}{Checking the actual number of multiples}
+The verifier \code{side_prices.py} reads five lists. Fractions and prices have denominator $10^{15}$. Each file fixes its two budgets and their thresholds. Both orientations of every pair are tested. If the priority fractions require a larger $\alpha$, raise and pay it. Round costs upwards and clip the proposed split of the remaining fee. Each omitted index pays full fractions and has no other charges. The finite calculation retains all excesses up to index 1000. Beyond it H3 gives a uniform bound of $22\cdot10^{-6}$, covered by either threshold.
+
+\begin{center}
+\begin{tabular}{@{}rrr@{}}\toprule
+First side & Other side budget & Flow upper\\\midrule
+\PartnerData
+\bottomrule
+\end{tabular}
+\end{center}
+
+\panel{All five upper estimates are less than $0.000815$. Thus at least $\PartnerRows$ original moduli are multiples of 128. The calculation also requires at least nine distinct odd parts and a matching of at least nine pairs.}
+
+\topic{One hierarchy with common marginals}
+Number the digits beginning at the seventh bit. To couple at level $r$, take the preceding hidden bits equal and uniform, the current digits opposite and the higher suffixes independent. Use the same priority rule. Whenever a selected row sees this digit, no active shallower prescription can apply at its parent. Both endpoints therefore see the digit. Discard pairs selected by the same shallower row.
+
+At every visible level each row keeps its original marginal $f_i$. A pair can occur only at the first differing digit of its prescriptions. The pair price is now $2^{r-1}C_{ij}$ since the $r-1$ common prefix requirements are charged only once. These identities allow other distributions of a row's charge across the levels. The calculation above uses only the first level and the priority inequality.
+
+See \code{PARTNERS.md} for the proof and file formats. All these statements concern the original rows. No upper bound on their largest prime is imposed.

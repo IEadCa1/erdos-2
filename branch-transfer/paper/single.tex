@@ -1,0 +1,19 @@
+\newpage
+\head{T21}{Recompute at the stated minimum}
+Take $K=12427$ for both the initial assignments and the later tables. In particular the candidate $12427=17^2\cdot43$ and the three rows deleted in T13 now enter the old allowances directly. Include the later moduli from this same cutoff. No deletion or insertion below $K$ occurs. Recompute every avoidance polynomial, support coefficient and price bound in Sections 4--9k. Keep the numerical controls of T13 and the correction for extending the horizon, with the coefficient check at $K$.
+
+In T14--T17 use $P=E_o=0$, $E^*=.000145$, $L_0=.21868$. Keep $\epsilon_0=.0012$, $\rho=.19$, $\ell=.0037$, $\eta=.0067$ and $\tau=1/4$. Use the new upper and lower root arrays for every ternary demand. The same proposed fractions must pass the largest-three test and the actual rate checks.
+
+\topic{A common list of proposed prices}
+Take \code{haar12465.txt.gz} as requests only. Keep its proposed rates, link and word prices. Replace the ordinary diagonals by \code{local12427.gz}. On both recurrences clip every requested edge to the available capacity. Rebuild the residual-label forms from the current support prices. At T18--T19 take \code{contrast12427.txt.gz}. No pivot result is transferred. Use the combined finite expression of Section 7c, with no second upper table.
+
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}\toprule
+ & Direct & Complementary\\\midrule
+\FullData
+\bottomrule
+\end{tabular}
+\end{center}
+\panel{The upper endpoints are strictly below one. Thus no finite distinct system covering all integers has all its moduli at least $12427$. This gives an intermediate bound of 12426.}
+
+The four runs of \code{exact_cut.py} use the two finite recurrences with the two matrix checks. Details of the input substitutions are in \code{SINGLE_TABLE.md}.

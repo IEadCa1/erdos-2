@@ -1,0 +1,4 @@
+Deterministic vectors 36 maximum intermediate ray count 460
+Old and new families [16, 16, 12, 48, 96, 96, 32] total 316
+All triple and matrix tests pass in the example, four-word value -2
+PASS exact enumeration and strict four-word separation

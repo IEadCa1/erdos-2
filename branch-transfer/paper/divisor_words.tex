@@ -1,0 +1,293 @@
+\head{84}{Thirty numbers on five residues}
+Four of the five positions have sign $+1$, the other has sign $-1$. Use the residues modulo six. On each of the ten pairs let $A_e$ be the probability of agreement modulo $e$. Write the three primitive contrasts as
+\[
+ C_2=2A_2-1,\quad C_3=3A_3-1,\quad C_6=6A_6-3A_3-2A_2+1 .
+\]
+The notation $C_e$ in these sections also denotes the deterministic kernel when the arguments are actual symbols.
+
+\begin{center}
+\begin{tabular}{@{}lrrrl@{}}\toprule
+Pair & $A_2$ & $A_3$ & $A_6$ & $(C_2,C_3,C_6)$\\\midrule
+Two positives & $7/17$ & $11/51$ & $1/51$ & $(-3,-6,-6)/17$\\
+Opposite signs & $10/17$ & $23/51$ & $16/51$ & $(3,6,6)/17$\\\bottomrule
+\end{tabular}
+\end{center}
+
+Every pair on its own admits these values. To see the global obstruction, in one realization write $h_z$ for the signed number of positions at symbol $z$. These are integers of sum three. But the proposed expectations give
+\[
+ \E\sum_z h_z^2=5+2(6/51-4\cdot16/51)=139/51<3.
+\]
+\vspace{147pt}
+
+\panel{After deleting \emph{any one} of the thirty contrasts the remaining values can all be attained by one joint law. Section 94 gives a short numerical witness for one deletion. Section 95 gives sharp parameters through modulus 210.}
+
+The erased coordinate matters. If we erase $C_2$ on a pair, both $A_2$ and $A_6$ can change on that pair. Keeping $A_6$ fixed on every pair would retain the displayed contradiction.
+
+\newpage
+\head{85}{One parameter at every divisor}
+Let $Q\ge2$, $n\ge3$. Use $a$ positive and $d$ negative signs $b_i$, where $a+d=n$ and $a\ge d$. Write $B=a-d=hQ+r$, $0\le r<Q$. For different positions prescribe the same pattern at every divisor $m$ of $Q$,
+\[
+       A_m(i,j)=\frac{1-(m-1)\lambda b_i b_j}{m},\quad\lambda\ge0 .
+\]
+\panel{The exact maximum is
+\[
+     \lambda_*=\min\left\{\frac1{Q-1},\
+                    \frac{1-r(Q-r)/(n(Q-1))}{n-1}\right\}.
+\]
+The same answer holds on any regular tree with $Q$ leaves, using for $m$ the number of cells at each level.}
+
+For necessity use a same-sign pair, then let $P_z,D_z$ count the positive and negative positions at $z$. Balancing the integer differences gives
+\[
+     r(Q-r)\le Q\E\sum_z(P_z-D_z)^2-B^2
+                    =(Q-1)n[1-(n-1)\lambda].
+\]
+For sufficiency it is enough to realize the pair probabilities at $Q$ and uniformly permute the symbols. Two distinct terminal symbols agree at level $m$ with probability $(Q/m-1)/(Q-1)$. This gives all requested values at once. After attaining the endpoint we can mix with independent uniforms.
+
+\topic{Fewer than half the symbols used by positives}
+If $2a<Q$, use different symbols within each sign group. With probability $2a/Q$ put the negative symbols among the positive ones, otherwise keep the sets disjoint. Uniform permutations in the groups give cross probability $2/Q$. This attains $1/(Q-1)$.
+
+\topic{The other case}
+If $2a\ge Q$, the second bound applies. Indeed either $n\ge Q$ or $r=B$ and $n-Q+r\ge0$. The same-sign terminal probability $\alpha$ and the cross probability $\beta$ at that bound satisfy
+\[
+       \alpha=\frac{(n-r)(n-Q+r)}{Qn(n-1)},\qquad \beta=2/Q-\alpha.
+\]
+
+\newpage
+\head{86}{Four kinds of histograms suffice}
+Choose $r$ symbols $R$ and impose $P_z=D_z+h+\one_R(z)$. The following moments suffice after permuting positions within the two groups:
+\[
+ \begin{aligned}
+ \E D_z&=d p_z,\qquad p_z=\frac{n+r-Q\one_R(z)}{Qn},\\
+ \E\sum D_z^2&=d+d(d-1)\alpha .
+ \end{aligned}
+\]
+Indeed $\E\sum P_zD_z=d+d(d-1)\alpha+hd+d\sum_{z\in R}p_z=ad\beta$. The fixed sum of squared differences determines the positive-positive pairs.
+
+\topic{Fitting the square sum}
+The maximum $d^2$ is obtained by putting all negatives in one cell sampled with probabilities $p_z$. For the minimum, round the sum on $R$ to its neighboring integers with the right mean. Distribute both group totals as evenly as possible within their cells, with a uniform permutation there. Each $D_z$ is one of the two integers adjoining its own mean. This reaches the pointwise lower bounds simultaneously. Mixing gives at most two histogram shapes at each extreme.
+
+Write $S=\sum p_z^2=1/Q+r(Q-r)/(Qn^2)$. Then $\alpha=(nS-1)/(n-1)$. The desired square sum exceeds $d^2 S$ by
+\[
+                     \frac{d(n-d)}{n-1}(1-S).
+\]
+If $d\le Q/2$ the minimum is just $d$, as $dp_z\le1$. Otherwise $n\ge2d\ge Q+1$. The last display is at least
+\[
+  \frac{(Q+1)^2}{4Q}\left(1-\frac1Q-\frac{Q}{4(Q+1)^2}\right)
+                          \ge Q/4 .
+\]
+The last step reduces to $(3Q+2)(Q-2)\ge0$. This covers the sum of the variances of the adjacent roundings. The construction works also for $d=0$.
+
+\topic{Deletion at the semidefinite limit}
+Take $n\ge Q\ge4$, with both signs present, and set $\lambda=1/(n-1)$. Full realization fails exactly if $r\ne0$. Deleting one row leaves the same $\lambda$ and needs remainder $0,1$ or $Q-1$ by Section 85. Both changes $B\mapsto B\pm1$ must work. The only nonzero possibility is $Q=4,r=2$.
+
+\newpage
+\head{87}{Integer counts without a chain}
+Use the Ramanujan sum at every divisor $m$ of $Q$,
+\[
+ c_m(x)=\sum_{e\mid\gcd(x,m)} e\,\mu(m/e),\qquad C_m(i,j)=c_m(x_i-x_j).
+\]
+Here $\mu$ is the Möbius function. The primitive contrasts give $m A_m=\sum_{e\mid m} C_e$, with $C_1=1$. For $Q=4$ the two nonconstant contrasts are $U,2V$ of Section 78. The characters of exact order $m$ sum to $c_m$. Hence
+\[
+ \sum_z c_m(x-z)c_e(y-z)=Q\one_{e=m}c_m(x-y).
+\]
+
+\topic{Which weight profiles give integer counts?}
+Use integers $w_{im}$ for $1<m\mid Q$. At each symbol set
+\[
+ N_z=\frac1Q\left(B+\sum_{i,m}w_{im}\,c_m(x_i-z)\right).
+\]
+The $Q$ counts are integers on every assignment exactly when
+\[
+ \begin{aligned}
+ B+\sum_{i,m}\mu(m)w_{im}&\equiv0\pmod Q,\\
+ \sum_{e\mid m\mid Q}\mu(m/e)w_{im}&\equiv0\pmod{Q/e}
+                                 \quad(1<e\mid Q,\ \text{each }i).
+ \end{aligned}
+\]
+Start with all differences coprime to $Q$. Changing one gcd to $g$ adds to the numerator the sum over $1<e\mid g$ of $e$ times the second left side. Invert these sums over divisors. This gives necessity and sufficiency.
+
+\topic{A valid linear price}
+Since $\sum_zN_z=B$, write $r=B\bmod Q$. By orthogonality and integer balancing, for any joint law
+\[
+ \sum_{1<m\mid Q}\left(\varphi(m)\sum_i w_{im}^2+
+       2\sum_{i<j}w_{im}w_{jm}\E C_m(i,j)\right)\ge r(Q-r).
+\]
+For instance, $C_{12}=12A_{12}-6A_6-4A_4+2A_2$. The use of both 4 and 6 requires no preference between orders of exposure.
+
+\newpage
+\head{88}{Unit weights and the dimension of a face}
+Fix a row with weights in $\{1,-1\}$. Its contribution at input $x$ is the vector $v_x(z)=\sum_{m>1}w_m c_m(x-z)/Q$. By orthogonality the Gram matrix of these vectors is $I-\mathbf1\mathbf1\tr/Q$. Changing one input preserves integrality exactly when all $v_x-v_y$ are integral. For $x\ne y$ they have sum zero and squared norm two, so they are differences of coordinate vectors.
+
+The $Q-1$ differences from $v_0$ have pairwise inner product one. They must have a common positive end or a common negative end. Indeed each two share one end of the same sign, and a third must share that end as well. Centering yields $v_x=b(\basis_{\pi(x)}-\mathbf1/Q)$ with $b=\pm1$. Translation invariance forces $\pi(x)=x+t$, and symmetry gives $2t=0\bmod Q$.
+
+\panel{For odd $Q$ only a common sign on the row is possible. For even $Q$ one may also negate the weights on all divisors $m$ with $Q/m$ odd, by translating that row by $Q/2$. At 12 the two weights at 4 and 12 change together.}
+
+\topic{An exact codimension}
+Use $n\ge3$ with both signs present. Let $k=\tau(Q)-1$, $B=\sum b_i$, $r=B\bmod Q$. The face of equality in Section 87 has codimension
+\[
+        nk\quad(r=0),\qquad k\quad(r=1,Q-1),\qquad
+        1\quad(2\le r\le Q-2).
+\]
+Translate individual words back to undo any half-turns. This acts by invertible sign changes on the contrasts. Let $\mathcal K$ be the space spanned by the $k$ centered pair kernels. They are independent, symmetric and have constant diagonals. The whole table has dimension $k\binom n2$ by rectangular differences on each pair, using the zero row sums.
+
+A further equality on the face would require
+\[
+                \sum_{i<j} K_{ij}(x_i,x_j)=\text{constant}
+                      \quad(K_{ij}\in\mathcal K)
+\]
+on the balanced tuples. These are exactly the signed counts $h+\one_R$ with $|R|=r$. We take $B\ge0$ after a possible reversal of all signs.
+
+\newpage
+\head{89}{Why the remainder controls the rank}
+A sum $\sum_i f_i(x_i)$ constant on the balanced tuples has $f_i=b_i f+$ a constant. Put any opposite pair together and vary it. If only positives remain, exchange two positions filled with different symbols. In the one-row case the assertion holds directly. If $r\ne0$, exchanging the symbols of one higher and one lower cell gives constancy of $f$ itself.
+
+Now fix an opposite pair $i,j$ at the same $z$. Vary $z$ with all other positions balanced. Subtract the two equations of Section 88 for $z,z'$. Apply the preceding one-position observation to the other rows.
+
+\topic{Nonzero remainder}
+For any $u$ outside the pair, all row differences of $K_{iu}+K_{ju}$ are constant in their column. Centering gives $K_{iu}+K_{ju}=0$. Thus $K_{ij}=b_i b_j K$ for a common $K$. At a vertex seeing both signs all incident signed matrices coincide. If one sign occurs just once, use all other vertices and their mutual edges.
+
+Complete the double sum by adding its constant diagonal. Equality requires $\one_R\tr K\one_R$ constant on $r$-subsets. This holds for all $K$ when $r=1,Q-1$. Otherwise compare the subsets obtained by adjoining $x$ or $y$ to any $r-1$ other symbols. The sums of $K(x,z)-K(y,z)$ vanish. Swapping one symbol shows all differences are zero, since $1\le r-1<Q-2$. All off-diagonal entries coincide, giving one parameter.
+
+\topic{Zero remainder}
+This time the same subtraction gives $b_u(K_{iu}+K_{ju})$ independent of $u$. Write $D_{iu}=b_i b_u K_{iu}$. For opposite $i,j$, the difference $D_{iu}-D_{ju}$ is independent of $u$. On every mixed quadruple the three sums pairing its indices are equal. For a quadruple of one sign take differences through an outside row of the other sign.
+
+It follows that $D_{ij}=L_i+L_j$, with $2L_i=D_{ij}+D_{iu}-D_{ju}$ independent of $j,u$. Conversely $\sum_j b_j L_i(x_i,x_j)=0$ by balanced counts and centering. Removing the diagonal gives the required equality. The $n$ matrices $L_i$ are free, proving the last dimension claim.
+
+\newpage
+\head{90}{Repair one missing entry at any alphabet size}
+Assume $a>d\ge1$, $2a>Q$ and $2\le r\le Q-2$. The ray of Section 85 in the primitive contrasts of Section 87 is
+\[
+              \E C_m(i,j)=-\lambda b_i b_j\varphi(m).
+\]
+\panel{At $\lambda=\lambda_*+\epsilon$, with $0<\epsilon\le1/(1024Q^2n^9)$, every single-contrast deletion admits a joint realization. The original request has none. For composite $Q$ the two conditions on $a,r$ are also necessary for the existence of such a $\lambda$.}
+
+If $2a\le Q$, an unchanged same-sign pair can test the nonnegativity limit. At $r=0$ any whole contrast matrix tests $1/(n-1)$ by positive semidefiniteness. At $r=1,Q-1$ the integer limit is $1/n$, which a proper nontrivial divisor also tests. Deleting just a top entry cannot suffice in these cases.
+
+\topic{Leaving mass for prescribed changes}
+Uniformly permute symbols and positions within each sign group, independently. Under $P_z-D_z=h+\one_R(z)$, the only moments needed for the endpoint law of Section 86 are
+\[
+        t=\E\sum_{z\in R} D_z=\frac{dr(n-Q+r)}{Qn},\qquad
+        s=\E\sum_z D_z^2=d+d(d-1)\alpha .
+\]
+For integer total $j$ in $R$, write $L(j)$ for the balanced minimum square sum on the two parts. Interpolate linearly. The exact region is $0\le t\le d$ and $L(t)\le s\le d^2$, by the two extreme constructions. The slopes are integral with absolute value at most $2d$.
+
+At the requested point $0<t<d$. For $d>1$ both square inequalities are strict by Section 86, since $\alpha>0$ and $Q>2$. For $d=1$ the square sum is fixed. All strict slacks are at least $1/(Qn(n-1))$ by denominators. Give any twenty or fewer prescribed balanced patterns equal shares of total mass $\eta=1/(16Q n^4)$. Subtract this mass and renormalize. The mean changes by at most $2\eta d$, the square sum by $2\eta d^2$. The maximal loss $6\eta d^2$ fits the available slack. Fill the rest by Section 86.
+
+\newpage
+\head{91}{Send the error to one pair}
+Take $N=\binom n2$ and $u=(Q-1)\epsilon/Q$. Let $p$ be the pair with the missing entry. First change the probabilities of equality modulo $Q$ by $-b_i b_j u$ off $p$ and by $(N-1)b_i b_j u$ on $p$. This preserves the signed total. A uniform permutation of the symbols then gives all correct primitive contrasts off $p$.
+
+\topic{A graph on pairs}
+Join $ik$ and $jk$ if $i,j$ have opposite signs. Put $i,j$ together at $x=0$ or $1$ and put $k$ at $y=0$ or $1$. The remaining rows stay fixed. For a positive $k$, choose $r-1$ higher cells excluding 0 and 1. For a negative $k$, choose $r+1$ higher cells including both 0 and 1. Such counts on the other positions are possible by placing all their negatives in one cell and filling the differences with positives.
+
+\vspace{153pt}
+
+Weight the two choices $x=y$ by $1/2$ each and the two others by $-1/2$ each. This adds one unit to each of the two equalities, leaving all others unchanged. In signed coordinates this moves one unit across the edge. The two signs of $k$ require at most eight corner patterns in Section 90.
+
+Every like-sign pair has an unlike neighbor. Any two unlike pairs have a common like-sign neighbor. Use their two positives when distinct and a further positive when those coincide. The diameter is at most four. Send $u$ to $p$ from each other pair by paths of this length or less. The total variation norm of the signed changes is at most $8(N-1)u$.
+
+\newpage
+\head{92}{A correction supported on one pair}
+On the specified pair $p=ij$, the excess at divisor $f>1$ now equals $b_i b_j N\epsilon\varphi(f)$. We want the whole excess on the missing divisor $e$, of size $b_i b_j N\epsilon(Q-1)$. By Section 87 it suffices to add $K(x,y)/Q^2$ to the probabilities of ordered outcomes, where
+\[
+           K(x,y)=b_i b_j N\epsilon\left(
+                  (Q-1)\frac{c_e(x-y)}{\varphi(e)}
+                         -Q\one_{x=y}+1\right).
+\]
+This kernel is symmetric with zero row sums and zero diagonal. Its absolute value is at most $QN\epsilon$.
+
+\topic{Four distinct symbols}
+Choose $U,U',V,V'$ as a uniform ordered selection without replacement. The first row chooses between $U,U'$ and the second between $V,V'$. On the two cells of a positive endpoint make the other rows have signed count $h$, and on the cells of a negative endpoint make it $h+1$. Put $r-2$ further high cells outside these four. All four choices are balanced. Use common labels on the other rows.
+
+The signed change consists of the four terms of
+\[
+         \frac{Q-3}{Q}K(U,V)
+           (\basis_U-\basis_{U'})\otimes(\basis_V-\basis_{V'}).
+\]
+All effects outside this pair cancel. At fixed different symbols $x,y$ the four conditional averages of $K(U,V)$, with their alternating signs included, sum to
+\[
+ K(x,y)\left(1+\frac2{Q-2}+\frac{2}{(Q-2)(Q-3)}\right)
+       =K(x,y)\frac{Q-1}{Q-3}.
+\]
+For the last term sum over all ordered pairs avoiding $x,y$ and use centering. Each specified pair of symbols has probability $1/(Q(Q-1))$ in its positions. Including the prefactor gives precisely $K(x,y)/Q^2$. The diagonal is unchanged.
+
+There are at most three sign types of pairs and thus twelve more patterns. The total absolute coefficient bound is $4QN\epsilon$.
+
+\newpage
+\head{93}{Nonnegativity and a sharp upper test}
+Use the corner patterns of Sections 91 and 92 in the construction of Section 90. Each change calls for at most three particular rows to occupy designated positions in the within-group permutations. Conditioning on those choices costs a factor at most $n^3$. Selecting the desired planted pattern costs at most $20/\eta$. Thus the absolute change of density, relative to the endpoint probability, is at most
+\[
+ \frac{20 n^3}{\eta}\big[8(N-1)+4QN\big]\epsilon
+        \le\frac{60 Qn^5}{\eta}\epsilon\le1.
+\]
+The signed changes total zero. The resulting nonnegative law has mass one, proving the repair theorem. For rational $\epsilon$ all its weights are rational.
+
+\topic{A limit imposed by just one erased number}
+Assume $Q$ composite. Erase the contrast at any proper divisor $e>1$ on an opposite pair. At $\lambda>\lambda_*$, Section 87 forces this number to decrease by at least $N(Q-1)(\lambda-\lambda_*)$. Average the difference distribution of this pair over multiplication by the units modulo $Q$. Every primitive contrast is unchanged. At difference $z$ its probability is
+\[
+        \frac1Q\left(1+\sum_{1<f\mid Q}
+                 \frac{\E C_f(i,j)}{\varphi(f)}c_f(z)\right).
+\]
+Both sides are constant on gcd classes and have the same total and contrasts by orthogonality. These data determine the function on those classes by inversion over divisors.
+
+Choose the nonzero difference $z=e$. The displayed expression before correction is $(1-\lambda)/Q$. Since $c_e(e)=\varphi(e)$, the required decrease cannot exceed $1-\lambda$. Hence every repair being possible implies
+\[
+               \boxed{\lambda\le
+                     \frac{1+N(Q-1)\lambda_*}{1+N(Q-1)}.}
+\]
+We next exhibit exact matches to this bound for a finite list of alphabets.
+
+\newpage
+\head{94}{An explicit repair at six}
+Return to the five positions in Section 84. The formula of Section 85 gives $\lambda_*=4/25$. The upper limit in Section 93 is $3/17$, the value of the inconsistent table there. Erase $C_2$ on a designated positive-negative pair.
+
+Fix its positive endpoint at zero. Set the negative symbol to $z$. Write $R$ for the three cells with positive signed total. The multiset of the four positive symbols is $R$ together with one extra $z$. Remove one zero and assign the rest uniformly to the remaining positive positions. Finally give all five positions the same uniform translation modulo six.
+
+\begin{center}
+\begin{tabular}{@{}crr@{}}\toprule
+$z$ & $R$ & Probability in units of $1/204$\\\midrule
+0 & $\{0,1,5\}$ & 12\\
+0 & $\{2,4,5\}$ & 2\\
+0 & $\{1,3,5\}$ & 3\\
+0 & $\{2,3,4\}$ & 19\\
+3 & $\{0,2,5\}$ & 56\\
+1 & $\{0,1,2\}$ & 12\\
+1 & $\{0,2,3\}$ & 17\\
+1 & $\{0,2,4\}$ & 51\\
+1 & $\{0,3,4\}$ & 4\\
+1 & $\{0,3,5\}$ & 21\\
+1 & $\{0,4,5\}$ & 7\\\bottomrule
+\end{tabular}
+\end{center}
+
+The positive-negative pair agrees in parity exactly when $z=0$. Thus its new $A_2$ is $36/204=3/17$, giving $C_2=-11/17$. Its $A_6$ changes to the same probability $3/17$ while its $A_3$ is $(36+56)/204=23/51$. In particular $C_3$ and $C_6$ retain their prescribed values.
+
+To check another pair with one of these endpoints, count the occurrences among the three unassigned symbols lying in the same class as that endpoint. Divide by three and average. For two unassigned positives use the number of equal pairs in those three symbols instead. This recovers all the other entries.
+
+\newpage
+\head{95}{What the finite certificates decide}
+Give $a=\lfloor Q/2\rfloor+1$ positions the positive sign and one further position the negative sign. The following table selects six of the seventeen verified moduli. It gives the exact last parameters for the whole law and for all single-entry repairs. The last column counts the possible scalar deletions.
+
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}\toprule
+$Q$ & $n$ & Whole table & Every deletion & Entries\\\midrule
+4 & 4 & $2/9$ & $5/19$ & 12\\
+6 & 5 & $4/25$ & $3/17$ & 30\\
+12 & 8 & $13/154$ & $9/103$ & 140\\
+30 & 17 & $67/1972$ & $9/263$ & 952\\
+60 & 32 & $247/14632$ & $33/1951$ & 5456\\
+210 & 107 & $5669/1185239$ & $27/5644$ & 85065\\\bottomrule
+\end{tabular}
+\end{center}
+
+By permutation symmetry only the two types of exceptional pairs and their divisor need separate probability laws. The file \code{divisor-atoms.json.gz} gives 182 lists containing 7258 positive rational atoms. The atom format of Section 94 also allows the exceptional pair to have two positive endpoints by recording the second symbol separately.
+
+\topic{Two coordinate checks}
+For each target $e$ the verifier counts congruences at all $f\mid Q$. The required quantity $f A_f$ equals $1-b_i b_j(f-1)\lambda$ plus $b_i b_j(1-\lambda)$ on just the selected pair when $e\mid f$. The program also inverts these equations and checks every contrast. The laws give exactly the upper limit of Section 93. Mixing with independent symbols covers the whole interval below it.
+
+\begin{flushleft}\small\ttfamily
+python3 -B proofs/contrast\_space.py\\
+python3 -B proofs/divisor\_repair.py\\
+python3 -B proofs/sharp\_divisors.py
+\end{flushleft}
+The last test covers 95\,716 possible erasures. See \code{DIVISOR_REPAIR.md} for the general sampler and the full list. The arithmetic of signed integer counts and the final scalar implication of Section 93 are also checked in \code{DivisorCounts.lean}.

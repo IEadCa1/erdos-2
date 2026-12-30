@@ -1,0 +1,614 @@
+% XeLaTeX, two passes. The figures are drawn directly in TikZ.
+\documentclass[UTF8,12pt,a4paper,fontset=fandol,scheme=plain]{ctexart}
+\usepackage[left=27mm,right=27mm,top=25mm,bottom=24mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,booktabs,array,enumitem,xcolor}
+\usepackage[unicode,colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{182F45}
+\definecolor{sea}{HTML}{006B63}
+\definecolor{pale}{HTML}{EAF4F2}
+\definecolor{slate}{HTML}{466174}
+\definecolor{brick}{HTML}{934221}
+\hypersetup{urlcolor=sea,linkcolor=sea,pdftitle={前缀闭包与多坐标的联合重排},pdfsubject={Erdős 第 2 题的计算机辅助研究草稿}}
+\setmainfont{texgyrepagella-regular.otf}[BoldFont=texgyrepagella-bold.otf,ItalicFont=texgyrepagella-italic.otf]
+\setsansfont{texgyreheros-regular.otf}[BoldFont=texgyreheros-bold.otf]
+\setmonofont{lmmono10-regular.otf}[Scale=.95]
+\usepackage{fancyhdr,tikz}
+\definecolor{water}{HTML}{356B91}
+\definecolor{light}{HTML}{F5F8FA}
+\definecolor{linegray}{HTML}{D3E1E6}
+\setlength{\headheight}{18pt}
+\setlength{\headsep}{10pt}
+\setlength{\footskip}{35pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\color{sea}\sffamily\scriptsize 前缀闭包与多坐标的联合重排}
+\fancyhead[R]{\color{slate}\sffamily\scriptsize ERDŐS 2 \quad / \quad 90a}
+\fancyfoot[L]{\color{slate}\sffamily\scriptsize 离散数学笔记\qquad 研究草稿}
+\fancyfoot[R]{\color{sea}\sffamily\bfseries\small\thepage}
+\renewcommand{\headrulewidth}{0.2pt}
+\renewcommand{\footrulewidth}{0.2pt}
+\newcommand{\en}[1]{{\sffamily\bfseries\small\color{sea}#1}}
+\newcommand{\pa}[2]{\emphzh{#1}\quad #2}
+\newcommand{\bit}[1]{\mathsf{#1}}
+\newcommand{\loss}{\mathcal L}
+\newcommand{\upset}{\mathcal U}
+\newcommand{\freq}{\operatorname{ht}}
+\newcommand{\card}[1]{\lvert#1\rvert}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7pt}
+\setlength{\emergencystretch}{2em}
+\linespread{1.29}
+\raggedbottom
+\newcommand{\head}[2]{\newpage\phantomsection\pdfbookmark[1]{#2}{sec#1}{\Large\sffamily\bfseries\color{sea}#1\hspace{.75em}#2\par}\vspace{4pt}}
+\newcommand{\subt}[1]{\par\vspace{3pt}{\sffamily\bfseries\color{slate}#1}\par\nobreak\vspace{-2pt}}
+\newcommand{\panel}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\colorbox{pale}{\begin{minipage}{\dimexpr\linewidth-18pt\relax}#1\end{minipage}}\endgroup\par}
+\newcommand{\emphzh}[1]{{\sffamily\bfseries\color{sea}#1}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\pos}[1]{\left(#1\right)_{+}}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\fl}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\repo}{https://github.com/IEadCa1/erdos-2/tree/52f907582de7ee0c6eed0a1bc4497803ee452b6e}
+
+\begin{document}
+\color{ink}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\setlength{\jot}{3pt}
+
+
+\newcommand{\Ct}{C}
+\newcommand{\Ptt}{P}
+\newcommand{\patt}[1]{\bigl(#1\bigr)}
+\newcommand{\law}{\mathcal Z}
+\newcommand{\meet}{\cap}
+\newcommand{\join}{\cup}
+\newcommand{\real}{R}
+\newcommand{\nest}{N}
+\newcommand{\pospart}[1]{(#1)_+}
+
+
+\newcommand{\mapcell}[4]{\fill[#3] (#1,#2) rectangle +(1,1);
+\node[font=\small\sffamily\bfseries,text=white] at (#1+.5,#2+.5){#4};}
+\newcommand{\arrayeight}[1]{
+\begin{scope}[shift={(#1,0)}]
+  \fill[light] (0,0) rectangle (3,8);
+  \foreach \i in {0,...,7}{\node[left,text=slate] at (0,7.5-\i){\i};}
+  \foreach \i in {0,...,2}{\node[above,text=slate] at (\i+.5,8){\i};}
+  \foreach \u in {0,...,3} \draw[linegray] (\u,0)--(\u,8);
+\foreach \v in {0,...,8} \draw[linegray] (0,\v)--(3,\v);
+\end{scope}}
+\phantomsection\pdfbookmark[1]{一个达到三比二的例子}{first}
+{\en{加权重排 \quad 第三册}\par}
+\vspace{6pt}
+{\fontsize{23}{30}\selectfont\sffamily\bfseries 前缀闭包与多坐标的联合重排\par}
+{\sffamily\color{slate}一个模八问题，三种判断，两个可以达到的常数\par}
+
+把模八的余数写成 $i+4s_i$，$0\le i<4$，$s_i\in\{0,1\}$。固定模四余数 $i$ 以后还有两种选择。要把已有的模四检验用到模八上，可以先从四对中各取一行，再把余下四行放在一组。下面这张表中，这样做最多能得到一个单位。
+
+\begin{center}
+\begin{tikzpicture}[x=.68cm,y=.68cm]
+\arrayeight{0}
+\foreach \x/\y in {1/5,2/3,1/1,2/1}{\mapcell{\x}{\y}{sea}{1}}
+\foreach \x/\y in {0/2,2/2,0/0,1/0}{\mapcell{\x}{\y}{water}{1}}
+\foreach \u in {0,...,3} \draw[white,line width=.45pt] (\u,0)--(\u,8);
+\foreach \v in {0,...,8} \draw[white,line width=.45pt] (0,\v)--(3,\v);
+\node[above,text=slate,font=\scriptsize\sffamily] at (1.5,9){模三};
+\node[rotate=90,text=slate,font=\scriptsize\sffamily] at (-2,4){模八};
+\begin{scope}[shift={(5,0)}]
+\node[anchor=west,text=slate,font=\sffamily\bfseries] at (0,8){四次选择，每次权重相等};
+\foreach \s/\c/\y in {0000/0/6.5,0011/1/4.9,1101/1/3.3,1110/1/1.7}{
+ \fill[pale,rounded corners=3] (0,\y-.65) rectangle (12.5,\y+.65);
+ \node[anchor=west,font=\ttfamily\large] at (.35,\y){\s};
+ \node[anchor=west,text=slate] at (3.65,\y){模四检验};
+ \node[text=sea] at (11.5,\y){$\c$};}
+ \node[anchor=west,font=\small] at (0,.15){总价 $2(0+1+1+1)/4=\mathbf{3/2}$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
+每个数位在四次选择中恰有两次取 1。每条实际余数行仍然使用了相同的总权重。这种平衡选择最多能比最佳互补选择提高 \emphzh{50\%}，本例恰好达到，而且 $3/2$ 也是这里完整联合问题的最优答案。
+
+\panel{要判断能否得到正价，先看第 2--8 节。若要处理任意深度二进制与模三的权重表，第 9--11 节给出线性时间算法。第 12--15 节处理任意多个坐标。第 16--20 节证明本页的例子和最优倍数。}
+
+\vfill
+{\small\color{slate}Erdős 第 2 题研究草稿 \quad 2026 年 12 月 29 日\\
+本文给出局部重排不等式。把这些系数用于具体的覆盖系统时，仍须核对每一处可用的重排损失。}
+
+\head{1}{一个格子里有哪些数字}
+树的根表示还没有规定任何数字。沿一条分支向下走，每一步多规定一位，最低位先读。模八的 1 和 5 共享两位。模八的 1 和 3 只共享第一位。把每个非根节点看成一个标记。
+
+\begin{center}
+\begin{tikzpicture}[x=.83cm,y=.76cm,every node/.style={font=\small\sffamily}]
+\foreach \j/\p in {0/0,1/2,2/1,3/3}{
+ \draw[linegray,thick]({3.5+7*int(\j/2)},3.72)--(1.75+3.5*\j,2.05);
+ \foreach \k in {0,1}{
+   \pgfmathtruncatemacro\tmp{\p+4*\k}
+   \draw[linegray,thick](1.75+3.5*\j,2.05)--(.875+3.5*\j+1.75*\k,.35);
+   \node[circle,fill=light,draw=linegray,minimum size=.68cm] at (.875+3.5*\j+1.75*\k,.35){\tmp};}
+ \node[draw=water,rounded corners=2,fill=white,text=water] at (1.75+3.5*\j,2.05){$\p\bmod4$};}
+\foreach \x/\name in {3.5/偶,10.5/奇}{
+ \draw[linegray,thick](7,5.2)--(\x,3.72);
+ \node[draw=sea,fill=pale,text=sea,rounded corners=3] at (\x,3.72){\name};}
+\node[circle,draw=ink,fill=white]at(7,5.2){$\varnothing$};
+\draw[sea,very thick](10.5,3.34)--(8.75,2.42);
+\node[draw=sea,rounded corners=2,fill=pale,text=sea]at(8.75,2.05){$1\bmod4$};
+\end{tikzpicture}
+\end{center}
+
+\subt{从路径到一般状态}
+给一个节点 $v$，从根到它的所有非根标记构成路径 $P_v$。允许把多条路径合在一起，得到只要含有某个标记就含有它全部非根祖先的集合。这样的集合叫序理想。空集是根的路径。
+
+在多个坐标上，一项状态是每棵树各取一个序理想。一个真实格子则是每棵树各取一条完整路径。所有标记都取到某一深度的序理想称为完整层。把同一轴的所有叶路径按包含关系排成链，就得到各个完整层及其重数。
+
+\subt{图中的八条路径怎样排}
+半数即四条排成空集。另两条到第一层为止，一条到第二层，一条含全部标记。每个标记前后出现次数相同。例如第一层的奇标记出现四次，第二层的 $1\bmod4$ 出现两次，而叶 5 只出现一次。
+
+\head{2}{哪些运算能增加总价}
+固定其余坐标，在一个坐标上把两个序理想 $U,V$ 换成交集和并集。若函数 $F$ 在这一轴上超模，则
+\[
+            F(U)+F(V)\le F(U\cap V)+F(U\cup V).
+\]
+这个操作保留每个标记的出现次数。用它反复合并不可比较的两个集合，平方大小之和严格增加，最后得到一条链。从大到小，第 $j$ 项恰含所有出现至少 $j$ 次的标记。
+
+\subt{两套代价}
+设 $R,N$ 逐轴超模，且 $N\ge R$。令 $D=N-R$。在覆盖系统的应用中，$R$ 可以是下一个素数仍取真实标记时的平均代价，$N$ 则是它已经嵌套时的平均代价。递增差分在所有序理想上给出所需的超模性。
+
+记 $L(N)$ 为完整层的乘积列表上 $N$ 的总和减去真实格子上的总和。前一个列表包含重数。依次排序得到 $L(N)\ge0$。给每个格子一个非负权重 $h_{\mathbf x}$，给共同重排一个预算 $a>0$。对于指定的前缀组合 $\mathbf z$，问最大的普适系数 $C$ 是多少，
+\[
+ aL(N)+\sum_{\mathbf x}h_{\mathbf x}D(P_{\mathbf x})
+            \ \ge\ C\,D(P_{\mathbf z}) .
+\]
+这里一律使用总和。若使用平均值，右侧系数也要除以格子总数。
+
+\subt{两个方向都要有证明}
+要得到下界，可先在 $R$ 上排序，找到若干份目标，换到 $N$ 后再把整张表排完。要得到上界，只要构造一对合法函数，使目标处的差为一，再算左边。两边相等时系数就确定了。
+
+\panel{下界中把 $h$ 逐点降到 $w=\min(h,a)$ 总是安全的。若要说最优答案在这一步完全不变，须另给出上界证据。}
+
+\head{3}{只问正负时，有一个完整判据}
+从正权格子开始做记录。如果两个已记录的节点组合除了某一轴以外完全相同，把这一轴换成两节点的最低共同祖先，其他轴不动。保留旧的记录，反复进行，直到再也不能增加。
+
+\panel{对于任意多棵有限的逐层等分支树，目标的普适价格严格为正，当且仅当闭包中出现了这个目标。该结论对中间前缀也成立。}
+
+\subt{六格怎样推出两个空前缀}
+取模八和模三。只在下列六个格子放一个单位。先在同一列把两对奇数行分别合并，两次都留下奇标记。沿模三合并，再与偶数行的结果相接。
+\begin{center}
+\begin{tikzpicture}[x=.83cm,y=.85cm,every node/.style={font=\small}]
+\foreach \x/\lab in {0/{1,0},2.55/{3,0},5.1/{5,2},7.65/{7,2},10.2/{0,0},12.75/{0,1}}{
+ \node[draw=linegray,rounded corners=2,fill=light,minimum width=1.4cm]at(\x,5.25){$(\lab)$};}
+\foreach \x in {0,5.1,10.2}{
+ \draw[slate](\x,4.9)--(\x+1.275,3.94)--(\x+2.55,4.9);}
+\foreach \x/\lab in {1.275/{奇,0},6.375/{奇,2},11.475/{0,*}}{
+ \node[fill=pale,rounded corners=2,text=sea]at(\x,3.61){(\lab)};}
+\draw[slate](1.275,3.24)--(3.825,2.25)--(6.375,3.24);
+\node[fill=pale,rounded corners=2,text=sea]at(3.825,1.9){(奇,*)};
+\draw[slate](3.825,1.55)--(7.65,.35)--(11.475,3.24);
+\node[fill=sea,rounded corners=3,text=white]at(7.65,.18){$(*,*)$};
+\end{tikzpicture}
+\end{center}
+星号表示空前缀。图中只画出了每次取交集得到的目标。并集也必须留下，后面完成总排序时会用到它。
+
+\subt{带权的快速版本}
+以 $0<t\le a$ 为阈值，只保留权重至少为 $t$ 的格子。若目标仍可达，就有 $C\ge t$。在每条轴的每个子树中记录目前最好的阈值。合并两个不同孩子时取二者较小值，故只需保留最大的两个孩子。按坐标逐步向上，便能同时求出全部目标的这个下界。
+
+
+\head{4}{正方向的证明需要两次排序}
+把得到目标的推导倒过来看，得到一棵二叉树。每一步沿一条轴分开，进入母节点的两个不同子树。每个节点对应一个长方体，即每一轴取该节点下面的全部叶。两个孩子的长方体互不相交，因此单次推导从来不需要同一个格子的两份副本。
+
+\subt{归纳中同时保留两个结论}
+第一遍只在本子树标记的格子上使用 $R$，得到一份指定的上端节点组合。第二遍改用 $N$，恢复长方体中的未标记格子，在不碰这一份指定输出的条件下完成剩余排序。一个叶子自然满足这两个要求。
+
+现在假设沿第 $i$ 轴合并两个孩子。先做完它们各自的第一遍。两个指定输出在其他各轴上相同，故可以合并。交集给出本层的指定输出。并集留在列表中。改用 $N$ 时，指定输出至少增加目标处的那一份差。
+
+\subt{为什么还能排完}
+孩子各自的第二遍都没有用过指定输出，所以两份输出已经被换成交集和并集也无妨。在两个孩子之外的其余部分，固定第 $i$ 轴的一条叶路径，把其他坐标排完。这样三部分在其余坐标上拥有相同的标准分布，重数由各自第 $i$ 轴的叶子数确定。
+
+固定其他坐标的一个结果，排第 $i$ 轴。先前合并的两个指定输出只在同一个位置上做过交和并，计数仍然相符。新指定的交集包含在同一列的每个序理想里，可以先搁在一边，最后放回去。归纳完成。
+
+若目标本身只占一个较小的长方体，可以沿各轴依次扩展。每增加一些叶，先在新叶上排其他坐标，再重排扩展的轴。
+
+\panel{这个证明只动用一次完整重排的预算。把所有操作乘以阈值 $t$，其余非负损失舍去，就得到第 3 节的定量结论。}
+
+\head{5}{反方向可以同时给出所有反例}
+设闭包为 $S$，约定空根也属于每个序理想。对节点 $v$ 定义
+\[
+ \ell_I(v)=\one_{v\in I\cup\{\text{根}\}}
+                -\sum_{u\text{ 是 }v\text{ 的孩子}}\one_{u\in I}.
+\]
+当 $I=P_x$ 时，这列数仅在 $x$ 处等于一。一般情形下，当前子树的末端贡献 $1$，含有 $b$ 个孩子的节点贡献 $1-b$。
+
+若第 $i$ 棵树有 $n_i$ 个叶，取 $M=\prod_i(2n_i-1)$。记各坐标深度之和为 $d(\mathbf v)$。定义
+\[
+ H(\mathbf I)=\sum_{\mathbf v\notin S}M^{d(\mathbf v)}
+                              \prod_i \ell_{I_i}(v_i).
+\]
+逐轴固定其他坐标后，它是标记指示量的仿射函数。因此交并操作总给出等号。它在闭包内的路径上取零，在每个遗漏的路径组合上严格为正。
+
+\subt{负项为什么不会破坏非负性}
+取一个非零负项。它至少在一条轴上分叉。在每条轴上列出该节点以下、当前序理想内的全部末端节点。如果它们的所有组合都属于 $S$，逐轴取共同祖先也会把原负项所在的组合放进 $S$。矛盾。因此有一个未记录的末端组合，贡献正数，深度和严格更大。
+
+单轴系数有符号的和为一，正的系数至多 $n_i$ 个且都为一。乘积系数的绝对值之和至多为 $M$。若最深的负项的深度和为 $h$，全部负项的绝对值之和至多 $M^{h+1}$，刚才找到的一项就足够抵消。
+
+取 $N=0$，$R=-H$。第 2 节左边为零，而每个遗漏目标的差都为正。详细的英文证明还给出与叶数无关的选择 $M=2k+1$，其中 $k$ 是坐标数。
+
+\head{6}{至少要几格，至多能缺几格}
+所有树均有正深度，目标为全根组合，坐标数为 $k$。要得到全根，每条倒读的推导路径至少要在每一轴上分一次。这给出至少 $2^k$ 个不同的叶。每轴任选来自不同首位的两个词，取它们的乘积，即可达到。
+
+\subt{在最小支撑上，价格也完全确定}
+若恰有 $2^k$ 个正格且能推出目标，每条路径在每个坐标上只分一次。任选其中一个格子。沿着它的推导路径，在各次分叉记下另一支的首位。其余每个正格至少有一位落在这些记录中。每轴排除这一首位，所剩的长方体在正格中只含指定格。
+
+排除标记的指示函数记为 $e_i$，则 $H=\prod_i(1-e_i)$ 就是这样的上界证据。若指定格的原价超过预算，再用它各个末端标记出现的指示量之积乘以 $H$，得到只在饱和处回收价格的 $Q$。取 $R=-H,N=-Q$。与第 3 节的阈值下界合起来，最优价格恰是最小的正截断权重。
+
+\subt{另一端的极值}
+设全部格子数为 $n$，首位宽度为 $q_i$，每轴扣掉一个固定首位后剩下的格子数为
+\[
+                 m=n\prod_i(1-1/q_i).
+\]
+给每格单位权重再挖掉一些格子。固定次序的删除总会留下 $m$ 个格子，故若联合价格为零，至少挖掉 $m$ 个。取某个固定长方体，把其中的格子全部挖掉就达到了这个数。
+
+\panel{还能判断等号的形状。若只多挖 $s$ 个格子就达到了零价，则存在一个上述长方体，落在它外面的空格至多 $ks$ 个。特别地，$s=0$ 时，所有空格必须恰好组成一个这样的长方体。}
+
+\head{7}{为什么固定次序有时完全失效}
+第 6 节的稳定性可以用很短的办法证明。把第 $i$ 轴留到最后删除。若价格为零，最后删去的那一个首位上，空格总数至多为 $s$，因为其余地方至少要有 $m$ 个空格。每轴选这样一个首位，合并这 $k$ 条结论即得 $ks$。
+
+现在看另一种极端。联合价格为正，所有固定次序都给零，这种现象何时存在？设第 $i$ 轴一共有 $n_i$ 个词，首位有 $q_i$ 种取值，每个首位以下有 $m_i=n_i/q_i$ 个词。
+
+\begin{center}
+\begin{tabular}{@{}lcc@{}}\toprule
+坐标数 & 出现这种现象的充要条件 & 最少正格\\\midrule
+1 & 永远不会 & ---\\
+2 & $m_1\ge4,\ n_2\ge3$ 或交换两轴 & 6\\
+$k\ge3$ & 至少两轴各有三个或更多词 & $2^k$\\\bottomrule
+\end{tabular}
+\end{center}
+
+\subt{两轴情形的必要性}
+设最后一步沿 $X$ 轴合并。两个不同的首位分支都要先得到 $Y$ 轴的根。若两个分支各有一个叶能直接得到这个根，先删 $Y$ 再删 $X$ 就成功了。
+
+因此至少一支中的每个叶只能见到一种 $Y$ 首位。它仍能在某个内部节点第一次造出 $Y$ 的根。此时两种不同的 $Y$ 首位各自至少要有两个 $X$ 叶，才能在同一内部节点相遇。两组不能共用叶，故这一支至少有四个词。另一支还需要两个格子。若 $Y$ 一共只有两个词，则这两个词在两支上都能见到，先删 $X$ 又会成功。
+
+反过来，在大分支里选两对不重合的叶，使两对最低共同祖先相同。给两对分别标两种颜色。另一分支的同一叶标两种颜色，只与大分支共用一种。第 3 节正是这样的构造。
+
+\head{8}{三种坐标在模六十上分开处理}
+若只有一个轴的叶数超过二，固定其他所有二值坐标。把任一成功推导中不合这些指定值的分支剪去，在这张切片上仍然要能推出特殊轴的根。每个切片都能这样做，所以先删特殊轴，再逐个删二值轴即可。
+
+若有两轴各有至少三个词，就可让第三轴的两个首位选择不同顺序。下图只使用模四的 0 和 1。每个小格的横坐标是模五余数，纵坐标是模三余数。
+
+\begin{center}
+\begin{tikzpicture}[x=.83cm,y=.83cm,every node/.style={font=\small\sffamily}]
+\foreach \x/\ii/\name in {0/0/先删模五,8/1/先删模三}{
+ \begin{scope}[shift={(\x,0)}]
+ \node at (2.5,4.5){模四余数 $\ii$};
+ \fill[light](0,0)rectangle(5,3);
+ \foreach \u in {0,...,5} \draw[linegray] (\u,0)--(\u,3);
+\foreach \v in {0,...,3} \draw[linegray] (0,\v)--(5,\v);
+ \foreach \i in {0,...,4}{\node[text=slate] at (\i+.5,3.4){\i};}
+ \foreach \i in {0,...,2}{\node[text=slate] at (-.45,2.5-\i){\i};}
+ \ifnum\ii=0
+ \foreach \a/\b in {0/2,1/2,0/1,2/1}{\mapcell{\a}{\b}{sea}{1}}
+ \else
+ \foreach \a/\b in {0/2,0/1,1/2,1/0}{\mapcell{\a}{\b}{water}{1}}
+ \fi
+ \foreach \u in {0,...,5} \draw[white,line width=.5pt] (\u,0)--(\u,3);
+\foreach \v in {0,...,3} \draw[white,line width=.5pt] (0,\v)--(5,\v);
+ \node[text=sea]at(2.5,-.68){\name};
+ \end{scope}}
+\end{tikzpicture}
+\end{center}
+
+左图沿行合并，右图沿列合并，分别得到两个空前缀。再合并模四的两个首位，得到全根。任何固定次序都会失败。先删模五在右图只能保留一行，先删模三在左图只能保留一列。先删模四时只留下两图的交集，不足四格。
+
+\panel{八个格子恰好达到第 6 节的最小数。单位价格时联合总价就是一。把这些格子的权重任意缩小并且在六种次序之间任意拆分，各项仍是零。}
+
+
+\head{9}{三列都可以非零，怎样快速算一个区间}
+设二进制深度为 $d\ge1$，另一轴是模三。现在要处理一张任意的 $2^d\times3$ 表，先设所有权重都在 $[0,a]$。记偶数、奇数两支在第 $j$ 列的总量分别为 $W_{0j}$ 和 $W_{1j}$。
+
+\subt{第一步给出一个价格，也给出删法}
+令 $u_j=\min(W_{0j},W_{1j})$，取 $u_j$ 最大的一列 $\alpha$。用先删二进制再删模三的方法得到
+\[
+                  A=\sum_j u_j-\max_j u_j.
+\]
+现在保留整列 $\alpha$，在另外两列分别清空较轻的奇偶分支。删去的总量恰好是 $A$。
+
+\subt{第二步只需处理两列}
+若两次清空的是同一个分支，则它只剩一种颜色，余表的精确价格 $P=0$。否则两个分支各保留两列。它们共用 $\alpha$，另一列不同。在每个分支内，对节点 $v$ 取两列在其下方的总量中较小的一个，记作 $m_v$。在叶处置 $p_v=m_v$，在左右孩子为 $l,r$ 的节点置
+\[
+                     p_v=\min(p_l+m_r,m_l+p_r).
+\]
+两个分支顶端的 $p$ 取小就是 $P$。这是第二册的路径公式。
+
+\panel{若 $C$ 表示完整表的最优价格，则
+\[
+                     \max(A,P)\le C\le A+P .
+\]
+因而一次线性时间的计算就能把误差倍数压到二以内。无论二进制有多深都一样。}
+
+若要处理超过预算的原始权重，截断以后仍得到合法下界。第 11 节另给出适用于原始权重的上界。
+
+\head{10}{为什么恢复删掉的格子最多多花原来的价}
+第 9 节的两个下界各自有证明。上界需要余表上的反例在整张表上也有意义。取余表中价格较小的奇偶分支。在它上面选一条使路径公式达到最小的路。每次转弯留下的子树，加上最后一个叶子，构成该分支的分块。
+
+设保留的两列为 $\alpha,\beta$，在每块记一个数。若 $\alpha$ 的总量较小，记一，反之记零。对任一二进制序理想 $X$，读出这条路上最后一个已出现节点的记录，记作 $q(X)$。没有节点时取零。它等于沿路各次记录变化量乘以相应标记的指示量再相加，因而是模函数。
+
+\subt{一个只取零和一的函数}
+令 $e$ 表示另一奇偶分支的首标记出现，$u,v$ 表示 $\alpha,\beta$ 出现。使用
+\[
+             H=(1-e)(1-u)+ev+q(X)(u-v).
+\]
+它在两轴上分别是模函数，在全根处等于一。更关键的是，整个状态空间上的取值都在下表中。
+\begin{center}
+\begin{tabular}{@{}lcc@{}}\toprule
+ & $e=0$ & $e=1$\\\midrule
+$q=0$ & $1-u$ & $v$\\
+$q=1$ & $1-v$ & $u$\\\bottomrule
+\end{tabular}
+\end{center}
+用 $N=0$ 和 $R=-H$，余表付出的正好是 $P$。把所有被删去的格子放回去，每格最多多付自己的权重，合起来至多再付 $A$。如果两次删的是同一分支，则用排除另一支和排除唯一所剩列的两个指示量之积，结论相同。
+
+\subt{倍数二可以达到}
+取四行 $(0,0,0),(0,0,1),(0,2,2),(1,2,0)$，预算二。两步分别得到 $A=P=1$，而十二格公式给出二。把每条余数行等权复制到所有后缀，第 16 节会说明这一差距可以保持到任意深度。
+
+\head{11}{把价格降到零要删掉多少权重}
+允许原始权重超过预算。记 $D_{\rm del}$ 为使联合价格降到零所需删除的最小总权重，按整个格子删除。计算时用原始权重，列的总量也相应恢复。对两个奇偶分支 $s$ 和三种颜色的每一种排列 $(\alpha,\beta,\gamma)$，分别取
+\[
+ \begin{split}
+     &W_{s\beta}+W_{s\gamma},\\
+     &p_s(\alpha,\beta)+W_{s\gamma}+W_{1-s,\beta}.
+ \end{split}
+\]
+第二式只用第 9 节递推在分支 $s$ 的两列上得到的数。所有结果中的最小值恰好是 $D_{\rm del}$。
+
+\subt{从删法回到证明}
+第一式让一边只剩一种颜色。第二式只保留规定的两对颜色，再在所选路径的每一块中清空较轻的一列。第 10 节的证据在余表上都给零。
+
+反过来，若某种删法成功，余表中至多有一列在两个奇偶分支上都出现。若有一支只剩一种颜色，第一式足够。否则两边分别有两种颜色且只共用一种，第二册的公式要求某一边有一条价格为零的路径。每块上必有一种颜色已经空了。用这条路径回看原表，第二式所需的删除量不超过原删法的总费用。
+
+\subt{一个严格不同的例子}
+取预算三，四行分别为
+\[
+        (3,3,1),\quad(2,0,1),\quad(0,0,0),\quad(0,2,1).
+\]
+把第一行后两格删掉，总费用四，已经是最小删法。十二格的正确价格却为 $7/2$。
+
+\panel{对原始权重总有 $C\le D_{\rm del}$。对预算内的权重还有 $D_{\rm del}\le A+P$。删除问题可以精确求解，同时给出联合价格的上界。}
+
+\head{12}{四个长方形怎样合出两份空前缀}
+这一节先看两条各有六种取值的单数字轴。两轴再大一些也可以，只需补零。每个深色格子给一，预算为一。
+
+\begin{center}
+\begin{tikzpicture}[x=.73cm,y=.73cm]
+\fill[light](0,0) rectangle(6,6);
+\foreach \u in {0,...,6} \draw[linegray] (\u,0)--(\u,6);
+\foreach \v in {0,...,6} \draw[linegray] (0,\v)--(6,\v);
+\foreach \i in {0,...,5}{
+  \node[left,text=slate]at(0,5.5-\i){\i};
+  \node[above,text=slate]at(\i+.5,6){\i};}
+\foreach \x/\y in {0/5,1/5,2/4,3/4}{\mapcell{\x}{\y}{sea}{1}}
+\foreach \x/\y in {4/3,4/2,5/1,5/0}{\mapcell{\x}{\y}{water}{1}}
+\foreach \u in {0,...,6} \draw[white,line width=.55pt] (\u,0)--(\u,6);
+\foreach \v in {0,...,6} \draw[white,line width=.55pt] (0,\v)--(6,\v);
+\draw[sea,thick,->](6.3,5)--(7.9,5);
+\draw[water,thick,->](6.3,2)--(7.9,2);
+\node[anchor=west,text=sea] at(8.2,5.48){两条横向长方形};
+\node[anchor=west] at(8.2,4.6){合出一份空对};
+\node[anchor=west,text=water] at(8.2,2.48){两条纵向长方形};
+\node[anchor=west] at(8.2,1.6){再合出一份空对};
+\end{tikzpicture}
+\end{center}
+
+若先按列删一个最重的格子，只有第 4、5 列还能各留一个单位。再删一列只剩一。交换次序也只剩一。把一次预算拆成任意几份，每份的贡献至多为该份预算，合计仍然至多一。
+
+现在把两条横向长方形各自在横向合并，得到的两个空列标记可以跨行合出一份空对。两条纵向长方形按相反顺序再做一次。每个格子只用了一次，空对已有两份。
+
+\panel{下两节证明，剩余项一定能够排完，并且两个单位就是这个问题的最优值。它还给出一个通用构造，在 $k$ 个坐标上，固定次序即使共享预算也能恰好损失一个因子 $k$。}
+
+\head{13}{任意多个坐标上的公式}
+设有 $k\ge2$ 个单数字轴。选取若干个长方体 $B_\nu$，任意两个长方体在每个坐标上的投影都不相交。所有截断后的正权格都在它们中间。
+
+在每个 $B_\nu$ 选一个点 $p^\nu$。假设这里的权重能写成若干较小长方体的指示函数的非负组合，而且每个小长方体都包含这个点。常数权重是最简单的例子。各轴非负函数的乘积也可以，把每个函数按由高到低的水平集分开，再展开乘积即可。
+
+\subt{只数没有命中和恰好命中一次的格子}
+把每个格子和同一块的 $p^\nu$ 对比。记 $b_{\nu0}$ 为每个坐标都不同的格子的权重和。记 $b_{\nu j}$ 为只有坐标 $j$ 相同的格子的权重和。设
+\[
+          B_0=\sum_\nu b_{\nu0},\qquad
+          T_j=\sum_\nu b_{\nu j}-\max_\nu b_{\nu j}.
+\]
+则联合价格和固定次序的价格分别为
+\[
+       C=B_0+\sum_j T_j,\qquad
+       C_{\text{最后处理 }j}=B_0+T_j.
+\]
+即使原始输入超过预算，这里的联合价格仍然精确。
+
+\subt{第一遍排序}
+先把系数化成整数。每个小长方体的一份副本逐轴排序，在长度为 $n$ 的一边留下一份全体和 $n-1$ 份空集。各轴乘起来，空元组的数目贡献给 $b_{\nu0}$，仅在第 $j$ 轴非空的数目贡献给 $b_{\nu j}$。
+
+把所有仅在第 $j$ 轴非空的副本合起来，再沿这一轴排序。因为小长方体都包含共同点，在这一块中出现最多的符号正是 $p^\nu_j$，出现次数为 $b_{\nu j}$。各块用不同的符号，所以还会产生 $T_j$ 份空元组。各轴用到的副本互不相交。
+
+
+\head{14}{怎样恢复所有没有使用的格子}
+在一个大长方体内部，所有小长方体共同经过 $p^\nu$。它们的系数之和就是该点处的权重，至多为 $a$。所以可以让每个副本只标记一个小长方体，其余部分都留给第二遍。
+
+\subt{先写一份没有跨块合并时的排序程序}
+按各大长方体的投影划分每条轴，余下的符号单独分开。取这些划分的乘积就铺满了格子。在一份含标记的副本里，沿每条轴把小长方体的边和它的补集分开。对各块分别完成排序。接下来在每条轴上把所得的边列表再次合并，得到整个大块的标准列表。把所有大块沿各轴合并，就得到整张表应有的完整层和重数。
+
+\subt{再把已经提前合并的部分扣掉}
+只保留这份程序中输入至少有两个非空坐标的非平凡操作。沿一条轴合并时，两项在该轴上的集合必须互不可比，才会发生非平凡变化。此时该轴上两集合均非空，故两项的非空坐标集合相同。
+
+一次操作不能增加非空坐标的数目。原程序里所有用到至少两个非空坐标的操作，在第一遍提前合并以后仍然可以一模一样地执行。执行完就得到这一部分全部正确的终态。
+
+\subt{最后只需要一维排序}
+各符号的总出现次数始终不变，余下的单坐标项在该轴上的各符号出现次数已经相同。各自排序就得到应该有的全体和空项。最后的全空项由列表总长度决定。
+
+\panel{这说明跨块得到的 $T_j$ 可以同时计入。程序还对 108 组有理权重直接展开两遍操作，把输出逐项和规定的完整列表比较。实系数的结论由有理逼近得到。}
+
+\head{15}{给长方体公式配一个达到等号的例子}
+对坐标 $j$ 选取使 $b_{\nu j}$ 最大的块 $g(j)$。令 $J_\nu=\{j:g(j)=\nu\}$。把一个状态写成各轴上的集合 $X_i$，用 $e_{\nu i}$ 表示符号 $p^\nu_i$ 是否在 $X_i$ 内。定义
+\[
+ H_\nu=\prod_i(1-e_{\nu i})+
+       \sum_{j\notin J_\nu}e_{\nu j}\prod_{i\ne j}(1-e_{\nu i}).
+\]
+它接受零次命中，或只命中一个没有选中本块的坐标。因而在该块中的格子上恰好对应第 13 节需要支付的项目。
+
+\subt{把所有块的证据接在一起}
+设块数为 $b$。把不同坐标上来自不同块的符号对总数记为 $Z$，使用
+\[
+              H=1+\sum_\nu(H_\nu-1)+2bZ .
+\]
+它逐轴为模函数。有跨块符号对时，最后一项足以抵消全部负项。若至少两个坐标含有来自块的符号而 $Z=0$，则这些符号都在同一块，$H$ 回到这一块的 $H_\nu$。若只有一个坐标含有来自块的符号，至多在这个坐标选定的那一块扣去一。
+
+若有格子的原价超过预算，保留 $H_\nu$ 中所在块的相应格子已经出现的部分作为 $Q_\nu$。具体地，要求 $X_1\times\cdots\times X_k$ 含有一个本块中超过预算而且被 $H_\nu$ 接受的格子。取 $Q=\sum Q_\nu$。逐轴看，这是命中一个指定集合的测试，可能再由一个指定符号抑制，所以是次模函数。又有 $0\le Q\le H$，且 $Q$ 在所有完整状态上为零。取 $N=-Q,R=-H$ 即得上界。
+
+\subt{怎样恰好损失 $k$ 倍}
+每个坐标 $j$ 各配两块，在 $j$ 上边长一，其他方向边长二。令所有块互相分开，格子权重和预算都为一。此时 $B_0=0$，每个 $T_j=1$。联合价格为 $k$，任何固定次序至多为一，共享预算拆分也至多为一。
+
+\head{16}{把短词的定理搬到长词上}
+一条轴上截去末尾若干位。设每个较短的词有 $s$ 个完整扩展。为每个短词选一个代表，合起来称为 $E$。不要求各个选择独立，只要求每个短词的每种扩展被选到的概率恰好是 $1/s$。
+
+记代表表为 $h^E$，按后缀取平均的表为 $\overline h$。原问题和较短问题的最佳总价分别记为 $C_f,C_p$。则
+\[
+         s\,\E_E C_p(h^E,a)\le C_f(h,a)\le s\,C_p(\overline h,a).
+\]
+
+\subt{左边怎样保证没有重复计价}
+在短树的序理想中，凡有一个末端标记就补上它的代表路径。这个嵌入保留交集和并集。对嵌入后的函数应用短词不等式，取平均再乘 $s$。由于边际概率均匀，真实路径处的每项正好出现一次。
+
+校对完整层一侧时，截断处以下的较浅各层已有正确重数。短树的最高完整层则被补成若干代表路径的并集。每个标记总共出现了规定的次数。把这些并集再沿该轴排序，补出从截断层开始的全部完整层。这里仍然只用一次总排序。
+
+\subt{右边来自同一个反例}
+在完整树上把每个序理想先截短，再应用短树上的任意一对合法函数。完整列表的损失乘了 $s$，真实路径处的价格恰好是平均表价格的 $s$ 倍。这给出上界。
+
+\panel{如果同一短词的各个扩展具有相同权重，上下界相等。这个结论可以一个坐标一个坐标地使用。若输入权重有差异，能否安排不同短词的代表搭配就会影响下界。}
+
+\head{17}{固定互补配对的损失有多大}
+回到第一页。用 $s_0,s_1,s_2,s_3$ 指定模四的四行各自挑选哪个模八代表。按顺序把这四位组成一个二进制数，$s_0$ 写在最左侧。设 $p_s$ 为四条代表行的十二格价格，由第一册的 54 个线性式取最小得到。
+
+\subt{只试互补配对}
+若每格非负权重为 $h$，对 $s$ 和逐位取反的 $\bar s$ 各算一次，取
+\[
+                      P=\max_s(p_s+p_{\bar s}).
+\]
+这有八种实质不同的配法。第一页的例子给出如下两排价格，竖直相对的两项正好互补。
+\begin{center}
+\begin{tabular}{@{}lrrrrrrrr@{}}\toprule
+编号 & 0&1&2&3&4&5&6&7\\
+价格 &0&0&0&1&0&0&1&1\\\midrule
+互补编号 &15&14&13&12&11&10&9&8\\
+价格 &1&1&1&0&1&0&0&0\\\bottomrule
+\end{tabular}
+\end{center}
+这里 $P=1$。若允许各自概率为 $\pi_s$ 的平衡选择，按第 16 节可以用
+\[
+                    L=2\max_{\pi}\sum_s\pi_s p_s .
+\]
+第一页的四次选择已经给出 $3/2$。这个例子在四个平均行上的价格是 $3/4$。第 16 节的上界也给出 $3/2$，所以这里 $L=C_f$。
+
+\subt{七个正格永远不够}
+若至多七个格子权重为正，至少一个奇偶分支中至多三个正格。该分支只涉及两个选择位。任意两个边际均匀的二值变量，同时取反不改变它们的联合分布。两次互补选择在该分支共取到至多三个正格，至多一方能取到两个。要有正的十二格价格，这一支至少要有两个正格。所以正价概率至多一半，每次个别价格至多 $P$，从而 $L=P$。
+
+
+\head{18}{连续的概率问题只有四类极点}
+最优倍数的证明可以对任意实权重进行。所有平衡选择都满足
+\[
+       \pi_s\ge0,\qquad \sum_s\pi_s=1,\qquad
+       \sum_{s:s_i=1}\pi_s=\tfrac12\quad(0\le i<4).
+\]
+若正坐标对应的列向量线性相关，沿一个非零的相关关系向两侧稍微移动，所有等式和非负条件都仍成立。反过来，正坐标所在的列线性无关时，这些方程唯一确定正坐标。所以极点至多使用五个选择。
+
+\subt{精确枚举}
+在十六个选择里列出大小不超过五的支撑，对每个支撑用分数消元。取满足方程且相关列线性无关的正解，共有 48 个极点。允许互换两个奇偶分支，分别交换分支内的两行，并独立翻转四个选择位。极点在这些变换下分成四类。
+
+\begin{center}
+\begin{tabular}{@{}lcc@{}}\toprule
+代表的支撑 & 概率的整数比例 $d$ & 同类个数\\\midrule
+$0,15$ & $1,1$ & 8\\
+$0,3,13,14$ & $1,1,1,1$ & 16\\
+$0,5,11,14$ & $1,1,1,1$ & 8\\
+$0,7,11,13,14$ & $2,1,1,1,1$ & 16\\\bottomrule
+\end{tabular}
+\end{center}
+
+第一类就是互补配对。其他三类中，记代表的各个选择为 $s_i$，整数比例之和为 $m=\sum_i d_i$。要证 $L\le3P/2$，只需证明每一类都有
+\[
+                     \sum_i d_i p_{s_i}\le \frac{3m}{4}P.
+\]
+
+\panel{算一次给定权重表的下界时，只需求十六个十二格价格和四十八个加权和。大规模的穷举只服务于对所有输入同时成立的倍数定理。}
+
+\head{19}{用整数逐坐标覆盖，证明三比二}
+把十二格定理的每个价格模板放进选定的四行，其他四行填零，再把系数全部加倍。得到二十四维向量，每个坐标都在 $\{0,1,2\}$ 里。记截断权重向量为 $w$。对第 $i$ 个互补选择 $\bar s_i$，固定一个达到最小值的模板 $B_i$，即
+\[
+                      B_i\cdot w=2p_{\bar s_i}.
+\]
+
+\subt{一个不依赖输入实数的充分条件}
+设能为每一个 $i$ 找到 $0\le x_i\le d_i$，并且 $\sum x_i=m/4$。若 $x_i>0$，再在原来的选择 $s_i$ 上取一个模板或几个模板的平均 $A_i$。核对以下二十四个坐标上的不等式
+\[
+                     \sum_i x_i A_i\le\sum_i(d_i-x_i) B_i .
+\]
+乘以 $w/2$，左端至少是 $\sum_i x_i p_{s_i}$。两边再加 $\sum_i(d_i-x_i)p_{s_i}$ 得
+\[
+   \sum_i d_i p_{s_i}\le
+   \sum_i(d_i-x_i)(p_{s_i}+p_{\bar s_i})
+      \le \frac{3m}{4}P .
+\]
+有限核验遍历每种可能的互补模板组合。即使某种组合绝不会同时取到最小，也照样检查，因而不必判断输入在哪个分段里。
+
+\subt{多数情形下一次就够}
+四个选择时，先尝试把一个 $x_i$ 设为一。这个选择里的每一行都和另外两项的互补选择相遇。各行允许哪些模板，可以用一个有 54 位的整数记录。对四个允许集合取交，就知道能不能用同一个模板。
+
+五个选择时，先单独试 $x_0=3/2$，允许用两个模板的平均。若失败，再试在第零项和一个轻项之间分配这份价格。英文证明列出各行需要比较的整数。
+
+\head{20}{怎样处理最后少数困难的组合}
+把每个 $x_i$ 的最小步长取为 $1/2$。从二十四个整数容量
+\[
+                        2\sum_i d_i B_i
+\]
+开始，每次选一个 $i$，再选这个 $s_i$ 上的一个模板 $A$，逐项减去 $A+B_i$。减完必须保持每项非负。第 $i$ 项至多使用 $2d_i$ 次。四个选择时共需成功两次，五个选择时需成功三次。
+
+\begin{center}
+\begin{tabular}{@{}lrr@{}}\toprule
+极点类别 & 互补模板组合 & 进入最后搜索的组合\\\midrule
+四项，第一类 & 8,503,056 & 288\\
+四项，第二类 & 8,503,056 & 0\\
+五项 & 459,165,024 & 54,216\\\bottomrule
+\end{tabular}
+\end{center}
+每个组合都能完成。把选中的模板按 $i$ 求平均，得到第 19 节的证据。验证只用十二格的 54 个价格，整数程序从头寻找满足条件的组合，无需预存每次的选择。
+
+\subt{结论的准确范围}
+对于任意实权重和预算，$P\le L\le3P/2$。第一页给出一个能取到上限的八格例子，第 17 节证明无法再少用一格。
+
+取第 3 节的六格例子，在任何选出的四行中，两条奇数行各自都至多有一种颜色。若相同，整个奇数分支只剩一种颜色。若不同，两种奇偶性共同用到的颜色至多一种，先删哪一轴都给零。在模四与模三这一级，这足以说明精确价格为零。
+
+\panel{上例中 $P=L=0$，而完整模八问题的价格恰为一。三比二比较的是两种从模四取得下界的方法。它不控制这两个方法与完整问题之间的倍数。}
+
+\head{21}{把检验用在自己的输入上}
+解压后在含有 \code{proofs} 目录的位置运行。以下前五项只用 Python 3.10 以上标准库。最后一项完整核验还需要 GNU 或 Clang 的 C++17 编译器。
+
+\subt{先决定需要什么信息}
+\begin{flushleft}\small\ttfamily
+python3 -B proofs/prefix\_closure.py --input examples/prefix-six.json\\
+python3 -B proofs/order\_gaps.py --axes 2,2 3 5\\
+python3 -B proofs/trit\_pruning.py --example\\
+python3 -B proofs/rectangle\_prices.py --input examples/rectangles.json\\
+python3 -B proofs/suffix\_couplings.py --example\\
+python3 -B proofs/suffix\_couplings.py
+\end{flushleft}
+第一项输出一棵实际的推导树。第二项按树的分支数判断是否存在所有次序都看不出的正价支撑，并构造一个最小例子。第三项给出价格区间和最省的删除位置。第四项使用长方体公式。最后两项分别计算第一页的表和验证通用倍数。
+
+\subt{继续推进覆盖系统的门槛}
+回到问题本身时，先指定希望保留的实际坐标，再写清在每个真实格子里有多少损失可用。用上面的下界时，$L(N)$ 必须是整个嵌套代价的重排损失，不能把同一份预算在不同坐标或不同证明次序中重复使用。最后按实际概率换算本册的总价单位。
+
+第一册《十二个余数的联合价格》给出模四与模三的精确公式和 54 个必要价格。第二册的路径公式提供第 9 节需要的两列计算。三册的英文证明和可执行核验一起收录在方法包中。
+
+\vfill
+{\small\color{slate}这些局部比较由 OpenAI Codex 在研究 Erdős 第 2 题时辅助推导。关于原始模四问题的背景见 \href{\repo/proofs}{Taiheng Zhou 的公开研究资料}。本册的抽象模型允许更一般的插入代价，达到等号的例子不自动给出覆盖系统。}
+\end{document}

@@ -1,0 +1,301 @@
+\newpage
+\head{A8}{A collision before any later column}
+At minimum $10001$ take initial primes through 31. In the counting and reciprocal-sum comparisons the verified deficit coefficient on every old even row is at least $C=.865$. We give a simultaneous use of this deficit for binary contacts and the missing-row term in R4.
+
+Group the old even candidates by depths $1,2,3,\ge4$ and by odd support. In this order let $H_j$ be the sum of $2^{d_i}x_i$ over earlier rows compatible at 2 in strictly earlier groups, disjoint in odd support and with $d_i\le3$. Only the first three positions of a word can be needed from the last group. For the group $v$ of a target $j$ take a rate $\gamma_v\le C$ bounded below by the corresponding entry of
+\[
+                         (.805,.810,.835,.865).
+\]
+Let $U$ be the reciprocal sum of the allowed odd old moduli and let $L_S$ count missing odd reciprocal weight meeting $S$ as in R4. With $z=33/500$, projection and R4 give
+\[
+  \gamma_v m_j\ell_j\ge
+       \gamma_v W_{S_j}L_{S_j}/(1+U)+\gamma_v H_j
+                            + z\one_{\{j\text{ absent}\}}.
+\]
+Indeed at a present row the two terms are the reduction in the survival bound and first assignments already inside that survival event. At an absent row the left side is $\gamma_v W_{S_j}$. The code checks
+\[
+   .805\min W_S/(1+U)\ge z+C\sum_{d_i\le3}2^{d_i}q_i,
+\]
+summing only old even candidates.
+
+\topic{The target may be missing}
+Draw one row per group under the full allowance. Independently between groups, declare a chosen row $i$ occupied with probability $x_i/q_i$. Use an arbitrary fixed label for a missing row. For disjoint groups $v<w$ the payment above affords
+\[
+      2^{d_v} q_v r_w\gamma_w\,
+      \Prb(v\text{ occupied, agreement through }d_v),
+\]
+where $q_v$ is the full group allowance and $r_w$ the reciprocal sum in $w$. The event places no condition on the occupancy of $w$.
+
+\newpage
+\head{A9}{Three sizes of packets}
+Use packets on pairwise disjoint supports of depths
+\[
+                (1,1,>1),\qquad(1,2,2,>2),\qquad(1,2,3,3,>3).
+\]
+The last word need only be read up to the depth of the penultimate one. The cylinders claim one slot too many at that level. If all positions except possibly the last are occupied, one of the pair events in A8 must occur.
+
+\vspace{155pt}
+
+Give packet $P$ a nonnegative amount $f_P$ and require that at each pair their sum fit the coefficient of A8. If $y_v$ is the unoccupied probability at $v$, the payment for $P$ is at least
+\[
+               f_P\left(1-\sum_{v\in P\setminus\{\mathrm{last}\}}y_v\right).
+\]
+Cover this loss by $(C-\gamma_v)q_v y_v$ at each vertex. The program starts from the lower rate limits, checks the extra amount needed against the remaining budget and then sets $\gamma_v$ to $C$ less this amount divided by a lower group allowance. Unused zero groups retain $C$.
+
+The counts of packets with a positive charge are $46183,30046,744$. The total payment is $P_0\ge\PacketLower$. For the complete reciprocal sum one also has
+\[
+ R_0=z\sum_v r_v+\sum_T u_T\min\left(z,
+                 \frac{\sum_{v:S_v\cap T\ne\varnothing}\gamma_v q_v}{1+U}\right)
+           \ge .0124188673049717,
+\]
+by summing the other terms in A8. Here $u_T$ is the old odd reciprocal sum. Use $P_0$ alone in the counting tests.
+
+\newpage
+\head{A10}{A distinguished prime and its exponent}
+In A4--A6 count only degrees $j\ge j_0$, where $j_0$ is 2 or 3 before the terminal rough prime $q$. Keep all the earlier controls and per-object caps. Let $\ell$ count the ordinary earlier hits, apart from a distinguished one at $p<q$. Put $t=\tau(N)$ and $h_0=t2^\ell$. Use $h=h_0$ if all these hits are first powers and $h=3h_0/2$ otherwise. This lower height is exact with at most one square and no larger powers.
+
+For $D_v=\#\{d\mid N:d\le v\},\ k=\fl{10000/q}$, take
+\[
+ X^+=\frac h{q-1}-\frac{D_k}q-\frac{D_{\fl{k/q}}}{q^2},
+ \qquad X^-=\left(X^+-q^{-1}\sum_{i=1}^\ell D_{\fl{k/q_i}}\right)_+ ,
+\]
+where $q_i$ are the first $\ell$ primes starting at 37. Use $X^+$ only at exact height. At most one rough prime to the first power can enter each further exclusion. The smallest possible ones maximize their number.
+
+\topic{Tracking where the new prime occurs}
+For $q\le2000$ retain the range of $p$, with left endpoints $37,53,73,101,211,503,1009$. Let $a$ denote that endpoint. For an added exponent one take $e=1$ and for larger exponents take $e=2$. In units of $c_q/q$ the hinge increases by at least
+\[
+          I=\left(ehq/(q-1)-D_{\fl{k/a}}-q(\delta_q-X^-)_+\right)_+ .
+\]
+Only a first power of $p$ with a first power of $q$ can encounter an exclusion.
+
+Let $M_j$ be the upper ticket fraction of A5 and $M_{j,p}$ the version using the smaller of the previous product cap and the product of the largest $j-1$ factors times the maximum $p/c_p$ in the range through $q$. Exactly $j/(\ell+1)$ of the new unthinned total is on subsets containing $p$. The other subsets have nondecreasing unthinned prices. Thus the previous bound on the increase in missing payments can be reduced by
+\[
+      \sum_{j=j_0}^{\ell+1}(M_j-M_{j,p})\,j\,\Theta_j(\ell+1)/(\ell+1).
+\]
+
+\newpage
+\head{A11}{Charge all future stages}
+Write $P$ for this improved upper price. Beyond 2000 use $M_j=M_{j,p}=1$, and beyond 750000 charge no tickets. Retain the fraction $\sigma=M_{\ell+1}h_0/(h_0-D_{\fl{k/37}})$ from the earlier comparison, zero at $\ell=0$ or beyond the charged range. The old ticket argument still works with repeats, which can increase the full load without introducing new squarefree rough subsets.
+
+For $N\le10^7$ propagate two lower increases $D_e(\ell,r)$ of the net scalar continuation, one per exponent type of the distinguished prime, in each range. Set $r=1$ if any ordinary hit is repeated and zero otherwise. Use descending primes through 1500000. From the next-stage entries take
+\[
+ \begin{aligned}
+ D_e\gets{}&\frac{c_q}q\max\{I-P,(1-\sigma)I\}+(1-c_q/q)D_e\\
+           &+\frac{c_q}{q^2}\big((q-1)D_e(\ell+1,r)+D_e(\ell+1,1)\big).
+ \end{aligned}
+\]
+This is the coupling of actual exponents with the same marked occurrence. Use zero above nine hits. The terminal terms are zero.
+
+\topic{The saving against the joint comparison}
+Let $G(\ell,r)$ use first powers and at most one exact square. At stage $q$ take $D_e$ at the next stage in the range of $q$ itself, giving $b_0=((q-1)D_1+D_2)/q^2$. With $G_+=G(\ell+1,r)+\one_{r=0}G(\ell+1,1)/q$, set
+\[
+ \mathcal K_u G=(1-u/q)G+u(q-1)G_+/q^2 .
+\]
+This retains only those children for which the prefix height stays exact. Let $u_\pm=1/(1-\min(X^\pm,\delta_q))$. If $X^-\ge\delta_q$ take $G\gets\mathcal K_cG$. Otherwise take the least of
+\[
+       c(\delta_q-X^+)_+ +\mathcal K_cG,\quad
+                    (c-u)b_0+\mathcal K_u G\quad(u=u_-,u_+).
+\]
+This retains both probabilities from the same kernel choice. The affine branch and the two possible extreme multipliers on the other branch suffice by the same argument as in R5.
+
+\newpage
+\head{A12}{The seven-trillion test}
+The complete scalar excess is at most $.1046343944693904$. Use the prices $V$ of A1--A3 and the separate root savings $G$ of A11. The per-object upper charge $\lambda$ is $2^{-49}$ for moduli and $2^{-38}$ for rough parts. Thus
+\[
+        n_{\rm objects}\ \ge\
+        \left\lceil\frac{V+G+P_0-(J_s-Q)}{\lambda}\right\rceil .
+\]
+The terminal prime brings the total degree to $j+1$. The upper endpoint of the degree range is 19. The constraints on the smooth and rough parts are unchanged from Section 11.
+
+\begin{center}\small
+\begin{tabular}{@{}lcrr@{}}\toprule
+Object & Min.\ degree & $G$ lower & Required\\\midrule
+\MainCounts
+\bottomrule
+\end{tabular}
+\end{center}
+
+\panel{With at most seven trillion eligible individual moduli the upper endpoint is $\SevenEndpoint<1$. The calculation uses the exact fractions before display rounding. This proves Theorem C under the stated comparisons.}
+
+\topic{What determines an entry in the table}
+There are $48\,366$ smooth roots in the computation of $G$. Through 2000 the small divisors and the distinguished-prime range matter. Beyond that point and through 10000 the values $t,D_2,D_3,D_4$ identify 391 different suffix calculations. Above 10000 only the 135 values of $t$ matter. At each root the original support weight is used for integration.
+
+The implementation uses $2^{42}$ internally and $2^{60}$ at integration. Miss multipliers are lowered and every subtracted amount rounded upwards. The difference of the child contributions is formed before dividing. Negative quotients are floored. Nonnegative lower values may be capped at 4096.
+
+See \code{MARKED_SAVINGS.md} and \code{OLD_PACKETS.md} for the inequalities and rounding. The program \code{repeated_count.py} rebuilds the scalar table, both ticket calculations and all four joint improvements.
+
+\newpage
+\head{R5}{Reveal a squared hit}
+Keep the offers of R1--R4 for both reciprocal tests. The earlier joint calculation lowered the savings by restricting to a short collection of histories. Here the mark on the current prime is averaged in each child \emph{before} choosing the branch. The real cost does not use that mark. Its continuation is bounded by the new comparison plus the scalar charge of the actual offers, by the same induction as R2, averaging the child bounds first.
+
+The state records $L\le8$ earlier rough hits and $j$ high marks. Allow three flags for the exponents. They are all one, or precisely one is two with a low or a high mark. The contribution before exclusions to the number of divisor positions changes from $h=\tau(N)2^L$ to $3h/2$ on such a repeat. With the same offer sum $A$ of R3, let $A_{uv}$ be the summand selecting $u$ low and $v$ high marks. An earlier low square adds
+\[
+                      \sum_{u,v} \frac{u}{L-j} A_{uv}.
+\]
+A high square uses $v/j$ instead. This is just the proportion of subsets containing the repeated position. Such new choices never have small exclusions.
+
+\topic{Backward computation}
+Let $x^\pm$ bound the net load after offers. Use the lower and upper formulas of \code{DENSITY.md}, Section 6a, with the new height and offer sum. For each mark retain a lower increase $D$ of the net scalar future when that marked hit is inserted. With no earlier repeat retain also the increase on inserting a square. Each immediate lower payment is
+\[
+              c_q\big(x^-_{\rm augmented}-\max(\delta_q,x^+)\big)_+ .
+\]
+Add the future increase at the ordinary rate $c_q$. Take the average over the new mark. Include first-power children and, whenever there is room for a square, exact second powers as in A11. All omitted changes are nonnegative by R2.
+
+At the current prime the lower continuation increment is the sum of $(q-1)/q^2$ times the mean first-power increase and $1/q^2$ times the larger available mean increase. Higher powers dominate a square. Apply the last test of A11 at the net load, averaging the positive children over the mark. Keep just the allowed flags. All 3234 primes from 37 through 29989 enter this calculation.
+
+\newpage
+\head{R6}{Which rough divisors are small?}
+At a terminal prime $q$ a first-power exclusion involving an earlier rough hit $r$ has smooth cofactor
+\[
+                    d\le h_r=\fl{10000/(rq)}.
+\]
+There are no such exclusions for $q>270$. Two order calculations sharpen the estimates.
+
+\topic{Inside the joint recursion}
+A high mark has a larger unoffered fraction at every cofactor rank. The difference of the sums of unoffered fractions therefore increases with $h_r$. To maximize the exclusions use the $L$ smallest previous primes and put the high marks on the smallest of these. To minimize them take the $L$ largest previous primes and put the high marks on the largest. This bounds the net load without enumerating every earlier history.
+
+\topic{Inside the integrated offer calculation}
+For every $q\le270$, remember the two largest values $h_1,h_2$ among the active hits, with zeros as needed. These are the first two active primes in increasing order. Propagate the counts of the two marks and the first moments of R3 in the same states. At a given smooth cofactor at most
+\[
+       \one_{L>0}\left(\one_{d\le h_1}+(L-1)\one_{d\le h_2}\right)
+\]
+single-hit terms are excluded. For the payment itself remove the larger offered fractions first, those on the low marks.
+
+\topic{When just one prime repeats}
+Write $T$ for the slack lower bound in terminal units and $A_1$ for the first-power offer lower bound after the exclusions. A particular earlier prime repeating once adds at least $h/2$ to the room. Let $w\le h/2$ be its extra first-power offer from R5. Beyond the payments of R3 we can also retain
+\[
+   \begin{cases}
+       \min\{(A_1-T)_+,h/2-w\}, & T>0,\\[2pt]
+       \min\{A_1+w,(T+h/2)_+\}, & T\le0 .
+   \end{cases}
+\]
+For $T>0$ this follows by first reserving the new offers already counted in R3. For $T\le0$ that calculation retained nothing. Any additional copies carry at least the room required for their own offers.
+
+\newpage
+\head{R7}{A full sum exceeding three}
+For an active earlier prime $r$, the conditional probability of a repetition is $1/r$. The probability of having just this one repeated prime is
+\[
+                       \frac1{r-1}\prod_{s\ {\rm hit}}(1-1/s) .
+\]
+Use the $L$ smallest possible primes for a lower bound on the product. The remaining factor is already in the two first moments of R3. The events for different choices of $r$ here are disjoint.
+
+With the new integrated offers $V_B,V_A$ and common joint saving $G$, the final inequalities at $z=33/500$ are
+\[
+ \begin{aligned}
+ z\sum_{\mathcal B}1/m&\ge V_B +G+P_0-(J_s-Q),\\
+ z\sum_{\mathcal A}1/m&\ge V_A +G+P_0+R_0-(J_s-Q).
+ \end{aligned}
+\]
+The entries $P_0,R_0$ are from A9. The total-test credit $R_0$ replaces the old payment of R4. The common upper bound on $J_s-Q$ is $.0767903747377030$.
+
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}\toprule
+ & One square & With R6\\\midrule
+Net joint saving & \OneSavings & \TwoSavings\\
+Restricted sum & \OneRestricted & \TwoRestricted\\
+All moduli & \OneTotal & \TwoTotal\\\bottomrule
+\end{tabular}
+\end{center}
+
+\panel{The reciprocal sum exceeds $3.0188$. The sum on the original rows whose largest prime is in $[37,30000]$ and occurs to the first power already exceeds $2.7026$. This proves Theorem D under the comparison.}
+
+The 7476 early classes use the original prime-specific rate table. The refined test reconstructs $V_B,V_A,G$ with lower numerators
+\[
+\begin{gathered}
+281707483419047023,\quad291444520316288862,\\
+12085637148409947
+\end{gathered}
+\]
+over $2^{60}$. See \code{POWER_DENSITY.md} and \code{repeated_density.py} with \code{--refined}.
+
+
+\newpage
+\head{P8}{One cofactor in many intersections}
+Use P1--P4, including the separate coordinate for the projection at 71. When removing multiples of a prime $p$, suppose there are at most $N$ such rows. Let $F$ be the common missed set of scaled mass $\beta$. For a first-power cofactor $d$ let $x_d$ indicate its presence, and $s_d$ be the mass on $F$ of its cylinder if present, zero otherwise. The bound on every cylinder of index $d$ is $C_d$.
+
+The first-digit constraints on $F$ need a total payment $p\beta$. Restricting them to $F$ in a cylinder at $d$ requires $p s_d$. At first-power cofactor $k$, let $a=k/\gcd(d,k)$. Use the upper bound
+\[
+                      v_{dk}=\min(C_d,C_k,C_{da},w(d)w(a))
+\]
+on the intersection. Incompatibility gives zero. For a threshold $h\ge C_d/p$, every higher power costs at most $h$ on this restriction. Hence
+\[
+                   p s_d\le Nh x_d+\sum_k (v_{dk}-h)_+x_k .
+\]
+This holds even when $d$ is absent. Use nonnegative shares $\gamma_{dh}$ with sum at most one at each $d$, retaining the unused fraction of $p s_d\le p C_d x_d$. Summing gives the following price for one active $k$
+\[
+      B_k=pC_k+\sum_{d,h}\gamma_{dh}(v_{dk}-h)_+
+                    +\sum_h\gamma_{kh}(Nh-p C_k).
+\]
+Thus the same cofactor is used throughout the test.
+
+\topic{Outer prices}
+Use $u$ at least $\beta/p$ and at least every unlisted first-power price. Increase the initial term $p C_k$ to $p\max(C_k,u)$ and allow any number of outside choices of cost $p u$. The largest $N$ entries must sum to at least $p^2\beta$. A named first-power entry can be used at most once. The computation in \code{JOINT_INCIDENCE.md} gives sufficient conditions for discarding large $a$ and calculates all retained entries in integer units.
+
+\newpage
+\head{P9}{Numerical incidence at each prime}
+The finite omission of 73 in P2 admits a larger allowance when the actual list is extended from 239999 to two billion and the third-moment tail is included. Use $.511$ on added primes and preserve the previous deficit coefficient. Skip the prime 73 also in the new computation. Comparing the sums of the permitted omission and the tail gives
+\[
+           .0021118600117162 < .0021145049341561 .
+\]
+The left side bounds the new amount above. The right side bounds the earlier one below. The signed estimates charge twice the same sum. The prior four matrix checks still apply. Take $\beta=.001029$ at 73. Subtracting at most $.0002376038580730$ on projection to 71 permits $\beta=.000790$ at that prime.
+
+\begin{center}\small
+\begin{tabular}{@{}rrrr@{}}\toprule
+Prime & $\beta$ & Required rows & Upper with one fewer\\\midrule
+\SharedRows
+\bottomrule
+\end{tabular}
+\end{center}
+The final column is the sum from P8 divided by $p^2$. It is strictly smaller than the corresponding $\beta$ in all ten cases. The transfers use integer units of $10^{-8}$ and the upper rates use units of $10^{-14}$. The only optimization inputs here are the shares and the thresholds. The integer test verifies the budgets from the original prices.
+
+\topic{An example of the gain}
+For $p=71$, $N=269$ the uncoupled cylinder computation gives $.0009380017098600$, which is too large. The new upper value is $.0007661166870043$. This excludes that row count. The calculation does not add any mass from a different prime.
+
+\newpage
+\head{P10}{Complete a short word before sampling}
+For the deletions at 70 and 74, the chain comparison in P5 bounds the total price at each support. The surrogate may vary with the root. Its labels need not be realized anywhere in the original list. Keep the original increments with their actual labels when making the comparisons.
+
+If an ordered increment has a word of length $e$, truncate it to three digits when longer or fill it with independent fair bits when shorter. For any original row of depth $d\le3$, its relative intersection satisfies
+\[
+       2^{\min(d,e)}\one_{\text{agreement through }\min(d,e)}
+         =2^d\Prb(\text{agreement through }d\text{ after filling}).
+\]
+The missing bits have matching probability $2^{e-d}$ when $e<d$. Thus one three-digit law suffices for the entire mixture.
+
+\topic{One additional genuine increment}
+Retain mass $f_J$ from the actual first increment as in P6. It pays parity contacts with all old depths. Put the remaining mass, including the unused odd base, in the three-digit group of size $\bar V_J-A_J^--f_J$. The remainder of the base is uniform. Complete the group to the upper total arbitrarily after checking the two bounds
+\[
+              2\sum_i B_{Ji}q_i\le K_J,\qquad
+              \sum_{d_i\le3}2^{d_i}B_{Ji}q_i\le K_J .
+\]
+The first verifies the coefficient on the genuine first law after averaging on a parity. The second makes the integrand nonnegative on every three-bit cell after dropping deeper old contacts.
+
+On the original old groups keep all disjoint contacts of lesser depth at most three at their specified rates. Adjust the first contrast on all retained old-later parity contacts as in Section 7. Use the original weights on the next two levels. For a tested allowance $H$, gap $G$, tail $T$ and discarded weight $e_0$, the three absolute contrasts have the common bound $R=G+2H+T+e_0$.
+
+The three forms use rank multipliers $2^{-4},2^{-5},2^{-6}$ and the signed word rules of the companion article, Section 70. Every paid joint test uses one common list of filled words. A shared constant is charged only once.
+
+\newpage
+\head{P11}{Every divisor from two through 78}
+Let $h_{ij}$ be the unscaled coincidence coefficients and $h_i$ their sum incident to an old vertex. In the normalization of \code{EVEN_DIGITS.md}, write $D_i=\sum_{t=1}^3 2^{t-1}D_{t,i}$ for the diagonal costs, $m_f b_f$ for each signed-test fee, and $(c_i-\rho_i)q_i$ for the old deficit amount reserved before charging contacts. The three positive forms certify a total deduction
+\[
+ \begin{aligned}
+   &\sum_{i<j}h_{ij}-\sum_i D_i-\sum_f m_f b_f\\
+   &\quad-\sum_{i\ \mathrm{old}}
+            \left(h_i-D_i-(c_i-\rho_i)q_i\right)_+
+                -R^2\sum_{t=1}^3 2^{t-1-r_t}.
+ \end{aligned}
+\]
+Here $(r_1,r_2,r_3)=(4,5,6)$. The positive part uses the same occupancy variable on each incident pair and the bound on the ordinary squared norm. At 74 extend the comparison to two billion as in P9 with an upper payment $.001170$. At 70 keep the original tail. The two tested allowances are $.021100$ and $.015620$, respectively.
+
+\begin{center}\small
+\begin{tabular}{@{}rrrr@{}}\toprule
+Divisor & Direct margin & Complementary & Rows\\\midrule
+\EvenPriceRows
+\bottomrule
+\end{tabular}
+\end{center}
+Margins subtract the gap and the allowance. Both forms of integer elimination yield these same endpoints. Use the sorted single-row prices of P5 on the original deleted rows.
+
+\panel{P9 gives at least 270 multiples at every prime in $[39,78]$. The parity calculation at $72,76,78$ gives $258,321,259$. Use the new prices at 70 and 74. The other composites have at least 251 on the two chain tables. Thus each integer from 39 through 78 divides at least 250 moduli. For $2\le d\le38$ the least multiple of $d$ above 38 is at most $38+d\le76$. This proves Theorem E.}
+
+The lists for different divisors may overlap. See \code{INCIDENCE.md}, Section 6.

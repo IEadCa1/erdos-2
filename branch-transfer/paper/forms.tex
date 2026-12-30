@@ -1,0 +1,125 @@
+\newpage
+\head{8}{Group the labels and link common columns}
+Use the exact binary depths $1,\ldots,D$ and one group for deeper columns. Take $D=3$ for the main calculation. Group old rows by odd support and binary depth group. Write $r_i=\sum 1/m$ in group $i$ and now write $q_i=W_{S_i}r_i$ for its full allowance. Draw each row with probability $x_m/q_i$ and give the remaining probability to a null word. A zero-weight group may be null. The mass $a_i$ of the nonnull labels gives deficit $q_i(1-a_i)$.
+
+\topic{Later vertices}
+At $J\subseteq O$ group later columns in the same manner. For a group of binary depths $E$ the total \emph{unweighted} price is
+\[
+ p_{J,E}=\sum_{e\in E}2^{-e}\E\left[\one_{\supp N=J}
+       (F(2^eN)-F(2^{e-1}N))\right].
+\]
+Here $N$ is the geometric odd root. Use the actual normalized price law on the labels and retain any $f_{J,E}\le p_{J,E}$ by proportional thinning. These laws have mass one. A zero-price group may have any law. The balance weights are $(1-g_i)q_i$ on old vertices and $K_J f_{J,E}$ on later vertices, adjusted on the first digit when indicated.
+
+Write $z_{i,t}$ for unscaled sibling differences at level $t$ as in Section 1. Set them to zero deeper than the label, and use zero weight there in $u_t$. With a verified allowance $R_*$ from (8),
+\[
+ \|z_{i,t}\|_1\le a_i,\qquad
+ \left\|\sum_i u_{t,i} z_{i,t}\right\|_1\le R_* . \tag{9}
+\]
+Choose the two signs at each parent to give a nonnegative contribution. These choices form one mean-zero contrast, so the bound applies to their sum.
+
+\topic{One column at two roots}
+At equal depths use a common order of remaining moduli and average orders inside each such bundle. Price per unit is then the average increment in that coordinate. Enlarging the odd root by divisibility increases both the preceding input and the bundle size. Increasing differences imply that a surviving column's mean price cannot fall. Its label stays fixed.
+
+\newpage
+\head{9}{Prices on coincidences}
+At $U=J\cup\{p\}$ the support probability is multiplied by $1/(p-1)$. By Section 8 the label law at $j=(U,E)$ contains at least $r$ times that at $i=(J,E)$, where $r\le p_{J,E}/((p-1)p_{U,E})$. Round this ratio down at scale $10^6$ using a lower numerator and upper denominator. Use no link at zero lower price, and omit ratios one in the residual construction. If $Z_t$ has rows $z_{i,t}$, then for
+\[
+      l=(\basis_j-r\basis_i)/(1-r),\qquad
+                  \|Z_t\tr l\|_1\le1 .\tag{10}
+\]
+The normalized residual is a probability law. Include ordinary coordinate rows among the allowed $l$ as well.
+
+\topic{Old rows against each other}
+Reserve $b'_j\ell$ from $c_j\ell$ at an old target. For a present row $m$ of group $j$, keep avoidance of odd rows in $O\setminus S_j$, and of preceding even rows with odd support disjoint from $S_j$. The intersection of the first event with the union of those preceding hits is independent of the target's odd coordinates. The removed union contains the corresponding first assignments. Hence the deficit of the target is at least
+\[
+ \frac{1}{m}\sum_{i\text{ preceding},\,S_i\cap S_j=\varnothing}
+        2^{d_i}x_i\one_{C_i\supseteq C_m},
+\]
+with individual rows in the sum. An individual assignment need not have the stated independence. Multiply by the target's assigned fraction of its allowance. The new bound also holds at an absent target.
+
+\topic{A common tie order}
+Sort equal-depth groups by increasing $(c_i-b'_i)/W_{S_i}$. For a disjoint pair with shallower old $i$ and deeper old $j$, the available price on agreement through $d=d_i$ is $2^d q_i r_j(c_j-b'_j)$. At equal depths take the greater of the two orientations. The indicated order realizes every maximum.
+
+Against later $j=(J,E)$ use $2^d q_i f_{J,E} B'_{Jie}$ from Section 7b, where $d$ is the lesser depth. In both rules keep only disjoint supports and $d\le D$, with no self-edge. All coefficients are constant on the chosen groups.
+
+\newpage
+\head{9a}{One coefficient shared by every level}
+Use independent label draws. For each retained price $w$ at lesser depth $d$, put $w/2^{d+1}$ in both symmetric positions of $A_d$. Put $M_t=\sum_{d\ge t}A_d$. Later-later pairs have no raw price. Applying (1) and $a_i a_j\ge a_i+a_j-1$ gives
+\[
+\begin{aligned}
+ G_*&\ge\one\tr M_1\one+\sum_{t=1}^D 2^{t-1}\langle M_t,Z_t Z_t\tr\rangle
+           +\sum_{i\text{ old}}\sigma_i(1-a_i),\\
+ \sigma_i&= b'_i q_i-2\sum_j (M_1)_{ij}.
+\end{aligned}\tag{11}
+\]
+Here $\langle A,B\rangle$ sums the entrywise products. When Section 9g is used, decrease the left side by its additional scalar deduction.
+
+\topic{Signed triples}
+For three allowed forms $l_i$ and three signs $s_i$, put
+$E=\tfrac12\sum_{i<j}s_i s_j(l_i l_j\tr+l_j l_i\tr)$.
+Then $\langle E,Z_tZ_t\tr\rangle\ge-1$. Indeed each $s_i Z_t\tr l_i$ lies in the unit $\ell^1$ ball. The sum of the pairwise inner products is separately affine. Test signed coordinate vectors. If all axes coincide the minimum is $-1$, otherwise at most one product is nonzero.
+
+\topic{The certificate}
+For each $t$ choose nonnegative diagonal prices, link multipliers, signed-triple multipliers and $\alpha_t$. Verify
+\[
+ M_t+\diag(d_t)+\sum_{l\text{ link}} s_{t,l}ll\tr
+       +\alpha_t u_tu_t\tr-\sum_E h_{t,E} E\succeq0 .\tag{12}
+\]
+Apply to the columns of $Z_t$ and add. Since $\|z_{i,t}\|_2^2\le a_i$, with $D_i=\sum_t2^{t-1}d_{t,i}$ the right side of (11) is at least
+\[
+\begin{aligned}
+ &\one\tr M_1\one-\sum_i D_i-\mathcal L
+ -\sum_t2^{t-1}\left(\sum_l s_{t,l}+\sum_E h_{t,E}+\alpha_tR_*^2\right),\\
+ &\hspace{12mm}\mathcal L=\sum_{i\text{ old}}\pos{-\sigma_i-D_i}.
+\end{aligned}\tag{13}
+\]
+Each use incurs its own fee. In A replace $R_*$ at the first level only by the smaller bound of Section 7d.
+
+\newpage
+\head{9b}{Coupling consecutive digits}
+Two independently sampled laws $l,r$ from (10) give products
+\[
+       E(l,r)=\tfrac12(lr\tr+rl\tr),\qquad
+       g_t=\langle E(l,r),Z_t Z_t\tr\rangle .
+\]
+We allow the two laws to be identical. Extend short words uniformly and independently. For $2\le a\le D$ and $s=\pm1$,
+\[
+          1+\sum_{t<a}2^{t-1}g_t+s2^{a-1}g_a\ge0 .\tag{S}
+\]
+In fact, with the product of the actual masses replacing one, the left side for $s=1$ is $2^a$ times the probability of agreement through $a$, excluding nulls. For $s=-1$ this becomes the probability of agreement through $a-1$ and opposite children, times $2^a$. The latter follows by swapping the last children. Restoring one can only increase the expression.
+
+\topic{Charging a shared constraint once}
+For a multiplier $\rho\ge0$ subtract $\rho E(l,r)$ in (12) for $t<a$ and $s\rho E(l,r)$ for $t=a$. The cost in (13) is just $\rho$. If one endpoint is an old vertex, the sharper initial constant gives back at least $\rho(1-a_i)$ on that endpoint. Choose only one owner, even at a self-pair.
+
+\topic{A direct test of parent agreement}
+If two unit laws have first product $-1$, both signs in (S) force $g_2=0$. Separate norm bounds would allow a second product of $-1$. This effect concerns the identity of the parent, even with fully occupied labels.
+
+\newpage
+\head{9c}{Reserve adjustment and rounding}
+The order in Section 9 uses the final reserves. Its validity does not require any particular assignments to survive from a preliminary choice. Each order gives the price bound for its own assignments, and the matrix proof is uniform over those assignments.
+
+\topic{A full change of reserve}
+For each old vertex use any of the savings in Section 9b assigned to it to reduce the shortfall $\pos{-\sigma_i-D_i}$. Let $m_i$ be the remaining shortfall. We use integer price units in this paragraph. Raise the reserve if possible to cover $m_i$ but never above $c_i$. Recompute all old-old capacities. For any price no longer available, charge the entire lost amount, since agreement has probability at most one. Use the remaining shortfall after the increases as well. This gives one upper bound on the cost.
+
+\topic{An intermediate choice}
+For each retained old-old price, fix an orientation paying it at the original reserves, and call the target its owner. At the proposed full increase let $P_i$ be the sum of the losses in the prices it owns. Price here means the raw price on the agreement event, including its binary factor. Write $B_i$ for the increase in the rounded reserve payment.
+
+Change each reserve by a fraction $s_i$ of the proposal. Directional capacity is affine in the target's reserve, and the positive part of a shortfall is convex. The price loss at an owned edge is therefore at most $s_i$ times the full directional loss. The final order at a tie realizes at least this direction. Interpolation between rounded lower bounds gives an increase at least $s_iB_i$ in the reserve payment.
+
+Agreement requires the presence of the target. The combined loss there is thus at most
+\[
+ (m_i-s_iB_i)(1-a_i)+s_iP_i a_i
+             \le \max\{m_i-s_iB_i,s_iP_i\}.
+\]
+Choose $s_i=\min(1,m_i/(B_i+P_i))$, taking one for zero denominator. Round the maximum upwards at each owner. The verifier takes the least of this summed cost, the full adjustment above and the original shortfall. These are alternative proofs of the same inequality.
+
+\input{occupancy}
+\input{wordtests}
+\input{fifth}
+\input{seven}
+\input{allocation}
+\input{higher}
+\input{allowance}
+\input{summary}
+\input{practice}
+\input{pressure}

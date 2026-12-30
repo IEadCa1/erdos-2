@@ -1,0 +1,175 @@
+\newpage
+\head{T78}{Separate the first trit from its suffix}
+Return to T65--T67 with the same first assignments. At a given first trit, write $s=s_o+s_e$, where both groups use exactly one trit. A hit by either survives the overwrite at every suffix. Put $u=a+s$ and now use
+\[
+ Z=s+\sigma_T D(u,b,r),\qquad
+ \alpha_T=1-\sigma_T/3,\qquad \beta_T=2\sigma_T/3.
+\]
+The full shallow even term $s_e$ is retained. For $0\le\sigma_T\le1$, (T43) gives
+\[
+ a+Z\le1,\qquad Z\le \sigma_T(1-a)/3+\alpha_T s+\beta_T b .
+\]
+If $a+Z>0$, a genuine earlier hit survives. Along a support edge write primes on the symbols for the smaller eligible list. Since $\sigma'_T\le\sigma_T$, the change bound of T65 gives
+\[
+        (a+Z)-(a'+Z')\ge\alpha_T[(a-a')+(s-s')] .
+\]
+Apply the support transpose separately to $s$ and to the suffix contribution. The shallow terms are constant over the suffix, so both the first and the remaining trit increments can be kept. For $D$ keep only the first increment and use its mean $b$.
+
+\topic{Prices before the triangle coordinates}
+In the notation of T66 divide all entries in the last column by $k_T$. Take only eligible supports and matching first trits.
+\begin{center}\small
+\begin{tabular}{@{}llc@{}}\toprule
+Old vertex & Later types & Numerator\\\midrule
+0, odd with one trit & 1, 5, 6, 7 & $k_{Ti}$\\
+2, odd with more trits & 5, 7 & $k^\sigma_{Ti}$\\
+3, even with one trit & 1, 5 & $2k_{Ti}$\\
+4, even with more trits & 5 & $2k^\sigma_{Ti}$\\\bottomrule
+\end{tabular}
+\end{center}
+For the two even sources discard the binary columns in the trit increment by increasing differences. Its value is then independent of the real binary point. The factor two cancels the half probability included in the binary-zero groups. Keep the two odd ordering costs of T67. See \code{branch_cards.py}.
+
+\newpage
+\head{T79}{Protecting the transfers at five and seven}
+Use $\sigma_T=3/5$ when $5\in T$, $39/50$ when $7\in T$ and $5\notin T$, and one otherwise. These rates decrease weakly on the support tree. At $J=T+5$ write $\alpha=4/5$, $\beta=2/5$. With the scaled variables of T71, the new bound is
+\[
+ \mathcal Z_J\le Z^{\rm abs}-\sigma_J A/3+\alpha E,\qquad
+ Z^{\rm abs}=\epsilon_0+\alpha Q_0+\beta Q_2+\sigma_J/3 .
+\]
+Indeed average the second bound of T78, use the two odd allowances and take $\alpha\ge\beta$ on the even rows meeting 3. The normalization loss has its own term $\epsilon_0$.
+
+\topic{A common allowance at five}
+For the additional exposure on the disjoint assignments of T71 use $\alpha P$. Since $A+E+P\le W_\varnothing$ and $U=J+3$,
+\[
+ W_U-A-\mathcal Z_J-\alpha P\ge W_U-Z^{\rm abs}-\alpha W_\varnothing .
+\]
+In T71 take $Z^{\rm room}=\max(r_J,Z^{\rm abs}-W_\varnothing/5)$ and restore $W_\varnothing/5$ in $P^*$ of T72. The two required slopes $2\alpha/3=8/15$ fit the ordinary slopes $2/3$ and one.
+
+At fixed depth let $x$ bound the previously assigned density meeting $T$ and $h_p$ the density avoiding $T$ but meeting the outgoing prime $p$, both among the even rows avoiding 3 and 5. The uniform cost beyond the original potential is bounded by
+\[
+ \alpha\left((1-\gamma)\sum_p\frac{h_p}{p-1}
+       +\gamma\left(\sum_p a_p h_p+x\sum_p a_p\right)\right).
+\]
+These terms pay the direct transfer, the incoming density at the child and the inherited density there. T78 supplies $\alpha$ on each part. Use $\gamma=1$ at depth one and zero otherwise. The program \code{carried.py} checks the $.061$ cap and the affordable shares at each depth. At seven the corresponding marked slope is $.74$, less $1/5$ precisely on masks missing both 3 and 5. The proof of T73--T74 applies with these checked loads.
+
+\newpage
+\head{T80}{Checking the first-power calculation}
+From $12\,377$ through $12\,383$ each possible new modulus has a prime divisor above 43. Thus the old list is unchanged from T77. Rebuild the later tables at $12\,377$ and recheck all capacities. Use $\epsilon_0=.00154$, single-color floor $.21904$, surplus $.00665$ and preliminary gap cap $.0115$. Keep the two old odd reservations and vacancy slope of T77.
+
+In each direction the test of T69 leaves $88$ out of $10\,373$ later vertices with a possibly insufficient capacity. For such a child use its own $\epsilon_i$ of T69. Charge $4\epsilon_i$ for its norm inequality and $3\epsilon_i$ for its residual pair inequality, each times its multiplier. The total additional fee is at most $.0000000560888580$ in the direct calculation and $.0000000563930645$ in the complementary calculation. There is no assertion that any of these masses actually overflows.
+
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}\toprule
+Minimum $\FirstPowerFirst$ & Direct & Complementary\\\midrule
+\FirstPowerData
+\bottomrule
+\end{tabular}
+\end{center}
+The eight-type price enters the net trit term. The deductions include that term and the later prime payments, so the rows above are not to be added. Each column includes an auxiliary first-bit check, two first-bit intervals, two higher binary levels and the trit form. The entries are rounded outwards after the rational comparison.
+
+\panel{This gives the intermediate conclusion $C_{90}\le\FirstPowerUpper$. The corresponding historical check is \code{joint_renewal.py --cutoff 12377}. The last step below changes the starting list as well as the loss estimate.}
+
+\newpage
+\head{T81}{The old deficit reduces the same variation}
+Use T50 before extending the horizon. Let $\widehat q_i$ be an old allowance, $x_i$ its assigned mass, $\ell_i=\widehat q_i-x_i$ and $y_i=\ell_i/\widehat q_i$ when $\widehat q_i>0$, zero otherwise. Sum the deficits over the full list to give $h$. The positive excess has mass at most $G-\sum c_i\ell_i$. Removing the tail and changing the weights costs at most $(1+h/Q)U+D_0+D_1$. Thus the very same signed measure satisfies
+\[
+ \|\sigma\|_{\rm TV}\le R-\sum_i(c_i-U/Q)\ell_i,\quad R=G+U+D_0+D_1 .
+\]
+The calculation checks $c_i\ge.895$ before pooling, even after the nominal fifth-prime decrease, and $U/Q<.0003$. On the retained groups take $q_i=\fl{S\widehat q_i}$, $S=2^{60}$, and set the pooled weight to zero. Put $w_i=q_i/S$, $H=\sum w_i y_i$, $W=\sum w_i$, $\delta=.894$. Then $0\le H\le h$ and $\|\sigma\|_{\rm TV}\le R-\delta H$.
+
+\topic{From one square to individual coefficients}
+Keep $T'$ and the correction of the raw parity square in T51. Replacing $3R^2/16$ there by $3(R-\delta H)^2/16$ saves at least
+\[
+ \frac1S\sum_i(L_i y_i-B_i y_i^2),\qquad
+ L_i=\fl{3R\delta q_i/8},\quad
+ B_i=\left\lceil3\delta^2 W q_i/16\right\rceil .
+\]
+Indeed $W\sum w_i y_i^2-H^2=\sum_{i<j}w_iw_j(y_i-y_j)^2\ge0$. The signs require opposite rounding directions. An individual summand may be negative.
+
+In the notation of Section 9c.1, at every old vertex use $m=-s-D_i-L_i$ and $a'=C-B-D_i-B_i$. Take the same maximum over $0\le y\le1$ and test the same interpolation fractions, even at vertices with $s\ge0$. Fix the fractions and the assignment order using the common diagonal of T76. The rank fee is still printed at the unreduced cap. The saving has already been used once in this new loss.
+
+\newpage
+\head{T82}{The final comparison at minimum 12376}
+The modulus $12\,376=2^3\cdot7\cdot13\cdot17$ now belongs to the old list. Rebuild the avoidance polynomial, support weights, mixed comparison and all vertex budgets. Use the profile of T78--T80 with floor $.21900$ and surplus $.00665$. Check the preliminary gap at $.0115$ and the excesses as in T80. Recompute the marked lists and tail for this same threshold.
+
+The binary lists include $571\,856$ sibling inequalities and $30\,748$ three-word and $19\,740$ four-word prices. All proposed contacts are clipped to their actual capacities. Both parity intervals meet at $17/4000$. In order, the six matrix sizes are
+\[
+          15\,330,\quad16\,384,\quad18\,433,\quad16\,384,\quad
+          16\,384,\quad18\,433 .
+\]
+Both the block and dense integer tests give strictly positive lower pivots. With the same matrices the previous quadratic loss upper bounds are $.0000149561076274$ and $.0000149557435439$. In the direct calculation the saving in T81 exceeds the final separation.
+
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}\toprule
+Minimum $\ResultFirst$ & Direct & Complementary\\\midrule
+\DeficitData
+\bottomrule
+\end{tabular}
+\end{center}
+Use the same accounting as in T80. With $G$ the charged gap upper bound and $P$ the simultaneous deduction lower bound, a cover requires $1+G-P\ge1$. The tests are alternative enclosures for this contradiction. They share the analytic reduction.
+
+\panel{Each upper endpoint is strictly below one. This excludes all finite distinct covers with least modulus at least $\ResultFirst$, proving Theorem A subject to the stated computer-assisted checks. No upper bound on the number of moduli or on their largest prime was used.}
+
+\newpage
+\head{A22}{A lower bound on the difference of two lists}
+Return to minimum $10\,001$ with the eleven initial primes through 31. This separate calculation strengthens the count in A21. To pass the value of a missing column backwards we can use one probability law even at a stage with two competing branches.
+
+At prime $p$ put $c=1/(1-\delta)$, $\kappa(x)=1/(1-\min(x,\delta))$, and $g(x)=c\pos{x-\delta}$. For the list of continuation values $V_i$ with the first $i$ levels present, set
+\[
+ B(V)=\frac1p\left(\sum_{i\ge1}\frac{p-1}{p^i}V_i-V_0\right),
+ \qquad K_u V=V_0+u B(V).
+\]
+The joint recurrence of Section 3 is
+\[
+ \Phi(x,V)=\max\{g(x)+K_{\kappa(x)}V,\ 1+c(x-1)+K_c V\}.
+\]
+Use $x,W$ for the completed list and $y,V$ for the actual sublist. Write $\Delta=W-V$. At this fixed nested history the base and the positive additions in the full list dominate those in the sublist. Increasing differences of the common continuation give $\Delta_i\ge\Delta_0\ge0$. Thus $B(\Delta)\ge0$.
+
+\panel{At each history choose $0\le u\le\kappa(x)$. Then
+\[
+      \Phi(x,W)-\Phi(y,V)\ \ge\ g(x)-g(y)+K_u\Delta .
+\]}
+For $x\ge\delta$ the two branches at $x$ coincide and $\Phi(y,V)\le g(y)+K_cV$. For $x<\delta$ first increase $y$ to $x$ holding $V$ fixed. The difference of maxima at $x$ is at least the smaller of the two corresponding differences, $K_{\kappa(x)}\Delta$ and $K_c\Delta$. Both dominate $K_u\Delta$.
+
+Induct backwards. A lower payment on $g(x)-g(y)$ at each step can be integrated along the indicated history laws. The next exponent is positive with probability $u/p$, with the usual geometric distribution conditional on a hit. Finite truncations suffice by the first moment estimate. The payment itself need not increase on enlarging a history.
+
+\newpage
+\head{A23}{A bound per original modulus}
+Use the weights and three actual-law matrices of A13--A17. Write $G_{\rm row}$ for the completed joint upper estimate plus the tail, less the initial survival bound and the active deduction. It bounds the weighted sum of A22 differences. It includes no credit from the earlier scalar counting argument.
+
+For a possible original modulus write $m=dq\prod_{p\in J}p^{e_p}$, where $d$ is smooth, $q$ is the largest prime and $J$ consists of earlier rough primes. At each active occurrence use an affordable share $\theta$ of the completed hinge in units $c_q/q$, with at most one per missing entry. For the squarefree and one-square lists the allocation and all rounded estimates are given in \code{JOINT_DIFFERENCE.md}, Sections 3--8.
+
+With positive predictable rates $u_p$ and reduced smooth weight $\omega_*(N)$ multiply the share by $\min(1,\lambda L/U)$, where
+\[
+ L=\frac{d}{\omega_*(N)}\,\frac{q}{c_q}
+             \prod_{p\in J}\frac{p^{e_p}}{u_p}.
+\]
+Take $U>0$ bounding the expected share when the smooth root is multiplied by $d$ and the exponents at $J$ are conditioned to reach the specified powers. At all other primes keep the rule on the new history. Replacing the minimum by its second argument cancels the root weight and terminal price. The factor $d$ compensates for $d\mid N$ and each $p^{e_p}/u_p$ compensates for the conditional event at that prime. Thus each actual modulus accounts for at most $\lambda$ in the integrated gross amount $V$.
+
+\topic{An integer comparison}
+Use $S=2^{60}$ and $\lambda=2^{-210/4}$. For smooth parts at most $10^{13}$ and $3$ to $19$ rough primes from 37 through $1\,499\,977$, allow just one optional nonlargest square. The checks give
+\[
+   SV\ge\JointRowGross,\qquad SG_{\rm row}\le\JointRowLimit .
+\]
+The remaining gross amount is paid by missing moduli. Hence the number of actual rows in this class is at least
+$\lceil(V-G_{\rm row})/\lambda\rceil\ge\JointRowCount$, checked by fourth powers. At 42 trillion rows the upper endpoint is $\JointRowEndpoint$.
+
+\newpage
+\head{A24}{Actual labels on complete products}
+Continue with the hypothesis and rough factors of A23. At a smooth root $N\le10^{13}$ arrange the original moduli $dr$ by $d\mid N$ and rough factor $r$. Keep the original residue on each occupied entry. For any fixed $s$-set of rows there are at most $b$ common columns if no complete $s$ by $b+1$ product occurs. Thus, for $t=\tau(N)$ and $a_r$ occupied entries in column $r$,
+\[
+             \sum_r\binom{a_r}s\le b\binom ts .
+\]
+Inside the local price for that column, if $t\ge s$, use
+\[
+ \min_{a=0,\ldots,t}
+       \left(1-\frac at+u\frac{\binom as}{\binom ts}\right).
+\]
+After deducting the term at the actual occupancy this charges at most the missing fraction. Clip the gross term to fit the hinge as well. The conditional cancellation at the rough primes in A23 then makes the display above available across all selected histories at this root.
+
+\topic{Three separate conclusions}
+\begin{itemize}
+\item Some eight smooth factors divide the same $N$ and form a full product with $157\,145\,188$ distinct rough factors.
+\item Restrict to multiples of four. Split the count into four residue classes and sum the binomial coefficients in each. For fixed occupancy this sum is smallest when the class sizes differ by at most one. A single color occurs throughout some complete product with four rows and $1\,120$ columns.
+\item For $2\le d\le131\,072$, failure to repeat one full residue modulo $d$ at least $b$ times allows at most $(b-1)d$ entries in that row. Pricing this restriction separately for each $d$ forces one row with $10\,200\,000$ entries sharing its residue. At least sixteen different $d$ have such families of size at least a million.
+\end{itemize}
+The precise integer tests are in \code{SHARED_PRODUCTS.md}, \code{RESIDUE_PRODUCTS.md} and \code{FULL_ROWS.md}. The witnesses may differ. Shared primes in the rough parts can still give incompatible congruences. None of these counts rules out an unrestricted cover at this threshold.

@@ -1,0 +1,51 @@
+Unverified round 1 iterations 20 trial sum 0.005031082304000104
+Unverified round 2 iterations 10 trial sum 0.005031082304002229
+Unverified round 3 iterations 10 trial sum 0.005031082304002229
+Unverified diagonal pass 0 lowest estimate 3.845039842076403e-10 cost 0.005031091560931752
+Four gradient checks passed with 12 directions each.
+Odd roots 10 slope upper 0.8000000000000000
+Q lower 0.9941799207690924 odd survival lower 0.9992939490931260
+Finite interval 1.0336114806406535 1.0336115672412422
+Odd baseline with tail upper 0.1556985396753855
+Available coefficient lower 0.8433899775858097
+Gap upper 0.0394316464721498
+Odd-only total upper 0.1562499999858334 extra capacity upper 0.0000000099259016
+Discarded later weight upper 0.0000000694599185 contrast rounding upper 0.0000000000001109
+Refined balance upper 0.0394317258580807
+Iteration 1 unverified objective 0.00017282576058817896 triples 192 sibling cuts 8 word cuts 2654
+Iteration 2 unverified objective -0.0001483489725868488 triples 192 sibling cuts 8 word cuts 2654
+Iteration 3 unverified objective -0.0005888551742033835 triples 192 sibling cuts 8 word cuts 2654
+Iteration 4 unverified objective -0.0004843053905590327 triples 192 sibling cuts 8 word cuts 2654
+Iteration 5 unverified objective -0.0005295067820940464 triples 192 sibling cuts 8 word cuts 2654
+Iteration 6 unverified objective -0.00045741300893611817 triples 192 sibling cuts 8 word cuts 2654
+Iteration 7 unverified objective -0.0005098863914379863 triples 192 sibling cuts 8 word cuts 2654
+Iteration 8 unverified objective -0.0004641361189185605 triples 192 sibling cuts 8 word cuts 2654
+Iteration 9 unverified objective -0.0005064826737582293 triples 192 sibling cuts 8 word cuts 2654
+Iteration 10 unverified objective -0.00045539743319071883 triples 192 sibling cuts 8 word cuts 2654
+Iteration 11 unverified objective -0.0004862371637334475 triples 192 sibling cuts 8 word cuts 2654
+Level 3 pass 1 unverified fee 3.1652711610859873e-06
+Level 3 pass 3 unverified fee 3.421775844334574e-06
+Level 2 pass 1 unverified fee 3.257852356026178e-05
+Level 2 pass 3 unverified fee 3.3155925521193895e-05
+Level 1 pass 1 unverified fee 0.0010147258462564188
+Level 1 pass 3 unverified fee 0.0010009347537358164
+Odd-only total upper 0.1562499999858334 extra capacity upper 0.0000000099259016
+Discarded later weight upper 0.0000000694599185 contrast rounding upper 0.0000000000001109
+Refined balance upper 0.0394317258580807
+Level 1 old free fee 0.0008805969471697732 new 0.0008890902800636055
+Level 2 old free fee 2.385564943182053e-05 new 2.4227537101594967e-05
+Level 3 old free fee 2.2474489609469045e-06 new 2.475061147165694e-06
+Odd-only total upper 0.1562499999858334 extra capacity upper 0.0000000099259016
+Discarded later weight upper 0.0000000694599185 contrast rounding upper 0.0000000000001109
+Refined balance upper 0.0394317258580807
+Sibling inequalities 2 shared fee upper 0.0000051247198283
+Depth 3 vertices 32 active prices [49, 37, 24]
+Constant lower 0.0015957501765233 balance charge upper 0.0009717881275918
+Three-level inequalities 15 shared fee upper 0.0000000402367296
+Four-word inequalities 35 shared fee upper 0.0000001042700901
+Digit 3 signed triples 4 fee upper 0.0000138075809810
+Digit 2 signed triples 27 fee upper 0.0000661352872550
+Digit 1 signed triples 7 fee upper 0.0010203239348267
+Deficit adjustment upper 0.0000000000000000
+Solver, price format, retargeting and fixed-point export passed.
+PASS exploratory search routines

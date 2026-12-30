@@ -1,0 +1,8 @@
+'C90.Palette.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.Palette.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.Palette.fillDot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.Palette.triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.Palette.priced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.Palette.clipped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.Palette.allFees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.Palette.ledger' depends on axioms: [propext, Classical.choice, Quot.sound]

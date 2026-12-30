@@ -1,0 +1,8 @@
+2L-PP 4 vertices 2 by 3 colors 1296 assignments 216 tight
+Affine dimensions y,z and x,y,z 12 9 32 29 codimension 3 in both
+Clique cases 62 canonical assignments 75279 exact ranks 250 facets 74 objective comparisons 992
+Signed objective and separator comparisons 300 large test 128 binary levels
+Three binary levels {'excess': Fraction(2, 1), 'levels': [1, 3], 'contrast_weights': [1, 2], 'maximum': 7}
+Verified exact uniform mixtures 16
+Price format, flips, negative control and 12 complete comparisons
+PASS clique projection, facet conditions and three-level counterexample

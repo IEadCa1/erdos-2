@@ -1,0 +1,10 @@
+Grid 8 by 3 budget 1
+even totals 4 4 path value 4 ending at 0
+odd totals 2 2 path value 1 ending at 1
+Sharp total 1 mean coefficient 1/24
+Last-digit family through depth 12 checked
+Binary weight arrays 65536 strict gains 1416 gains from zero 1416
+Two-pass replays 288 strict merges 56823
+Saturation witness elementary binary inequalities 1925424
+Direct checks against all 54 prices 720
+PASS path formula and two-pass sorting

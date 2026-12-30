@@ -1,0 +1,141 @@
+% Compile with XeLaTeX. The optional running heads and diagrams use build.py.
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=27mm,right=27mm,top=25mm,bottom=24mm]{geometry}
+\usepackage{amsmath,amsthm,booktabs,mathtools,fontspec,unicode-math,xcolor}
+\usepackage[unicode,colorlinks=true]{hyperref}
+\setmainfont{texgyrepagella-regular.otf}[BoldFont=texgyrepagella-bold.otf,ItalicFont=texgyrepagella-italic.otf,BoldItalicFont=texgyrepagella-bolditalic.otf]
+\setsansfont{texgyreheros-regular.otf}[BoldFont=texgyreheros-bold.otf,ItalicFont=texgyreheros-italic.otf]
+\setmonofont{texgyrecursor-regular.otf}[Scale=.96]
+\setmathfont{texgyrepagella-math.otf}
+\definecolor{ink}{HTML}{182F45}
+\definecolor{sea}{HTML}{006B63}
+\definecolor{slate}{HTML}{435E70}
+\definecolor{brick}{HTML}{974028}
+\hypersetup{urlcolor=sea,linkcolor=sea,pdftitle={Residue contrasts in distinct covering systems},pdfauthor={Taiheng Zhou},pdfsubject={Research draft on the least modulus and necessary conditions at 10001}}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{1.2em}
+\linespread{1.115}
+\raggedbottom
+\newcommand{\head}[2]{\phantomsection\pdfbookmark[1]{#1. #2}{part#1}{\sffamily\bfseries\color{sea}\Large #1\quad #2\par}\vspace{3pt}}
+\newcommand{\topic}[1]{\par\vspace{3pt}{\sffamily\bfseries\color{slate}#1\par}\nobreak}
+\newcommand{\panel}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\colorbox{sea!5!white}{\begin{minipage}{\dimexpr\linewidth-18pt\relax}#1\end{minipage}}\endgroup\par}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\pos}[1]{\left(#1\right)_{+}}
+\newcommand{\fl}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\card}[1]{\left|#1\right|}
+\newcommand{\odd}{\mathrm{o}}
+\newcommand{\tr}{^{\mathsf T}}
+\newcommand{\qq}{\mathcal W}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\vtx}{\mathcal V}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\barx}{\overline{x}}
+\newcommand{\clamp}{\operatorname{clip}}
+\newcommand{\basis}{\mathbf e}
+\newcommand{\sh}{\hspace{7pt}}
+\newcommand{\repo}{https://github.com/IEadCa1/erdos-2/tree/52f907582de7ee0c6eed0a1bc4497803ee452b6e}
+\input{values}
+\begin{document}
+\color{ink}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\setlength{\abovedisplayshortskip}{2pt}
+\setlength{\belowdisplayshortskip}{3pt}
+\setlength{\jot}{3pt}
+\phantomsection\pdfbookmark[1]{Results and scope}{results}
+{\sffamily\bfseries\color{sea}\small ERDŐS PROBLEM 2\quad /\quad OPTIMIZATION CONSTANT 90a\par}
+\vspace{6pt}
+{\fontsize{26}{30}\selectfont Residue contrasts in distinct\\ covering systems\par}
+\vspace{4pt}
+{\sffamily\small\color{slate}Taiheng Zhou\quad /\quad Research draft\quad /\quad 30 December 2026\par}
+\vspace{7pt}
+\begingroup\setlength{\parskip}{5pt}\fontsize{11.4}{13.8}\selectfont
+A distinct covering system covers $\ZZ$ by finitely many residue classes of distinct moduli greater than one. Write $C_{90}$ for the largest possible least modulus. We extend the dyadic comparison [5] using successive digits and the demands on three actual residues.
+
+\panel{\textbf{Theorem A.} Every distinct covering system has a modulus at most
+$\mathbf{\ResultUpper}$. At minimum $\ResultFirst$ the two computed upper endpoints are $\ResultDirect$ and $\ResultAlt$. A cover requires both values to be at least one.}
+
+\topic{Necessary conditions at the proposed target}
+Call the factor left after removing all prime powers over primes $\le31$ the \emph{rough part} of a modulus. The other factor is its \emph{smooth part}.
+
+\textbf{Theorem B.} If all moduli are at least $10\,001$, the part of their least common multiple supported on primes up to $400\,000$ exceeds $5.407\cdot10^{1956}$. It has at least $619$ distinct prime factors, of which at least $594$ exceed $100$.
+
+\textbf{Theorem C.} Under the hypothesis of B, at least $\SquareCountThree$ moduli have smooth part at most $10^{13}$ and rough part with $3$ to $19$ distinct primes in $[37,749\,993]$, all to exponent one except possibly a single nonlargest prime to exponent two. At least $\SquareCountFour$ have $4$ to $19$ such primes. In the squarefree test, with no smooth-part bound, there are at least $\NewPartsThree$ different rough parts.
+
+\textbf{Theorem D.} In the same setting the reciprocal sum exceeds $3.0188$.
+
+\textbf{Theorem E.} In the same setting every integer from 2 to 78 divides at least 250 of the original moduli.
+
+A second count extending the prime range to $1\,499\,977$ forces at least $\JointRowCount$ rows of the first kind in C. Thus $10\,000$ suffices for up to 42 trillion rows or reciprocal sum at most $3.0188$. The general target remains open.
+
+\topic{What the computation certifies}
+Sections 2--9k and 12--14k supply the comparison and enclosures for A. See T78--T82 for the closing argument. For B see Sections 10--10a and Appendices H and W. For C see Section 11 and Appendix A, including A22--A24 for the new count. Appendices R and P prove D and E.
+
+\vfill
+{\small\color{slate}OpenAI Codex assisted with derivations, implementation, checks and writing. Lean covers local lemmas only. Independent mathematical review and replay are welcome.\par}\endgroup
+
+\newpage
+\head{1}{Why keep the second digit?}
+At a fixed prime, assigning every column to the same residue can maximize a convex upper bound. A cover must also work on the other residues. The central question is how much of the concentration allowed by the comparison can actually coexist with these other demands.
+
+\topic{A four-residue calculation}
+For a subprobability law on residues $0,1,2,3$ write $m_b$ for its masses. The missing mass is assigned to a null label, which never agrees. Define
+\[
+ a=\sum_b m_b,\qquad
+ z=m_0+m_2-m_1-m_3,\qquad
+ v=\sqrt2\,(m_0-m_2,\ m_1-m_3).
+\]
+Let $i,j$ be two such laws. For independent draws, with null labels excluded, the agreement probabilities are exactly
+\[
+ 2\Prb(\text{same parity})=a_i a_j+z_i z_j,\qquad
+ 4\Prb(\text{equal})=a_i a_j+z_i z_j+v_i\cdot v_j. \tag{1}
+\]
+The two coordinates of $v$ refer to different parents in the binary tree. One global contrast of the second digits could cancel even if each parent were completely unbalanced.
+
+\vspace{114pt}
+\topic{A test that can be used at every depth}
+For a parent $s$ of length $t-1$, let $v_{t,s}=2^{(t-1)/2}(m_{s0}-m_{s1})$, with low bits first. Splitting pairs that agree on their first $t-1$ bits gives
+\[
+ 2^d\Prb(\text{agreement through }d)
+   =a_i a_j+\sum_{t=1}^d \langle v_{i,t},v_{j,t}\rangle.
+\]
+This follows by telescoping $2(uu'+ww')=(u+w)(u'+w')+(u-w)(u'-w')$ at each parent. An ordinary parity charge uses only $t=1$. Each deeper charge contributes to \emph{every} earlier quadratic form, with one shared coefficient. Theorem A uses $d=3$. Section 9l also gives a separate $d=2$ calculation.
+
+\input{comparison}
+\input{residues}
+\input{forms}
+\input{count}
+\input{arithmetic}
+\input{longtail}
+\input{continue}
+\input{censusdetails}
+\input{recip}
+\input{outlook}
+\input{anchors_short}
+\input{spread}
+\input{shift}
+\input{height}
+\input{heightplus}
+\input{palette}
+\input{window}
+\input{demand}
+\input{single}
+\input{incidence}
+\input{split}
+\input{conditional}
+\input{current}
+\input{intervals}
+\input{active}
+\input{square}
+\input{renewed}
+\input{closing}
+\input{review}
+\end{document}

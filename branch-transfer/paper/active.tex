@@ -1,0 +1,114 @@
+\newpage
+\head{A13}{Count the rows before completing the list}
+We first bound the squarefree subfamily in Theorem C. Use the eleven primes through 31, cutoff 10001 and the controls in \code{census.py} through $1\,500\,000$. Keep the actual list of later columns. Write $A_{T,e}$ for the resulting jointly nested root value at an odd support $T$ and binary exponent $e$, including the odd support probability. Set
+\[
+     A_T=A_{T,0},\qquad p_{T,e}=2^{-e}(A_{T,e}-A_{T,e-1}).
+\]
+Group $e\ge1$ into $1,2,3,\ge4$. Denote each such later vertex by $v$, its support by $T(v)$ and the integral of its increments by $p_v$.
+
+\topic{Use completion to obtain capacities}
+To prove $p_v\le f_v$, carry out a separate joint calculation on the completed list. Each retained insertion has at least its original predecessors there, and its price is no smaller by increasing differences. For a fixed positive depth use an upper endpoint for the new completed value and a lower endpoint for its predecessor. At depths at least four start from the upper sum over depths at least two, then subtract the lower increments at two and three. This gives a positive upper $f_v$ at every group.
+
+Divide the actual measure at $v$ by $f_v$, keeping the original labels. Its mass is $a_v=p_v/f_v$. Divide the old assignments at $i$ by their allowance $q_i$, obtaining mass $a_i=1-y_i$. Both ends of a contact can now have vacancies. For the vectors $s_{i,t}$ of signed differences at the parents of digit $t$,
+\[
+              \|s_{i,t}\|_2^2\le\|s_{i,t}\|_1^2\le a_i^2\le a_i .
+\]
+Consequently a diagonal charge at $v$ can be paid in proportion to $p_v$. Retaining this dependence is essential. All terms with $p_v$ will be placed inside the counting argument of A1--A6.
+
+\newpage
+\head{A14}{A price with two unknown occupancies}
+With the original upper tail $U$, put $H_T=\sum_{i\perp T}q_i^- B_{Ti}$ using the downward old masses. Section 7b on the actual list gives
+\[
+ G=U-Q+\sum_T(K_T-H_T)A_T+\sum_v K_{T(v)}p_v
+       \ge C\sum_{i\ {\rm old}}q_i y_i+\mathcal E,\qquad C=.865 .
+\]
+The term $\mathcal E$ is the actual old-later overlap. The old slope check uses the completed upper base. Rounding $H_T$ down increases $G$.
+
+Choose $b_i\in[0,C]$ for old-old contacts, and order ties by increasing $b_i/W_{S_i}$. Use only pairs with disjoint odd supports and lesser depth $l\le3$. Let $h_{ij}$ multiply
+\[
+              a_i a_j+\sum_{t=1}^l 2^{t-1}s_{i,t}\cdot s_{j,t},
+\]
+which equals $2^l$ times their agreement probability including null mass as in Section 1. Use $h_{ij}\le q_i b_j u_j$ at an old target with reciprocal sum $u_j$. At a later target use $h_{iv}\le q_i f_v B'_{T(v),i,e}$ for the common safe multiplier. The same $f_v$ normalizes its subprobability measure.
+
+For each $t$ write $M_t$ for the matrix with entries $h_{ij}/2$ at eligible pairs of lesser depth at least $t$ and zeros elsewhere. Check
+\[
+ M_t+\diag(d_t)+\tau_t w_t w_t\tr\succeq0,\qquad
+                    (\tau_1,\tau_2,\tau_3)=(1,1/8,1/32).
+\]
+Let $d_i=\sum_t 2^{t-1}d_{t,i}$ and $r_i=\sum_j h_{ij}$. The three tests use $607\,712$, $308\,069$ and $88\,550$ contacts grouped by their lesser depth. A contact enters every matrix through that depth. Its incident sum is charged only once per endpoint.
+
+\newpage
+\head{A15}{Remove an unknown distributional error}
+Use $a_i a_j\ge1-y_i-y_j$ on old pairs and $a_i a_v\ge a_v-y_i$ at a later target. Let $H_o$ be the sum on unordered old pairs and put
+\[
+ \begin{aligned}
+ P&=H_o-\sum_{i\ {\rm old}}d_i
+           -\sum_{i\ {\rm old}}\pos{r_i-d_i-(C-b_i)q_i^-},\\
+ \beta_v&=(r_v-d_v)/f_v,\qquad g=G-\sum_v\beta_vp_v.
+ \end{aligned}
+\]
+The three positive forms and the norm bound in A13 prove
+\[
+        g+\sum_t2^{t-1}\tau_t\left\|\sum_iw_{t,i}s_{i,t}\right\|_2^2
+            \ge P.                                                   \tag{A8}
+\]
+No sign condition is imposed on $\beta_v$.
+
+\topic{Use the same signed cap on every level}
+Let $g_i^+$ bound $g_i=\sum_{T\perp i}B_{Ti}A_T$ from above using the completed base. The estimate of Section 7b on the original assignments bounds the full $\ell^1$ norm of the combined contrasts using weights $(1-g_i)q_i$ and $K_{T(v)}f_v$ by $G+U$. Indeed take opposite signs on each pair of children, with the sign chosen separately for each parent. This uses $C\ge U/Q$. Omit weights beyond the vertex depth.
+
+Round the later weights down and use the rounded midpoint $(1-g_i^+/2)q_i^-$ at the old vertices. With $4096$ vertices of each kind we may use
+\[
+ \epsilon=U+\tfrac12\sum_i q_i^+g_i^++16384/S,\qquad
+ B=\sum_v(\beta_v)_+ f_v .
+\]
+Now $0\le G\le g+B$, and each norm in (A8) is at most $g+B+\epsilon$. Thus
+\[
+                  g+\frac{11}{8}(g+B+\epsilon)^2\ge P .
+\]
+Its left side increases on $g\ge-B$. Integer bisection gives $g\ge-.0034131867705386$. No preliminary assumption of a small gap on an incomplete list is required.
+
+\newpage
+\head{A16}{Return a contact price to its two roots}
+At a fixed odd support abbreviate the four later rates by $\beta_1,\ldots,\beta_4$. Repeat $\beta_4$ after the last group. Since a depth-$e$ insertion carries $(A_{T,e}-A_{T,e-1})/2^e$, summing by parts gives
+\[
+ g=U-Q+\sum_{T}\sum_{e\ge0}\frac{\omega_{T,e} A_{T,e}}{2^{e+1}},
+\quad
+ \begin{aligned}
+  \omega_{T,0}&=K_T-2H_T+\beta_1,\\
+  \omega_{T,e}&=K_T-2\beta_e+\beta_{e+1} &&(1\le e\le3),\\
+  \omega_{T,e}&=K_T-\beta_4 &&(e\ge4).
+ \end{aligned}
+\]
+For example $A_{T,1}$ gets $(K_T-\beta_1)/2$ from its current increment and $-(K_T-\beta_2)/4$ from the next. The weights are positive and bounded above by $\ActiveInflation$.
+
+\topic{Where to truncate}
+The full scalar upper bound uses these weights unchanged. At a fixed initial root the difference between the scalar cost of the completed list and the joint comparison on the actual list dominates two nonnegative savings together. One is the price for the missing rows of A1--A2. The other is the remaining gain of A10--A11. Multiply these two lower savings by $\min(1,\omega_{T,e})$. Since this only decreases them, the comparison holds and the per-object cap remains valid. No part of the old packet allowance A8--A9 is counted a second time.
+
+If $J_\omega$ is the new full scalar upper amount before the tail, $V$ the price of all candidates and $D$ the additional saving, the result is
+\[
+                         g\le U-Q+J_\omega-V-D+\lambda n .
+\]
+Here $n$ counts the actual eligible rows and $\lambda$ caps the price of a single one. The original tail and the original avoidance bound are used outside the reweighted terms. Other depth cutoffs obey the same summation rule.
+
+\newpage
+\head{A17}{A twelve-trillion test}
+Fix the smooth part at most $10^{13}$ and a squarefree rough part with prime factors in $[37,749993]$. Use $\lambda=2^{-101/2}$, with a logarithm grid of denominator 128 ending at 6464. The marked calculation requires an upper rounding of $16S\lambda$. Take 11586 since $11585^2<2^{27}\le11586^2$. The setup still has 60227 rough layers through the counting limit. Both the census and the marked calculation distinguish the smooth binary exponent through its fourth value, pooling every exponent at least four.
+
+At the smooth roots keep only reachable bins of divisor counts and sizes. A divisor of a smooth root at most $10^{13}$ is itself in the same range, so one pass over the $4\,326\,835$ roots suffices to list all valid bins. The marked calculation still uses $48\,366$ roots through $10^7$.
+
+The scalar upper value before the tail is $\ActiveScalar$. The remaining allowance after A15 is at most $\ActiveBalance$. The following are integer lower numerators in units $1/S$.
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}\toprule
+Rough degrees & Total price $V$ & Additional saving $D$\\\midrule
+$3$--$19$ & $\ActiveChargeThree$ & $\ActiveSavingThree$\\
+$4$--$19$ & $\ActiveChargeFour$ & $\ActiveSavingFour$\\\bottomrule
+\end{tabular}
+\end{center}
+
+If the margin after subtracting the allowance from $V+D$ is $a>0$, at least $\lceil\sqrt{2^{101}a^2}\rceil$ rows are required. The first test gives $\ActiveRowsThree$ moduli. The second gives $\ActiveRowsFour$. The normalized endpoint at $10^{13}$ rows in the first test is at most $\ActiveEndpoint$.
+
+\panel{These counts require squarefree rough parts. A12 supplies the distinct rough-part estimate. A18--A21 allow one earlier square and count a larger family. A general covering need not satisfy any prescribed upper bound on its number of rows.}
+
+\smallskip
+See \code{ACTIVE_PRICES.md} and \code{proofs/active_count.py}. The numerical test is reproducible with integer arithmetic and three forms of order 8192.

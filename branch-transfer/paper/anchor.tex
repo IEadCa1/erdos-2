@@ -1,0 +1,119 @@
+\newpage
+\head{12a}{An obstruction at every size}
+There is a second construction with a distinguished word 0 and $n$ other words, called leaves. At modulus four it works for \emph{every} $n\ge3$. More generally take two rows of agreement probabilities $A,B$ at moduli 2 and $2b$ where $b\ge2$. Every parity class has $b$ available residues. Use
+\[
+ \begin{aligned}
+ x_i&=1-A_{0i},&m_i&=A_{0i}-B_{0i},\\
+ R_{ij}&=(1-A_{0i}-A_{0j}+A_{ij})/2,&
+ Q_{ij}&=(A_{0i}+A_{0j}+A_{ij}-1)/2.
+ \end{aligned}
+\]
+Here $R,Q$ are the probabilities that both leaves are on the opposite parity from 0 or both on its parity, respectively. All pair sums below are over unordered leaf pairs.
+
+\panel{\textbf{Opposite-parity inequality.} Every joint distribution satisfies
+\[
+ \sum_{i<j} R_{ij}
+ \le \frac{b-1}{2}\sum_i x_i+b\sum_{i<j}(B_{ij}-Q_{ij})+
+                     b(n-1)\sum_i m_i .
+\]}
+
+\topic{Proof by counting positions}
+In a deterministic tuple let $K$ be the number opposite and $h$ the number having the parity of 0 but a different residue modulo $2b$. At most $(n-1)h$ pairs on the parity of 0 lose their full agreement. On the other side write $H$ for the number of fully agreeing pairs. By summing squares of the $b$ class sizes we have $2bH\ge K(K-b)$. Hence $\binom K2\le (b-1)K/2+bH$. Take expectations to obtain the inequality.
+
+\topic{Five words at modulus four}
+Use $n=4$. All pairs have parity agreement $3/4$. Full agreement is $3/4$ with word 0 and $5/8$ for other pairs. A leaf on 0's parity must equal it. The chance that two leaves are both on that parity is $5/8$, exhausting their entire full agreement. Thus the leaves opposite 0 must all be distinct, giving $K\le2$. But the probabilities require
+\[
+                \E K=1,\qquad \E\binom K2=3/4>1/2.
+\]
+Any one deletion makes a realization possible, as shown next.
+
+\newpage
+\head{12b}{Explicit laws after every deletion}
+For $n\ge b+1$ set $p=1/n$, $\theta=(b-1)/(n-2)$ and $r=p\theta$. Prescribe
+\[
+ A_{0i}=B_{0i}=1-p,\qquad A_{ij}=1-2p+2r,\qquad B_{ij}=1-2p+r.
+\]
+Every $m_i$ and $B_{ij}-Q_{ij}$ vanishes. Thus the left side in Section 12a exceeds the right side by $(b-1)/(2(n-2))$.
+
+Set all residues to 0 unless specified. Select subsets of each required size uniformly. After deletion of one leaf, move $b$ of the other leaves to distinct odd residues with probability $(n-1)/(nb)$. Each remaining leaf moves with probability $p$ and each pair moves together with probability $r$. After deletion of 0, move one leaf to 1 with probability $1-\theta$ or to 2 with probability $\theta/2$. These two alternatives are disjoint. The two recipes realize every required entry on their respective subsets.
+
+\topic{Complete tests on one row at a time}
+Let $U$ move $b$ leaves to 1 with probability $(1-\theta)/b$, or $b+1$ leaves to 1 with probability $\theta/(b+1)$. Its number moved has mean one and second factorial moment $(n-1)\theta$. Thus $U$ realizes the parity row on the full set. Let $V$ move just one leaf to 1. Half $U$ and half $V$ realizes the full-agreement row $B$ on its own.
+
+For the second contrast use mass $(b-2)/(2b)$ of $U$, half of $V$ and the remaining $1/b$ on the all-zero tuple. Its $b$-symbol agreement matrix $C$ satisfies
+\[
+                   bC-1=bB-A
+\]
+entry by entry, since a single leaf moves with probability $(b-1)p/b$ and a pair with probability $(b-2)r/(2b)$. For $b=2$ both signed matrices are actual sign correlations.
+
+\topic{Relation to two-level graph partitioning}
+On a complete graph the projections of Fairbrother, Letchford and Briggs [5] at alphabet sizes $2,b$ are exactly $A,B$. These examples satisfy their clique inequalities (18)--(20). The first two follow by testing the individual rows. For the last, sum $bC-1$ on each clique and minimize the equal-symbol count by making the $b$ class sizes as equal as possible. The distinguished word enables the additional test in Section 12a.
+
+\newpage
+\head{12c}{A cone of weighted mod-four inequalities}
+Set $b=2$ and use $u=2A-1$, $v=2B-A$. Define
+\[
+ P_{ij}=1+v_{ij}-v_{0i}-v_{0j}-R_{ij},\qquad
+ L_i=x_i+\sum_{j\ne i}P_{ij},\qquad F_a=\sum_i a_i L_i .
+\]
+The unweighted sum $F_{\one}$ is twice the slack of Section 12a. The array $a$ need not be constant.
+
+Subtract the distinguished residue so that it is zero. In a deterministic tuple let $J$ be the odd leaves, $k=|J|$, and $h$ the number of leaves at 2. Write $\sigma_i=1$ at 1 and $-1$ at 3, and $D=\sum_{i\in J}\sigma_i$. Direct substitution gives
+\[
+ L_i=\begin{cases}
+ \sigma_i D+2h,&i\in J,\\
+ 2k+4(h-1),&\text{at residue 2},\\
+ 0,&\text{at residue 0}.
+ \end{cases}
+\]
+Indeed $P_{ij}$ is the sign product on two odd residues, 2 on an odd residue and 2, 4 on two copies of 2, and zero on any pair with a 0.
+
+\topic{Which weights work?}
+The form $F_a$ is nonnegative on every joint law if and only if on any two disjoint sets the side of larger cardinality has at least the weight of the smaller. Necessity follows by taking $h=0$ and using those sets as the two signs. In particular every individual weight is nonnegative. This condition suffices by the displayed formula.
+
+Sort the weights temporarily and put $m=a_{\lfloor n/2\rfloor+1}$. The condition is equivalent to
+\[
+                            \sum_i|a_i-m|\le m .
+\]
+For necessity compare the smallest $s+1$ entries with the largest $s$ for $s=\lfloor(n-1)/2\rfloor$ and expand at $m$. Conversely the inequality expresses $a$ as a nonnegative combination of $\one\pm e_i$. Use $|a_i-m|$ on the choice with the appropriate sign and the remainder on $\one$. Changing one vote by one cannot reverse a strict numerical majority. Thus all generators work.
+
+\panel{For given data the smallest of the $2n$ normalized expressions is $\sum_i L_i-\max_i|L_i|$. Separation at a fixed root and fixed flips takes $O(n^2)$ operations.}
+
+\newpage
+\head{12d}{Exactly which facets meet the equality face}
+\panel{\textbf{Theorem.} For $n\ge4$ every $F_{\one-e_z}\ge0$ is a facet. For $n\ge5$ every $F_{\one+e_z}\ge0$ is also a facet. For $n\ge5$ these are precisely the $2n$ facets containing the face $F_{\one}=0$.}
+
+Use $x_i,m_i,R_{ij},P_{ij}$ as affine coordinates. They recover the agreements with 0 first, then the parity and full agreements of the leaves. The origin and the tuples with just one 2 or one 1 give the single-coordinate directions for $m$ and $x$. Two odd leaves $i,j$ with equal or opposite signs give $R_{ij}=1$, $P_{ij}=\pm1$, all other pair coordinates being zero. Thus the dimension is $n(n+1)$.
+
+\topic{All supporting forms through the common face}
+If an affine form vanishes on $F_{\one}=0$, the origin and the single 2 cases remove its constant and $m$ terms. Write the rest as $a\cdot x+d\cdot R+c\cdot P$. Two opposite odd leaves force $c_{ij}=a_i+a_j+d_{ij}$, so the form is
+\[
+                      F_a+\sum_{i<j}d_{ij}(R_{ij}+P_{ij}) .
+\]
+Four odd leaves in two pairs of opposite signs force $d_{ij}+d_{kl}=0$ for any disjoint pairs, taking $i,j$ at 1 and $k,l$ at 3. At $n\ge5$ all $d$ vanish. The graph of disjoint pairs is connected since two pairs sharing one element have a common disjoint pair. It has the odd cycle $12,34,15,23,45,12$.
+
+\topic{Codimension one}
+All the tuples just used are tight for either special weight. At $\one-e_z$ use a single odd leaf $z$ to force $a_z=0$. Next take $z,i$ at 1 and $j$ at 3 with the others zero. Equality gives $a_i-a_j+2d_{zi}=0$. Fixing $i$ and varying $j$ shows that all ordinary weights are equal when $n\ge4$. Hence $d_{zi}=0$ and then all $d$ vanish by disjointness. This proves uniqueness of that supporting direction, even at $n=4$.
+
+For $\one+e_z$ at $n\ge5$ we already know $d=0$. Taking $i,j$ at 1 and $z$ at 3 forces $a_i+a_j=a_z$. Again the unique direction proves the facet claim. Section 12c generates the whole cone of valid forms through the face, proving completeness.
+
+\newpage
+\head{12e}{The price of conditioning on a rare event}
+The equal sample multiplier in Section 8a cannot be bounded independently of the number of words. A prescribed subevent can use up many samples even when each separate matrix is easy to realize.
+
+Let $C$ be a proposed sign correlation matrix on $n$ leaves with diagonal one. For rational $0<\tau<1$ specify
+\[
+ A_{0i}=B_{0i}=1-\tau,\qquad
+ A_{ij}=1,\qquad B_{ij}=1-\tfrac{\tau}{2}(1-C_{ij}) .
+\]
+The leaves all have the same parity. When this is the parity of 0, they all equal 0's residue. In the other case the second digits are signs with conditional correlation $C$.
+
+\panel{There is a realization on $N$ equal samples if and only if $N\tau$ is an integer and the sign law $C$ can be realized on $N\tau$ equal samples. For the reverse implication simply fill the remaining samples with all zeros.}
+
+\topic{An exact quadratic requirement}
+Let $n=2^d$, $d\ge2$, set $\tau=1/n$ and take $C=I_n$. The common denominator is $2n$. The $n$ conditional sign vectors are nonzero and mutually orthogonal in $\mathbb R^{N/n}$, so $N\ge n^2$. Equality is attained using the $n$ characters $(-1)^{a\cdot x}$ on the $n$ points of $\mathbb F_2^d$. Distinct characters are orthogonal by pairing points along a coordinate where their indices differ.
+
+\topic{Every individual matrix uses at most $4n$ samples}
+For the parity row and the first sign matrix let 0 be on the opposite parity in just four samples. For the full-agreement row alone give each leaf a binary string of length $4n$ with a single 1 at a distinct position. Give 0 three 1s at unused positions. The pair distances are two within the leaves and four to 0.
+
+All off-diagonal entries of the second sign matrix equal $1-1/n$. Flip each of the $n+1$ signs at its own sample and keep the others positive. These separate constructions do not have to agree on the event with only $N/n$ samples. The common law does. This is why the minimum joint sample size can exceed all four separate sizes by an arbitrarily large factor.

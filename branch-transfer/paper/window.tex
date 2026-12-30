@@ -1,0 +1,66 @@
+% Localize the prime projection at minimum 10001.
+\newpage
+\head{W1}{Exclude a gap in a prime list}
+Assume every modulus is at least $10\,001$. Let $M$ be their least common multiple. In each row of the following table suppose that no prime divisor of $M$ belongs to $(a,b]$. The last two columns bound the change in the finite comparison and the remaining unweighted tail together.
+\begin{center}\small
+\begin{tabular}{@{}rrr@{\hspace{11pt}}r@{}}\toprule
+$a$ & $b$ & Direct & Complementary\\\midrule
+\WindowCharges
+\bottomrule
+\end{tabular}
+\end{center}
+
+\topic{A new continuation for the bounded-prime calculation}
+Use the Section 10 table, with $K=10001$ and the initial primes through 43. Keep the 596 rates from 47 through 4493. Complete all later columns with prime factors up to $a$ and then allow all primes above $b$ through two billion. The omitted primes have no multiplier. Set $\delta=1/2$ on added steps through $a$, then $0.48$ above $b$ through two billion, then $0.511$.
+
+Apply Sections 14e--14k with no new column below $K$. Take zero local charge through 4493. Later allowed primes use the full hinge. Use unrestricted geometric exponents at all old primes. Test the support coefficients of Section 14g anew. The two grid choices are those of Section 14k.
+
+\topic{A second sufficient low-branch test}
+Use the full scalar envelope $U_0$ paying the hinge at every later stage, including those through 4493. With linear slope $\Lambda$, height $h$ and first prime $p$ of a block, bound the continuation increment by
+\[
+                U_0(2h)/p+\Lambda h(3+1/(p-1))/p^2 .
+\]
+This follows from Section 14h with the miss dropped. Take the envelope after a singleton, or restart from the beginning of a longer block. As in H5 the exact scalar test is monotone in $h$. A rounded upper test may always fall back on the larger rate.
+
+\newpage
+\head{W2}{The tail and the common numerical test}
+For the tail beyond two billion drop the old-survival indicator and use $\lambda\le1$. At each stage the scalar completion has at most one column per old divisor and fixed remaining modulus. Ordered insertion and the full kernels bound the unweighted mean of the tail hinges. In the third moment, use uniform old multipliers and the prescribed rates at all retained later primes. Include no factor for primes in $(a,b]$.
+
+In contrast, the lower bound on $p_j-1$ uses $j$ in the sequence of \emph{all} primes. Thus the segmented sieve still counts all $98\,222\,287$ primes and verifies the same bit sum. Use the cubic formula of Section 14k with the new third moment. The combined cost is below $0.0004$ in every row. Each is a separate hypothesis, so the six costs are alternatives.
+
+\topic{One set of four forms}
+There is no deleted old row. In T3 take $E_{\rm old}=0$, $E^*=0.0004$. Use $L_0=0.21575$ and $\epsilon_0=0.0012$. The pressure, threshold and reserve inequalities of T1--T9 are checked again. The color certificate \code{prime-colors.txt.gz} has $8339$ vertices, $901\,444$ edge requests, $22\,281$ pair cuts and $15\,570$ triple cuts.
+
+Charge the single extension allowance on the excess. Use twice this allowance on the contrasts. This works on each parity since the ordered increases form a nonnegative measure and the tail is unweighted. The baseline in Section 10 had no tail to replace. Keep the Section 10 binary requests and apply the cost changes of T5--T7.
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}\toprule
+ & Direct & Complementary\\\midrule
+\WindowData
+\bottomrule
+\end{tabular}
+\end{center}
+
+\panel{Every putative cover must meet each interval $(a,b]$. The calculation places no bound on the size or number of prime factors above $b$. The file \code{rank_more.py} verifies all six upper costs and then the common certificate.}
+
+\newpage
+\head{W3}{Localize the projection and the folds}
+For each row let $s_b$ count prime factors in $(100,b]$, $r_b$ all prime factors at most $b$, and $t_b$ those in $(600,b]$, always counting distinct primes in $M$. Let $M_{\le b}=\prod_{p\le b}p^{v_p(M)}$. Use the targets of Section 10a with the power of two raised to seven by H4. Let $d$ count deficient primes.
+
+\topic{Leave the large primes in place}
+If $s_b\le\pi(a)-25$, project only the primes of $M$ in $(100,b]$ to the first $s_b$ primes above 100. The retained larger primes lie beyond all projected coordinates. As in Section 10, offending rows have just one factor above 100 to the first power. The same first-digit restrictions preserve distinctness and the cutoff. The projected cover now misses $(a,b]$, contradicting W2. Hence $s_b\ge\pi(a)-24$.
+
+Before each fold, this lower bound still holds for the current system. The largest prime available in $(100,b]$ is at least the prime $q$ immediately after $a$. Fold it onto a deficient prime by Section 10a. The test there holds already at $4507$, and 2 needs no fold. The other deficient exponents cannot increase. Thus $s_b\ge\pi(a)-24+d$ in the original cover.
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrrr@{}}\toprule
+$b$ & $s_b-d$ & $r_b$ & $t_b$ & $q$ & $M_{\le b}$\\\midrule
+\WindowTable
+\bottomrule
+\end{tabular}
+\end{center}
+The middle three columns are inclusive lower bounds. The interval $[q,b]$ contains a prime factor. Each of the $d$ additional factors outweighs any missing small target power. Thus
+\[
+       M_{\le b}\ge 2^6 3^3 5^2\cdot7\cdot11\cdot13
+                                \prod_{p\le q}p .
+\]
+The last column gives strict lower bounds using the integer products. W4 and W5 strengthen this last row. This numerical comparison makes no assertion that the particular primorial divides $M$.

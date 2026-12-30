@@ -1,0 +1,5 @@
+'C90.Residual.ticket' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.Residual.saving' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.Residual.kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.Residual.net' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.Residual.count' depends on axioms: [propext, Classical.choice, Quot.sound]

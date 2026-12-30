@@ -1,0 +1,80 @@
+\newpage
+\head{8a}{The sharp sample multiplier is four}
+Write $A,B$ for the six agreement probabilities modulo 2 and modulo 4. Assume that the table is jointly feasible and rational, with least common denominator $q$. A sample is one tuple of four actual residues. Repetitions are allowed.
+
+\panel{\textbf{Theorem.} The least number of equally weighted samples belongs to $\{q,2q,4q\}$. The value $4q$ can be necessary. If every triple satisfies
+\[
+             q(1-A_{ij}-A_{ik}-A_{jk})\equiv 0\pmod 2 ,
+\]
+then $2q$ suffice.}
+
+\topic{A table that forces twelve samples}
+In the pair order of Section 7, take
+\[
+       3A=(2,2,2,2,3,2),\qquad 3B=(0,1,0,1,2,1).
+\]
+The following realization has twelve samples. A string such as 2000 means that word 1 has residue 2 and the others have residue 0.
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}\toprule
+Parity partition & Tuples with multiplicity\\\midrule
+All four together & $3\times\mathtt{2000}$,\quad $3\times\mathtt{2020}$\\
+Word 3 alone & $2\times\mathtt{2010}$\\
+Word 1 alone & $\mathtt{1002}$,\quad $\mathtt{1022}$\\
+13 apart from 24 & $\mathtt{1012}$,\quad $\mathtt{1032}$\\
+\bottomrule\end{tabular}
+\end{center}
+Write the size of any realization as $3s$. In parity, words 2 and 4 coincide. Among the three objects $1,24,3$ each pair agrees in $2s$ samples. In an all-together sample there are three matching pairs and elsewhere only one. The all-together count is therefore $3s/2$ and each remaining pattern has $s/2$ samples.
+
+Whenever 1 has the parity of 2 and 4, its residue differs from both, by $B_{12}=B_{14}=0$. Only two residues have that parity. Thus 2 and 4 agree in all these $2s$ samples, exhausting their full count. Where 1 is alone they differ, so 3 matches exactly one of them. In the other patterns 3 matches both or neither. The counts for 23 and 34 are equal. Hence the $s/2$ samples with 1 alone split equally and $4\mid s$.
+
+\newpage
+\head{8b}{Reducing integer data to six cases}
+Let $C$ be the cone of the 36 rows $(1,A,B)$ of actual tuples. Consider integer points $x=(m,a,b)$ satisfying the four congruences of Section 8a with $m,a$ in place of $q,qA$. They form a lattice containing all generators, since an actual triple has zero or two pairs of different parity. Set $\delta_{ij}=m-a_{ij}$. Coordinates for this lattice are
+\[
+ \left(m,\delta_{12},\delta_{13},\delta_{14},
+  \left(\frac{\delta_{1i}+\delta_{1j}-\delta_{ij}}2\right)_{2\le i<j\le4},b\right).
+\]
+The inverse recovers the three missing differences. The remaining congruence follows from the three used here. These coordinates map the lattice onto $\mathbb Z^{13}$ and each generator to a zero-one row.
+
+\topic{Peeling off whole samples}
+For each generator $v$, remove as many copies as possible while remaining in $C$. Use the minimum $\lfloor f(x)/f(v)\rfloor$ over facets with $f(v)>0$. Once blocked, a removal stays blocked as all the facet values can only decrease. One pass leaves zero or a nonzero lattice point from which no generator can be removed. Call the latter \emph{terminal}.
+
+Section 8c verifies that there are precisely 105 terminal points. Their six classes under word permutations and second-bit flips are listed below. Contiguous digits in $a,b$ are counts. The last column realizes \emph{twice} the row using actual residues.
+\begin{center}\small
+\begin{tabular}{@{}rrrrl@{}}\toprule
+Size & $m$ & $a$ & $b$ & Doubled realization\\\midrule
+4 &2&000222&000111&\code{0133 0131 0113 0111}\\
+12&2&222222&011111&\code{0222 0220 0202 0200}\\
+1 &2&222222&111111&\code{0222 0200 0020 0002}\\
+16&3&112122&001111&\code{0113 0111 0122 0120 0212 0210}\\
+48&3&112322&001111&\code{0133 0131 0132 0130 0222 0220}\\
+24&3&122223&011111&\code{0133 0111 0120 0102 0220 0202}\\
+\bottomrule\end{tabular}
+\end{center}
+
+Double every removed multiplicity and append the indicated samples. Thus twice any lattice point in $C$ lifts. Apply this to $q(1,A,B)$ if it satisfies the congruences, or twice that point otherwise. Every size is a multiple of $q$. In the latter case all odd multiples fail the same parity test. This proves the theorem.
+
+\newpage
+\head{8c}{A finite check with integer inverses}
+The program \code{four_samples.py} first regenerates the facets in Section 8 and uses $u=2a-m$, $v=2b-a$ in homogeneous coordinates. The following procedure makes the terminal check independent of any bound on $q$.
+
+\topic{Cover by simplices}
+In the degree-one slice, select a vertex and join it to each facet missing that vertex. This covers the face being treated. Indeed a ray from that vertex in any direction into the face can be continued until a previously slack constraint becomes tight. The facets of a face are the maximal proper nonempty intersections with the original facets.
+
+Recurse until each piece is a simplex. Choose the vertex on the most current facets, breaking ties by the least lexicographic index of the original counts. The calculation needs only a cover. Overlaps between simplices do not affect it.
+
+\topic{All possible fractional coordinates}
+For every simplex use the $13\times13$ matrix $M$ of its generators in lattice coordinates. A terminal point in its cone is $rM$ for $0\le r_i<1$, since otherwise one generator can be subtracted. The code finds and checks a positive integer $d$ and an integer matrix $H$ with $MH=dI$.
+
+The possible residues of $dr$ modulo $d$ are exactly the subgroup generated by the rows of $H$. Indeed $dr=(rM)H$ and conversely $HM=dI$. Generate the subgroup by adding one row at a time with all its translates. Divide the least nonnegative residues by $d$ to recover the candidate $r$.
+
+\begin{center}
+\begin{tabular}{@{}lrrrrrrr@{}}\toprule
+$d$ &1&2&3&4&5&6&8\\\midrule
+Simplices &12\,870&3\,516&12&355&6&6&18\\\bottomrule
+\end{tabular}
+\end{center}
+The 16\,783 simplices give 473 distinct nonzero lattice remainders. Check each by the facet test of Section 8b for a single removable atom. There are 17 terminal points of degree two and 88 of degree three. The code checks equality of this entire set with the six orbits and evaluates the sample counts after every lift.
+
+\topic{Using the result}
+Given two rows of six probabilities, the program returns either a separating normal or a compressed multiset of actual tuples. Computing the least possible size is a different question. See \code{SAMPLES.md} for the input format.

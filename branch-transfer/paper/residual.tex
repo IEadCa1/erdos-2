@@ -1,0 +1,74 @@
+\head{A4}{A joint saving after charging missing columns}
+Keep the joint bound of Section 3 on the actual columns in the comparison giving (14). Let $x=X_p$ and $y=Y_p$ at a fixed stage and history. Give a missing modulus its ticket from Section 11b times $c_p/p$. In the rough-part calculation take every such ticket with its rough-part thinning if the whole part is missing, and zero otherwise. Let $\nu$ be the sum at this node. Use all hit counts $\ell$ in this argument, with $2\le j\le18$ throughout. Only the finite lower sum omits $\ell>18$.
+
+The local budget gives $0\le\nu\le g_c(x)-g_c(y)$. From zero terminal values form the scalar comparison
+\[
+                 U_p=g_c(x)-\nu+K_cU_{\rm next}.
+\]
+The joint comparison on the actual list is bounded above by $U_p$. This follows by the scalar bound at the actual load and then the positivity of $K_c$. We will improve the bound on the same actual list.
+
+\topic{A subcritical node}
+When $x<\delta_p$ we have $\nu=0$. In (3) increase $y$ to $x$ at the actual continuation. Both branches are increasing in this region. Replace the continuation by $U_{\rm next}$ via their positive kernels. Put $B=B_p(U_{\rm next})$. The two resulting branches are below $U_p$ by $(c-\kappa_c(x))B$ and $c(1-x)-1$, respectively. This leaves
+\[
+       \boxed{\quad(c-\kappa_c(x))\min\{B,1-x\}.\quad} \tag{18}
+\]
+A nonnegative lower estimate for $B$ is needed. The full completed continuation would overstate the available saving.
+
+At the next nodes any further savings are also paid. Indeed before replacing a branch by its value at $U_{\rm next}$ first subtract those savings. Both kernels have coefficients at least $1-c/p$ at the miss and $(p-1)/p^2$ at the exact first power. At $x\ge\delta_p$ use only the scalar bound and these same downstream coefficients.
+
+For $B$ compare scalar futures with and without a marked hit at $p$. They have identical independent exponent laws at every subsequent prime $q$. We couple them and lower-bound each later net increase after tickets.
+
+\newpage
+\head{A5}{The change caused by one marked prime}
+At $q>p$ let $\ell$ count the earlier rough hits other than $p$. Put
+\[
+ h=t2^\ell,\qquad k=\fl{10000/q},\qquad w=\min(t,\fl{k/37}).
+\]
+In units $c_q/q$ let $\Delta G$ be the increase of $(qX_q-q\delta_q)_+$ and $\Delta P$ the increase of the tickets of missing objects. Adding a positive power of $p$ gives at least $h$ new candidates to the first power at $q$. At most $w$ fail the cutoff since they can only be $pqd$.
+
+Before adding the hit, let $D_v=D_v(N)$ as in Section 12. First-power exclusions may involve at most one rough prime, and second-power exclusions only smooth divisors. Thus
+\[
+ X_q\ge x_-=\pos{\frac h{q-1}-\frac{D_k+\ell w}{q}-\frac{D_{\fl{k/q}}}{q^2}},
+ \qquad \Delta G\ge I=\pos{h-w-q\pos{\delta_q-x_-}}.
+\]
+
+\topic{Compare the increments of the two accounts}
+Write $\Theta_j(\ell)$ for (15) with the upper threshold of the band at $q$ and use zero for $j>\ell$. The unthinned change for each subset is nonnegative and the same for all smooth divisors. Let $M_j$ be a common upper bound on the mean thinning over $d\mid N$ for each $j$-subset. Then
+\[
+ 0\le\Delta P\le \sum_{j=2}^{\min(18,\ell+1)}M_j
+                       \big(\Theta_j(\ell+1)-\Theta_j(\ell)\big)=P^*.
+\]
+The sum without $M_j$ is at most $h$, by telescoping and $S_{\ell+1,18}-S_{\ell,18}=S_{\ell,17}\le2^\ell$. It is at most the new hinge as well.
+
+There is no change of tickets at $\ell=0$. Otherwise use nondecreasing $M_j$ and put $M=M_{\min(18,\ell+1)}$. If the old hinge vanishes, $\Delta P\le M\Delta G$. If positive, $\Delta G\ge h-w$ and $\Delta P\le Mh$. At $q>270$, $w=0$. At smaller primes the cap gives $M\le1-2^{-\ell}\le1-w/h$. Therefore every net increase is nonnegative. In the original units it is at least
+\[
+       E_q(\ell)=\frac{c_q}{q}\max\left\{
+         \left(1-\frac{Mh}{h-w}\right)I,\ I-P^*\right\}. \tag{19}
+\]
+Use $c_q I/q$ at $\ell=0$. Omitting $j=2$ only lowers the possible changes in the ticket account. The same bound works in that test.
+
+\newpage
+\head{A6}{Two short recursions for the extra saving}
+Keep $N\le10^7$, $q\le2000$ and $0\le\ell\le5$ when computing additional savings. Let $D^+_{q,j}$ be $q/c_q$ times the product of the $j$ largest earlier values $r/c_r$ for distinct rough primes $r$. From the source floors and the upper caps $b_j$ of Appendix A1, the following choices are valid in (19),
+\[
+ \begin{aligned}
+ M_j^{\rm row}&=\min\left(b_j,\frac1t\sum_{d\mid N}\min(1,16\lambda_0 dD^+_{q,j})\right),\\
+ M_j^{\rm part}&=\min(b_j,2\lambda_1 D^+_{q,j}).
+ \end{aligned}
+\]
+Use $b_j=1-2^{1-j}$ at $q\le270$ and one otherwise. For omitted primes use $M_j=1$. The logarithm bins in the thinning are lower bins, so the unrounded products give upper estimates.
+
+\topic{Backward and forward}
+The later net increase is bounded from below independently of the identity and exponent of the marked prime. Use
+\[
+    D_q^*(\ell)=E_q(\ell)+(1-c_q/q)D_{\rm next}^*(\ell)
+                                   +(c_q/q)D_{\rm next}^*(\ell+1).
+\]
+Use zero outside the retained range. Before including stage $p$, the value $D_{\rm next}^*(\ell)/p$ bounds $B$ below at $p$. For the prefix probabilities take only misses and first powers with the lower coefficients of Appendix A4. With $\ell$ such earlier hits, the upper load $x_+$ at $p$ uses the expression for $x_-$ with $q=p$ and $\ell w$ omitted. When $x_+<\delta_p$ insert $x_+$ and the lower $B$ into (18), otherwise claim zero.
+
+Sum with the prefix masses and the root weight $\eta\omega(\supp N)/N$. The program \code{residual.cpp} uses $48366$ roots, $292$ primes through $1999$, internal scale $2^{48}$ and final scale $2^{60}$. It rounds $M_j$ up and both recursions down. The future sum may be lowered to $4096$. The resulting lower numerators are $10297840389999795$ for rows and $9705348420090357$ for parts.
+
+For each object test let $B_*$ be this saving and $L$ its own total lower credit. Integrating the missing tickets gives the strengthened (16),
+\[
+                   \boxed{L+B_*-(J_s-Q)\le\lambda n.}\tag{20}
+\]

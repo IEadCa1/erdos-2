@@ -1,0 +1,6 @@
+'C90.SuffixPrice.original' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.SuffixPrice.guard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.SuffixPrice.mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.SuffixPrice.deletion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.SuffixPrice.shares' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.SuffixPrice.limit' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,105 @@
+\newpage
+\head{12}{Finite calculation}
+Use Zhou's two finite implementations [5] with new schedules. The first later prime is $r=\FirstLate$ in A and $r=\RankFirst$ in B and $r=37$ in C. Let $h=\tau(n)$, $k=\fl{(K-1)/p}$ and $D_v(n)=\#\{a\mid n:a\le v\}$. At the complete input
+\[
+ x=\frac{h}{p-1},\qquad C=\frac{D_k(n)}p+\frac{D_{\fl{k/p}}(n)}{p^2},\qquad a=x-C.
+\]
+There is no third exclusion since $37^3>K$. Let $E_p$ be the remaining expected linear exclusions $\sum c_q C_q$ under the scalar kernels. Set $Y_p=\Phi_p+E_p$, with a prime indicating the next stage. Substitution in (3) gives
+\[
+ Y_p=\max\left\{
+ \begin{aligned}
+  &c(x-\delta_p)+K_cY',\\
+  &g_c(a)+cC+K_\rho Y'+(c-\rho)B_p(E')
+ \end{aligned}\right.\quad \rho=\kappa_c(a).
+\]
+The last coefficient is nonnegative. One further rough prime can enter an exclusion after a hit, hence
+\[
+ B_p(E')=\sum_{q>p,\,pq<K}\frac{c_q}{pq}D_{\fl{(K-1)/(pq)}}(n).
+\]
+At the start subtract
+\[
+ E_r=\sum_{d\mid n}
+ \left(\sum_{dp<K}\frac{c_p}p+\sum_{dp^2<K}\frac{c_p}{p^2}
+       +\sum_{dpq<K,\,p<q}\frac{c_pc_q}{pq}\right)
+\]
+with prime indices $\ge r$. The scalar calculation for C uses $K_c$ and adds $\max\{c(x-\delta_p),cC\}$ instead. Both A and B keep every exclusion.
+
+\topic{Shrinking the set of divisibility tests}
+If $a\ge\delta_p$, the two branches agree and only $h$ matters at this step. For each $h$ bound $D_k$ by moving prime factors down and maximizing recursively over exponent choices whose divisor multipliers have product $h$. For $h>400$ use $D_k\le k$. Retain the largest cutoff allowing the nonlinear branch for any $h'\ge h$. This cutoff and $k$ both decrease along a trajectory. Only divisibility by earlier prime powers up to their minimum must be stored. Primes above $113$ cannot matter since $127^2>K$. At $h\ge12000$ every remaining exclusion step is affine. The finite code rechecks these cutoffs for the actual schedule.
+
+\newpage
+\head{13}{Towers, intervals and comparison checks}
+With no further exclusions the continuation $A_p(h)$ is increasing and convex, and vanishes at zero. The scalar linear bound is $\Lambda_p h$ with
+\[
+ \Lambda_p=\prod_{p\le q\le L}\left(1+\frac{c_q}{q-1}\right)-1.
+\]
+Beyond $h=1048576$ in A and C and $h=262144$ in B, all stages are affine, so subtract $\sum_{q\ge p}c_q\delta_q$ through the horizon. Interpolate an upper chord between grid knots and use $A_p(l)h/l$ as a lower bound from the preceding positive knot $l$. The rough multiplier is one with probability $1-c/p$ and $d\ge2$ with probability $c(p-1)/p^d$. Conditional on $d\ge j\ge2$ its mean is $j+1/(p-1)$. Use zero and the linear estimate for omitted multipliers, starting at $7$ for $A$ and $9$ for $Y$. In the latter estimate add $1024$ since
+$E_p\le c_{\max} K\sum_{q\ge37}(q^{-2}+q^{-4})<1024$. Bound the sum by $1/36+1/(3\cdot36^3)$ and use $c_{\max}=2$ in A and C, $10/3$ in B. Bound every elementary operation outwards at scale $10^{11}$.
+
+\topic{Matching the positive and negative sums}
+For all three direct computations enumerate odd $O$-smooth $n\le10^{15}$, depths $0$ through $28$. Use a common rounded-down weight for each pair of prices at adjacent depths. Omitted increments are nonnegative. To upper bound a whole support total, start from the linear bound and subtract a lower sum for its excess over the computed upper prices. The full first moment of $\tau(N)$ restricted to support $T$ is
+\[
+ \prod_{p\in T}\frac{2p-1}{p(p-1)}
+ \prod_{p\in O\setminus T}\frac{p-1}{p}.
+\]
+The remaining binary tail uses $\sum_{e>28}(e+1)2^{-e-1}=31/2^{29}$. At depths $1,2,3$ in both A and B the lower bounds in Section 8 are retained separately. To get the lower bound for the final pooled group, the code subtracts all preceding unrounded lower summands from a sum rounded down term by term, then takes the positive part.
+
+\topic{The complementary computation}
+The alternate route stores the discount $\Lambda_p h-Y_p$ instead. It uses the complementary minimum, a concave interpolation, independent divisor masks and the method in [5, complementary calculation]. A uses scale $2^{42}$, unit steps through $4608$, and odd roots through $2\cdot10^{15}$. B uses scale $2^{39}$, unit steps through $3072$, and roots through $2.5\cdot10^{14}$. The second run rechecks all three forms at its own capacities.
+
+\newpage
+\head{14}{The unbounded prime range}
+For A and C use the scalar kernel for tail estimates. At $q>L$, the full scalar cost is $c_q(H/(q-1)-\delta_q)_+$ with $H$ the divisor count before $q$. For the range through $10^7$ subtract a lower value of $\E\min(H,t)$ from the full upper first moment at $t=\delta_q(q-1)$. Carry a lower probability table with multipliers at most six through $239999$, then with at most fifteen twos, one three and otherwise ones. In A and C propagate this tail law from $239999$ but charge only stages above $1500000$. This avoids overlap with the finite joint recursion. Initial supports and weights are included. The first and third moment multipliers are
+\[
+ 1+\frac{c_q}{q-1},\qquad
+ 1+c_q\frac{7q^2-2q+1}{(q-1)^3}.
+\]
+The primary scalar tables use scale $2^{118}$. The second computation for A uses the size-biased and cube-biased laws described in [5], at scale $2^{80}$.
+
+\topic{Elementary prime estimate}
+Let $p_j$ denote the $j$th prime and $N_0=\pi(10^7)=664579$. For $j>N_0$ we use $p_j-1>13j$. To recall the check from [5], combine $\log(\fl{x/b}!)$ for $b=1,2,3,5,30$ with coefficients $1,-1,-1,-1,1$. The prime-power coefficient at $n=\fl{x/p^a}$ is $n-\fl{n/2}-\fl{n/3}-\fl{n/5}+\fl{n/30}$. It is periodic, nonnegative and one for $1\le n<6$. Thus the combination dominates $\psi(x)-\psi(x/6)$, with $\psi$ the Chebyshev function. Integration gives a factorial error at most $1+\log x$. The main coefficient is below $0.923$. Summing dilates gives
+$\psi(x)\le(6/5)0.923x+5(1+\log x)^2<1.11x$ for $x\ge10^7$. The sieve gives $\sum_{p\le10^7}\fl{\log_2p}=14094680$, hence $\psi(p_j)>14.6j$, sufficient for the estimate.
+
+\topic{Cubic envelope}
+Put $\BB(H)=\sup_{t\ge0}(27/4)t^2\E_{\qq}(H-t)_+$. It is bounded by $\E_{\qq}H^3$, and $\BB(HZ)\le\BB(H)\E Z^3$ for independent $Z\ge0$. On each gap of a retained mass table maximize $t^2(A-tP)$ using the two endpoints and $2A/(3P)$ when interior. Charge omitted third moments in full. After $10^7$ use $\delta=511/1000$ and $c=1/(1-\delta)$. The new third-moment product before $p_j$ is bounded by $(j/N_0)^{7.001c/13}$. Integrating the decreasing majorant gives the bound
+\[
+       \frac{4c\BB(H)}{27\delta^2\,169(26-7.001c) N_0^2}.
+\]
+\newpage
+\head{14a}{Checking the quadratic forms}
+Set $S=2^{60}$. The proof uses integers to specify all retained edge coefficients, diagonals and link multipliers. The controls and multipliers are proposals only. The comparison rebuilds the prices and verifies every capacity. For example, an entry $b_{ij}/S$ of $A_2$ requires a price of at least $8b_{ij}/S$. A signed triple with off-diagonal entries of magnitude $h/S$ costs $2h/S$.
+
+\topic{Contrasts and links}
+All $B_{Ji}$ in Section 7a are rounded down at scale $10^9$. Form an interval for $g_i$ using the two bounds on $A_J$. Use $g_i^+$ for a lower $c_i$. Write $A_{J,r}$ for the root sum at binary depth $r$, so $A_{J,0}=A_J$. Summation by parts gives
+\[
+ V_J=\sum_{r\ge1}2^{-r-1}A_{J,r},\quad p_J=V_J-A_J/2,\quad
+ R_J^-=\sum_{i\perp J}q_i^-B_{Ji}.
+\]
+Bound $Z_*+\sum K_Jp_J$ by $\sum[(K_J/2-R_J^-)A_J+K_JV_J]$, choosing the endpoint of $A_J$ by its sign in the sum. Section 9k reports the improvement over enclosing each increment and $Z_*$ separately. Use $V_J^+-A_J^-/2$ also before subtracting the retained later weights.
+
+In the balance vector use $(1-g_i^-)q_i^-$ rounded down and allow an error $q_i^-(g_i^+-g_i^-)+2/S$. For the adjusted parity use $m_{ij}=2(A_1)_{ij}$ on old-later entries and check its row sum against $q_i^-$ times the available coefficient rounded down. A later comparison at a higher depth does not receive this adjustment.
+
+An auxiliary row is either a coordinate vector or the two-term rational vector in (10). The verifier expands every outer product in (12) exactly before rounding. For each contribution to a symmetric pair of off-diagonal entries it floors the value, subtracting one unit from each incident diagonal if division leaves a remainder. This is a decrease in positive semidefinite order by $2|xy|\le x^2+y^2$. Diagonal contributions are floored separately. Triple costs and multipliers are charged at their full integer values.
+
+\topic{One-sided elimination}
+In dimension $n$ the dense check adds the rank-one term entry by entry, reducing the diagonal by $n$ units to cover rounding. Eliminate positive pivots by Schur complements. Truncate the multiplier in $A_{ij}-A_{ik}A_{kj}/A_{kk}$ at scale $H$ and round the product down. Each retained entry has magnitude below $H$, so the error is below two. Subtracting twice the remaining dimension on the diagonal dominates these errors. Every computed form is below its exact target in positive semidefinite order.
+
+The dense test in \code{dense.cpp} first applies an exact positive diagonal congruence, including the rank term. Each scale factor is a power of two chosen using the diagonal plus the upper rounded rank diagonal. This changes the units of the elimination errors without modifying any certified price. Use $H=2^{52}$ for this test and the pooled sparse calculation, $2^{49}$ for the ordinary sparse calculation. Products use signed 128-bit integers with range checks.
+
+\newpage
+\head{14b}{Sparse elimination and pooled supports}
+For the sparse alternative, let $A$ be the integer part of the desired form excluding the rank term. Write $u$ for the integer vector of weights, $r$ for the nonnegative exponent with $\alpha=2^{-r}$. The rank term in integer units is $uu\tr/2^{60+r}$. Use the following bordered matrix with $b=0$ ordinarily and $b=3$ for the tests in A and B
+\[
+          \begin{pmatrix}
+             -2^{32+r+b} & u\tr/2^{14-b}\\
+             u/2^{14-b} & 2^b A
+          \end{pmatrix}.
+\]
+Rounding each entry down and subtracting $n+1$ on the diagonal gives a matrix below it in positive semidefinite order. The leading entry stays negative. Eliminate positive interior pivots first, applying the error rule of Section 14a to the active entries only. When $k$ active variables remain after removing the border, round the Schur complement at this negative pivot entrywise towards zero, subtract $k$ on the diagonal, and finish with positive pivots.
+
+This proves at most one negative direction for the original bordered form. Indeed the lower estimate at every step has at most one by backward induction, and increasing a form cannot add negative directions. Eliminating the exact negative border gives the desired positive semidefinite form. The permutation by support size and the choice of when to remove the border affect runtime and rounding slack only.
+
+\topic{Representing more supports with the same matrix size}
+For a larger initial block one may retain two fixed lists of masks, one for old and one for later vertices. At each depth discard every raw edge or link involving an omitted mask. Pool those omitted vertices on each side into one extra vertex at the same depth, using their sum of rounded balance weights and the law averaged with those weights. Zero total weight can use any null law. This preserves the weighted contrast vector simultaneously at every level. The pool has the unit bounds of (9) and satisfies (S).
+
+The pooled vertex receives no old deficit payment. Use no reserve there, and ignore the nonnegative gain from its diagonal beyond the unit bound. The check retains \emph{all} supports in $G_*$, the contrast errors and the scalar deduction. Only the graph and the representation of the balance vector change. On both sides $2047$ individually priced masks and one pool give $2\cdot4\cdot2048=16384$ vertices at three tested depths.

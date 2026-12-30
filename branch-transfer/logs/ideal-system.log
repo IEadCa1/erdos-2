@@ -1,0 +1,13 @@
+Axis (2,) labelled ideals 4 types 3 local rows 1
+Axis (3,) labelled ideals 8 types 4 local rows 2
+Axis (4,) labelled ideals 16 types 5 local rows 3
+Axis (2, 2) labelled ideals 25 types 10 local rows 10
+Axis (3, 2) labelled ideals 125 types 20 local rows 34
+Axis (2, 3) labelled ideals 81 types 15 local rows 20
+Axis (3, 3) labelled ideals 729 types 35 local rows 80
+Axis (2, 2, 2) labelled ideals 676 types 66 local rows 201
+Axes ((2, 2), (3,)) variables 40 rows 60 losses 6
+Axes ((2, 2), (3, 3)) variables 350 rows 1150 losses 9
+Axes ((2, 2, 2), (3,)) variables 264 rows 936 losses 8
+Axes ((2,), (3,), (5,)) variables 72 rows 108 losses 8
+PASS complete submodular ideal constraints

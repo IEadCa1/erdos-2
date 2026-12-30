@@ -1,0 +1,21 @@
+\newpage
+\head{9j.6}{Use only what the matrices leave available}
+The preceding argument also works on an ordinary pair that the certificate uses only in part. This permits a scalar improvement without changing the graph. We compute the available amount from the submitted integers using \code{allocation.py}. There is no search in this calculation.
+
+\topic{The price that still has to be paid}
+Fix an old group $i$ and a hit group $j$ at 5 or 7. Set $T_0=10^9$, and write $b/T_0^2,c/T_0^2$ for the ordinary coefficients before and after the binary capacity check. Take $c=0$ if both depths exceed $D$. On the 5-hit there may be an additional, nonnegative assignment coefficient $w$ from Section 9j. Keep it unchanged.
+
+Let $q,f$ be the old and later lower masses, as integers in units $1/S$. With $s=\fl{qf/(2S)}$, the original off-diagonal capacity is $\fl{s(c/T_0^2+w)}$. Use the smaller ordinary numerator
+\[
+                  z=\min(c,\lceil hT_0^2/s\rceil)
+\]
+for a request $h$, zero at an absent request or $s=0$. At a first-level edge used in full keep $z=c$. Use zero on a pair discarded by pooling. If $z<c$ and $s>0$, the ordinary part already pays $h$. Otherwise the original capacity suffices. Check the edge list independently as in Section 14, including the cap on the second replay.
+
+\topic{Two different differences}
+At actual later depths $e\ge2$ the amount $(b-z)/T_0^2$ can pay for reducing the load as in Section 9j.5. Use the original load in the assignment term at 5 and in its reserve for 7. The reduction only changes the scalar mean.
+
+The sign check using upper allowances has freed
+\[
+         L=\sum_i 2^{\min(e,d_i)}q_i^+\,(c_i-z_i)/T_0^2 ,
+\]
+where $c_i,z_i$ here are those integer numerators for the pair. If $a$ was the old scalar coefficient, we may use the improved mean up to $a+L/k_p$, keeping $a$ if better. This compares two capacity checks on the same upper allowances. The increase at the miss support is harmless. The original deep-only correction is included just once.

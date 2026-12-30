@@ -1,0 +1,7 @@
+Modulus 6 base 2 orders (3,) reference 0 light 1 heavy 2
+Modulus 8 base 2 orders (2, 4) reference 0 light 1 heavy 2
+Modulus 12 base 2 orders (2, 3) reference 0 light 1 heavy 2
+Modulus 9 base 3 orders (3,) reference 0 light 1 heavy 2
+Modulus 12 base 3 orders (2, 4) reference 0 light 1 heavy 2
+Modulus 12 base 4 orders (3,) reference 0 light 1 heavy 2
+PASS all-root separation on six tables, transform against the inverse

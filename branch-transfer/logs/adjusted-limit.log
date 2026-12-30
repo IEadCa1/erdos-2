@@ -1,0 +1,41 @@
+Bias magnitude 6/13 adjusted parity allowed True
+Old even mass meeting 3 upper 0.0990459699187298
+Minimum effective weight lower 0.4719054308368797
+Mixed comparison, initial primes (2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41) Q upper 0.7485844497875319
+10 groups done
+20 groups done
+30 groups done
+40 groups done
+50 groups done
+60 groups done
+70 groups done
+80 groups done
+90 groups done
+100 groups done
+110 groups done
+120 groups done
+130 groups done
+140 groups done
+150 groups done
+160 groups done
+170 groups done
+180 groups done
+190 groups done
+200 groups done
+210 groups done
+220 groups done
+230 groups done
+primes 16329, odd roots 233977, groups 239
+initial adjustment / S = -30070966768305214 / 1152921504606846976
+through 113 cumulative signed price / S = 264233265538795051 / 1152921504606846976
+through 353 cumulative signed price / S = 535414251728093376 / 1152921504606846976
+through 997 cumulative signed price / S = 705850926576036188 / 1152921504606846976
+through 4999 cumulative signed price / S = 825968399946255644 / 1152921504606846976
+through 9973 cumulative signed price / S = 847398007272950797 / 1152921504606846976
+through 179999 cumulative signed price / S = 869457596748765073 / 1152921504606846976
+uniform lower numerator = 869457596748765073
+Adjusted weighted comparison lower 0.7541342522232293
+Case residual lower 0.0004367939077331
+Old-old allowance upper 0.0051130085279644
+Residual lower 0.0004367939077331
+PASS for the stated mixed comparison only. No lower bound on C90 follows.

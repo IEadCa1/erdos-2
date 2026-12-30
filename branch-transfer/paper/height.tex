@@ -1,0 +1,78 @@
+\newpage
+\head{H1}{A comparison with a missing binary digit}
+Assume $K=10001$. Delete all rows divisible by 128, without any condition on their largest prime. Use the original moduli on the rest. In the scaled distortion measure determined by the retained list we claim that the uncovered mass exceeds $E=\HeightLoss$.
+
+\topic{Complete within a cap}
+Take the initial primes through 31 and use $L=239999$. Every retained row has binary exponent at most six. Let $\widehat Q$ be the avoidance polynomial with precisely those allowances. It is at least $Q$ by the recurrence at 2, since the odd block is unchanged. The odd normalization $\lambda=Q_O/s_O$ is unchanged. The scaled mass of the surviving old points is $\widehat Q+h$ for the deficit $h$ on permitted rows.
+
+At binary exponent $r$ evaluate each ordinary finite root entry at $j=\min(r,6)$. This uses exactly the permitted divisors on that root. Keep the linear slope $\Lambda$ in the integer units of the root grid. At support of first moment $M$ increase the discount at $j$ by $\lfloor(r-j)M\Lambda\rfloor$. Subtraction from the envelope at $r$ gives an upper bound at $j$. Keep the usual first-moment upper estimate above 28. All actual increments above six vanish. The steps through Section 9j.6 apply, omitting 9j.7.
+
+\topic{Two bounds for the same tail}
+Let $U$ be the unrestricted scalar tail above this shorter horizon, with the rates of this calculation. A valid bound is $(1+h/\widehat Q)\widehat U$, where $\widehat U=U\widehat Q/Q$, by Section 5 applied with the larger old allowances. Keep that value for all price and balance calculations.
+
+Independently use the new initial weights for the capped product. The binary multiplier is $j+1$ with probabilities $2^{-j-1}$ for $j=0,\ldots,5$ and $1/64$ at six. Use weights for a miss at zero and a hit otherwise. Average retained probabilities down, and first and third moments up. The later scalar recurrence of Sections 14 and 14c gives a tail $\widehat U'$ in this normalization. Take the saving $\widehat U-\widehat U'$ only in the final deduction. Its multiplier is at least one.
+
+\newpage
+\head{H2}{Allow uncovered mass in every branch}
+Extend the law through all primes of the original list, using only the retained rows in forming the distortion kernels. Scale by $\lambda$ as before. Suppose that mass at most $E$ remains uncovered. At every surviving old point the sum of conditional bad probabilities and the conditional probability of remaining uncovered is at least one.
+
+This last term thus contributes a nonnegative measure of total at most $E$, independently of $h$. Add $E$ to $G_*$. Add $2E$ to each contrast bound before recomputing the adjustment in Section 7d. Indeed the mass of the possible excess increases by at most $E$, and the signed integral of the new measure has absolute value at most $E$. All the other charges and the matrices remain unchanged.
+
+\begin{center}\small
+\begin{tabular}{@{}lr@{}}\toprule
+Quantity & Directed value\\\midrule
+Capped survival $\widehat Q$, lower & $\HeightQ$\\
+Last tail saving, lower & $\HeightSave$\\
+Required excess $G_*+E$, upper & $\HeightGap$\\
+Total deduction, lower & $\HeightScore$\\
+Endpoint, upper & $\HeightEnd$\\\bottomrule
+\end{tabular}
+\end{center}
+Thus the retained list must leave mass \emph{greater} than $E$. The files \code{height.py} and \code{binary_tail.py} implement this test with the separate schedule \code{height128.txt}. Both matrix algorithms use 8\,192 vertices.
+
+\topic{Two copies of the same projected point}
+The law and the uncovered event ignore every binary digit after the sixth. At each parent modulo 64 choose either child as left. On the projected uncovered points take both children, with independent uniform higher suffixes. Assign one actual deleted hit on each side. Give this joint distribution half the original mass so that each side has its correct restricted marginal.
+
+This is a flow of value greater than $E/2$ on a bipartite graph. Partners have equal labels modulo 64, different labels modulo 128 and compatibility at every common odd prime power. This time the graph uses all original deleted rows. The matching conclusion also holds under any fixed shift of the kind in E5.
+
+\newpage
+\head{H3}{How many partners are needed?}
+A vertex $i=m/128\ge79$ has price $w_i=(128i)^{-1}\prod_{p\mid i,\,p>31}c_p$. It bounds incident flow by the conditional density estimate. The price of an edge $ij$ is
+\[
+                   w_{ij}=w_i w_j/w_g,\qquad
+                g=\text{odd part of }\gcd(i,j).
+\]
+Indeed the odd prescriptions jointly use their least common multiple. The binary suffixes are independent. Their common parent costs $1/64$ and we used the additional factor $1/2$.
+
+Every vertex cover has price greater than $E/2$. Sorting gives at least $\HeightPairs$ vertices, hence that many disjoint compatible pairs. For one fixed odd part, all possible powers of two cost at most twice the first price. Sorting these first prices similarly requires at least $\HeightParts$ distinct odd parts.
+
+\topic{Charging the possible edges}
+Suppose there are at most $N$ vertices. For $t>0$ pay the fraction $\alpha_i=\min(1,t/w_i)$ at vertex $i$, costing at most $t$. On the remaining edges pay at most $r_{ij}=w_{ij}(1-\alpha_i-\alpha_j)_+$. There are at most $\lfloor N^2/4\rfloor$ used edges. For $\tau\ge0$ pay this number times $\tau$ and put $d_{ij}=(r_{ij}-\tau)_+$. On any triangle remove a common amount $\rho$ from all three $d$ values, keeping them nonnegative. At most two of its edges are used. Iterating with the remaining amounts gives
+\[
+    E/2<Nt+\lfloor N^2/4\rfloor\tau+
+        \sum_{i<j}(r_{ij}-\tau)_+-\sum_{\triangle}\rho_{\triangle}.
+\]
+Beyond index 1000 the one-prime bound $(1000/489)/(128\cdot1001)$ and the bound $(1000/489)^2/(128\cdot37\cdot41)$ for two or more are below $22\cdot10^{-6}$. Use $t$ at least this large. Only the finite table can leave positive residual edges. Round these up to units of $10^{-15}$, then choose the edge fee and pack triangles as in \code{partners.py}.
+
+
+\newpage
+\head{H4}{Charging the degree of a possible partner}
+The uniform edge fees of H3 force at least 19 vertices. We can do slightly better by using the matching a second time. If the proposed count is $N$ and a matching of size $k$ is required, each part has at least $k$ vertices. Every degree is thus at most $D=N-k$.
+
+\topic{An allowance on every incident edge}
+Choose numbers $0\le a_i\le1$, $b_i\ge0$ and a common amount $T\ge22\cdot10^{-6}$. The fraction $a_i$ of incident flow costs at most $a_iw_i$. From each remaining edge charge let the endpoint $i$ absorb up to $b_i$, totaling at most $Db_i$ there. The vertex part of the resulting upper bound is
+\[
+                     NT+\sum_i(a_iw_i+Db_i-T)_+ .
+\]
+The excesses are paid even on absent vertices. The remaining edge bound before the triangle operation is
+\[
+                   \sum_{i<j}\big(w_{ij}(1-a_i-a_j)-b_i-b_j\big)_+ .
+\]
+Apply H3 with zero common edge fee to this sum. Use $a_i=1$, $b_i=0$ on every unlisted index. Only the finite table can contribute an excess. All inputs and upward rounded charges in this calculation are in units of $10^{-15}$.
+
+\topic{The last test}
+At $N=19$ use $k=8$ and $D=11$. The proposed coefficients are in \code{partners.txt}. The vertex upper bound is $0.0007040757552130$ and the remaining edge bound is $0.0000397104661570$. Thus the total is at most $0.0007437862213700$, below the required $E/2$. The verifier recomputes both bounds and the triangle packing from the individual rates. The linear program used to find the coefficients is not used to verify them.
+
+\panel{At least $\HeightRows$ original moduli must be divisible by 128. In particular the exponent of 2 is at least seven. The product estimate of Section 10a therefore doubles to $\RankStrong$, since no fold onto 2 is needed.}
+
+This is a statement about the original list. No bound on the largest prime of a participating row is used.

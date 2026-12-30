@@ -1,0 +1,558 @@
+% XeLaTeX, two passes. The figures are drawn directly in TikZ.
+\documentclass[UTF8,12pt,a4paper,fontset=fandol,scheme=plain]{ctexart}
+\usepackage[left=27mm,right=27mm,top=25mm,bottom=24mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,booktabs,array,enumitem,xcolor}
+\usepackage[unicode,colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{182F45}
+\definecolor{sea}{HTML}{006B63}
+\definecolor{pale}{HTML}{EAF4F2}
+\definecolor{slate}{HTML}{466174}
+\definecolor{brick}{HTML}{934221}
+\hypersetup{urlcolor=sea,linkcolor=sea,pdftitle={一棵余数树和一个数位的联合定价},pdfsubject={Erdős 第 2 题的计算机辅助研究草稿}}
+\setmainfont{texgyrepagella-regular.otf}[BoldFont=texgyrepagella-bold.otf,ItalicFont=texgyrepagella-italic.otf]
+\setsansfont{texgyreheros-regular.otf}[BoldFont=texgyreheros-bold.otf]
+\setmonofont{lmmono10-regular.otf}[Scale=.95]
+\usepackage{fancyhdr,tikz}
+\definecolor{water}{HTML}{356B91}
+\definecolor{light}{HTML}{F5F8FA}
+\definecolor{linegray}{HTML}{D3E1E6}
+\setlength{\headheight}{18pt}
+\setlength{\headsep}{10pt}
+\setlength{\footskip}{35pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\color{sea}\sffamily\scriptsize 一棵余数树和一个数位的联合定价}
+\fancyhead[R]{\color{slate}\sffamily\scriptsize ERDŐS 2 \quad / \quad 90a}
+\fancyfoot[L]{\color{slate}\sffamily\scriptsize 离散数学笔记\qquad 研究草稿}
+\fancyfoot[R]{\color{sea}\sffamily\bfseries\small\thepage}
+\renewcommand{\headrulewidth}{0.2pt}
+\renewcommand{\footrulewidth}{0.2pt}
+\newcommand{\en}[1]{{\sffamily\bfseries\small\color{sea}#1}}
+\newcommand{\pa}[2]{\emphzh{#1}\quad #2}
+\newcommand{\bit}[1]{\mathsf{#1}}
+\newcommand{\loss}{\mathcal L}
+\newcommand{\upset}{\mathcal U}
+\newcommand{\freq}{\operatorname{ht}}
+\newcommand{\card}[1]{\lvert#1\rvert}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7pt}
+\setlength{\emergencystretch}{2em}
+\linespread{1.29}
+\raggedbottom
+\newcommand{\head}[2]{\newpage\phantomsection\pdfbookmark[1]{#2}{sec#1}{\Large\sffamily\bfseries\color{sea}#1\hspace{.75em}#2\par}\vspace{4pt}}
+\newcommand{\subt}[1]{\par\vspace{3pt}{\sffamily\bfseries\color{slate}#1}\par\nobreak\vspace{-2pt}}
+\newcommand{\panel}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\colorbox{pale}{\begin{minipage}{\dimexpr\linewidth-18pt\relax}#1\end{minipage}}\endgroup\par}
+\newcommand{\emphzh}[1]{{\sffamily\bfseries\color{sea}#1}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\pos}[1]{\left(#1\right)_{+}}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\fl}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\repo}{https://github.com/IEadCa1/erdos-2/tree/52f907582de7ee0c6eed0a1bc4497803ee452b6e}
+
+\begin{document}
+\color{ink}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\setlength{\jot}{3pt}
+
+
+\newcommand{\cost}{\mathcal C}
+\newcommand{\Popt}{\mathcal P}
+\newcommand{\lost}{D_{\rm del}}
+\newcommand{\blank}{\varnothing}
+\newcommand{\bds}{\mathcal B}
+\newcommand{\rowcell}[4]{\fill[#3] (#1,#2) rectangle +(1,1);
+\node[font=\sffamily\bfseries,text=white] at (#1+.5,#2+.5){#4};}
+\phantomsection\pdfbookmark[1]{一张表的两个答案}{front}
+{\en{加权重排 \quad 第四册}\par}
+\vspace{6pt}
+{\fontsize{23}{31}\selectfont\sffamily\bfseries 一棵余数树和一个数位的联合定价\par}
+{\sffamily\color{slate}从模二十四的一张表开始，推到任意深度\par}
+
+左图中每一行是模八余数，每一列是模三余数。数字是权重，空白格的权重为零。给完整的重排损失留四个单位的预算。
+
+\begin{center}
+\begin{tikzpicture}[x=.71cm,y=.71cm]
+\fill[light](0,0)rectangle(3,8);
+\foreach \r in {0,...,7}\node[left,text=slate]at(0,7.5-\r){\r};
+\foreach \j in {0,1,2}\node[above,text=slate]at(\j+.5,8){\j};
+\foreach \x/\y in {2/7,2/4,0/3,1/2,2/2}\rowcell{\x}{\y}{water}{1}
+\foreach \x/\y in {0/6,1/6,0/5,1/4,2/3,0/1,1/0}\rowcell{\x}{\y}{sea}{2}
+\foreach \r in {0,...,8}\draw[white,thick](0,\r)--(3,\r);
+\foreach \j in {0,...,3}\draw[white,thick](\j,0)--(\j,8);
+\node[above,text=slate,font=\scriptsize\sffamily] at(1.5,9){模三};
+\node[rotate=90,text=slate,font=\scriptsize\sffamily]at(-2,4){模八};
+\begin{scope}[shift={(5,0)}]
+\node[anchor=west,text=slate,font=\sffamily\bfseries]at(0,7.9){要回答两个不同的问题};
+\fill[pale,rounded corners=3](0,4.7)rectangle(12.5,7.1);
+\node[anchor=west] at(.35,6.3){删掉若干个格子，把价格降到零};
+\node[anchor=west] at(.35,5.4){最少要删去多少权重？};
+\node[text=sea,font=\bfseries\large]at(11.15,5.4){$3$};
+\fill[light,rounded corners=3](0,1.8)rectangle(12.5,4.2);
+\node[anchor=west] at(.35,3.4){保留原表，使用同一个重排预算};
+\node[anchor=west] at(.35,2.5){能保证多大的联合价格？};
+\node[text=water,font=\bfseries\large]at(11.15,2.5){$5/2$};
+\node[anchor=west,text=slate,font=\small] at(0,.8){第 8、9 节分别给出下界和取等例子。};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
+四格或十二格时，可以列出所有线性式。余数树再长一些，直接列出整棵树的所有理想很快就不现实。本册给一个新做法，把计算移回树的节点和边。在模三这一轴上，每个节点只记四个数。
+
+\panel{当预算至少是最大的行和时，线性规划给出最优联合价格。对二进制树和模三，最省的整格删除费用至多是最优价格的 $4/3$。模四已经能取等。}
+
+\vfill
+{\small\color{slate}Erdős 第 2 题研究手稿\quad 2026 年 12 月 29 日\par
+以下价格以总和为单位。本页的 $5/2$ 换成均匀平均的系数为 $5/48$。}
+
+\head{1}{价格是哪个不等式里的系数}
+第一轴是一棵有根的余数树，同一层的分支数相同，所有叶子都在最后一层。记叶数为 $n$。从最低位往上读，第一位可以是奇偶性，前两位可以是模四余数。第二轴只保留一个数位，有 $q$ 种取值，以下称为颜色。
+
+\subt{理想和路径}
+除根以外的每个节点都对应一个标记。一个集合只要包含某个标记就包含它的所有非根祖先，便称为理想。叶子 $x$ 的路径记为 $P_x$，从根到第 $i$ 层的全部标记记为 $C_i$。颜色轴的理想就是任意一个颜色子集。
+
+在理想对上定义两个实函数 $R,N$，分别表示另一个坐标保留真实标签、改用嵌套标签时的费用。我们只假定 $D=N-R\ge0$，并且在每个坐标固定另一个理想后，两个函数都满足超模不等式
+\[
+              F(U)+F(V)\le F(U\cap V)+F(U\cup V).
+\]
+两个空理想构成的目标记为 $O$。
+
+\subt{整张表只有一份重排预算}
+第 $i$ 层有 $n_i$ 个节点。置 $b_i=n/n_i-n/n_{i+1}$，最后一层改用 $b_i=1$。令 $Q$ 是全部颜色，完整的重排损失为
+\[
+ L(N)=\sum_i b_i\big[(q-1)N(C_i,\blank)+N(C_i,Q)\big]
+                         -\sum_{x,j}N(P_x,\{j\}).
+\]
+给定非负预算 $a$ 和非负权重 $w_{xj}$。要找的 $\cost_a(w)$ 是使下式对所有 $R,N$ 都成立的最大 $c$，
+\[
+        aL(N)+\sum_{x,j}w_{xj}D(P_x,\{j\})\ \ge\ cD(O).
+\]
+当 $a=0$，取 $R=0,\ N=\one_O$ 就能看出答案为零。
+
+\head{2}{沿一条边离开当前路径}
+记 $o$ 为根，$L_v$ 为节点 $v$ 下方的全部叶子。每个叶子再连出一条边，通向没有叶子的树外节点。对每条边 $e=(v,u)$，看从 $v$ 开始却不沿这条边走下去的那些叶子。
+\[
+         d_e=|L_v|-|L_u|,\qquad
+         U_{ej}=\sum_{x\in L_v\setminus L_u} w_{xj}.
+\]
+
+\begin{center}
+\begin{tikzpicture}[x=1.75cm,y=1.18cm,every node/.style={font=\small}]
+\fill[pale,rounded corners=5](-3.6,-.28)rectangle(-.4,2.14);
+\foreach \x in {-3,-1,1,3}{
+ \draw[slate] (\x,1)--(\x-.5,0);
+ \draw[slate] (\x,1)--(\x+.5,0);}
+\foreach \x in {-2,2}{
+ \draw[slate] (\x,2)--(\x-1,1);
+ \draw[slate] (\x,2)--(\x+1,1);}
+\draw[slate](0,3)--(-2,2);
+\draw[sea,very thick,->](0,3)--(2,2);
+\foreach \x/\lab in {-3.5/0,-2.5/4,-1.5/2,-.5/6,.5/1,1.5/5,2.5/3,3.5/7}
+ \node[draw=linegray,fill=white,circle,inner sep=3pt]at(\x,0){\lab};
+\foreach \x/\lab in {-3/0,-1/2,1/1,3/3}
+ \node[fill=white,draw=linegray,rounded corners=2]at(\x,1){$\lab\bmod4$};
+\node[fill=sea,text=white,rounded corners=3]at(-2,2){偶};
+\node[fill=water,text=white,rounded corners=3]at(2,2){奇};
+\node[fill=white,draw=slate,circle,inner sep=3pt]at(0,3){$o$};
+\node[above,text=sea]at(1.22,2.75){$e$};
+\node[text=sea]at(-2,-.72){这条边可用的四行};
+\end{tikzpicture}
+\end{center}
+
+例如，图中从根指向奇支的边，使用的是\emphzh{偶数行}的总量。由第一页可读出
+\[
+           d_e=4,\qquad (U_{e0},U_{e1},U_{e2})=(5,0,3).
+\]
+从模四余数 0 指向模八余数 0 的边，使用的是余数 4 那一行。叶子出树的边只使用它自己的权重。
+
+\panel{沿着任意一条从根到树外的路径走，依次留下的叶子集合互不相交，合起来恰好是整张表。路径最后那条出树边不能省去。}
+
+\head{3}{每个节点记四个数}
+对每个含有至少两个颜色的集合 $B$，在节点 $v$ 给出非负数 $x_{vB}$。树外节点的这些数全部为零。在模三时需要记的就是
+\[
+                x_{v,01},\quad x_{v,02},\quad x_{v,12},\quad x_{v,012}.
+\]
+这里 $01$ 是颜色集合 $\{0,1\}$ 的简写。对每条边 $e=(v,u)$ 要求
+\[
+ y_{eB}=x_{vB}-x_{uB}\ge0,\qquad
+                 \sum_{B\ni j} y_{eB}\le U_{ej}.
+\]
+同一组颜色一起使用一份量。把 $B$ 中的颜色逐个取交并，得到一个 $B$ 和 $|B|-1$ 个空颜色集合。于是定义
+\[
+             F_v=\sum_{|B|\ge2} (|B|-1)x_{vB}.
+\]
+
+\subt{优化目标}
+在根的各条出边中取最小差，再在满足约束的所有数表中取最大值，
+\[
+                 \Popt(w)=\max_x\min_{o\to u}(F_o-F_u).
+\]
+用一个非负变量 $c$，加上每个 $c\le F_o-F_u$，这就是线性规划。设原树有 $V$ 个节点，包含根。全部变量的个数是
+\[
+                 1+(2^q-q-1)V.
+\]
+第一页只需要 $1+4\cdot15=61$ 个变量。
+
+\subt{主结论}
+\panel{任意预算都满足 $\cost_a(w)\le\Popt(w)$。只要 $a\ge\max_x\sum_j w_{xj}$，就有 $\cost_a(w)=\Popt(w)$。具体的下界证书有时用更少的预算就能成立。}
+
+保留四个数是因为第二轴只有三种颜色。第一轴可以有任意多层，可以逐层改变分支数。
+
+\head{4}{路径给最小值，链给最大值}
+固定一个颜色理想，只看第一轴。给若干理想各放一些非负质量。总质量记在根，每个标记处的数是所有含这个标记的理想的质量之和。
+
+\subt{怎样把一列数还原成理想}
+从根到下方，各节点的数一定不增加。反过来，给定这样的一列数 $m_v$，把水平线 $t$ 从零升到 $m_o$，每次选取所有 $m_v\ge t$ 的非根节点。这些理想按包含关系排成链。对 $t$ 积分，每个标记的质量都是指定的 $m_v$。
+
+\subt{为什么链的费用最大}
+设函数 $f$ 超模。按 $m_v$ 从大到小排列标记，平局时祖先在前。对一个给定理想，照此顺序只插入它自己的标记。每次插入的费用增量，不超过所有排在前面的标记都在场时的增量。把它们乘上各自的出现质量 $m_v$，加上 $m_o f(\blank)$，得到的正好是上面那条链的总费用。
+
+\subt{为什么原来的路径最省}
+如果每个节点的质量恰好来自它下方各叶子的权重之和，则沿原路径分配这些权重给出最小总费用。原因是插入节点 $u$ 时，其父亲 $v$ 和全部祖先必须已经在场。费用增量至少为
+\[
+                       f(P_u)-f(P_v).
+\]
+把增量乘以 $m_u$，再按每个叶子的原权重求和。沿路相邻的两项抵消，留下的就是原路径总费用。
+
+\panel{两种排序都保持总质量和每个标记的出现质量。一开始用路径的极小性来安排不同颜色，最后再用链的极大性来结算所有层。}
+
+\head{5}{第一遍先把空颜色取出来}
+把第 3 节各个节点的数补成所有\emphzh{非空}颜色子集上的数。单色用每一列的剩余量补齐，
+\[
+ x_{v,\{j\}}=\sum_{x\in L_v}w_{xj}
+                  -\sum_{\substack{B\ni j\\|B|\ge2}}x_{vB}.
+\]
+边上的约束正好保证它们从根往下不增加。树外为零，所以每个节点都非负。给每个非空 $B$ 构造一条带质量的理想链 $\nu_B$，让它在各个节点的数是 $x_{vB}$。
+
+\subt{同一份量在同一个理想处相会}
+对颜色 $j$，把包含它的所有 $\nu_B$ 加起来。总量和标记质量都与原表第 $j$ 列完全相符。由路径极小性，按这批理想分配 $R$，只会把原费用往上推。
+
+固定 $\nu_B$ 中的一个理想 $X$。在它的旁边已经聚齐了 $B$ 中的全部单色。颜色每次取交并，会产生一个新的空颜色。最终剩下一个 $(X,B)$ 和 $|B|-1$ 份 $(X,\blank)$。于是
+\[
+\begin{aligned}
+ \sum_{x,j} w_{xj}R(P_x,\{j\})\ \le\
+ &\sum_{B\ne\blank}\int R(X,B)\,d\nu_B\\
+ &+\int R(X,\blank)\,d\pi,\qquad
+ \pi=\sum_{B\ne\blank}(|B|-1)\nu_B .
+\end{aligned}
+\]
+
+\subt{什么时候两个坐标一起变成空集}
+最后那批空颜色的标记质量正是 $F_v$。把它单独排成链。水平线越过第一层的最大值以后，树上也只剩空理想。得到目标 $O$ 的质量为
+\[
+                         F_o-\max_{o\to u}F_u .
+\]
+现在统一把 $R$ 换成 $N$。所有地方的费用都不降低，目标处至少增加 $cD(O)$。
+
+\head{6}{补上余下的颜色，核算真实预算}
+令 $M_v=\sum_{B\ne\blank}x_{vB}$。每加入一组颜色 $B$，用掉 $|B|$ 个单色，只留下一个非空集合，所以
+\[
+ M_v=\sum_{j}\sum_{x\in L_v}w_{xj}-F_v.
+\]
+给这一份下界证书定义实际足够的预算
+\[
+                 a_*=\max_{e=(v,u)}\frac{M_v-M_u}{d_e}.
+\]
+若 $a\ge a_*$，则 $r_v=a|L_v|-M_v$ 从根往下不增加，直到树外为零。令 $\xi$ 为拥有这些标记质量的理想链。对叶子有 $w_{xj}\le M_x\le a$。
+
+\subt{怎样补到同一个位置}
+每一列在叶子 $x$ 还保留了 $a-w_{xj}$ 的质量。把这一列的余量安排在
+\[
+                     \xi+\sum_{\substack{B\ne\blank\\j\notin B}}\nu_B
+\]
+上，标记数和总量都正确。由路径极小性，改变分布只会增加 $N$ 的总和。这样每份 $(X,B)$ 都准确收到了缺少的其余单色。合并后成为一份全色和 $q-|B|$ 份空色。$\xi$ 处也可把全部单色合并。
+
+\subt{结算两批质量}
+在节点 $v$，全色的标记量为 $r_v+M_v=a|L_v|$。算上第一遍已经排好的空色，空色的标记量为
+\[
+          F_v+(q-1)r_v+\sum_{B\ne\blank}(q-|B|)x_{vB}
+                                      =(q-1)a|L_v|.
+\]
+分别排成链，就得到第 1 节的完整重排项。每条边上的 $M_v-M_u$ 不超过对应叶子上的总权重，因此 $a_*\le\max_x\sum_jw_{xj}$。如果预算不够，可以把整份证书和权重按 $a/a_*$ 缩小，原权重更大，仍能使用缩小后的下界。
+
+\head{7}{用一棵树的边界证明上界}
+给每条边每种颜色一个非负价格 $p_{ej}$。根的各条出边还各有一个非负数 $\lambda_e$，总和为一，其他边上这个数为零。对任意理想 $X$ 把根也算进去，记 $\partial X$ 为从里面走到外面的所有边。
+
+\begin{center}
+\begin{tikzpicture}[x=1.42cm,y=.92cm,every node/.style={font=\small}]
+\foreach \x/\y/\u/\v/\c in {0/2/-2/1/sea,0/2/2/1/brick,-2/1/-3/0/brick,-2/1/-1/0/sea,2/1/1/0/linegray,2/1/3/0/linegray,-3/0/-3/-1/linegray,-1/0/-1/-1/brick,1/0/1/-1/linegray,3/0/3/-1/linegray}
+ \draw[very thick,\c,->](\x,\y)--(\u,\v);
+\foreach \x/\y/\lab/\c in {0/2/$o$/sea,-2/1/偶/sea,-1/0/2/sea,2/1/奇/slate,-3/0/0/slate,1/0/1/slate,3/0/3/slate}
+ \node[fill=\c,text=white,rounded corners=3,inner sep=3pt]at(\x,\y){\lab};
+\foreach \x in {-3,-1,1,3}\node[fill=white,text=slate]at(\x,-1.2){$\bot$};
+\node[text=brick] at(0.05,-.51){边界};
+\end{tikzpicture}
+\end{center}
+
+对每个 $X$ 和每个颜色集合 $Y$，检查
+\[
+ H(X,Y)=\sum_{e\in\partial X}
+       \left[\sum_{j\in Y}p_{ej}-(|Y|-1)\lambda_e\right]\ge0.
+\]
+边界指示量等于起点的指示量减终点的指示量。因此 $H$ 对每个坐标分别都是模函数，取交并时总和保持不变。又有 $H(O)=1$。取 $R=-H,N=0$，第 1 节的不等式立即给出
+\[
+                       \cost_a(w)\le\sum_{e,j}p_{ej}U_{ej}.
+\]
+对一个固定的 $Y$，从树底向上算最小边界费用。每条边可以直接付它的价格，或走进孩子并支付孩子下方的最小值。若通向树外只能选第一项。把各边的较小值加起来传给上一层。在根处检查结果非负就够了。
+
+\panel{对模三，八种颜色子集各遍历一次树，就能检查全部理想，不用把它们列出来。}
+
+\head{8}{第一页怎样得到五个半单位}
+把第一页的权重重列如下，行标为 $0,1,\ldots,7$。
+\[
+ W=\begin{pmatrix}
+ 0&0&1\\2&2&0\\2&0&0\\0&2&1\\1&0&2\\0&1&1\\2&0&0\\0&2&0
+ \end{pmatrix}.
+\]
+下表中的数已经乘了二，以便全部写成整数。空白位置和没有列出的节点一律为零。
+\begin{center}
+\begin{tabular}{lrrrrr}
+\toprule
+节点 & $01$ & $02$ & $12$ & $012$ & $2F_v$\\
+\midrule
+根 & 1&5&1& & 7\\
+偶 &  &2& & & 2\\
+奇 & 1& &1& & 2\\
+$0\bmod 4$ & &2& & &2\\
+$1\bmod 4$ & 1& & & &1\\
+$1\bmod 8$ & 1& & & &1\\
+$4\bmod 8$ & &2& & &2\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+比如从根进偶支，差额为 $(1,3,1,0)$。按颜色分摊，使用 $4,2,4$ 个半单位。原来的奇数行合计为 $(2,7,2)$，也就是 $4,14,4$ 个半单位，足以支付。进奇支时，差额为 $(0,5,0,0)$，只用到偶数行的第 0、2 列。
+
+两条根边都得到五个半单位。把各条边检查完，式中的实际所需预算为 $7/2$。原预算四足够，于是有
+\[
+                            \cost_4(W)\ge 5/2.
+\]
+
+\head{9}{只用五条边就把价格封在同一点}
+第 7 节的上界证书如下。表中没有列出的边取全零。这里已经恢复原来的单位。
+\begin{center}
+\begin{tabular}{llrrrr}
+\toprule
+起点&终点& $\lambda$ & $p_0$ & $p_1$ & $p_2$\\
+\midrule
+根&偶& $1/2$ & $1/2$ & 0 & $1/2$\\
+根&奇& $1/2$ & 0 & 1 & 0\\
+偶&$0\bmod4$ &0&0&0&$1/2$\\
+$0\bmod4$&$0\bmod8$ &0&$1/2$&0&0\\
+$0\bmod8$&树外 &0&$1/2$&0&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subt{不需要程序也可以核对}
+只含根时，边界颜色价格合计为 $(1/2,1,1/2)$。任选两个颜色之和至少为一，三个颜色之和为二。两个奇偶分支都进了理想时，边界上没有 $\lambda$，条件自动成立。
+
+只进入奇支时，边界上仍有 $(1/2,0,1/2)$，可以支付 $\lambda=1/2$。只进入偶支时，先有 $(0,1,0)$。沿着通往余数零的路径，总会在其余三条边中的某一条离开理想，于是第 0 或第 2 列至少再得到 $1/2$。所有子集的条件都成立。
+
+\subt{把费用算回来}
+第一条边在奇数行上花费 $(2+2)/2=2$。第二条边在偶数行上需要的中间列全是零。第三条边看第 2、6 行的末列，也都为零。第四条边在第 4 行花费 $1/2$。最后一条看第 0 行首列，价格为零。
+
+\panel{上界等于 $2+1/2=5/2$，和第 8 节得到的下界吻合。即使继续增加预算，价格也不会超过这一数字。}
+
+\head{10}{为什么总能给出等价的上界证书}
+这是有限线性规划的对偶性在树上的一种写法。第 3 节的目标变量为 $c\ge0$。对边上每种颜色的容量限制给出乘子 $p_{ej}$，对每个根边的条件 $c\le F_o-F_u$ 给出乘子 $\lambda_e$，再对每一项子节点不超过父节点的限制给一个乘子。全部乘子都非负。
+
+\subt{先归一化}
+在对偶里，$c$ 那一列要求根边的 $\lambda_e$ 之和至少为一。现在只需把它们按相同比例缩小到总和一。对含两个或更多颜色的 $B$，这一动作让根的边界费用变大。检查单色或空集的条件则只用非负性。
+
+\subt{把一整个理想的列相加}
+固定一个颜色集合 $B$，包含至少两个颜色。取一个理想，把根也包括在内。把所有这些节点上 $x_{vB}$ 的对偶约束相加。
+
+在理想内部，父子的系数两两抵消。单调性约束在边界上只剩负号，把它略去只会提高左边。其余各项留下的恰为
+\[
+          \sum_{e\in\partial X}
+              \left(\sum_{j\in B}p_{ej}-(|B|-1)\lambda_e\right).
+\]
+因此第 7 节的边界不等式成立。只有原来的容量限制右端有非零的常数，对偶目标正是 $\sum p_{ej}U_{ej}$。
+
+\panel{原问题的零解可行，目标有上界。有限线性规划的强对偶性保证，总有一份边界证书的价格恰为 $\Popt(w)$。而检验一对给定的证书时，可以完全跳过求解步骤。}
+
+\head{11}{整格删除最多多花多少}
+以下专门讨论二进制树和模三。仍用非负的原权重，记 $\lost$ 为使联合价格降到零所需删除的最小权重，要求一个格子要么全部删掉，要么完整保留。记 $\Popt$ 为第 3 节的最佳值。
+
+\panel{在任意正的二进制深度上都有
+\[
+                  \frac34\lost\le\Popt\le\lost.
+\]
+当预算足够支付最大行和时，$\Popt$ 就是联合最优价格。若只想保证上式左端的数，找到对应的下界证书只需要线性次数的加法、比较和少量分数运算。}
+
+\subt{回顾第三册的路径公式}
+用 $U_i,V_i$ 表示两条奇偶分支在第 $i$ 列的总权重。取某条分支和两个颜色 $j,k$，沿一条路径向下走。每次看留下的子树，最后看路径的终点。对每一块取两列总量的较小者，求和。所有路径中的最小值写作 $p_U(j,k)$ 或 $p_V(j,k)$。
+
+第三册第 11 节给出的删除公式，换一个写法就是让 $(i,j,k)$ 遍历颜色的排列，也把两臂交换一次，在所有下列数字中取最小值，
+\[
+       U_i+U_j,\qquad U_i+\min(V_j,V_k)+p_U(j,k).
+\]
+第一个删法使一条分支只剩一种颜色。第二个使两条分支各保留两种颜色，并在一条路径的每一块上只留一种。两类删法都有重排费用为零的取等见证，给出 $\Popt\le\lost$。
+
+\subt{把路径值换成树上的数}
+若一条分支只记一种颜色对 $jk$，在顶端最多能放 $p_U(j,k)$。放下 $u$ 单位以后，进某个孩子时在它那里放 $(u-m)_+$，其中 $m$ 是另一孩子那两列总量的较小者。由路径递推，往下逐层都放得下。反过来，沿任何一条路径把差相加，得到的上限就是这条路径的分数。
+
+\head{12}{两条分支各有一个较轻的颜色}
+把各列中两条分支的较小总量按从小到大排列，
+\[
+       x=\min(U_i,V_i)\le y=\min(U_j,V_j)\le z=\min(U_k,V_k).
+\]
+在根处给三色组放 $x$，给颜色对 $jk$ 放 $y-x$，其余全零。两边都能支付，收益为 $x+y$。所以
+\[
+                            h=\lost-x-y\ge0.
+\]
+若 $h=0$，已经取到最优值。以下设 $h>0$。必要时交换两臂使 $U_i=x$。
+
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+ & $i$ 列 & $j$ 列 & $k$ 列\\
+\midrule
+$U$ 分支 & $x$ & $\ge y+h$ & $\ge y+h$\\
+$V$ 分支 & $\ge x+h$ & $y$ & $\ge x+h$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+理由是任意一边删掉两列的代价都不能低于 $\lost$。在 $U$ 这边，第 $j$ 列一定严格大于 $y$，于是 $V_j=y$。再设
+\[
+             \ell=(\lost-x-z)_+,\qquad 0\le\ell\le\min(h,y-x).
+\]
+这个范围来自 $z\ge y$ 和 $z\ge x+h$。借助第 11 节的第二种删法，我们还知道三条路径分数至少为
+\[
+             p_U(j,k)\ge h,\qquad p_V(i,k)\ge h,\qquad
+                                   p_V(i,j)\ge\ell .
+\]
+最后一个不等式只在 $\ell>0$ 时需要证明。此时 $U_k\ge\lost-x$，所以必有 $V_k=z$。用删掉 $V$ 这边第 $k$ 列的那个价格就得到结论。
+
+\panel{只用前两个轻列给出的 $x+y$ 可能明显偏小。下一步让两臂按三条不同的路径计算，并且每条边仍然只有原先那份容量。}
+
+\head{13}{把两种路径证书按比例合并}
+当 $h>0$ 时设
+\[
+              b=\frac{\ell^2}{h+\ell},\qquad
+              c=\frac{h^2}{h+\ell}.
+\]
+于是 $b\le\ell$，$b+c\le h$，而 $c-b=h-\ell$。用 $[B]$ 代表只在组合 $B$ 上放一份。给出以下三个向量，
+\[
+ \begin{aligned}
+    A&=h[jk],\\
+    B&=b[ij]+c[ik],\\
+    E&=x[ijk]+(y-x-b)[jk].
+ \end{aligned}
+\]
+在根上放 $E+A+B$，在 $U$ 分支顶端放 $A$，在 $V$ 分支顶端放 $B$。
+
+\begin{center}
+\begin{tikzpicture}[x=1.4cm,y=1.03cm]
+\node[fill=pale,rounded corners=3,inner sep=6pt] (r) at(0,2) {$E+A+B$};
+\node[fill=pale,rounded corners=3,inner sep=6pt] (u) at(-3,0) {$U\quad A$};
+\node[fill=pale,rounded corners=3,inner sep=6pt] (v) at(3,0) {$V\quad B$};
+\draw[sea,thick,->] (r)--node[above left,text=water]{$E+B$}(u);
+\draw[sea,thick,->] (r)--node[above right,text=water]{$E+A$}(v);
+\node[text=slate,font=\small] at(-3,-.85){一条路径递推};
+\node[text=slate,font=\small] at(3,-.85){两条路径按比例合并};
+\end{tikzpicture}
+\end{center}
+
+$U$ 这边沿着 $jk$ 做一次单独递推。$V$ 这边把 $ij$ 上放 $\ell$ 的证书乘 $\ell/(h+\ell)$，把 $ik$ 上放 $h$ 的证书乘 $h/(h+\ell)$，两份相加。由于这两个比例之和为一，任意一条边所用的容量都不超过允许值。
+
+\subt{核对根边}
+进 $V$ 时的差额 $E+A$ 在 $i,j,k$ 列分别需要 $x,y-b+h,y-b+h$，由 $U$ 支付。进 $U$ 时的差额 $E+B$ 在三列分别需要
+\[
+                   x+b+c,\qquad y,\qquad y-b+c=y+h-\ell\le z.
+\]
+由 $V$ 支付。所有条件都已核对。
+
+\head{14}{四分之三从哪里来}
+三色组贡献两份空色，每一对颜色则贡献一份。两条根边的收益分别为
+\[
+                \lost-b,\qquad \lost-h+c.
+\]
+因为 $h\ge\ell$，二者中的较小值为
+\[
+                    \lost-\frac{h\ell}{h+\ell}.
+\]
+再用 $h+\ell\le\lost-2x$，便得到
+\[
+       \frac{h\ell}{h+\ell}\le\frac{h+\ell}{4}
+                     \le\frac{\lost}{4}.
+\]
+这就证明了第 11 节的结论。还有一个可以直接读出稳定性的加强版，
+\[
+ \Popt-\frac34\lost
+       \ \ge\ \frac{\lost-h-\ell}{4}+
+                 \frac{(h-\ell)^2}{4(h+\ell)}
+       \ \ge\ \frac{x}{2}+\frac{(h-\ell)^2}{4\lost}.
+\]
+
+如果 $\lost>0$ 而价格刚好在最差的四分之三，就一定有 $x=0$ 同时 $h=\ell=\lost/2$。这使得三列较小的分支总量必须恰好是
+\[
+                         0,\quad \lost/2,\quad\lost/2.
+\]
+只凭这三个总量无法保证取等，分支内各格子的分配也很重要。
+
+\subt{回到第一页}
+偶支总量是 $(5,0,3)$，奇支总量是 $(2,7,2)$。所以 $x=0,\ y=z=2$，而 $\lost=3$。上面的构造给 $h=\ell=1$，保证价格为 $5/2$。由第 9 节可知正好取到。这里整格删除与精确价格之比为 $6/5$。
+
+\head{15}{从模四开始每一层都能取等}
+取下表，权重仍按普通余数排序。令预算为三。
+\begin{center}
+\begin{tikzpicture}[x=.89cm,y=.89cm]
+\fill[light](0,0)rectangle(3,4);
+\foreach \r in {0,...,3}\node[left,text=slate]at(0,3.5-\r){\r};
+\foreach \j in {0,1,2}\node[above,text=slate]at(\j+.5,4){\j};
+\foreach \x/\y in {1/3,0/2,1/2,2/2,1/1}\rowcell{\x}{\y}{water}{1}
+\rowcell{2}{3}{sea}{2}
+\foreach \r in {0,...,4}\draw[white,thick](0,\r)--(3,\r);
+\foreach \j in {0,...,3}\draw[white,thick](\j,0)--(\j,4);
+\node[anchor=west,text=sea,font=\sffamily\bfseries]at(4.2,3.7){分支总量};
+\node[anchor=west] at(4.2,2.7){偶支 \quad $(0,2,2)$};
+\node[anchor=west] at(4.2,1.8){奇支 \quad $(1,1,1)$};
+\node[anchor=west] at(4.2,.55){$\lost=2,\quad\Popt=3/2$};
+\end{tikzpicture}
+\end{center}
+偶支的后两列路径分数为一。奇支的每一对列路径分数都为一。因此 $\lost=2$，$h=\ell=1$。前面的构造保证至少 $3/2$。
+
+给两条根边各一半的 $\lambda$。通往偶支的价格为 $(0,1/2,1/2)$，通往奇支的价格为 $(1,0,0)$。在偶支沿着通往行零的路径，在第一条边的最后一列放 $1/2$，在出树边的中间列放 $1/2$。总费用为 $1+1/2$。与第 9 节完全同样的边界检查给出上界，故
+\[
+                   \frac{\lost}{\Popt}=\frac{2}{3/2}=\frac43 .
+\]
+
+\subt{向上多读任意几位}
+把四行分别复制到它们在更深层的所有后代上。每个复制子树中的路径分数等于原来那一行的分数乘以复制数，所以删除费用也按同一比例增加。上界的那条路径继续通过行零的复制子树，内部的每一条边都沿用原出树边的中间列价格。
+
+\panel{上下界同倍扩大。这样对任意 $d\ge2$ 都有一个 $2^d\times3$ 的取等例子。预算仍然只要三。}
+
+\head{16}{复算和实际使用范围}
+在方法包中，输入文件的 \code{radices} 从最低位开始写各层分支数，\code{weights} 按数值余数的顺序写各行，\code{budget} 为整张表的同一个预算。省略预算时按最大行和处理。分数可写成引号内的分数字符串。
+
+\subt{核对模二十四的例子}
+{\small\ttfamily
+python3 -B proofs/tree\_digit.py examples/tree-twenty-four.json\\
+python3 -B proofs/trit\_ratio.py examples/tree-twenty-four.json\par}
+第一条求线性规划，第二条直接构造第 13 节的下界并计算删除费用。在第一条命令的后面加上以下选项，可以读取预存的双向证书。
+\begin{flushleft}\small\ttfamily
+-{}-check examples/tree-twenty-four-proof.json
+\end{flushleft}
+核对时只需检查边上的容量、根收益和所有颜色子集的最小边界。也可以改用 \code{--write} 后跟一个新的文件名，保存其他输入的证书。
+
+\subt{检查特殊情形}
+{\small\ttfamily
+python3 -B proofs/tree\_digit.py\\
+python3 -B proofs/trit\_ratio.py\par}
+这些检查包括第一册的 119 个代表在充分预算下的答案、第二册的路径例子以及第三册的删除公式。两份程序只依赖包内代码和 Python 3.10 以上的标准库。
+
+\subt{尚需分开处理的问题}
+如果预算小于实际需要的 $a_*$，本册仍给一对上下界。第一册的十二格定理和第二册的两列路径公式在它们各自的范围里能精确处理单格超过预算的输入。一般树上还不能仅凭当前结果宣称逐格截断总能保留真值。
+
+\vfill
+{\small\color{slate}这是由 OpenAI Codex 在研究 Erdős 第 2 题时辅助推导的局部比较。代入具体筛法前需另行验证每笔损失是否可用，以及不同重排步骤是否共用同一预算。关于原问题的背景，见 \href{\repo}{Taiheng Zhou 的公开资料}。}
+\end{document}

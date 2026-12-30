@@ -1,0 +1,3 @@
+'C90.Reveal.delayed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.Reveal.affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.Reveal.difference' depends on axioms: [propext, Classical.choice, Quot.sound]

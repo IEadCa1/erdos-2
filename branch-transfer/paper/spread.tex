@@ -1,0 +1,84 @@
+\newpage
+\head{E1}{A constraint on the actual residues}
+An eligible row has all its prime factors at most 239999, with at most nine distinct factors above 31. A later row has at least one above 31. This is the convention of [5]. Assume all moduli are at least $10001$. For each $b$ count the eligible multiples of $b$ by their actual label modulo $b$, then sort the counts in decreasing order.
+
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+$b$ & Largest & Second & Third & Fourth\\\midrule
+6 & 1579 & 768 & 244 & \\
+12 & 698 & 335 & 132 & 17\\
+18 & 318 & 146 & 54 & 6\\
+24 & 216 & 99 & 38 & 7\\
+30 & 159 & 73 & 29 & 7\\
+36 & 87 & 38 & 13 & 2\\\bottomrule
+\end{tabular}
+\end{center}
+Each entry is a lower bound. For instance the fourth entry at 12 says that after removing any three labels at least one remaining label still has 17 eligible rows. For later rows alone the first three bounds at 12 are 496, 196 and 46.
+
+\topic{Prime powers}
+For $b=p^a$, first take the minimum over the $p$ children of each parent modulo $p^{a-1}$. Sort the minima. At 4 the first two minima are at least 1650 and 329. In particular every label occurs at least 329 times. At 8 and 16 the analogous pairs are $(609,170)$ and $(198,58)$. Every label at 3 has at least 2045 rows, including at least 852 later ones.
+
+\topic{Unions of divisibility conditions}
+Now allow an eligible row with modulus divisible by 4 \emph{or} 3 to contribute to each cell it meets modulo 12. Such a row can meet more than one cell. Every cell has at least 666 compatible rows, and in one parity every cell has at least 807. At 24 the analogous test with 8 or 3 gives at least 87 per cell. These statements refer to the original system before prime compression.
+
+\newpage
+\head{E2}{Delete first, then choose the probability law}
+Delete the tested family and all rows with largest prime above 239999. Construct the probability law of Section 2 for the retained system, keeping the old axes uniform. Let $F$ be the event of no retained hit. For a scaling $\gamma\le1$, let $H$ be a lower bound on $\gamma\Prb(F)$. Use $B(S)$ for an upper bound on $\gamma$ times the probability of avoiding retained old rows off $S$. Section E3 and Section E4 give two choices.
+
+\topic{Children of the same parent}
+For prime powers let $u=p$, for the union test let $u$ be the product of primes dividing $b$ and otherwise take $u=1$. There are $m_0=b/u$ parents. Their $u$ children have equal masses of $F$ within each parent, as the retained rows ignore the last digits and all subsequent kernels are the same on those children.
+
+Choose one least populated child at each parent. Rank the parents by these counts and drop the top $r$. The remaining chosen children have total scaled mass at least
+\[
+            D_r=\frac{H-(r/m_0)B(\supp m_0)}{u}-T
+\]
+after allowing the entire exceptional contribution $T$. This includes the tail and the upper symmetric sum for at least ten rough prime factors. The subtraction follows division by $u$.
+
+\topic{Use the largest possible individual prices}
+With $g=\gcd(m,b)$, a row has price at most
+\[
+       B(\supp_P(bm))\frac{g}{bm}\prod_{q\mid m,\,q>31}c_q
+\]
+on any compatible child. The old condition costs the appropriate uniform volume times $B$. Use the density cap at each later required prime. Write $n(y)$ for the fewest largest such prices needed to reach $y$. For multiples of $b$ the next parent needs at least $\lceil n(D_r)/(m_0-r)\rceil$ rows on its smallest child, since all row labels are single cells. For the union use $n(D_r/(m_0-r))$ instead, permitting repeats across parents. Section 5 of \code{SPREAD.md} bounds the tail of the sorted price list.
+
+\newpage
+\head{E3}{Measure the loss caused by deleting a family}
+Use the old comparison of Appendix R1 with $\gamma=Q_O/s_O$ on the retained list. Take $B(S)=Q_{O\setminus S}$. Use the same checked coefficient $0.865$. The estimate of $F$ does not require a tail term. With $v_S,v'_S$ the full and deleted even reciprocal allowances on odd support $S$, and $a_S$ the deleted odd reciprocal mass meeting $S$, Appendix R4 gives
+\[
+     E_{\rm old}=0.865\sum_S W_S
+      \left[v'_S+(v_S-v'_S)a_S/(1+a_S)\right].
+\]
+Complete all nondeleted later columns through $1500000$ as an upper bound only. We have $H=Q+E_{\rm old}-J_{\rm fin}+V+G$, where $J_{\rm fin}$ is the full finite scalar cost before deletion, $V$ the scalar saving and $G$ the joint improvement on the reduced list.
+
+\topic{A reusable scalar calculation}
+At smooth root $N$ let $t=\tau(N)$, with $v$ divisors deleted. Put $k=\fl{10000/p}$ at a terminal prime $p$. On a history with $\ell$ earlier rough hits let $M$ be the product of one plus their exponents. Use $d,h$ to bound the counts of smooth divisors through $k,k/37$, and $d',h'$ for the deleted ones. Set
+\[
+       X=t2^\ell-d-\ell h,\qquad Y=v2^\ell-d'-\ell h'.
+\]
+First-power counts are at least $X+t(M-2^\ell)$ in total and $Y+v(M-2^\ell)$ deleted. Every eligible first power has all higher copies. With $a=(p-1)\delta_p$ the saving is at least
+\[
+  \frac{c_p}{p-1}\left[\pos{X-a}-\pos{X-Y-a}
+                        +\one_{X>a}v(M-2^\ell)\right].
+\]
+On $X>a$ the two inputs to the minimum grow at least at the common lower rate $v$. Average over the hit count and its excess moment. For $G$ apply Appendix A6 with $t-v$ surviving smooth divisors. \code{SPREAD.md} gives the complete recursions. At 24 the resulting $H$ is at least $0.1389$.
+
+\newpage
+\head{E4}{Embed the remaining factors in a binary chain}
+Alternatively use the avoidance polynomial $\widehat Q$ of the reduced old list. Scale by its full value divided by the retained old survival. Section 4 applies with the new polynomial and gives $B(S)$ by deleting $S$. Subtract the joint upper cost of retained later candidates through 239999 from the new full polynomial to obtain $H$.
+
+\topic{Removing 4 or 3}
+Omit the axis at 3. In the ordinary root table keep a miss on that axis and divide by its probability. Cap the binary exponent at one, because all rows involving 4 have been removed. This gives survival at least $0.9646785561179628$ and cost at most $0.0899757569211805$. The event $F$ cannot distinguish the six children of either parity. This is the union test in Section E1.
+
+\topic{Removing only multiples of 12}
+More generally delete multiples of $2^a p$, where $p$ is an old odd prime with $p\le2^a$. For a root $2^ep^jN$, with $\gcd(N,2p)=1$, the cost is unchanged for $e<a$ or $j=0$. Otherwise the permitted factors on the two axes are
+\[
+       \{2^i:0\le i\le e\}\ \cup\
+           \{2^ip^v:0\le i<a,\ 1\le v\le j\}.
+\]
+Consecutive factors in increasing order have ratio at most two. Within each list this is exact, and the start of the next is at most twice the previous maximum. Send the $k$th factor, numbered from zero, to $2^k$. This injection preserves eligibility and gives an upper bound by the cost at $2^{e+aj}N$.
+
+The weights relative to the $p$-miss are $2^{-e-1}p^{-j}$. The entire moment of $1+e+aj$ on these indices is
+\[
+               2^{-a}\left(\frac{a+2}{p-1}+\frac{ap}{(p-1)^2}\right).
+\]
+Use the joint table through binary exponent 28, then the remaining first moment. At 12 the survival and cost endpoints are $0.8670469034232233$ and $0.6021330973691999$. The pressure exceeds $0.2649$. These two deletion estimates are separate, so either can certify a count.

@@ -1,0 +1,101 @@
+\newpage
+\head{9g}{Paying for a rearrangement at 5}
+We now sharpen (6). Fix $x$. In Sections 9g--9j let $L$ act on primes above 5. For their support $T$ put
+\[
+ H=T\cup\{3\},\quad J=T\cup\{5\},\quad U=T\cup\{3,5\}.
+\]
+Write $B=R_U^*=C_U$, $R=R_J^*$, $D_T=R_J^*-(LR^*)_J$. Here $C_U=R_U^*$ because $U$ had no child in the previous tree and all its old penalties are one. We have $B\ge R\ge0$ and $D_T\ge0$.
+
+\panel{One may subtract from (6) the quantity
+\[
+ \sum_T h_T(x)\tfrac32(F_J(x)-F_T(x)/4),\qquad
+ h_T(x)=\min\{D_T,\min(B,C_H)(R/B-1/3)_+\}.\tag{F}
+\]
+Use zero when $B=0$.}
+
+\topic{Two real marginals}
+Let $f(y,z)$ be the cost on support $T$ with 3 and 5 still real at $y,z$. Include the probability of $T$ on the axes above 5. Let $f_0(y)$ delete columns involving 5, and put
+\[
+ V(y)=\E_z f(y,z)-f_0(y),\qquad
+ Y(y)=\E_{\text{nested }5}f(y,z)-f_0(y).
+\]
+Subscript zero on $V,Y$ means deletion of all ternary columns. Set $E=Y_0-V_0$, $G(y)=Y(y)-Y_0$. Insertion and increasing differences give
+\[
+             E,G\ge0,\qquad 0\le V-V_0\le G+E .
+\]
+The hit-to-miss ratio at 5 is $1/4$, so $Y_0=3(F_J-F_T/4)/2$.
+
+Let $s_T(y),d_T(y)$ be the scaled survival after deleting $T,J$ respectively, conditional on $x,y$. Apply Section 6 above 5. The actual gain on adding the 5-columns satisfies (5) at fixed $y,z$, permitting deletion of 5 from its survival factor. Consequently
+\[
+ I(x)\le\sum_T\E_y[(Ls)_T f_0(y)+(Ld)_T V(y)].
+\]
+
+\newpage
+\head{9h}{The two rearrangement orders}
+On the part of $f_0$ with 3 deleted, replace $\E_y s_T$ by $R_T^*$ using (5). On the remaining ternary increase replace $s_T(y)$ by $R_H^*$. Its coefficient $(LR^*)_H$ is at most $4C_H/5+B/5$. Indeed the coefficient before the sign check in Section 7a was $5(LR^*)_H/4-B/4$.
+
+For $V_0$ replace $\E_y d_T$ by $R_J^*$, again by (5). Keep $l=(Ld)_T$ on $V-V_0$. We need no support monotonicity of that difference. We have $l\le d_T(y)\le B$, $\E_y d_T\le R$.
+
+\topic{The unused allowance at 3}
+Expanding (6) before downward rounding on supports omitting 3 gives coefficient $R$ on $Y_0$, $B$ on the subsequent increase $G$, and $4C_H/5+B/5$ on the ternary increase of $f_0$. The remaining ternary rearrangement has two nonnegative losses. They have weights $4C_H/5$ on a miss at 5 and $B/5$ on a hit. The conditional hit cost is $f_0+5Y$.
+
+Write $S$ for their weighted sum and $M$ for the fully nested cost. For $0\le\delta\le\min(B,C_H)$ we get $S\ge\delta(M-\E_y(f_0+Y))$. The unweighted comparison can also be arranged at 3 first. Conditional on its miss, the remaining loss at 5 is $E$. Thus
+\[
+                   S+\delta\E_y(Y-V)\ge2\delta E/3 .
+\]
+The saving from the preceding replacements is at least
+\[
+     D_TY_0+(R-D_T)E+S+\E_y[B G-l(V-V_0)].
+\]
+Use $(B-\delta)G-(l-\delta)(V-V_0)\ge-\pos{l-\delta}E$. The saving is at least
+\[
+       D_TY_0+\left[R-D_T-\delta/3-\E_y\pos{l-\delta}\right]E.
+\]
+For $B>0$ the expectation is at most $(1-\delta/B)R$ by the chord on $[0,B]$ applied to $d_T$. Take $\delta=\min(B,C_H)$ if $R\ge B/3$, zero otherwise. Now $0\le E\le Y_0$ proves (F). If $B=0$, use $\delta=0$ and $l\le0$.
+
+\newpage
+\head{9i}{Charging a scalar at each depth}
+Use the notation of (F). Define
+\[
+ d_0=\sum_{T\to T'} a_p(W_{J\cup\{p\}}-W_J),\quad
+ b_0=\min\{W_J-W_U/3,\ 2K_H/3-W_U+W_J\}.
+\]
+Then $D_T\ge d_0$. Also $\min(B,C_H)(R/B-1/3)\ge(2/3)\min(B,C_H)-(B-R)$ for $B>0$. The difference $B-R$ is $W_U-W_J$ plus the assignments disjoint from $J$ and touching 3. Use a nonnegative load $L(x)$ with coefficient of $X_i$ equal to
+\[
+       \one_{i\perp J,\,3\in S_i}
+        +\tfrac23\max\{\one_{i\perp U},\one_{i\perp H}B_{Hi}\}.
+\]
+This gives $h_T(x)\ge\min(d_0,\pos{b_0-L(x)})$, valid also when $B=0$.
+
+\topic{A scalar allowing arbitrary binary labels}
+For $b_0>0$ put $d=\min(d_0,b_0)$. At $0\le u\le b_0-d$,
+\[
+    d-\min(d,\pos{b_0-L})\le d\,\pos{L-u}/(b_0-u).
+\]
+Let $v_l$ bound the total mean load from depth $l$, using $q_i$ for the assignments. On a cell of depth $e$, the load through $r\ge e$ is at most $H_r=\sum_{l\le r}2^l v_l$, and the mean remainder is at most $2^e\sum_{l>r}v_l$. Use $r=e$, $u=\min(H_e,b_0-d)$ and bound the mean positive part by $H_e-u$ plus the remainder. Also try $e<r\le16$ with $u=H_r\le b_0-d$. Keep the best lower bound $c_{T,e}$ on the mean of $h_T$, allowing zero throughout.
+
+The base and each binary increment of $F_J-F_T/4$ are nonnegative, by increasing differences on adding the 5-columns. Each is constant on the cells of its own depth. Use $c_{T,e}$ for the base and $e=1,\ldots,D$ in (F). Before replacing increments by upper labels, recheck (7) at $J$ after lowering $K_J$ by $3c_{T,e}/2$, decreasing $c_{T,e}$ as needed. At $T$ the coefficient only grows. Thus the original agreement prices still apply with this additional scalar deduction. Keep (8) unchanged.
+
+\newpage
+\head{9j}{A payment tied to the actual prefix}
+A stronger use of (F) is available. The first term of its minimum is
+\[
+  D_T(x)=d_0+\sum_{i\perp J}X_i(x)
+                  \sum_{T\to T',\,p\in S_i} a_p .
+\]
+Round the inner sum down to $w_{Ti}\ge0$, and keep just $d_i\le D$. Denote the resulting sum beyond $d_0$ by $V(x)$, bounded by $M=\sum_{i\perp J,\,d_i\le D}2^{d_i}w_{Ti}q_i$. Write $z=b_0-L(x)$. Then
+\[
+ h_T(x)\ge\min(d_0+V,z_+)
+ \ge\min(d_0,z_+)+V\,\theta,\qquad
+ \theta=\frac{\min(M,(z-d_0)_+)}{M}.
+\]
+At $M=0$ use zero for the second term. The inequality first allocates $d_0$ from $z_+$ and uses $V\le M$ on the remainder.
+
+\topic{Why both the longer and shorter prefix appear}
+Use Section 9i with $M,b_0-d_0$ and divide by $M$ to obtain lower bounds $\beta_r$ on the mean of $\theta$ in every cell of depth $r$. For the nonnegative difference $v=v_{J,e}-v_{T,e}/4$, both $v$ and $X_i$ are constant on cells of depth $\max(d_i,e)$. Hence
+\[
+        \int \theta X_i v\ge\beta_{\max(d_i,e)}\int X_i v .
+\]
+The integral on the right prices agreement only to depth $\min(d_i,e)$. For $e,d_i\le D$, put $0\le y_{Tie}\le w_{Ti}\beta_{\max(d_i,e)}$ at $i\perp J$. In addition to the scalar change of Section 9i, increase the usable old penalty $B'_{Jie}$ by $3y_{Tie}/2$ and decrease $B'_{Tie}$ by $3y_{Tie}/8$. Check (7) again at $J$ and nonnegativity at $T$. Use the same $y$ for both. Retain just the scalar through depth 16 beyond $D$.
+
+For the base $e=0$ use a lower $s_i$ for the corresponding sum of $\tfrac32 w_{Ti}\beta_{d_i}(A_J-A_T/4)$. The saving $s_i x_i=s_i q_i-s_i\ell_i$ adds a constant and lowers the available deficit coefficient by $s_i$. The earlier contrast bound remains valid. For its parity adjustment use the new positive-depth payments on each parity, leaving the base unchanged. Full details are in \code{FIFTH.md}, Section 5.

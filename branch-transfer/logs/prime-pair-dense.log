@@ -1,0 +1,53 @@
+Projection to 67 possible exceptions 13 charged 7 mass upper 0.0008479863306955 budget 0.0008830000000000
+Projection to 71 possible exceptions 4 charged 2 mass upper 0.0002376038580730 budget 0.0008830000000000
+All exceptions at 71 upper 0.0005453890653471 reserve for one common cylinder 0.0006000000000000
+Tail after omitting 73 upper 0.0012315049341562
+Odd roots 2098581 slope upper 5.1965222373000000
+Q lower 0.8124937169741419 odd survival lower 0.9471973973342602
+Finite interval 0.8176860959000813 0.8176903788640050
+Odd baseline with tail upper 0.1147065807817732
+Available coefficient lower 0.8588215780806785
+Gap upper 0.0064281668240191
+Minimum binary mass coefficient lower 0.9031249702499520 minimum deep ternary fraction 0.9548200660000000
+Later group 1 restricted supports 0 of 1024
+Later group 2 restricted supports 0 of 1024
+Later group 3 restricted supports 6 of 1024
+Later group 4 restricted supports 0 of 1024
+Mixed odd base upper 0.1133695532744137 mixed later upper 0.7024678824460404
+Combined finite upper 0.8158356498147246 interval saving lower 0.0000017859057294
+Minimum local coefficient lower 0.8818177489622258
+Mixed gap upper 0.0045734377747387
+Discarded later weight upper 0.0000035081195408 contrast rounding upper 0.0000000424789112
+Refined balance upper 0.0058084933073467
+Unused prices at 5 lower 0.0000202746005848
+Deep old and later payments applied at 5
+5-miss transfer by depth 0.0000111359926258 0.0000295275259553 0.0000352253723394 0.0000291156512802 0.0000219196070931 0.0000136905714399 0.0000083748401192 0.0000037475667569 0.0000008235094711 0.0000000563555555 0.0000000009234111 0.0000000000002547 0.0000000000000000 0.0000000000000000 0.0000000000000000 0.0000000000000000 0.0000000000000000
+5-miss old base lower 0.0000173659062325 supports repriced [128, 128, 128]
+5-miss extra deduction lower 0.0001709838225353
+Unused prices at 7 lower 0.0000169631257586
+7-miss transfer by depth 0.0000029903088998 0.0000086300468555 0.0000118788589152 0.0000103820110885 0.0000071984844141 0.0000038467236043 0.0000010342846543 0.0000000842135977 0.0000000012314782 0.0000000000009193 0.0000000000000000 0.0000000000000000 0.0000000000000000 0.0000000000000000 0.0000000000000000 0.0000000000000000 0.0000000000000000
+7-miss extra deduction lower 0.0000460461644273
+Higher transfers at the successive old primes 0.0000001164090519 0.0000000370544335 0.0000000115300761 0.0000000038964313 0.0000000012094288 0.0000000003335302 0.0000000000000000
+Higher assignment credit lower 0.0000001753953222
+Higher total deduction lower 0.0000003458282743
+Parity-only cross amount 0.0100955803080949
+Common-neighbor parity payment lower 0.0005566341259261 first contrast cap upper 0.0070178591814205
+Sibling inequalities 87703 shared fee upper 0.0015207907015166
+Depth 3 vertices 8192 active prices [607729, 342841, 140192]
+Constant lower 0.0152914567286781 balance charge upper 0.0000461400295688
+Three-level inequalities 843 shared fee upper 0.0000162626798427
+Four-word inequalities 6296 shared fee upper 0.0002683735131769
+Digit 3 signed triples 783 fee upper 0.0005778733554461
+Digit 2 signed triples 7753 fee upper 0.0014362197886889
+Digit 1 signed triples 18730 fee upper 0.0061518095257264
+Sibling reduction of initial shortfall 0.0006688889091575
+Linear reserve cost upper 0.0000869323760048 quadratic reserve cost upper 0.0000295783031662
+Deficit adjustment upper 0.0000295783031662
+Charged comparison gap upper 0.0054564377747387
+digit1 positive integer lower pivots 8192, smallest 8298502041603, largest congruence factor 1024
+digit2 positive integer lower pivots 8192, smallest 14613748145235, largest congruence factor 1024
+digit3 positive integer lower pivots 8192, smallest 14067086168006, largest congruence factor 1024
+Final deduction lower 0.0054617846467830
+Final endpoint upper 0.9999946531279556
+Final separation lower 0.0000053468720444
+PASS under the omitted-prime comparison, 67, 71 and 73 each required

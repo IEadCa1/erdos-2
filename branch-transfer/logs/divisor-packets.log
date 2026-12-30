@@ -1,0 +1,26 @@
+Cutoff 10001 small primes 11 extended stages 114144 form direct
+Remainder upper 0.0004425319532284
+Odd roots 2098581 slope upper 8.2434624218600000
+Q lower 0.8124937169741419 odd survival lower 0.9471973973342602
+Finite interval 0.8891664831369458 0.8891739031194267
+Odd baseline with tail upper 0.1219419806082551
+Available coefficient lower 0.8499164017386045
+Gap upper 0.0771227180985131
+Active labels 8192 contacts [607712, 308069, 88550] clipped 0
+Constant lower -0.0033588468976687 absence correction upper 0.0000171869148476
+Mass-weighted expansion upper 0.0079056207666331 error upper 0.0017940521083796 scale 1.0110882860944980
+Actual digit 1 positive integer lower pivots 8192, smallest 101532614594116397, panel width 64, largest congruence factor 262144, pivot sum mod 2^64 14786906641180296284
+Actual digit 2 positive integer lower pivots 8192, smallest 22859755490069329, panel width 64, largest congruence factor 262144, pivot sum mod 2^64 12822244452101620996
+Actual digit 3 positive integer lower pivots 8192, smallest 6662724050108141, panel width 64, largest congruence factor 262144, pivot sum mod 2^64 8649715700279562756
+Joint finite weighted upper 0.8792847186474325 tail upper 0.0004425319532284 avoidance lower 0.8124937169741419
+Joint allowance upper 0.0706467203970575
+Packets 118599 1218 7
+Listed base prices 14542 remaining bound 0.0000666666666667
+Divisor set 16 coprime to 16 credit units 90242365662143395 margin lower 0.0076260547238442 base mass lower 0.1220168755815083 bases 711 disjoint 711
+Divisor set 6 coprime to 6 credit units 102803283722169160 margin lower 0.0185209144431181 base mass lower 0.1111254866587088 bases 661 disjoint 661
+Divisor set 12 coprime to 1 credit units 116575584208712613 margin lower 0.0304664809292250 base mass lower 0.8530614660183002 bases 6613 disjoint 1103
+Divisor set 18 coprime to 1 credit units 88313169786874944 margin lower 0.0059527440365513 base mass lower 0.2321570174255032 bases 1378 disjoint 230
+Divisor set 20 coprime to 1 credit units 84807424585169452 margin lower 0.0029119947854555 base mass lower 0.1223037809891345 bases 678 disjoint 113
+Divisor set 25 coprime to 1 credit units 98457595992686652 margin lower 0.0147516311813193 base mass lower 0.4573005666208987 bases 3025 disjoint 1009
+Divisor set 27 coprime to 1 credit units 82583573184599178 margin lower 0.0009831111696290 base mass lower 0.0393244467851602 bases 204 disjoint 51
+PASS divisor packets in the original list at minimum 10001

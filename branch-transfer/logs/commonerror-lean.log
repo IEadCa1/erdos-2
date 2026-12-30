@@ -1,0 +1,5 @@
+'C90.CommonError.energy_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.CommonError.parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.CommonError.threeRanks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.CommonError.pay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.CommonError.rawCorner' depends on axioms: [propext, Classical.choice, Quot.sound]

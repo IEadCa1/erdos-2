@@ -1,0 +1,20 @@
+\newpage
+\head{9c.1}{A quadratic reserve}
+There is a further saving in the very step that supplies an old-old payment. At a target row let $a=x_m/q_m$ be the fraction of its allowance assigned to it, $y=1-a$. Divide the lower bound of Section 9 on the target's deficit by $q_m$ and call the result $H$. For a present target, $H\le y$. Hence
+\[
+                      y-aH\ge y^2 .
+\]
+At an absent target $a=0$ and there is equality. For $0\le b\le c$ this proves
+\[
+ c q_m y\ge (c-b)q_m aH + bq_m y +(c-b)q_m y^2 .
+\]
+The first term pays the original edge price. Average within a group using the allowance weights. The last term is bounded below using the square of the average deficit fraction.
+
+\topic{Two uses of the same fraction}
+In integer units write $B$ for the rounded reserve and $C$ for the rounded full allowance times the available coefficient. Both are lower bounds, because their expression is $By(1-y)+Cy^2$. In addition $\|z_{i,t}\|_2^2\le a_i^2$. A total ordinary diagonal charge $D_i$ therefore saves $D_i(2y-y^2)$ compared with the full charge.
+
+Let $s$ be the signed remainder $\sigma_i+D_i$ of (13) after adding the assigned sibling coefficients. Set $m=-s-D_i$ and $a'=C-B-D_i$. For reserve increase $r$ and loss $p$ on the directional prices of Section 9c, the maximum loss at interpolation fraction $u$ is bounded by
+\[
+            \max_{0\le y\le1}\big[up+(m-u(p+r))y-(a'-ur)y^2\big].
+\]
+Indeed the reserve gains $ury(1-y)$ and the lost prices cost at most $up(1-y)$, with the assignments for the final order. Use $u=0,1$ and $(mr-2a'p)/(r(r-p))$ if $p<r$ and it lies inside the interval. Evaluate the endpoints in $y$ and any interior maximum by completing the square. Round up the least maximum and sum. A group with $s\ge0$ needs no charge. The smaller of this bound and Section 9c is used. See \code{OCCUPANCY.md}.

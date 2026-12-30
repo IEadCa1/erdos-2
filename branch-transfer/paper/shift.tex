@@ -1,0 +1,19 @@
+\newpage
+\head{E5}{Compatible pairs after every prescribed shift}
+For a prime power or the union deletion in E2, select two children of each parent that differ at every last grid digit. In each parent choose a shift $h$ taking the first child to the second and divisible by the part of the system LCM coprime to $b$. Higher digits on the grid primes are free. Put the eligible deleted rows meeting the first cell $x$ on the left, and those meeting $x+h$ on the right. No row can be on both sides.
+
+\panel{\textbf{The same bounds apply to matchings.} Join two rows when
+\[
+                  a_j-a_i\equiv h\pmod{\gcd(m_i,m_j)}.
+\]
+Together with the cell tests this gives an actual integer hitting row $i$ in $x$ and row $j$ after translation. In each parent minimize the maximum matching size over the choices. Its sorted order statistics satisfy E2.}
+
+\topic{One exceptional mass, even with two endpoints}
+Through $239999$ the retained law and $F$ are invariant under these shifts. At a point of $F$ with no eligible deleted hit, every extension must be covered by an exceptional row. Its mass on the smaller product is therefore covered by the allowance $T$ in E2. For the later test include all deleted old rows in the allowance. The left and right cells over the chosen parents are mutually disjoint. Thus the total loss at either endpoint together is at most the same single allowance. No invariance of later kernels beyond the short horizon is needed.
+
+Choose a hit on both ends of each remaining pair of points. A minimum vertex cover meets every resulting edge. Charge its vertices at the prices in E2, using measure preservation on the right. The cover size equals the maximum matching size by the alternating path argument. Different parents use disjoint rows at a prime power. In the union case keep the per-parent bounds. This gives exactly the two calculations in E2.
+
+\topic{Two consequences at 10\,001}
+Modulo four, the total before dividing by the number of parents forces 3\,300 disjoint pairs, or 1\,872 using only later rows. On the union grid modulo twelve, for every $x$ and $h\equiv2,10\bmod12$ with the required coprime part, at least 666 disjoint pairs work. The matchings may depend on the chosen shift.
+
+For all $p$ children of a prime power, a maximal disjoint collection of simultaneous $p$-tuples gives a hitting set by taking all its vertices. This gives 682 triples at 3, or 284 using later rows only. See \code{SHIFTS.md}.

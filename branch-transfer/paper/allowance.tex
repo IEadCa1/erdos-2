@@ -1,0 +1,20 @@
+\newpage
+\head{9j.8}{Paying for a short initial interval}
+The threshold used for the numerical tables can be larger than the first allowed modulus. The following variation is useful when a change of one modulus is much more expensive to fit than to estimate directly.
+
+Suppose all moduli are at least $k_0\le K$. Remove the rows with $k_0\le m<K$. Form the entire comparison at threshold $K$ on the retained list, including the original old assignments and the distortion rule on later primes. Enlarge the product as necessary to include the digits specified by the removed rows.
+
+\topic{The price of a removed row}
+Write $S(m)$ for the support in $O$. Among the uncovered points, a hit by the removed row is contained in avoidance of the retained old odd rows off $S(m)$. This latter event is independent of the prescribed old digits under the uniform initial law. Its scaled mass is at most $Q_{O\setminus S(m)}$ by the ratio estimate. Charge the density cap once at each later prime of the row. Thus a cover would leave scaled uncovered mass at most
+\[
+            E=\sum_{m=k_0}^{K-1}\frac{Q_{O\setminus S(m)}}{m}
+                          \prod_{\substack{p\mid m\\p>\max P}}c_p .
+\]
+There is at most one original row at each possible modulus. No compatibility assumption about their labels is needed.
+
+\topic{Effect on the certificate}
+Condition the uncovered measure on the old coordinates. At an old survivor the sum of its conditional probability and the conditional bad probabilities is at least one. We may therefore add this measure to the true tail in the proof of the comparison. Its mass has no dependence on $h$.
+
+Use $G_*+E$ for the required integrated deduction and in the preliminary deficit bound of Section 9j.7. Raise the contrast bound by $2E$ before recomputing Section 7d. One $E$ allows the larger total excess and the other bounds the signed integral of uncovered mass. All original agreement capacities remain in force.
+
+\panel{For the intermediate bound take $K=\MainK$ and $k_0=\MainFirst$. The only potential extra modulus is $2^4\cdot19\cdot41$. Thus $E=Q_{O\setminus\{19,41\}}/12464\le\ExtraBound$.}

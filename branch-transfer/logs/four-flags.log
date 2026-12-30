@@ -1,0 +1,10 @@
+Grid 60 rays 49 facets 30 dual multipliers 173 peak rays 67 ideal entries checked 11760
+Matches every mod-60 facet 30 realizations 49 ideal values 11760
+Both maximal chains and all proper rectangles pass
+Full table rejected R=0 S=2 T=1 U=2, inequality (4) fails, 30 > 15
+Polynomial witnesses 162 rows checked 15390 all second branchings at least two
+Ordered pairs of distinct rows tested through four axes 381858
+Monotone integer input tables 16000 admissible 2771
+Realizations checked against the ideal inequalities 40 ideal values 21232
+Facet counts at 0 to 8 optional axes 3 9 30 120 606 3636 23574 155868 1026462
+PASS main two-level loss test, single digits and exposing vectors

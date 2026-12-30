@@ -1,5 +1,26 @@
 # Reproduction guide
 
+## Proposed bound 12375, 30 December 2026
+
+The new material is under [branch-transfer](branch-transfer/). Its [English proof map](branch-transfer/RESULT.md) explains what each program checks and where the analytical inputs enter. The adjacent [dyadic](dyadic/) directory supplies earlier source files. From the root of a complete checkout run
+
+~~~sh
+python3 -B branch-transfer/verify_all.py integrity
+python3 -B branch-transfer/verify_all.py quick
+python3 -B branch-transfer/verify_all.py main
+python3 -B branch-transfer/verify_all.py alternate
+~~~
+
+The quick tests are optional. Only the last two commands above compute the new upper bound. They each check six integer matrices, recompute all price capacities at 12376, and require a strictly positive rational separation. Expect final upper endpoints **0.9999977883760346** and **0.9999946244955295**, respectively. The two slower matrix checks use `dense` and `alt-dense`. The separate `lean` group checks local lemmas with Lean 4.37.1.
+
+Use Python 3.10+ and a 64-bit C++17 compiler supporting signed 128-bit integers, such as GCC or Clang. No third-party Python packages or network access are needed for this numerical replay. Set `CXX` to select a compiler. Allow several GB of memory and temporary disk space. The full calculations can take hours on slower machines. To run the large steps serially, set environment variables `C90_GRID_JOBS=1` and `C90_MATRIX_JOBS=1`.
+
+The [smaller replay archive](https://github.com/IEadCa1/erdos-2/releases/download/c90-v3/C90-12375-replay.zip) contains both recurrence checks for this bound and the paper. Run `python3 -B verify.py` from its extracted directory. See the [archive instructions](branch-transfer/replay/README.md) to build or use it.
+
+For the stronger size condition at minimum modulus 10001, the independent command in the full checkout is `python3 -B branch-transfer/verify_all.py joint-count`. For complete rectangles and shared residues use `shared-products residue-products full-rows`. These results are separate from the general bound. Check the [full index](branch-transfer/REVIEW.md) for optional groups and the older numerical cutoffs.
+
+The original calculation files of the two earlier papers remain in place. Their historical Git revisions are [0b278c19dd86](https://github.com/IEadCa1/erdos-2/tree/0b278c19dd8651c9c7f03477550ddcc59ac0fc71) and [52f907582de7](https://github.com/IEadCa1/erdos-2/tree/52f907582de7ee0c6eed0a1bc4497803ee452b6e).
+
 ## Proposed bound 12899, 22 December 2026
 
 Use the [dyadic balance archive](dyadic/). Its checksums preserve the exact file bytes. From the repository root run

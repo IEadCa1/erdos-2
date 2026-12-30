@@ -1,0 +1,4 @@
+'C90.TritLayers.oneException' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.TritLayers.layerOrder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.TritLayers.combination' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.TritLayers.general' depends on axioms: [propext, Classical.choice, Quot.sound]

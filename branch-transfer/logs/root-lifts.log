@@ -1,0 +1,7 @@
+Exact averages over independent suffix translations 117
+Full rank under additional divisor observations [(3, 3, (3,), 56), (4, 3, (3,), 140), (6, 3, (3,), 140), (3, 4, (2, 4), 225), (3, 4, (4,), 225), (4, 4, (2, 4), 180), (4, 4, (4,), 180)]
+Comparison with enumeration over every choice of both special leaves 36
+Suffix sizes through 512 with no such facet in this family [180, 216, 252, 300, 360, 396, 432, 450, 468, 504]
+Every order list at suffix size 180 loses a row, 8516 lists
+Every order list at suffix size 216 loses a row, 7360 lists
+PASS branch merging, additional rows, full support and separation

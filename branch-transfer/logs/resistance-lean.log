@@ -1,0 +1,8 @@
+'C90.Resistance.phaseNorm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.Resistance.cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.Resistance.phaseBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.Resistance.imaginaryBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.Resistance.mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.Resistance.linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.Resistance.potential' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.Resistance.totals' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,5 @@
+Small denominator exclusions (35, 1061)
+Polynomial vector evaluations 140
+Extremal counts [(18, 1), (60, 1), (100, 2), (1000, 5), (1000000, 145)]
+Concrete orbit-law checks 624
+PASS sharp mod-four denominator, classification and all single deletions

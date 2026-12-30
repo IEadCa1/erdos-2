@@ -1,0 +1,103 @@
+Checked support coefficients 8192 maximum 1.0000000000000000
+Block width denominator 2048 octave grid 256
+Sieve prime count 98222287 bit sum 2833551430 blocks 39527
+Horizon change upper 0.0001458502828493
+Cubic moment numerator 304818564566950668343119562500 denominator 18014398509481984
+Remainder beyond two billion upper 0.0000003577316863
+Small history classes 329 remaining mass upper 0.0006977751151455
+Modulus 12463 contribution upper 0.0000204080002937
+New total charge upper 0.0001666160148293 common cap 1/6000
+PASS supplementary charge under the continuation comparison
+Additional probes grid 2048 256
+Modulus 12462 prime 67 classes 317 remaining probability upper 0.0004469623479894 charge upper 0.0000489155243723
+Modulus 12461 prime 733 classes 1751 remaining probability upper 0.0003415496080519 charge upper 0.0000011478137763
+Modulus 12460 prime 89 classes 534 remaining probability upper 0.0005333742434016 charge upper 0.0000497812488190
+Modulus 12459 prime 4153 classes 1200 remaining probability upper 0.0003416670409612 charge upper 0.0000001425906349
+Modulus 12458 prime 6229 classes 674 remaining probability upper 0.0004969780390348 charge upper 0.0000001358077918
+Modulus 12457 prime 12457 classes 656 remaining probability upper 0.0007589895439491 charge upper 0.0000001050430964
+Modulus 12456 prime 173 classes 577 remaining probability upper 0.0010680752112779 charge upper 0.0000279242546644
+Modulus 12455 prime 53 classes 741 remaining probability upper 0.0002234129250585 charge upper 0.0000529181537390
+Modulus 12454 prime 479 classes 1747 remaining probability upper 0.0003162935273281 charge upper 0.0000038408919977
+Modulus 12453 prime 593 classes 1482 remaining probability upper 0.0005108879785077 charge upper 0.0000031254168061
+Modulus 12452 prime 283 classes 907 remaining probability upper 0.0008140757270401 charge upper 0.0000100605607880
+Modulus 12451 prime 12451 classes 656 remaining probability upper 0.0007587121318583 charge upper 0.0000001050542879
+Modulus 12450 prime 83 classes 549 remaining probability upper 0.0004628341975200 charge upper 0.0000514419530348
+Modulus 12449 prime 211 classes 1254 remaining probability upper 0.0002106156709140 charge upper 0.0000068898883113
+Modulus 12448 prime 389 classes 2500 remaining probability upper 0.0003248829952502 charge upper 0.0000063464387084
+Modulus 12447 prime 461 classes 2256 remaining probability upper 0.0003193227484023 charge upper 0.0000041245524061
+Modulus 12446 prime 127 classes 871 remaining probability upper 0.0004183535160388 charge upper 0.0000253170098921
+Modulus 12445 prime 131 classes 852 remaining probability upper 0.0003428947230976 charge upper 0.0000206567878770
+Modulus 12444 prime 61 classes 258 remaining probability upper 0.0006064419079128 charge upper 0.0000600204932890
+Modulus 12443 prime 541 classes 1923 remaining probability upper 0.0002141589350783 charge upper 0.0000018745770905
+Modulus 12442 prime 6221 classes 674 remaining probability upper 0.0004965994771681 charge upper 0.0000001360023210
+Additional column charges upper 0.0003750100637031 cap 0.0003780000000000
+PASS additional insertions at the final primes
+Cutoff 12465 small primes 14 extended stages 114141 form discount
+Remainder upper 0.0001960228097947
+Odd roots 11114936 slope upper 6.3527678237800000
+Q lower 0.7435102914287773 odd survival lower 0.9222487079286610
+Finite interval 0.7556182121219416 0.7556344075179365
+Odd baseline with tail upper 0.1002936092490389
+Available coefficient lower 0.8651079744218359
+Gap upper 0.0123201388989538
+First allowed modulus 12464 number restored 1 additional upper 0.0000761542556537
+First allowed with ternary test 12442
+Minimum binary mass coefficient lower 0.8607080108103830 minimum deep ternary fraction 0.9287198810000000
+Later group 1 restricted supports 0 of 8192
+Later group 2 restricted supports 5 of 8192
+Later group 3 restricted supports 93 of 8192
+Later group 4 restricted supports 0 of 8192
+Mixed odd base upper 0.1000041018698157 mixed later upper 0.6532017201847075
+Combined finite upper 0.7531980164855879 interval saving lower 0.0000078055689352
+Minimum local coefficient lower 0.8952311878495432
+Mixed gap upper 0.0098837478666052
+Discarded later weight upper 0.0000142421004927 contrast rounding upper 0.0000001892833754
+Refined balance upper 0.0100942020602678
+Unused prices at 5 lower 0.0000444230772446
+Deep old and later payments applied at 5
+5-miss transfer by depth 0.0000135328622411 0.0000360266002645 0.0000441328493766 0.0000383760843919 0.0000278476927748 0.0000167888944266 0.0000092270360998 0.0000030149795306 0.0000004032816450 0.0000000247867752 0.0000000005826425 0.0000000000025075 0.0000000000000000 0.0000000000000000 0.0000000000000000 0.0000000000000000 0.0000000000000000
+5-miss old base lower 0.0000184515345243 supports repriced [1024, 1024, 1023]
+5-miss extra deduction lower 0.0002078271872010
+Unused prices at 7 lower 0.0000272043642060
+7-miss transfer by depth 0.0000035131477435 0.0000096018990048 0.0000139862247297 0.0000126522869204 0.0000078619334500 0.0000029691469064 0.0000004672580694 0.0000000197586977 0.0000000002741061 0.0000000000001935 0.0000000000000000 0.0000000000000000 0.0000000000000000 0.0000000000000000 0.0000000000000000 0.0000000000000000 0.0000000000000000
+7-miss extra deduction lower 0.0000510719298219
+Protected anchor sum upper 0.0199088275807852 small-case color lower 0.2180613942858047
+Large-case ternary credit lower 0.0004791466811531
+Ternary vertices 8339 positive requests 914521 edge clipping upper 0.0000000000000000 pair cuts 23328 triangle cuts 14758
+Ternary price lower 0.0010599289119110 diagonal upper 0.0003394632540027 pair and triangle fee upper 0.0002635883369230
+Clipped demand upper 0.0000218510272446 unfilled capacity upper 0.0314692761390080 first-power excess upper 0.0000000000000001
+Missing mass fee upper 0.0000472039142086 ternary balance fee upper 0.0000000000596835
+Ternary matrix lower conditional on pivots 0.0004096733470935
+ternary positive integer lower pivots 8339, smallest 4311389982727, largest congruence factor 4096
+Fifth credit with protection lower 0.0002069658938532 seventh 0.0000506090541752
+Nominal transfers less protected transfers upper 0.0000013241689945
+Fifth overlay replacement upper 0.0000045718708811
+Net ternary gain lower 0.0004037773072180
+Higher transfers at the successive old primes 0.0000001380188082 0.0000000466251062 0.0000000158707658 0.0000000060775319 0.0000000022616620 0.0000000008952741 0.0000000003878910 0.0000000001495171 0.0000000000502437 0.0000000000000000
+Higher assignment credit lower 0.0000001919146820
+Higher total deduction lower 0.0000004022514825
+Priced masks per depth 2047 plus one pooled cell per side
+Parity-only cross amount 0.0138536504066925
+Common-neighbor parity payment lower 0.0009708390729245 first contrast cap upper 0.0100316714986506
+Sibling inequalities 286514 shared fee upper 0.0014134575949171
+Depth 3 vertices 16384 active prices [6799623, 4389165, 1961950]
+Constant lower 0.0215671868665693 balance charge upper 0.0000957129311076
+Three-level inequalities 39322 shared fee upper 0.0000806928042959
+Four-word inequalities 30932 shared fee upper 0.0001919371597417
+Digit 3 signed triples 21761 fee upper 0.0003444068983786
+Digit 2 signed triples 54767 fee upper 0.0017303934528999
+Digit 1 signed triples 69112 fee upper 0.0080405575028322
+Sibling reduction of initial shortfall 0.0011339040348805
+Ternary target reserves checked 3296
+Linear reserve cost upper 0.0002689838796262 quadratic reserve cost upper 0.0000073184110027
+Deficit adjustment upper 0.0000073184110027
+Combined supplementary charge in excess upper 0.0004541542556537
+Replacement of the original tail lower 0.0000293561431279
+Charged comparison gap upper 0.0103379021222589
+digit1 positive integer lower pivots 16384, smallest 2604483567450, largest congruence factor 32768
+digit2 positive integer lower pivots 16384, smallest 1227189496939, largest congruence factor 32768
+digit3 positive integer lower pivots 16384, smallest 964358243532, largest congruence factor 32768
+Final deduction lower 0.0103551449302456
+Final endpoint upper 0.9999827571920132
+Final separation lower 0.0000172428079868
+PASS under the three-color matrix comparison, C90 <= 12441

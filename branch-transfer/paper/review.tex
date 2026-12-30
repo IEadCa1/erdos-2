@@ -1,0 +1,32 @@
+\newpage
+\head{B}{Reproduction and sources}
+Run these commands in \code{branch-transfer} with Python 3.10 or later and a GNU-compatible C++17 compiler supporting signed 128-bit integers. Set \code{CXX} if needed. Keep the adjacent \code{dyadic} directory. Verification runs offline.
+\begin{flushleft}\small\ttfamily
+python3 -B verify\_all.py integrity quick entries nine-opt network\\
+python3 -B verify\_all.py main alternate dense alt-dense\\
+python3 -B verify\_all.py near-window multiples height-more\\
+python3 -B verify\_all.py splits centers interiors boxes height\\
+python3 -B verify\_all.py rank rank-dense active-count one-square spread\\
+python3 -B verify\_all.py joint-count shared-products full-rows\\
+python3 -B verify\_all.py all --no-openmp --save ../full-replay\\
+python3 -B verify\_all.py lean
+\end{flushleft}
+The first six commands select groups. The seventh runs all numerical groups. The last checks local lemmas in Lean 4.37.1. The general reduction and the numerical certificates are outside its scope.
+
+The finite tables are recomputed. Neither saved outcomes nor optimizers enter the proof. The recurrences and matrix tests share mathematical arguments. See \code{FIRST_POWER.md} and \code{VARIATION_REBATE.md} for T78--T82.
+
+\topic{Source trail}
+\begingroup\fontsize{10}{12.6}\selectfont
+\newcommand{\refline}[2]{\par\hangindent=2em\hangafter=1\makebox[2em][l]{[#1]}#2}
+\refline{1}{R. Hough. \href{https://doi.org/10.4007/annals.2015.181.1.6}{Solution of the minimum modulus problem for covering systems}. Annals of Mathematics 181 (2015), 361--382.}
+\refline{2}{P. Balister, B. Bollobás, R. Morris, J. Sahasrabudhe and M. Tiba. \href{https://doi.org/10.1007/s00222-021-01087-5}{On the Erdős covering problem: the density of the uncovered set}. Inventiones Mathematicae 228 (2022), 377--414.}
+\refline{3}{X. Dai, H. Li, J. Li and S. Yi. \href{https://arxiv.org/abs/2611.15110v1}{On the moduli of distinct covering systems}. arXiv:2611.15110v1, 2026. Sections 2, 3 and 6 give the distortion and joint comparison background.}
+\refline{4}{Sonny. \href{https://github.com/SonnyChecksIn/erdos-covering-90a-ub/tree/1114c5b51b0cd78d1145a5005fed5047445457e1}{Certified upper bound for entry 90a}, revision \code{1114c5b}. Theorem 1++ and parameter table. See also \href{https://github.com/abdulrahimiqbal/verified-world-records/blob/00d4e4acac99c86358b61959a5b7b0019b10a453/examples/covering_90a/PROOF.md}{R. Iqbal, Theorem 2}.}
+\refline{5}{T. Zhou. \href{\repo/dyadic}{Dyadic balance in distinct covering systems}. Research archive, revision \code{52f907582de7}, 22 December 2026. We use the first-hit and signed-label framework, the original finite programs, two prime-tail estimates and integer matrix checks.}
+\refline{6}{T. Zhou. \href{\repo/proofs}{A mod-four correction for distinct covering systems} and the accompanying notes on structure, flows and the transfer obstruction. Research archive, December 2026.}
+\refline{7}{D. Davis, P. Ivanisvili, T. Tao and contributors. \href{https://teorth.github.io/optimizationproblems/constants/90a.html}{Optimization Constants in Mathematics, entry 90a}. Background, notation and the status of earlier claims.}
+\refline{8}{N. Tiruviluamala. \href{https://github.com/theslyprofessor/opt-certs-2026-12/blob/2c23ad9e8aaf3cea253842fe8b0950d6d6e2f8d3/C_90a_ub_v3/verify_c90a_ub.py}{Certificate for 90a, version 3}, revision \code{2c23ad9}. Related use of an uncovered-mass allowance and a perturbation of later counts.}
+\endgroup
+
+\vfill
+{\small\color{slate}As of 30 December 2026 the tables in [7] list 48 below and $12864^*$ above, the latter awaiting third-party checks. The present draft awaits independent review.\par}

@@ -1,0 +1,76 @@
+Initial block [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37]
+Q upper 0.7808070099686358
+Retained prime in [2]
+10 groups done
+20 groups done
+30 groups done
+40 groups done
+50 groups done
+60 groups done
+70 groups done
+80 groups done
+90 groups done
+100 groups done
+110 groups done
+120 groups done
+130 groups done
+140 groups done
+150 groups done
+160 groups done
+170 groups done
+180 groups done
+190 groups done
+200 groups done
+210 groups done
+220 groups done
+230 groups done
+primes 6481, odd roots 168525, groups 239
+initial adjustment / S = -26583370080888922 / 1152921504606846976
+through 113 cumulative signed price / S = 295978608571711877 / 1152921504606846976
+through 353 cumulative signed price / S = 571978798104915818 / 1152921504606846976
+through 997 cumulative signed price / S = 745367302181058672 / 1152921504606846976
+through 4999 cumulative signed price / S = 867297587717991183 / 1152921504606846976
+through 9973 cumulative signed price / S = 889075470200933122 / 1152921504606846976
+through 64997 cumulative signed price / S = 909445795814956597 / 1152921504606846976
+uniform lower numerator = 909445795814956597
+Old pair ceiling upper 0.0037063459129190
+Price after all old-later edges lower 0.7888184860643075
+Margin over Q after both classes of edges 0.0043051301827528
+Retained prime in [3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37]
+10 groups done
+20 groups done
+30 groups done
+40 groups done
+50 groups done
+60 groups done
+70 groups done
+80 groups done
+90 groups done
+100 groups done
+110 groups done
+120 groups done
+130 groups done
+140 groups done
+150 groups done
+160 groups done
+170 groups done
+180 groups done
+190 groups done
+200 groups done
+210 groups done
+220 groups done
+230 groups done
+primes 6481, odd roots 168525, groups 239
+initial adjustment / S = -27462432159827629 / 1152921504606846976
+through 113 cumulative signed price / S = 299563050421722225 / 1152921504606846976
+through 353 cumulative signed price / S = 579528258410714530 / 1152921504606846976
+through 997 cumulative signed price / S = 755188970139496209 / 1152921504606846976
+through 4999 cumulative signed price / S = 878553372203390812 / 1152921504606846976
+through 9973 cumulative signed price / S = 900568160776030760 / 1152921504606846976
+through 64997 cumulative signed price / S = 921142436664119172 / 1152921504606846976
+uniform lower numerator = 921142436664119172
+Old pair ceiling upper 0.0019275556750501
+Price after all old-later edges lower 0.7989637047998633
+Margin over Q after both classes of edges 0.0162291391561774
+All 12! orders. Uniform residual lower 0.0043051301827528
+PASS for the specified method only. No lower bound on C90 follows.

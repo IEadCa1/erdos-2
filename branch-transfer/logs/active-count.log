@@ -1,0 +1,41 @@
+Cutoff 10001 small primes 11 extended stages 114144 form direct
+Remainder upper 0.0004425319532284
+Odd roots 2098581 slope upper 8.2434624218600000
+Q lower 0.8124937169741419 odd survival lower 0.9471973973342602
+Finite interval 0.8891664831369458 0.8891739031194267
+Odd baseline with tail upper 0.1219419806082551
+Available coefficient lower 0.8499164017386045
+Gap upper 0.0771227180985131
+Active labels 8192 contacts [607712, 308069, 88550] clipped 0
+Constant lower -0.0033588468976687 absence correction upper 0.0000171869148476
+Mass-weighted expansion upper 0.0079056207666331 error upper 0.0017940521083796 scale 1.0110882860944980
+Actual digit 1 positive integer lower pivots 8192, smallest 101532614594116397, panel width 64, largest congruence factor 262144, pivot sum mod 2^64 14786906641180296284
+Actual digit 2 positive integer lower pivots 8192, smallest 22859755490069329, panel width 64, largest congruence factor 262144, pivot sum mod 2^64 12822244452101620996
+Actual digit 3 positive integer lower pivots 8192, smallest 6662724050108141, panel width 64, largest congruence factor 262144, pivot sum mod 2^64 8649715700279562756
+Active scalar upper 0.9083383878754334 tail upper 0.0004425319532284 avoidance lower 0.8124937169741419
+Reweighted gap lower -0.0034131867705386 upper before credits 0.0962872028545197 remaining upper 0.0997003896250583
+Smooth roots 4326835 divisor counts 809
+Layers 60227 end 749993 bands 1126
+Rough degree 19 integer 9903434 cumulative 9903434
+Rough degree 18 integer 274503265 cumulative 284406699
+Rough degree 17 integer 3879396475 cumulative 4163803174
+Rough degree 16 integer 38430550589 cumulative 42594353763
+Rough degree 15 integer 300586650857 cumulative 343181004620
+Rough degree 14 integer 1957882007463 cumulative 2301063012083
+Rough degree 13 integer 10865025970207 cumulative 13166088982290
+Rough degree 12 integer 51857322801600 cumulative 65023411783890
+Rough degree 11 integer 213908901455863 cumulative 278932313239753
+Rough degree 10 integer 765006190028197 cumulative 1043938503267950
+Rough degree 9 integer 2378852623434409 cumulative 3422791126702359
+Rough degree 8 integer 6449796707766046 cumulative 9872587834468405
+Rough degree 7 integer 15270449397816181 cumulative 25143037232284586
+Rough degree 6 integer 29670500640292122 cumulative 54813537872576708
+Rough degree 5 integer 35216821620234476 cumulative 90030359492811184
+Rough degree 4 integer 16938001075546031 cumulative 106968360568357215
+Rough degree 3 integer 2469610377193429 cumulative 109437970945550644
+Net active saving units 14219342643634440 lower 0.0123333137484353
+Actual row condition at degree 3 price lower 0.0949223086812572 required moduli at least 12029917032670
+Endpoint upper at ten trillion 0.9987251370301008
+Net active saving units 14338578794046435 lower 0.0124367346230877
+Actual row condition at degree 4 price lower 0.0927802631323405 required moduli at least 8783890559851
+PASS actual occupancy and three binary levels at minimum 10001

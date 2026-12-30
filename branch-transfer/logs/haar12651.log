@@ -1,0 +1,28 @@
+Cutoff 12651 small primes 12 extended stages 114143 form direct
+Remainder upper 0.0001906111811158
+Odd roots 3613187 slope upper 6.7468379995200000
+Q lower 0.8057155711509229 odd survival lower 0.9442356782568553
+Finite interval 0.8119252152280586 0.8119349916099204
+Odd baseline with tail upper 0.1129081148268843
+Available coefficient lower 0.8598660385009056
+Gap upper 0.0064100316401131
+Clipping coefficient upper 0.0200693339723228 clipped constant lower 0.0010434163411680
+Odd miss deduction lower 0.0009147712754095
+Odd-only total upper 0.1161386547270561 extra capacity upper 0.0000513981548520
+Discarded later weight upper 0.0000121929448614 contrast rounding upper 0.0000011271062727
+Refined balance upper 0.0066653610272148
+Sibling inequalities 30945 shared fee upper 0.0002172802587859
+Depth 3 vertices 16384 active prices [1835470, 817122, 190353]
+Constant lower 0.0118686757226263 balance charge upper 0.0000277668985145
+Digit 3 signed triples 20449 fee upper 0.0001529666548136
+Digit 2 signed triples 33885 fee upper 0.0009207221359633
+Digit 1 signed triples 48655 fee upper 0.0049591039662830
+Deficit adjustment upper 0.0000049301818942
+Charged comparison gap upper 0.0064100316401131
+digit1 positive integer lower pivots 16384, smallest 115307039, border removed at 3314, entries 87353757688
+digit2 positive integer lower pivots 16384, smallest 115420337, border removed at 4589, entries 29988725143
+digit3 positive integer lower pivots 16384, smallest 115405940, border removed at 6639, entries 6101408892
+Deduction lower 0.0065006769017817
+Endpoint upper 0.9999093547383314
+Separation lower 0.0000906452616686
+PASS under the analytic reduction, C90 <= 12650

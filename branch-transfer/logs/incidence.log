@@ -1,0 +1,6 @@
+Prime 59 tested 9524 indices, total at 139 upper 0.0728373626920000 needs above 0.3197800000000000
+Prime 61 tested 9527 indices, total at 139 upper 0.0717052319370000 needs above 0.1945900000000000
+Prime 67 tested 9656 indices, total at 139 upper 0.0680131075150000 needs above 0.0737000000000000
+Prime 71 common moduli tested 659 worst modulus 480 mass upper 0.0004729476751115 needs above 0.0006000000000000
+Prime 73 common moduli tested 680 worst modulus 420 mass upper 0.0005319347403906 needs above 0.0006000000000000
+PASS finite price implications for the five primes from 59 to 73

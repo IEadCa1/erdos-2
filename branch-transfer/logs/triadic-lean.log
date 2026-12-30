@@ -1,0 +1,8 @@
+'C90.Triadic.debit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.Triadic.clipping' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.Triadic.oddPrice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.Triadic.square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.Triadic.five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.Triadic.fifthIntercept' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.Triadic.seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.Triadic.seventhIntercept' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,562 @@
+% XeLaTeX, two passes. The figures are drawn directly in TikZ.
+\documentclass[UTF8,12pt,a4paper,fontset=fandol,scheme=plain]{ctexart}
+\usepackage[left=27mm,right=27mm,top=25mm,bottom=24mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,booktabs,array,enumitem,xcolor}
+\usepackage[unicode,colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{182F45}
+\definecolor{sea}{HTML}{006B63}
+\definecolor{pale}{HTML}{EAF4F2}
+\definecolor{slate}{HTML}{466174}
+\definecolor{brick}{HTML}{934221}
+\hypersetup{urlcolor=sea,linkcolor=sea,pdftitle={模四与模三的加权重排},pdfsubject={Erdős 第 2 题的计算机辅助研究草稿}}
+\setmainfont{texgyrepagella-regular.otf}[BoldFont=texgyrepagella-bold.otf,ItalicFont=texgyrepagella-italic.otf]
+\setsansfont{texgyreheros-regular.otf}[BoldFont=texgyreheros-bold.otf]
+\setmonofont{lmmono10-regular.otf}[Scale=.95]
+\usepackage{fancyhdr,tikz}
+\definecolor{water}{HTML}{356B91}
+\definecolor{light}{HTML}{F5F8FA}
+\definecolor{linegray}{HTML}{D3E1E6}
+\setlength{\headheight}{18pt}
+\setlength{\headsep}{10pt}
+\setlength{\footskip}{35pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\color{sea}\sffamily\scriptsize 十二个余数格}
+\fancyhead[R]{\color{slate}\sffamily\scriptsize ERDŐS 2 \quad / \quad 90a}
+\fancyfoot[L]{\color{slate}\sffamily\scriptsize 加权重排\qquad 研究草稿}
+\fancyfoot[R]{\color{sea}\sffamily\bfseries\small\thepage}
+\renewcommand{\headrulewidth}{0.2pt}
+\renewcommand{\footrulewidth}{0.2pt}
+\newcommand{\en}[1]{{\sffamily\bfseries\small\color{sea}#1}}
+\newcommand{\pa}[2]{\emphzh{#1}\quad #2}
+\newcommand{\bit}[1]{\mathsf{#1}}
+\newcommand{\loss}{\mathcal L}
+\newcommand{\upset}{\mathcal U}
+\newcommand{\freq}{\operatorname{ht}}
+\newcommand{\card}[1]{\lvert#1\rvert}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7pt}
+\setlength{\emergencystretch}{2em}
+\linespread{1.29}
+\raggedbottom
+\newcommand{\head}[2]{\newpage\phantomsection\pdfbookmark[1]{#2}{sec#1}{\Large\sffamily\bfseries\color{sea}#1\hspace{.75em}#2\par}\vspace{4pt}}
+\newcommand{\subt}[1]{\par\vspace{3pt}{\sffamily\bfseries\color{slate}#1}\par\nobreak\vspace{-2pt}}
+\newcommand{\panel}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\colorbox{pale}{\begin{minipage}{\dimexpr\linewidth-18pt\relax}#1\end{minipage}}\endgroup\par}
+\newcommand{\emphzh}[1]{{\sffamily\bfseries\color{sea}#1}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\pos}[1]{\left(#1\right)_{+}}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\fl}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\repo}{https://github.com/IEadCa1/erdos-2/tree/52f907582de7ee0c6eed0a1bc4497803ee452b6e}
+
+\begin{document}
+\color{ink}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\setlength{\jot}{3pt}
+
+
+\newcommand{\Ct}{C}
+\newcommand{\Ptt}{P}
+\newcommand{\patt}[1]{\bigl(#1\bigr)}
+\newcommand{\law}{\mathcal Z}
+\newcommand{\meet}{\cap}
+\newcommand{\join}{\cup}
+\newcommand{\real}{R}
+\newcommand{\nest}{N}
+\newcommand{\pospart}[1]{(#1)_+}
+\thispagestyle{empty}
+\phantomsection\pdfbookmark[1]{十二个余数格}{front}
+\en{ERDŐS 2\qquad /\qquad 优化常数 90a\qquad 方法札记}
+\vspace{14pt}
+
+{\sffamily\bfseries\fontsize{25}{33}\selectfont 十二个余数格\par}
+{\sffamily\bfseries\fontsize{17}{26}\selectfont\color{sea} 模四与模三的加权重排\par}
+\vspace{7pt}
+{\small\color{slate}局部最优常数、两遍排序与可复算的整数证书\quad 研究草稿\par}
+\vspace{10pt}
+
+把同余类的前两位二进制数字与第一位三进制数字同时保留下来，共有十二格。若每格对后续损失的权重不同，先看模四还是先看模三？下面把同一张表交给四种算法，重排预算都是 $2$。
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\foreach \j in {0,1,2}{
+  \node[text=slate] at (1.28+\j*.94,3.55){\j};
+}
+\node[text=sea,font=\footnotesize] at (2.22,4.06){模三};
+\node[text=sea,font=\footnotesize,rotate=90] at (-.38,1.73){模四};
+\foreach \i in {0,1,2,3}{\node[text=slate] at (.48,2.95-\i*.81){\i};}
+\foreach \i/\j/\v in {0/0/0,0/1/0,0/2/1,1/0/0,1/1/1,1/2/2,2/0/2,2/1/1,2/2/2,3/0/0,3/1/2,3/2/1}{
+ \pgfmathsetmacro{\tint}{\v*30+5}
+ \path[fill=sea!\tint!white,rounded corners=2pt]
+  (.84+\j*.94,2.59-\i*.81) rectangle ++(.88,.72);
+ \node at (1.28+\j*.94,2.95-\i*.81){$\v$};
+}
+\draw[linegray] (4.35,.1)--(4.35,3.82);
+\node[text=slate,font=\footnotesize,anchor=west] at (5.15,3.71){算法};
+\node[text=slate,font=\footnotesize,anchor=west] at (8.55,3.71){保留下来的总权重};
+\foreach \k/\z/\val/\name/\tone in {0/1/1/先看模四/slate,1/2/2/先看模三/slate,2/2.5/{5/2}/最优拆分/water,3/3/3/联合计价/sea}{
+ \node[anchor=west,text=\tone] at (5.15,2.95-\k*.81){\name};
+ \path[fill=\tone,rounded corners=1pt] (8.7,2.79-\k*.81) rectangle ++(\z*1.27,.32);
+ \node[anchor=west,text=\tone] at (8.72+\z*1.27,2.95-\k*.81){$\val$};
+}
+\end{tikzpicture}
+\end{center}
+
+\panel{\emphzh{主要结论}\quad 先把每格权重截到预算，再取 $54$ 个线性式的最小值，就得到这个模型允许的最大保证。上图的总权重 $3$ 对应平均系数 $3/12=1/4$。}
+
+\subt{这份札记能用于哪里}
+在覆盖系统的证明中，一些余数格可能完全没有余量。取十二格最小值会抹掉其余格子的贡献。这里允许先在不同格子之间重排，再提取同一个空状态的损失。第 5、6 节给出了上图的完整手算证明。
+
+最优性针对下文的抽象插入费用。具体筛法还可能有额外限制。本文没有把图中的提高比例代入全局上界。
+
+\head{1}{先说清楚所求的系数}
+\subt{两棵树}
+左树先读奇偶，再读模四。右树只读模三。若保留某个标记，也要保留它的所有非根祖先。满足这个条件的标记集叫作理想。根本身从不计入。
+
+\begin{center}
+\begin{tikzpicture}[font=\small]
+\foreach \x/\y/\u/\v in {3/2/1.4/1,3/2/4.6/1,1.4/1/.6/0,1.4/1/2.2/0,4.6/1/3.8/0,4.6/1/5.4/0,10.3/2/8.7/1,10.3/2/10.3/1,10.3/2/11.9/1}{
+ \draw[linegray,very thick] (\x,\y)--(\u,\v);
+}
+\draw[sea,very thick] (3,2)--(1.4,1)--(2.2,0);
+\draw[water,very thick] (10.3,2)--(10.3,1);
+\foreach \x/\y/\a/\tone in {3/2/根/slate,1.4/1/偶/sea,4.6/1/奇/slate,.6/0/0/slate,2.2/0/2/sea,3.8/0/1/slate,5.4/0/3/slate,10.3/2/根/slate,8.7/1/0/slate,10.3/1/1/water,11.9/1/2/slate}{
+ \node[fill=white,text=\tone,draw=\tone,rounded corners=2pt,minimum width=7mm] at (\x,\y){\a};
+}
+\node[sea] at (3,-.72){$P_2=\{\text{偶},2\}$};
+\node[water] at (10.3,-.72){$Q_1=\{1\}$};
+\end{tikzpicture}
+\end{center}
+
+把一对理想称为一个状态。$P_i,Q_j$ 表示走到叶子的路径，$O$ 是两边都空的状态。$B_e,T_f$ 表示保留前 $e$ 层和前 $f$ 层的全部标记，层数为零时取空集。
+
+\subt{两个费用函数}
+$R$ 用真实的后续标签，$N$ 把后续标签对齐。假定每个状态上都有 $D=N-R\ge0$。分别固定任意一边，另一边的 $F=R,N$ 都要满足超模性
+\[
+ F(U)+F(V)\le F(U\cap V)+F(U\cup V). \tag{1}
+\]
+不要求 $D$ 具有同样性质。令 $b=(2,1,1)$，$t=(2,1)$，记
+\[
+ L(N)=\sum_{e=0}^2\sum_{f=0}^1 b_et_fN(B_e,T_f)
+           -\sum_{i,j}N(P_i,Q_j).
+\]
+前者是两棵树全对齐时的费用总和。譬如二进制对齐后，四个等可能的点中，两个第一位就错，一个只中第一位，一个两位都中。
+
+\panel{给定 $a\ge0$ 和 $h_{ij}\ge0$，问对所有上述 $R,N$ 均有
+\[
+        aL(N)+\sum_{i,j}h_{ij}D(P_i,Q_j)\ \ge\ cD(O)                 \tag{2}
+\]
+的最大 $c$。下文按总量计算，回到均匀概率时要除以 $12$。}
+
+\head{2}{单轴为什么要删去最重的一支}
+先仅看一棵树。每条路径有 $a$ 份，其中 $x_i$ 份标为 $R$，其余为 $N$。先设 $a,x_i$ 是非负整数且 $0\le x_i\le a$。两份标记相同的费用可以作下面的替换。
+\[
+             U,\ V\quad\longmapsto\quad U\cap V,\ U\cup V .
+\]
+由式 (1)，替换只会提高或保持费用总和。两个理想互不包含时，替换严格增加它们的基数平方和。反复操作一定终止，最后所有理想按包含关系排成一条链。每个节点在链中的出现次数与原先相同。
+
+\subt{先排标为 $R$ 的部分}
+非空的理想至少含一个第一层标记。链上每个标记出现的位置是一个后缀。所以非空份数正好等于第一层标记中最大的出现次数。空理想份数为
+\[
+         \sum_i x_i-\max_{r}\sum_{i\text{ 属于第一支 }r}x_i .
+\]
+将这些费用全部换成 $N$，仅在空理想上就增加了上式乘以空状态的 $D$。其他处的增加量也非负。再放回原来标为 $N$ 的部分，重新排序。现在同层的每个节点出现次数相等，最后的链恰是各个完整层。
+
+\subt{模四上的一个小例子}
+\begin{center}
+\begin{tikzpicture}[x=.8cm,y=.68cm,font=\small]
+\foreach \k/\num/\z/\col in {0/0/4/sea,1/2/2/sea,2/1/0/water,3/3/1/water}{
+ \node[text=\col,anchor=east] at (1.4,3-\k){余数 \num};
+ \foreach \j in {1,2,3,4}{
+ \path[draw=linegray,rounded corners=1pt,fill=light](1+\j,2.7-\k) rectangle ++(.84,.6);
+ \ifnum\j>\z\relax\else
+ \path[fill=\col,rounded corners=1pt](1+\j,2.7-\k) rectangle ++(.84,.6);
+ \fi
+ }
+ \node[text=\col] at (6.5,3-\k){$\z$};
+}
+\draw[sea,very thick] (7,3.26)--(7.4,3.26)--(7.4,1.74)--(7,1.74);
+\draw[water,very thick] (7,1.26)--(7.4,1.26)--(7.4,-.26)--(7,-.26);
+\node[sea,anchor=west] at (7.8,2.5){偶支合计 $6$};
+\node[water,anchor=west] at (7.8,.5){奇支合计 $1$};
+\node[anchor=west,slate] at (12.4,1.5){保留 $7-6=1$};
+\end{tikzpicture}
+\end{center}
+
+按自然顺序的权重为 $(4,0,2,1)$。有一个零，仍能保留总量 $1$。若已知每个相关列都读取两位，第一层标记就可以省去，直接用四个互斥标记，保留总量为 $7-4=3$。
+
+有理权重先通分，实权重由连续性得到。这个证明也解释了为什么必须保留对齐后的整个 $N$ 费用。第二遍排序仍会用到它。
+
+
+\head{3}{四个矩阵给出全部最优价格}
+对式 (2) 的每个格子，先取 $w_{ij}=\min(h_{ij},a)$。把行按模四余数 $0,1,2,3$ 排列，把列按模三余数 $0,1,2$ 排列。写出四个矩阵
+\[
+ Z_1=\begin{pmatrix}0&0&0\\0&1&1\\0&0&0\\0&1&1\end{pmatrix},
+ \qquad
+ Z_2=\begin{pmatrix}0&0&1\\0&1&1\\0&0&1\\1&1&0\end{pmatrix},
+\]
+\[
+ Z_3=\frac12\begin{pmatrix}0&0&1\\1&2&1\\0&0&1\\2&1&1\end{pmatrix},
+ \qquad
+ Z_4=\frac12\begin{pmatrix}0&1&1\\2&0&1\\0&1&1\\2&1&0\end{pmatrix}.
+\]
+\subt{哪些位置能互换}
+三列可以任意交换。四行只允许交换两个奇偶支，或在某一支内部互换两行。把所有不同的结果收进集合 $\law$，四组分别有 $6,24,12,12$ 个矩阵。若把第 $0$ 行与第 $1$ 行单独交换，原来同奇偶的两行就会被拆开，这个变换不合法。
+
+\panel{\emphzh{定理}\quad 在第 1 节的假设下，式 (2) 中最大的普适系数恰为
+\[
+                \Ct(w)=\min_{Z\in\law}\sum_{i,j} w_{ij}Z_{ij} .
+\]
+即使某些 $h_{ij}$ 大于 $a$，这个结论也成立。每一个矩阵都能在某些严格正的权重上成为唯一最小项。}
+
+\subt{两个直接检验}
+全为 $1$ 且预算为 $1$ 时，四组矩阵的元素和依次为 $4,6,5,5$，所以平均系数是 $4/12=1/3$。这正好是均匀分支下保留一半奇偶支和三分之二模三支的乘积。
+
+封面的表中，把 $Z_1$ 的非零格放在两行奇数和第 $0,2$ 列，点积为 $0+2+0+1=3$。这就给出一个候选上限。第 5、6 节将用交并操作证明下限，第 9 节再说明取等的构造。
+
+\head{4}{两种顺序可以分着用}
+对任意非负表 $x$ 定义
+\[
+ \begin{aligned}
+ p_j&=\min(x_{0j}+x_{2j},\,x_{1j}+x_{3j}),&
+ A(x)&=\sum_j p_j-\max_j p_j,\\
+ r_i&=\sum_j x_{ij}-\max_j x_{ij},&
+ B(x)&=\min(r_0+r_2,\,r_1+r_3).
+ \end{aligned}
+\]
+$A$ 先按每列的奇偶支计算，再看模三。$B$ 先按每行的三列计算，再看奇偶。用第 2 节的规则时，若第一遍每格最多用 $a$，留下的 $p_j$ 或 $r_i$ 都不超过 $2a$。另一轴在第一轴空理想上的预算正是 $2a$，所以两条规则都成立。
+
+\subt{从 $4$ 到 $6$ 的例子}
+取 $a=4$，写
+\[
+ w=\begin{pmatrix}3&4&2\\2&1&0\\4&4&0\\0&3&4\end{pmatrix},\quad
+ x=\begin{pmatrix}0&0&2\\2&1&0\\2&2&0\\0&1&2\end{pmatrix},\quad
+ y=\begin{pmatrix}0&0&0\\0&0&0\\2&2&0\\0&2&2\end{pmatrix}.
+\]
+直接计算 $p=(2,4,2)$、$r=(5,1,4,3)$，两种顺序都只得 $4$。但是 $x+y\le w$，两张小表的最大格都为 $2$。把 $4$ 的预算平分，就能得到
+\[
+                 A(x)+B(y)=4+2=6.
+\]
+取奇数两行与第 $0,1$ 列的四个数，和为 $2+1+0+3=6$。这正对应一个 $Z_1$ 型的上限，因而已经最优。
+
+\subt{怎样定义最好的拆分}
+\[
+ M_b(w)=
+ \max_{\substack{x,y\ge0,\ x+y\le w\\
+  \|x\|_\infty+\|y\|_\infty\le b}}
+                  \bigl(A(x)+B(y)\bigr).
+\]
+两个规则都是有限个线性式的最小值，因而各自超可加。若多次使用同一种顺序，把同序的表相加不会变差。有限次任意拆分都已包括在 $M_b$ 中。通常取 $b=a$。
+
+\panel{这个例子靠拆分就能达到最优。封面的表更进一步，即便拆法已经最优，仍然只得到 $5/2$。联合处理能得到 $3$。}
+
+\head{5}{封面例子的第一遍排序}
+\subt{目标是让两棵树同时为空}
+预算为 $2$，每个路径对各有两份。把它们分成下面两组。
+\[
+ \underbrace{\begin{pmatrix}0&0&1\\0&1&2\\2&1&2\\0&2&1\end{pmatrix}}_{\text{先用的 }R}
+ \qquad+\qquad
+ \underbrace{\begin{pmatrix}2&2&1\\2&1&0\\0&1&0\\2&0&1\end{pmatrix}}_{\text{后用的 }N}
+ \qquad=\qquad 2\,\mathbf1 .
+\]
+斜线左边是二进制理想，右边是三进制理想。连续数字表示若干条路径的并，点表示空集。例如 \code{23/1} 表示左边有第 $2,3$ 条路径及其祖先，右边只有第 $1$ 个模三标记。每一步都要有一边固定。
+
+下表只用 $R$，按行依次执行。每步取走左列的两份，再放回右列。第三步执行两次。
+\begin{center}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{r@{\qquad}llc}
+\toprule
+步骤 & 取走 & 放回 & 次数\\
+\midrule
+1 & \code{0/2 + 1/2}&\code{./2 + 01/2}&1\\
+2 & \code{1/1 + 1/2}&\code{1/. + 1/12}&1\\
+3 & \code{2/0 + 2/2}&\code{2/. + 2/02}&2\\
+4 & \code{2/1 + 3/1}&\code{./1 + 23/1}&1\\
+5 & \code{3/1 + 3/2}&\code{3/. + 3/12}&1\\
+6 & \code{./1 + ./2}&\textcolor{sea}{\code{./. + ./12}}&1\\
+7 & \code{1/. + 2/.}&\textcolor{sea}{\code{./. + 12/.}}&1\\
+8 & \code{2/. + 3/.}&\textcolor{sea}{\code{./. + 23/.}}&1\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+现在有三份 \code{./.}。把所有份数的费用从 $R$ 换成 $N$，得到的增量至少为 $3D(O)$。随后加进暂时放在一旁的十二份 $N$。
+
+\panel{\emphzh{还有一半要证}\quad 提取空状态后，剩余各格必须能排成规定的完整层分布。这一步决定了前面的交并操作是否真的能由现有预算支付。}
+
+\head{6}{第二遍排序把费用归回完整分布}
+下表中 \code{eo} 表示左侧两个奇偶标记都在，却没有任何第二层标记。例如 \code{12} 和 \code{03} 的交集是 \code{eo}，并集是 \code{0123}。所有操作都只涉及 $N$，每行执行一次。
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.01}
+\begin{tabular}{r@{\qquad}l@{\qquad}l}
+\toprule
+步骤 & 取走 & 放回\\
+\midrule
+1&\code{0/0 + 0/2}&\code{0/. + 0/02}\\
+2&\code{0/1 + 0/02}&\code{0/. + 0/012}\\
+3&\code{0/0 + 1/0}&\code{./0 + 01/0}\\
+4&\code{0/1 + 1/1}&\code{./1 + 01/1}\\
+5&\code{1/0 + 1/12}&\code{1/. + 1/012}\\
+6&\code{01/0 + 01/2}&\code{01/. + 01/02}\\
+7&\code{2/1 + 2/02}&\code{2/. + 2/012}\\
+8&\code{1/012 + 2/012}&\code{./012 + 12/012}\\
+9&\code{3/0 + 3/2}&\code{3/. + 3/02}\\
+10&\code{2/02 + 3/02}&\code{./02 + 23/02}\\
+11&\code{3/0 + 3/12}&\code{3/. + 3/012}\\
+12&\code{0/012 + 3/012}&\code{./012 + 03/012}\\
+13&\code{12/012 + 03/012}&\code{eo/012 + 0123/012}\\
+14&\code{01/. + 23/.}&\code{eo/. + 0123/.}\\
+15&\code{01/1 + 23/1}&\code{eo/1 + 0123/1}\\
+16&\code{01/02 + 23/02}&\code{eo/02 + 0123/02}\\
+17&\code{0123/1 + 0123/02}&\code{0123/. + 0123/012}\\
+18&\code{./1 + ./02}&\code{./. + ./012}\\
+19&\code{./0 + ./12}&\code{./. + ./012}\\
+20&\code{eo/1 + eo/02}&\code{eo/. + eo/012}\\
+21&\code{0/. + 1/.}&\code{./. + 01/.}\\
+22&\code{0/. + 3/.}&\code{./. + 03/.}\\
+23&\code{2/. + 3/.}&\code{./. + 23/.}\\
+24&\code{12/. + 03/.}&\code{eo/. + 0123/.}\\
+25&\code{01/. + 23/.}&\code{eo/. + 0123/.}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+最终的六个状态按 $e=0,1,2$ 与 $f=0,1$ 排列，份数为
+$\left(\begin{smallmatrix}8&4\\4&2\\4&2\end{smallmatrix}\right)$，即 $2b_et_f$。两遍排序都只会增加费用，中间换色又至少增加 $3D(O)$。因此
+\[
+         2L(N)+\sum_{i,j}w_{ij}D(P_i,Q_j)\ge3D(O).
+\]
+
+
+\head{7}{拆分最多会损失多少}
+统一用 $a$ 衡量权重的上限，让两种顺序相加时允许的预算变为 $sa$。只在比较算法时改变这个数。联合计价定理本身始终只用 $a$。
+
+\panel{\emphzh{精确的比较}\quad 当 $0\le w\le a,\ s\ge0$ 时，
+\[
+ M_{sa}(w)\ \ge\
+ \min\left\{s,\ \frac13+\frac{s}{2},\ \frac12+\frac{s}{3},\ 1\right\}
+ C(w). \tag{3}
+\]
+对每个 $s$，都能找到达到等号且 $C(w)>0$ 的表。}
+
+\begin{center}
+\begin{tikzpicture}[x=6.4cm,y=4.3cm,font=\footnotesize]
+\draw[linegray] (0,0)--(1.85,0) (0,0)--(0,1.12);
+\foreach \x/\y/\l/\m in {.666667/.666667/{2/3}/{2/3},1/.833333/{1}/{5/6},1.5/1/{3/2}/{1}}{
+ \draw[linegray,densely dashed](\x,0)--(\x,\y)--(0,\y);
+ \node[slate,anchor=north] at (\x,-.012){$\l$};
+ \node[slate,anchor=east] at (-.012,\y){$\m$};
+}
+\path[fill=pale] (0,0)--(.666667,.666667)--(1,.833333)--(1.5,1)--(1.8,1)--(1.8,0)--cycle;
+\foreach \x/\y in {.666667/.666667,1/.833333,1.5/1}{
+ \draw[linegray,densely dashed](\x,0)--(\x,\y)--(0,\y);
+}
+\draw[sea,line width=1.7pt] (0,0)--(.666667,.666667)--(1,.833333)--(1.5,1)--(1.8,1);
+\fill[sea](.666667,.666667)circle(2.1pt);
+\fill[sea](1.5,1)circle(2.1pt);
+\fill[brick](1,.833333)circle(2.8pt);
+\draw[brick] (1,.81)--(1.11,.55);
+\node[brick,anchor=west] at (1.11,.53){同预算保留 $5/6$};
+\node[slate,anchor=north east] at (-.005,0){$0$};
+\node[slate,anchor=west] at (0,1.18){最差保留比例};
+\node[slate,anchor=north] at (1.8,0){$s$};
+\end{tikzpicture}
+\end{center}
+
+\subt{三个容易记住的数}
+\emphzh{$6/5$}\quad 在同一笔预算内，联合计价至多是最优拆分的 $6/5$ 倍。封面的 $3$ 与 $5/2$ 达到这个比值。
+
+\emphzh{$3/2$}\quad 若只用两种固定顺序，允许多一半的预算就总能追上联合计价。第 9 节的取等函数还说明，即使完全取消拆分预算限制，也只能追到 $C(w)$。
+
+\emphzh{$2$}\quad 由于 $M_{\infty}(w)\le A(w)+B(w)$，联合计价至多是两个单一顺序中较大者的两倍。取
+\[
+ U=\begin{pmatrix}0&0&0\\0&0&1\\0&2&2\\1&2&0\end{pmatrix}
+ \qquad\Longrightarrow\qquad A(U)=B(U)=1,\quad C(U)=2 .
+\]
+
+\head{8}{为什么比较曲线的每一段都能取等}
+先验证无法提高的方向。全为 $1$ 的表取 $a=1$。两个顺序各自都至多给出最大格的四倍，所以 $M_s\le4s=sC$。中间的两段取下列两张表。
+\[
+ V=\begin{pmatrix}0&3&3\\1&1&3\\0&3&3\\1&3&1\end{pmatrix},
+ \qquad
+ W=\begin{pmatrix}0&0&1\\0&1&2\\2&1&2\\0&2&1\end{pmatrix}.
+\]
+它们的预算分别为 $3,2$，价格分别为 $6,3$。把格子编号为 $3i+j$，从 $0$ 开始。$A$ 的每种选择都保留两列，每列保留一个奇偶支。$B$ 的每种选择都保留一个奇偶支的两行，每行保留两列。各选两个方案。
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{cll}
+\toprule
+表 & 用于 $A(x)$ 的两组格子 & 用于 $B(y)$ 的两组格子\\
+\midrule
+$V$ & $(0,5,6,11)$，$(3,4,9,10)$ & $(3,4,9,11)$，$(0,2,6,8)$\\
+$W$ & $(3,5,9,11)$，$(1,3,7,9)$ & $(3,4,9,11)$，$(0,1,7,8)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+两种方案的和分别支配 $2A(x)$、$2B(y)$。取出共同的权重向量 $d$，其余的正系数按两张表各自的最大格来估计。
+
+\subt{在 $V$ 上}
+取 $d$ 为集合 $\{0,3,4,6,9,11\}$ 的指示向量。两边各余两个单位，故
+\[
+ 2(A(x)+B(y))\le d\cdot V+2\|x\|_\infty+2\|y\|_\infty\le4+2b.
+\]
+令 $b=3s$，除以 $2C(V)=12$，得到 $1/3+s/2$。
+
+\subt{在 $W$ 上}
+取 $d=(1,1,0,2,1,0,0,1,0,2,0,1)$。第一边只需在第 $5$ 格额外加一，第二边只需在第 $8$ 格额外加一。于是
+\[
+                  2M_b(W)\le d\cdot W+b=3+b.
+\]
+令 $b=2s$，除以 $2C(W)=6$，得到 $1/2+s/3$。特别是 $s=1$ 时，任何拆分都至多得到 $5/2$。第 5、6 节的两遍排序确实超过了所有这类拆分。
+
+\head{9}{截去超额权重后为什么还能取等}
+\subt{先寻找一个最不利的函数对}
+选一个使 $w\cdot Z$ 最小的矩阵 $Z$。在它的正格子里，把 $h_{ij}>a$ 的格子标出来，记为集合 $S$。在全部理想对上寻找两个函数 $H,Q$。这里的函数 $Q$ 与路径 $Q_j$ 用下标区分。要求两者各自沿每棵树满足式 (1) 的反向不等式，即次模性，并满足
+\[
+ \begin{gathered}
+  H\ge0,\qquad Q\le H,\qquad H(O)=1,\qquad Q(B_e,T_f)=0,\\
+  H(P_i,Q_j)=Z_{ij},\qquad Q(P_i,Q_j)=Z_{ij}\one_{(i,j)\in S}.
+ \end{gathered}
+\]
+这里允许 $Q$ 在中间状态上取负值。令 $N=-Q,\ R=-H$。这样 $D(O)=1$，在所有理想对上都有 $N\ge R$。
+
+\begin{center}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{lccc}
+\toprule
+格子 & 对 $aL(N)$ 的贡献 & 对 $h_{ij}D$ 的贡献 & 合计\\
+\midrule
+已标出 & $aZ_{ij}$ & $0$ & $aZ_{ij}$\\
+其余 & $0$ & $h_{ij}Z_{ij}$ & $h_{ij}Z_{ij}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+因此式 (2) 左边恰为 $w\cdot Z$，包括预算为零的情形。所有完整层的 $Q$ 同时为零是这一步的关键。
+
+\subt{只需验证 251 组函数对}
+先固定四个代表矩阵，再利用保持该矩阵不变的所有行列变换。去掉重复的标记集合后，四组分别剩下 $7,48,108,88$ 种。证书记录了每种情形中两张函数表的整数分子与公分母。展开后对应 $7776$ 个矩阵与标记集合的组合。
+
+\subt{取消拆分预算也不能超过这个价格}
+把 $S$ 取为空集，此时 $L(N)=0$。两种单轴顺序的下界给出 $A(x)\le x\cdot Z$，$B(y)\le y\cdot Z$，各自允许任意大的预算。只要 $x+y\le w$，两者之和就不超过 $w\cdot Z$。最后取最小值得到 $M_{\infty}(w)\le C(w)$。
+
+
+\head{10}{如何覆盖任意实数权重}
+式 (2) 左边对 $h$ 单调，证明下界时可把它换成 $w$。在非负正交锥里取十四个坐标 $(w_{00},\ldots,w_{32},a,c)$，再加入
+\[
+       w\cdot Z\ge c\quad (Z\in\law),\qquad a\ge w_{ij}.             \tag{4}
+\]
+固定 $R,N$ 后，所求不等式对这十四个坐标线性。只需在这个锥的每一条极射线上证明即可。
+
+\subt{枚举的完整性}
+先把坐标之和固定为 $1$。每次切入一个半空间，所得多面体的每个顶点或是保留下来的旧顶点，或是一个旧边与切面的交点。两个旧顶点张成一条边，当且仅当没有第三个旧顶点同时满足它们共有的所有等式。这些等式的交给出了包含它们的最小面。
+
+程序从坐标轴开始，记录每条射线在哪些约束上取等。对跨越切面 $\ell=0$ 的相邻射线 $u,v$，新射线采用
+\[
+               |\ell(v)|u+|\ell(u)|v
+\]
+并除去公因子。它保留双方共有的等式，再添上新等式。全程使用任意精度整数。
+
+\begin{center}
+\renewcommand{\arraystretch}{1.14}
+\begin{tabular}{rl}
+\toprule
+条数 & 证书如何处理\\
+\midrule
+$4096$ & $c=0$，由 $L(N)\ge0$ 和 $D\ge0$ 直接得到。\\
+$3540$ & $c>0$，按行列对称归为 $119$ 个代表。\\
+$7636$ & 两部分之和与重新枚举出的集合逐项相同。\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subt{对 119 个代表做什么}
+把每条射线写成没有公因子的整数向量。所有代表的预算只有 $1,2,3$ 三种。每个代表都有一份第 5、6 节那样的两遍排序说明，共 $2261$ 条指令，最长的一份有 $38$ 条。逐步检查份数非负、第一遍提取的空状态份数足够、第二遍的完整分布正确。把得到的线性不等式按非负实数系数相加，便证明了式 (2)。
+
+\head{11}{怎样复核折线与每一个价格}
+\subt{只查三个折点}
+在每个正价格代表上，证书还提供三对有理数小表 $x,y$。它们满足 $x+y\le w$，并逐一通过下列比较。
+\begin{center}
+\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{ccc}
+\toprule
+$s$ & $\|x\|_\infty+\|y\|_\infty$ 的上限 & $A(x)+B(y)$ 的下限\\
+\midrule
+$2/3$ & $2a/3$ & $2c/3$\\
+$1$ & $a$ & $5c/6$\\
+$3/2$ & $3a/2$ & $c$\\
+\bottomrule
+\end{tabular}
+\end{center}
+零价格的射线都取两张零表。按同一组射线系数把这些小表加起来，最大格满足三角不等式，两种顺序各自超可加，因此每个折点的结论推广到所有权重。加上原点，在相邻折点之间插值，超过最后一点则用单调性，就得到式 (3)。第 8、9 节已经给出反向的取等例子。
+
+\subt{如何检查 $54$ 个式子一个也不能删}
+固定一个矩阵 $Z$，取式 (4) 中所有在这个矩阵处取等的射线，把它们的权重向量相加。结果的十二个分量全部严格为正，且它与 $Z$ 的点积严格小于它与任何其他矩阵的点积。程序对四个代表作了这个检查。取更大的 $a$ 使所有分量低于截断点，在所得权重的邻域内，唯一最小性保持不变。
+
+\subt{还有一份独立于排序步骤的系数核对}
+左树有 $(1+2^2)^2=25$ 个理想，右树有 $8$ 个，共 $200$ 个状态。每次在一边的理想外选两个此时可以加入的标记，将式 (1) 右端减左端作为一行。设这 $430$ 行组成矩阵 $B$。设 $M$ 为 $L$ 的系数向量，$U$ 为各路径权重减去空状态上 $c$ 的向量。程序逐项核对
+\[
+ B^\top(\alpha+\beta)=daM,\quad B^\top\beta+dU\ge0,\qquad
+ d>0,\quad\alpha,\beta\ge0 .
+\]
+把这两条向量关系分别与 $N,D$ 配合，便有
+$d(aL(N)+U\cdot D)=\alpha\cdot BN+\beta\cdot BR+(B^\top\beta+dU)\cdot D\ge0$。
+这份证明共用了 $8092$ 个非零整数乘子。
+
+\head{12}{与覆盖系统相接时需要什么}
+\subt{从同余类得到理想函数}
+固定外部坐标，把每个对二进制或三进制前缀的要求当作一个标记。给定理想对后，只保留全部要求都满足的列。其余不读这两棵树的列照常保留。
+
+假如各列带来非负向量，后续费用单调且有递增差分，那么加入一个标记时，原有输入和新激活的输入都随其余标记的增加而不减。因此分别固定真实或对齐的后续标签，都能得到式 (1)。取平均仍成立。后续坐标上的有序插入还给出每个理想对上的 $N\ge R$。
+
+此时 $D(O)$ 表示删掉读取两棵树中任意一位的所有列后，下一坐标的重排损失。若要用式 (2)，要能支付完整的 $aL(N)$，并保留各格对后续误差的权重。若还有外部支撑的概率，整条式子一起乘上这个概率。
+
+\subt{反向构造为何合法}
+抽象模型里，每个标记给一列，再加两列分别要求一个辅助二进制位是 $0,1$。在激活的标记集 $X$ 上，令 $I(X)$ 为它包含的最大理想对。令辅助指标为 $y_0,y_1$，先取费用
+\[
+              N(I(X))-D(I(X))\one_{y_0\ne y_1}.
+\]
+在真实辅助位上恰有一列命中，在对齐的辅助位上则同时命中或同时落空。辅助两列的混合差为 $2D\ge0$。同一棵树上互不为祖先的两标记，也已满足超模性，因为一条路径不能同时经过它们，取最大理想与这次交并相容。
+
+其他两列或者来自不同的轴，或者在同一路径上。给每一对这样的指标乘积和所有单指标加上足够大的正系数，再减去原点值，即可使费用单调且超模。取初始费用最大绝对值的四倍就够了。这些修正项既不改变 $D$，也不改变 $L$，因为它们的联合命中概率在对齐前后相同。
+
+\panel{由此说明第 9 节的取等对抽象费用确实有效。具体筛法还固定了哪些列能出现、支持概率和后续函数。这里没有从一个抽象取等表反推出一组互异模数。}
+
+\head{13}{复算与继续推广}
+\subt{三条命令}
+解压后进入包含 \code{proofs} 的目录。只需要 Python 3.10 或更高版本的标准库。第一条重建全部射线并核验证书，第二条打印第 5、6 节的排序，第三条直接计算封面的权重表。
+
+\begingroup\small
+\code{python3 -B proofs/weighted_twelve.py}\\
+\code{python3 -B proofs/weighted_twelve.py --example}\\
+\code{python3 -B proofs/weighted_twelve.py --budget 2 --weights }\texttt{\textbackslash}\\
+\hspace*{1em}\code{0 0 1  0 1 2  2 1 2  0 2 1}
+\endgroup
+
+允许输入分数。缺省预算取最大格。第三条命令的联合总量为 $3$，平均系数为 $1/4$。程序还输出一个取到最小值的矩阵。若分母为 $2$，打印的是整数分子。
+
+\subt{换成更深的树}
+令 $B$ 仍表示逐轴的初等混合差，$M$ 仍表示完整层和真实路径之差。若新树还没有截断定理，直接用原始权重 $h$。求解
+\[
+ \begin{aligned}
+  \text{极小化}\quad &aM\cdot N+\sum_P h_P D(P),\\
+  \text{满足}\quad &D(O)=1,\qquad D\ge0,\\
+                   &BN\ge0,\qquad B(N-D)\ge0.
+ \end{aligned}
+\]
+变量 $N$ 允许有符号。这里 $P$ 走遍完整的路径组。用第 12 节的构造，极小值就是抽象费用下的最优价格。求解得到的候选值可以用第 11 节的乘子等式复核，再尝试把乘子变成能按顺序执行的交并指令。
+
+\subt{建议首先检查的三处}
+换树以后，完整层权重要从每层分支数重新导出。中间状态要包含只留下父标记的理想。若想在一开始就截去超额权重，还要在新树上重新证明相应的取等构造。这三处分别决定计量单位、可做的交并操作与最终的最优性。
+
+{\small\color{slate}英文证明与记号对照见 \code{WEIGHTED_TWELVE.md}。\par 一维加权定理及其他支撑上的应用见 \code{WEIGHTED_REARRANGEMENT.md}。}
+\end{document}

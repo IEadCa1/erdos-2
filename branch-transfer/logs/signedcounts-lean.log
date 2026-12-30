@@ -1,0 +1,5 @@
+'C90.SignedCounts.twoBits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.SignedCounts.adjacent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.SignedCounts.opposite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.SignedCounts.same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.SignedCounts.numerator' depends on axioms: [propext, Classical.choice, Quot.sound]

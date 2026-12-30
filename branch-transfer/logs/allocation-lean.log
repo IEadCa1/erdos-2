@@ -1,0 +1,3 @@
+'C90.Allocation.sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.Allocation.capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.Allocation.payment' depends on axioms: [propext, Classical.choice, Quot.sound]

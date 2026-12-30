@@ -1,0 +1,6 @@
+'C90.Joint.loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.Joint.cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.Joint.suffix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.Joint.signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.Joint.fifth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.Joint.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]

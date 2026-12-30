@@ -1,0 +1,12 @@
+Projection to 67 possible exceptions 13 charged 7 mass upper 0.0008479863306955 budget 0.0008830000000000
+Projection to 71 possible exceptions 4 charged 2 mass upper 0.0002376038580730 budget 0.0008830000000000
+All exceptions at 71 upper 0.0005453890653471 reserve for one common cylinder 0.0006000000000000
+Checked support coefficients 1024 maximum 1.0000000000000000
+Sieve prime count 98222287 bit sum 2833551430 blocks 57472
+Horizon change upper 0.0010817533828274
+Cubic moment numerator 388053264222898801883439416190 denominator 18014398509481984
+Remainder beyond two billion upper 0.0000004554150066
+Old tail lower 0.0012315049341561 new tail upper 0.0010822087978340
+Old aggregate lower 0.0021145049341561 new aggregate upper 0.0021112087978340
+New allowances on 73 and 71 0.0010290000000000 0.0007900000000000
+PASS increased omission pressure given the finite test of prime_pair.py

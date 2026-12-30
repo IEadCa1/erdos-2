@@ -1,0 +1,25 @@
+Full tail upper 0.0012187821180224 cap 0.0012190000000000
+Nested old roots 1546009 slope 518324810394 groups 1
+Compiled signed sets [((2, 3), 69981), ((2, 7), 99006), ((3, 1), 5507), ((3, 2), 3710), ((3, 4), 1000), ((4, 3), 8125), ((4, 5), 3337), ((4, 6), 1964), ((5, 1), 10309), ((5, 2), 5291), ((5, 4), 541), ((6, 3), 4979)] fee units 7359384611875880
+Restriction 70 rows 3731 sign room lower 0.3825783277893030
+Mixed gap upper -0.0173679712087219 cap upper 0.0263240172048501 price lower 0.0041938158967558
+Final deduction lower 0.0040638870439181 allowance 0.0211000000000000 separation lower 0.0003318582526400
+Checked depth 3 positive integer lower pivots 1819, smallest 9160866223524, largest congruence factor 4096
+Checked depth 2 positive integer lower pivots 2280, smallest 9098312437407, largest congruence factor 2048
+Checked depth 1 positive integer lower pivots 3731, smallest 42239668156822, largest congruence factor 512
+Multiple 70 count 379
+Sieve prime count 98222287 bit sum 2833551430 blocks 39527
+Horizon change upper 0.0011680290708847
+Cubic moment numerator 429829684528528317411822842762 denominator 18014398509481984
+Remainder beyond two billion upper 0.0000005044433501
+Extended upper cost 0.0011685335142347 common cap 0.0011700000000000
+Nested old roots 2609466 slope 511739607957 groups 1
+Compiled signed sets [((2, 3), 141922), ((2, 7), 180623), ((3, 1), 8785), ((3, 2), 5167), ((3, 4), 1211), ((4, 3), 10218), ((4, 5), 3779), ((4, 6), 2038), ((5, 1), 16038), ((5, 2), 5490), ((5, 4), 505), ((6, 3), 5362)] fee units 7845790879404240
+Restriction 74 rows 6118 sign room lower 0.2508755806310930
+Mixed gap upper -0.0113490650195332 cap upper 0.0212146806908894 price lower 0.0043770848028377
+Final deduction lower 0.0042926980509346 allowance 0.0156200000000000 separation lower 0.0000217630704678
+Checked depth 3 positive integer lower pivots 3027, smallest 10247848822708, largest congruence factor 4096
+Checked depth 2 positive integer lower pivots 3694, smallest 7107000722808, largest congruence factor 2048
+Checked depth 1 positive integer lower pivots 6118, smallest 11711035022811, largest congruence factor 1024
+Multiple 74 count 250
+PASS original multiples from the three-level completion

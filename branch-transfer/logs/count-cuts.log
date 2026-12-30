@@ -1,0 +1,20 @@
+Cell floors at depths 1, 2, 3 and above 736611 584637 376186 661699 per million
+Full suffix 128 128 32 primes through 199 last miss product lower 0.6806591853958842
+First bundle [22842, 68526, 205578] boost upper 0.2044484601520681 price if split lower 0.0000007520761984
+Mod-four pinned example 79500 19080 prime 53 events 1206 row vertices 2056 separate minimum 0 shared integer minimum 1819237957999 lower 0.0000018192379579
+K 12428 prefix 2 groups 1110622 weight lower 0.0025526387555442 present 295995 complete 206294 divisor pairs 8994339 same residue subset 142 largest modulus 815103184896
+K 12428 prefix 4 groups 455242 weight lower 0.0011496060633469 present 88176 complete 73630 divisor pairs 2477056 same residue subset 90 largest modulus 813655560192
+K 12428 prefix 8 groups 171666 weight lower 0.0005301602745879 present 26891 complete 24249 divisor pairs 607218 same residue subset 63 largest modulus 813474607104
+K 12428 prefix 16 groups 80990 weight lower 0.0003315375035432 present 10002 complete 9403 divisor pairs 183032 same residue subset 47 largest modulus 801331187712
+K 12428 prefix 32 groups 35418 weight lower 0.0001681160919729 present 2548 complete 2436 divisor pairs 32195 same residue subset 33 largest modulus 684298555392
+K 12428 prefix 64 groups 17164 weight lower 0.0000871694499873 present 431 complete 413 divisor pairs 3315 same residue subset 22 largest modulus 684298555392
+K 12428 prefix 128 groups 8870 weight lower 0.0000444475229710 present 0 complete 0 divisor pairs 0 same residue subset 14 largest modulus 194419421184
+K 12428 prefix 256 groups 4886 weight lower 0.0000220009226735 present 0 complete 0 divisor pairs 0 same residue subset 6 largest modulus 194419421184
+K 12428 prefix 512 groups 1796 weight lower 0.0000106834819751 present 0 complete 0 divisor pairs 0 same residue subset 1 largest modulus 4521381888
+K 12428 prefix 1024 groups 672 weight lower 0.0000041556749390 present 0 complete 0 divisor pairs 0 same residue subset 1 largest modulus 4521381888
+K 12401 prefix 2 groups 1110527 weight lower 0.0025586860385173 present 33627 complete 8763 divisor pairs 106722 same residue subset 67 largest modulus 815103184896
+K 12401 prefix 4 groups 454871 weight lower 0.0011513620043565 present 3687 complete 1368 divisor pairs 9503 same residue subset 41 largest modulus 813655560192
+K 12401 prefix 8 groups 171174 weight lower 0.0005311574459354 present 0 complete 0 divisor pairs 0 same residue subset 25 largest modulus 813474607104
+K 12401 prefix 16 groups 80998 weight lower 0.0003325781886785 present 0 complete 0 divisor pairs 0 same residue subset 15 largest modulus 801331187712
+K 12401 prefix 32 groups 35372 weight lower 0.0001684132608080 present 0 complete 0 divisor pairs 0 same residue subset 5 largest modulus 684298555392
+PASS conditional binary-label consequences given the two residual budgets

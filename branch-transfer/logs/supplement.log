@@ -1,0 +1,10 @@
+Checked support coefficients 8192 maximum 1.0000000000000000
+Block width denominator 4096 octave grid 512
+Sieve prime count 98222287 bit sum 2833551430 blocks 57473
+Horizon change upper 0.0001457195490447
+Cubic moment numerator 304297160440311366186631055946 denominator 18014398509481984
+Remainder beyond two billion upper 0.0000003571197722
+Small history classes 329 remaining mass upper 0.0006977751151455
+Modulus 12463 contribution upper 0.0000204079450618
+New total charge upper 0.0001664846138786 common cap 1/6000
+PASS supplementary charge under the continuation comparison

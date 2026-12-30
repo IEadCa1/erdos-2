@@ -1,0 +1,165 @@
+Cutoff 10001 small primes 11 extended stages 114144 form direct
+Remainder upper 0.0004425319532284
+Odd roots 2098581 slope upper 8.2434624218600000
+Q lower 0.8124937169741419 odd survival lower 0.9471973973342602
+Finite interval 0.8891664831369458 0.8891739031194267
+Odd baseline with tail upper 0.1219419806082551
+Available coefficient lower 0.8499164017386045
+Gap upper 0.0771227180985131
+Active labels 8192 contacts [607712, 308069, 88550] clipped 0
+Constant lower -0.0033588468976687 absence correction upper 0.0000171869148476
+Mass-weighted expansion upper 0.0079056207666331 error upper 0.0017940521083796 scale 1.0110882860944980
+Actual digit 1 positive integer lower pivots 8192, smallest 101532614594116397, panel width 64, largest congruence factor 262144, pivot sum mod 2^64 14786906641180296284
+Actual digit 2 positive integer lower pivots 8192, smallest 22859755490069329, panel width 64, largest congruence factor 262144, pivot sum mod 2^64 12822244452101620996
+Actual digit 3 positive integer lower pivots 8192, smallest 6662724050108141, panel width 64, largest congruence factor 262144, pivot sum mod 2^64 8649715700279562756
+Joint finite weighted upper 0.8792847186474325 tail upper 0.0004425319532284 avoidance lower 0.8124937169741419
+Joint allowance upper 0.0706467203970575
+Terminal stages 114144 last 1499977 bands 1073
+Smooth roots 4326835 classes 418 price cells 3091108
+Range 0 square 0 degree 3 multiplicity 1 power 160 numerator 90545329146413481 count 8673864337
+Range 0 square 0 degree 3 multiplicity 2 power 160 numerator 89863336925187797 count 8023465872
+Range 0 square 0 degree 3 multiplicity 3 power 159 numerator 90577078828485322 count 7319282809
+Range 0 square 0 degree 3 multiplicity 4 power 159 numerator 89746437585467285 count 6653157279
+Range 0 square 0 degree 3 multiplicity 5 power 158 numerator 90308566022280248 count 5973687180
+Range 0 square 0 degree 3 multiplicity 8 power 156 numerator 90222670588157655 count 4183076579
+Range 0 square 0 degree 3 multiplicity 9 power 155 numerator 90563968278951123 count 3654384459
+Range 0 square 0 degree 3 multiplicity 16 power 150 numerator 89640783579125901 count 1380842093
+Range 0 square 0 degree 3 multiplicity 17 power 149 numerator 89792371300591863 count 1182634929
+Range 0 square 0 degree 3 multiplicity 32 power 136 numerator 90291548183956027 count 131747500
+Range 0 square 0 degree 3 multiplicity 33 power 135 numerator 90450174197112283 count 112773637
+Range 0 square 0 degree 3 multiplicity 49 power 123 numerator 88731402816148315 count 11404608
+Range 0 square 0 degree 3 multiplicity 64 power 111 numerator 89054702734367872 count 1488874
+Range 0 square 0 degree 3 multiplicity 65 power 110 numerator 89283658566703109 count 1289683
+Range 0 square 0 degree 3 multiplicity 80 power 100 numerator 86524380703440579 count 147681
+Range 0 square 0 degree 3 multiplicity 81 power 99 numerator 86450785267219361 count 122383
+Range 0 square 0 degree 3 multiplicity 86 power 95 numerator 84785406572629774 count 40813
+Range 0 square 0 degree 3 multiplicity 88 power 92 numerator 84430526182349675 count 21686
+Range 0 square 0 degree 3 multiplicity 90 power 90 numerator 83130932300052345 count 8648
+Range 0 square 0 degree 3 multiplicity 91 power 88 numerator 82628654205657761 count 4288
+Range 0 square 0 degree 3 multiplicity 92 power 85 numerator 82115709389314711 count 1440
+Range 0 square 0 degree 3 multiplicity 93 power 75 numerator 81450857922446747 count 1
+Highest detected multiplicity 93 1 range 0 square 0 degree 3
+Range 0 square 0 degree 4 multiplicity 1 power 160 numerator 89861669077883498 count 8021875289
+Range 0 square 0 degree 4 multiplicity 2 power 160 numerator 89174877241132984 count 7366899553
+Range 0 square 0 degree 4 multiplicity 3 power 159 numerator 89824348455372344 count 6715637225
+Range 0 square 0 degree 4 multiplicity 4 power 159 numerator 88985898384993189 count 6043249474
+Range 0 square 0 degree 4 multiplicity 5 power 158 numerator 89474363810295684 count 5411143272
+Range 0 square 0 degree 4 multiplicity 8 power 156 numerator 89200765907466611 count 3695794455
+Range 0 square 0 degree 4 multiplicity 9 power 155 numerator 89440960214564250 count 3204091178
+Range 0 square 0 degree 4 multiplicity 16 power 149 numerator 89129966955638332 count 1088729485
+Range 0 square 0 degree 4 multiplicity 17 power 148 numerator 89096855183210612 count 911561490
+Range 0 square 0 degree 4 multiplicity 32 power 133 numerator 87415576581769568 count 52855609
+Range 0 square 0 degree 4 multiplicity 33 power 132 numerator 87017887454050424 count 41483077
+Highest detected multiplicity 33 41483077 range 0 square 0 degree 4
+Range 0 square 1 degree 3 multiplicity 1 power 164 numerator 90372704176208271 count 17018472673
+Range 0 square 1 degree 3 multiplicity 2 power 164 numerator 89607500704368324 count 15558962877
+Range 0 square 1 degree 3 multiplicity 3 power 163 numerator 90234817055713483 count 14089617907
+Range 0 square 1 degree 3 multiplicity 4 power 163 numerator 89325382491212619 count 12630991607
+Range 0 square 1 degree 3 multiplicity 5 power 162 numerator 89803019525425645 count 11265544227
+Range 0 square 1 degree 3 multiplicity 8 power 160 numerator 89493201526335700 count 7670477248
+Range 0 square 1 degree 3 multiplicity 9 power 159 numerator 89759783297421390 count 6663859757
+Range 0 square 1 degree 3 multiplicity 16 power 153 numerator 89910565729771284 count 2398781415
+Range 0 square 1 degree 3 multiplicity 17 power 152 numerator 90014040284770860 count 2041796949
+Range 0 square 1 degree 3 multiplicity 32 power 139 numerator 89911229949490371 count 212040972
+Range 0 square 1 degree 3 multiplicity 33 power 138 numerator 90028698449639498 count 180779957
+Range 0 square 1 degree 3 multiplicity 49 power 125 numerator 89409502454419278 count 17630590
+Range 0 square 1 degree 3 multiplicity 64 power 113 numerator 89345239906874816 count 2186031
+Range 0 square 1 degree 3 multiplicity 65 power 112 numerator 89534633113534940 count 1882322
+Range 0 square 1 degree 3 multiplicity 80 power 101 numerator 87840930030376491 count 221189
+Range 0 square 1 degree 3 multiplicity 81 power 101 numerator 86813057891096461 count 185614
+Range 0 square 1 degree 3 multiplicity 86 power 97 numerator 85519141776355185 count 70416
+Range 0 square 1 degree 3 multiplicity 88 power 95 numerator 84884837688845712 count 42030
+Range 0 square 1 degree 3 multiplicity 90 power 93 numerator 83906550489999215 count 21255
+Range 0 square 1 degree 3 multiplicity 91 power 91 numerator 83683888050708765 count 13667
+Range 0 square 1 degree 3 multiplicity 92 power 89 numerator 83261057521594056 count 7835
+Range 0 square 1 degree 3 multiplicity 93 power 87 numerator 82628628607664487 count 3606
+Range 0 square 1 degree 3 multiplicity 94 power 84 numerator 81934963782923170 count 882
+Highest detected multiplicity 94 882 range 0 square 1 degree 3
+Range 0 square 1 degree 4 multiplicity 1 power 164 numerator 89759831258032107 count 15849510350
+Range 0 square 1 degree 4 multiplicity 2 power 164 numerator 88991393911285778 count 14383832428
+Range 0 square 1 degree 4 multiplicity 3 power 163 numerator 89563279798204794 count 13012550965
+Range 0 square 1 degree 4 multiplicity 4 power 162 numerator 90062454109656534 count 11615443431
+Range 0 square 1 degree 4 multiplicity 5 power 162 numerator 89063026485103090 count 10267516241
+Range 0 square 1 degree 4 multiplicity 8 power 159 numerator 89999305875411554 count 6855942808
+Range 0 square 1 degree 4 multiplicity 9 power 158 numerator 90178830574537659 count 5886200135
+Range 0 square 1 degree 4 multiplicity 16 power 152 numerator 89549623246663229 count 1931071299
+Range 0 square 1 degree 4 multiplicity 17 power 151 numerator 89486990163063395 count 1611273919
+Range 0 square 1 degree 4 multiplicity 32 power 136 numerator 87716111228486308 count 93370499
+Range 0 square 1 degree 4 multiplicity 33 power 135 numerator 87338474645676830 count 73783005
+Highest detected multiplicity 33 73783005 range 0 square 1 degree 4
+Range 1 square 0 degree 3 multiplicity 1 power 161 numerator 89481208803070059 count 9108184976
+Range 1 square 0 degree 3 multiplicity 2 power 160 numerator 90258913269168358 count 8400716871
+Range 1 square 0 degree 3 multiplicity 3 power 160 numerator 89507687870366424 count 7684292503
+Range 1 square 0 degree 3 multiplicity 4 power 159 numerator 90141858229344202 count 6970261430
+Range 1 square 0 degree 3 multiplicity 5 power 159 numerator 89239065011879973 count 6246274251
+Range 1 square 0 degree 3 multiplicity 8 power 156 numerator 90616223336526214 count 4370737153
+Range 1 square 0 degree 3 multiplicity 9 power 156 numerator 89482466767593447 count 3830119893
+Range 1 square 0 degree 3 multiplicity 16 power 150 numerator 90024966966549959 count 1445610570
+Range 1 square 0 degree 3 multiplicity 17 power 149 numerator 90174853601214790 count 1236857355
+Range 1 square 0 degree 3 multiplicity 32 power 136 numerator 90646733785693964 count 137040178
+Range 1 square 0 degree 3 multiplicity 33 power 136 numerator 89335185709289265 count 117496588
+Range 1 square 0 degree 3 multiplicity 49 power 123 numerator 89053721618395784 count 11909453
+Range 1 square 0 degree 3 multiplicity 64 power 111 numerator 89350366118700019 count 1546761
+Range 1 square 0 degree 3 multiplicity 65 power 110 numerator 89577485391628538 count 1338058
+Range 1 square 0 degree 3 multiplicity 80 power 100 numerator 86795495597011441 count 155571
+Range 1 square 0 degree 3 multiplicity 81 power 99 numerator 86720437252598154 count 128983
+Range 1 square 0 degree 3 multiplicity 86 power 95 numerator 85048293095236516 count 44030
+Range 1 square 0 degree 3 multiplicity 88 power 93 numerator 84207471587952060 count 23859
+Range 1 square 0 degree 3 multiplicity 90 power 90 numerator 83388081248407780 count 9971
+Range 1 square 0 degree 3 multiplicity 91 power 88 numerator 82884298601152829 count 5218
+Range 1 square 0 degree 3 multiplicity 92 power 86 numerator 82223320987295846 count 1990
+Range 1 square 0 degree 3 multiplicity 93 power 80 numerator 81648759952173642 count 181
+Highest detected multiplicity 93 181 range 1 square 0 degree 3
+Range 1 square 0 degree 4 multiplicity 1 power 160 numerator 90257245378832625 count 8399126247
+Range 1 square 0 degree 4 multiplicity 2 power 160 numerator 89570453537462913 count 7744150507
+Range 1 square 0 degree 4 multiplicity 3 power 159 numerator 90219894325176064 count 7032841799
+Range 1 square 0 degree 4 multiplicity 4 power 159 numerator 89381316881646077 count 6360351903
+Range 1 square 0 degree 4 multiplicity 5 power 158 numerator 89869504838695860 count 5677606457
+Range 1 square 0 degree 4 multiplicity 8 power 156 numerator 89594301698345570 count 3883446943
+Range 1 square 0 degree 4 multiplicity 9 power 155 numerator 89833620263091432 count 3361536336
+Range 1 square 0 degree 4 multiplicity 16 power 149 numerator 89514071825710838 count 1143181934
+Range 1 square 0 degree 4 multiplicity 17 power 148 numerator 89479253398884924 count 957146910
+Range 1 square 0 degree 4 multiplicity 32 power 133 numerator 87770510055878211 count 56000420
+Range 1 square 0 degree 4 multiplicity 33 power 132 numerator 87370649322233289 count 44111358
+Highest detected multiplicity 33 44111358 range 1 square 0 degree 4
+Range 1 square 1 degree 3 multiplicity 1 power 165 numerator 89349517124885270 count 17917662599
+Range 1 square 1 degree 3 multiplicity 2 power 164 numerator 90042254609200788 count 16388190143
+Range 1 square 1 degree 3 multiplicity 3 power 164 numerator 89209182949192277 count 14799232051
+Range 1 square 1 degree 3 multiplicity 4 power 163 numerator 89759202596281539 count 13326788138
+Range 1 square 1 degree 3 multiplicity 5 power 162 numerator 90236553965221488 count 11850251758
+Range 1 square 1 degree 3 multiplicity 8 power 160 numerator 89924654932160046 count 8081943280
+Range 1 square 1 degree 3 multiplicity 9 power 159 numerator 90190552233551025 count 7009311164
+Range 1 square 1 degree 3 multiplicity 16 power 153 numerator 90334983090162627 count 2519116075
+Range 1 square 1 degree 3 multiplicity 17 power 152 numerator 90437300116389246 count 2142709957
+Range 1 square 1 degree 3 multiplicity 32 power 139 numerator 90317486463850888 count 222222031
+Range 1 square 1 degree 3 multiplicity 33 power 138 numerator 90434470557345860 count 189330965
+Range 1 square 1 degree 3 multiplicity 49 power 125 numerator 89812627279795578 count 18523540
+Range 1 square 1 degree 3 multiplicity 64 power 114 numerator 88448694568644748 count 2304436
+Range 1 square 1 degree 3 multiplicity 65 power 113 numerator 88642289258148813 count 1991395
+Range 1 square 1 degree 3 multiplicity 80 power 102 numerator 87249178755432636 count 238684
+Range 1 square 1 degree 3 multiplicity 81 power 101 numerator 87244850533513453 count 200559
+Range 1 square 1 degree 3 multiplicity 86 power 97 numerator 85934115562675364 count 77597
+Range 1 square 1 degree 3 multiplicity 88 power 95 numerator 85291731116238352 count 47009
+Range 1 square 1 degree 3 multiplicity 90 power 93 numerator 84305036573112314 count 24703
+Range 1 square 1 degree 3 multiplicity 91 power 92 numerator 83686671844355029 count 16274
+Range 1 square 1 degree 3 multiplicity 92 power 90 numerator 83360438705939227 count 9829
+Range 1 square 1 degree 3 multiplicity 93 power 88 numerator 82810240401248874 count 4949
+Range 1 square 1 degree 3 multiplicity 94 power 85 numerator 82208631606819419 count 1641
+Range 1 square 1 degree 3 multiplicity 95 power 76 numerator 81455015431632871 count 3
+Highest detected multiplicity 95 3 range 1 square 1 degree 3
+Range 1 square 1 degree 4 multiplicity 1 power 164 numerator 90195155714650619 count 16679825858
+Range 1 square 1 degree 4 multiplicity 2 power 164 numerator 89425967729426839 count 15212716206
+Range 1 square 1 degree 4 multiplicity 3 power 163 numerator 89997851661645306 count 13709553228
+Range 1 square 1 degree 4 multiplicity 4 power 163 numerator 89081999570645135 count 12240633969
+Range 1 square 1 degree 4 multiplicity 5 power 162 numerator 89496370271955872 count 10851966639
+Range 1 square 1 degree 4 multiplicity 8 power 160 numerator 89026758260951928 count 7225642286
+Range 1 square 1 degree 4 multiplicity 9 power 159 numerator 89207341309833977 count 6220833704
+Range 1 square 1 degree 4 multiplicity 16 power 153 numerator 88624571262662561 count 2034164599
+Range 1 square 1 degree 4 multiplicity 17 power 152 numerator 88571936382837424 count 1697972586
+Range 1 square 1 degree 4 multiplicity 32 power 136 numerator 88128653329857647 count 99517855
+Range 1 square 1 degree 4 multiplicity 33 power 135 numerator 87750765963336866 count 78949153
+Highest detected multiplicity 33 78949153 range 1 square 1 degree 4
+Squarefree rough parts in original range 8673864337
+Extended rough parts with one allowed square 17917662599
+Extended rough parts at multiplicity 81 200559
+PASS distinct rough parts with many common smooth divisors

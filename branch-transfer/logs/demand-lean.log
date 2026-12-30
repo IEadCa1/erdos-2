@@ -1,0 +1,3 @@
+'C90.Demand.cancelMiss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.Demand.keepSurplus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C90.Demand.priceSurplus' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,21 @@
+Prime 37 hypothesis 999 tightened cylinders 14399 upper 0.0450876789429500 needed 0.0422000000000000
+Shared price prime 37 rows required 1000 transfers 136204 upper 0.0395793059902035 target 0.0422000000000000
+Prime 41 hypothesis 999 tightened cylinders 21333 upper 0.0345109951224600 needed 0.0332000000000000
+Shared price prime 41 rows required 1000 transfers 246881 upper 0.0263730674245706 target 0.0332000000000000
+Prime 43 hypothesis 999 tightened cylinders 22900 upper 0.0306997135732200 needed 0.0290000000000000
+Shared price prime 43 rows required 1000 transfers 210981 upper 0.0218598567328786 target 0.0290000000000000
+Prime 47 hypothesis 999 tightened cylinders 25181 upper 0.0246460447442900 needed 0.0218000000000000
+Shared price prime 47 rows required 1000 transfers 308117 upper 0.0156564453145030 target 0.0218000000000000
+Prime 53 hypothesis 999 tightened cylinders 26909 upper 0.0182852676812000 needed 0.0128000000000000
+Shared price prime 53 rows required 1000 transfers 491037 upper 0.0107416648042360 target 0.0128000000000000
+Prime 59 hypothesis 659 tightened cylinders 28334 upper 0.0075830336092900 needed 0.0054200000000000
+Shared price prime 59 rows required 660 transfers 679816 upper 0.0044399232183004 target 0.0054200000000000
+Prime 61 hypothesis 499 tightened cylinders 28781 upper 0.0041996851948700 needed 0.0031900000000000
+Shared price prime 61 rows required 500 transfers 446850 upper 0.0029166223222992 target 0.0031900000000000
+Prime 67 hypothesis 299 tightened cylinders 58264 upper 0.0013466119852500 needed 0.0011000000000000
+Shared price prime 67 rows required 300 transfers 264747 upper 0.0010733341767615 target 0.0011000000000000
+Prime 71 hypothesis 269 tightened cylinders 102256 upper 0.0009380017098600 needed 0.0007900000000000
+Shared price prime 71 rows required 270 transfers 210530 upper 0.0007661166870043 target 0.0007900000000000
+Prime 73 hypothesis 329 tightened cylinders 101946 upper 0.0012237018424800 needed 0.0010290000000000
+Shared price prime 73 rows required 330 transfers 250450 upper 0.0009881663052450 target 0.0010290000000000
+PASS shared cofactor counts under the recorded prime omission inequalities

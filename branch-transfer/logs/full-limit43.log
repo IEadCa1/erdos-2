@@ -1,0 +1,76 @@
+Full scalar and assignment-dependent allowances at all primes from 5
+Old mass meeting 3 lower 0.1094873435695681
+Mixed comparison, initial primes (2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43) Q upper 0.7152564237940587
+Bias 1 multiplier 0 constant lower 0.0000000000000000
+10 groups done
+20 groups done
+30 groups done
+40 groups done
+50 groups done
+60 groups done
+70 groups done
+80 groups done
+90 groups done
+100 groups done
+110 groups done
+120 groups done
+130 groups done
+140 groups done
+150 groups done
+160 groups done
+170 groups done
+180 groups done
+190 groups done
+200 groups done
+210 groups done
+220 groups done
+230 groups done
+primes 16328, odd roots 316341, groups 239
+initial adjustment / S = -33773999054677887 / 1152921504606846976
+through 113 cumulative signed price / S = 234806421740760174 / 1152921504606846976
+through 353 cumulative signed price / S = 503859452194428113 / 1152921504606846976
+through 997 cumulative signed price / S = 672459513690220418 / 1152921504606846976
+through 4999 cumulative signed price / S = 790975198423738638 / 1152921504606846976
+through 9973 cumulative signed price / S = 812063720400019709 / 1152921504606846976
+through 179999 cumulative signed price / S = 833824923086194905 / 1152921504606846976
+uniform lower numerator = 833824923086194905
+Adjusted weighted comparison lower 0.7232278344660889
+Case residual lower 0.0011277374821191
+Bias 1/2 multiplier 1/10 constant lower 0.0109487343569568
+10 groups done
+20 groups done
+30 groups done
+40 groups done
+50 groups done
+60 groups done
+70 groups done
+80 groups done
+90 groups done
+100 groups done
+110 groups done
+120 groups done
+130 groups done
+140 groups done
+150 groups done
+160 groups done
+170 groups done
+180 groups done
+190 groups done
+200 groups done
+210 groups done
+220 groups done
+230 groups done
+primes 16328, odd roots 316341, groups 239
+initial adjustment / S = -30661690576138646 / 1152921504606846976
+through 113 cumulative signed price / S = 232268180139767898 / 1152921504606846976
+through 353 cumulative signed price / S = 497041151164011657 / 1152921504606846976
+through 997 cumulative signed price / S = 664058066531107905 / 1152921504606846976
+through 4999 cumulative signed price / S = 782054872306297568 / 1152921504606846976
+through 9973 cumulative signed price / S = 803112972759335341 / 1152921504606846976
+through 179999 cumulative signed price / S = 824933170127247092 / 1152921504606846976
+uniform lower numerator = 824933170127247092
+Adjusted weighted comparison lower 0.7155154681658524
+Case residual lower 0.0043641055388394
+Old-old allowance upper 0.0068436731899112
+Residual lower 0.0011277374821191
+PASS for the stated mixed comparison only. No lower bound on C90 follows.

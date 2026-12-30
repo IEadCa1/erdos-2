@@ -1,0 +1,4 @@
+Common and unconstrained checks 26/25 26/25 prefix check 61/65
+All 22 pure parity splits checked at each depth 2 to 7
+Models 245 cylinder assignments 5190 branch choices 13440
+PASS local comparison only

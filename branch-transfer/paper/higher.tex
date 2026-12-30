@@ -1,0 +1,23 @@
+\newpage
+\head{9j.7}{Marked multiples at all larger old primes}
+Both A and B use a further consequence of (Q). For each initial $q>7$ take $T$ supported strictly above $q$, $J=T+q$. There is a simultaneous deduction of $\sum_{q,T}(D_{>q}R^*)_J V_0$ at fixed $x$. Indeed its two sources are the last term of (P) at step $q$ and the first term of (P3) at a support of minimum $q$. Each is used once. Neither has entered the payments at 5 and 7. Here $V_0$ is the actual $q$-increase averaged over that coordinate, with smaller odd axes deleted.
+
+\topic{A pointwise price and an integrated price}
+Set $b_{q,T}=A_T/\big((q-1)\prod_{3\le r\le q}(1-1/r)\big)$ with the product over primes. We have
+\[
+                 V_0(x)\ge b_{q,T},\qquad
+                 \int V_0(x)\,dx\ge 2b_{q,T}.
+\]
+Fix a nested integer $N$ on $T$. Take the base columns $dm\ge K$ with $d\mid N$ and $m>1$ supported on later primes through the horizon. Give each its insertion price in a fixed order from zero. These prices sum to $F(N)$. All base columns are present before the actual $q$-increase. Every active copy $2^e q^f dm$ with $e\ge0,f\ge1$ pays at least the base price by increasing differences. Ignore other columns. The copies are distinct. Average with the support probability above $q$, obtaining base total $(q-1)b_{q,T}$. At $e=0$ the activation probability is $q^{-f}$. On also averaging over $x$ it is $2^{-e}q^{-f}$ for every $e$. This gives the two bounds.
+
+\topic{Avoid changing a matrix}
+On the tree above $q$ expand
+\[
+ (D_{>q}R^*)_J=\sum_{T\to T+p}a_p^{>q}
+ \left(W_{J+p}-W_J+\sum_{i\perp J,\,p\in S_i}X_i\right).
+\]
+Multiply the constant part by $2b_{q,T}$ and the assignment part by $b_{q,T}$. The latter gives $\sum w_i x_i$ after integration. Since the original mixed comparison gives $\sum c_i\ell_i\le G_*^+$, this is at least
+\[
+        \sum_i q_i^-\min(w_i^-,t c_i^-)-t\max(0,G_*^+).
+\]
+Test $t=0,2^{-7},\ldots,2^{-38}$ before pooling. See \code{HIGHER.md} for rounding and the comparison with the allowance in Section 9m.

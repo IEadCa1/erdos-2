@@ -1,0 +1,10 @@
+Small shape classifications 306 constructions 239 additional grids 24
+All supports [[2, 2], [3]] 4096
+All supports [[2], [2], [3]] 4096
+All supports [[3], [3]] 512
+All supports [[2, 3], [2]] 4096
+Minimum exceptional support 8 fixed orders 6
+Cells [(0, 0, 0), (0, 0, 1), (0, 1, 0), (0, 1, 2), (1, 0, 0), (1, 0, 1), (1, 1, 0), (1, 2, 1)]
+Minimum exceptional support 6 fixed orders 2
+Cells [(0, 0), (1, 0), (1, 2), (2, 0), (4, 1), (6, 1)]
+PASS order obstructions and explicit replay on prefix trees

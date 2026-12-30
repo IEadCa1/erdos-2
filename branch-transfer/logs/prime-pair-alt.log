@@ -1,0 +1,56 @@
+Projection to 67 possible exceptions 13 charged 7 mass upper 0.0008479863306955 budget 0.0008830000000000
+Projection to 71 possible exceptions 4 charged 2 mass upper 0.0002376038580730 budget 0.0008830000000000
+All exceptions at 71 upper 0.0005453890653471 reserve for one common cylinder 0.0006000000000000
+Tail after omitting 73 upper 0.0012315049341562
+Odd roots 1546009 slope upper 5.1965217768600000
+Q lower 0.8124937169741419 odd survival lower 0.9471973973342602
+Finite interval 0.8176821137764236 0.8176927444093073
+Odd baseline with tail upper 0.1147079986352414
+Available coefficient lower 0.8588198330167616
+Gap upper 0.0064305323693214
+Minimum binary mass coefficient lower 0.9031249702499520 minimum deep ternary fraction 0.9548200660000000
+Later group 1 restricted supports 0 of 1024
+Later group 2 restricted supports 0 of 1024
+Later group 3 restricted supports 6 of 1024
+Later group 4 restricted supports 0 of 1024
+Mixed odd base upper 0.1133710511962041 mixed later upper 0.7024720318112534
+Combined finite upper 0.8158380090507093 interval saving lower 0.0000050739567481
+Minimum local coefficient lower 0.8818162982635582
+Mixed gap upper 0.0045757970107234
+Discarded later weight upper 0.0000100406521956 contrast rounding upper 0.0000001237553215
+Refined balance upper 0.0058174663523966
+Unused prices at 5 lower 0.0000202741631110
+Deep old and later payments applied at 5
+5-miss transfer by depth 0.0000111355425865 0.0000295268834803 0.0000352247576279 0.0000291152213285 0.0000219193351950 0.0000136904150779 0.0000083747592020 0.0000037475331954 0.0000008235052561 0.0000000563553188 0.0000000009234001 0.0000000000002544 0.0000000000000000 0.0000000000000000 0.0000000000000000 0.0000000000000000 0.0000000000000000
+5-miss old base lower 0.0000173653204837 supports repriced [128, 128, 128]
+5-miss extra deduction lower 0.0001709805524073
+Unused prices at 7 lower 0.0000169626844340
+7-miss transfer by depth 0.0000029901074571 0.0000086297829933 0.0000118785440258 0.0000103818144641 0.0000071983738103 0.0000038466748407 0.0000010342788679 0.0000000842132126 0.0000000012314693 0.0000000000009190 0.0000000000000000 0.0000000000000000 0.0000000000000000 0.0000000000000000 0.0000000000000000 0.0000000000000000 0.0000000000000000
+7-miss extra deduction lower 0.0000460450220605
+Higher transfers at the successive old primes 0.0000001162659578 0.0000000369690923 0.0000000114836725 0.0000000038699059 0.0000000011967051 0.0000000003286343 0.0000000000000000
+Higher assignment credit lower 0.0000001750722170
+Higher total deduction lower 0.0000003451861852
+Parity-only cross amount 0.0100954862943538
+Common-neighbor parity payment lower 0.0005566299852685 first contrast cap upper 0.0070268363671280
+Sibling inequalities 87703 shared fee upper 0.0015207907015166
+Depth 3 vertices 8192 active prices [607729, 342841, 140192]
+Constant lower 0.0152913490626516 balance charge upper 0.0000462540753845
+Three-level inequalities 843 shared fee upper 0.0000162626798427
+Four-word inequalities 6296 shared fee upper 0.0002683735131769
+Digit 3 signed triples 783 fee upper 0.0005778733554461
+Digit 3 maximum integer scale 256
+Digit 2 signed triples 7753 fee upper 0.0014362197886889
+Digit 2 maximum integer scale 256
+Digit 1 signed triples 18730 fee upper 0.0061518095257264
+Digit 1 maximum integer scale 256
+Sibling reduction of initial shortfall 0.0006688731857407
+Linear reserve cost upper 0.0000869308928647 quadratic reserve cost upper 0.0000295776373849
+Deficit adjustment upper 0.0000295776373849
+Charged comparison gap upper 0.0054587970107234
+digit1 positive integer lower pivots 8192, smallest 709679100428, border removed at 1613, entries 15406289844
+digit2 positive integer lower pivots 8192, smallest 522952160114, border removed at 2135, entries 7640487178
+digit3 positive integer lower pivots 8192, smallest 976151583969, border removed at 3270, entries 1414774984
+Final deduction lower 0.0054615585461382
+Final endpoint upper 0.9999972384645852
+Final separation lower 0.0000027615354148
+PASS under the omitted-prime comparison, 67, 71 and 73 each required

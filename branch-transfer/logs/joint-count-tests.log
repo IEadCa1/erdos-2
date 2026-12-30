@@ -1,0 +1,7 @@
+Paired branches 15200 tight 9744 larger secants 778
+Histories 5040 allocations 296268 extra-power trials 900
+Independent band expansions 216
+Forced assignments 101 including earlier exponent flags
+Adaptive count checks 600
+Product and fourth-root checks 600
+PASS joint differences, multiple repeated hits and per-object bounds
