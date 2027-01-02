@@ -1,0 +1,148 @@
+Verified base inputs 328 core modules 6 pricing files 13
+Unrestricted cutoff 12373 route direct
+Checked support coefficients 8192 maximum 1.0000000000000000
+Third power coefficient upper 0.0000000046367100 finite maximum at height 79 knots 11775
+Sieve prime count 98222287 bit sum 2833551430 blocks 57473
+Horizon change upper 0.0001430404577795
+Cubic moment numerator 304297160440311366186631055946 denominator 18014398509481984
+Remainder beyond two billion upper 0.0000003571197722
+Horizon and remainder upper 0.0001433975775517 cap 0.0001436000000000
+Cutoff 12373 small primes 14 extended stages 114141 form direct
+Remainder upper 0.0001858909625021
+Additional root discounts at 15 50025
+Additional root discounts at 21 50025
+Restricted output tables 8192 masks, two joint omissions and the first trit
+Odd roots 9313042 slope upper 6.3527713988400000
+Q lower 0.7426728885888211 odd survival lower 0.9218554496213914
+Finite interval 0.7564725654477533 0.7564951202856080
+Odd baseline with tail upper 0.1003918446655268
+Available coefficient lower 0.8648236037587358
+Gap upper 0.0140081226592890
+Joint templates retained 48627 of 70254
+Additional edge requests 449715 nominal upper 0.0003044535752140
+Parity laws after a joint deletion 3466
+Minimum binary mass coefficient lower 0.8600533420563224 minimum deep ternary fraction 0.9285067610000000
+Later group 1 restricted supports 0 of 8192
+Later group 2 restricted supports 5 of 8192
+Later group 3 restricted supports 96 of 8192
+Later group 4 restricted supports 0 of 8192
+Mixed odd base upper 0.1001133383615344 mixed later upper 0.6539433729081705
+Combined finite upper 0.7540452810145929 interval saving lower 0.0000114302551120
+Minimum local coefficient lower 0.8951078445309885
+Mixed gap upper 0.0115582833882738
+Discarded later weight upper 0.0000182650399279 contrast rounding upper 0.0000003255845976
+Refined balance upper 0.0117627649753013
+Unused prices at 5 lower 0.0000447499658998
+Deep old and later payments applied at 5
+5-miss transfer by depth 0.0000136749441248 0.0000363259836373 0.0000443724985743 0.0000384987601150 0.0000280469257515 0.0000168759498828 0.0000092474032441 0.0000029795936086 0.0000003944013626 0.0000000243153195 0.0000000005742899 0.0000000000024704 0.0000000000000000 0.0000000000000000 0.0000000000000000 0.0000000000000000 0.0000000000000000
+5-miss old base lower 0.0000185022882017 supports repriced [1024, 1024, 1023]
+5-miss extra deduction lower 0.0002089436405832
+Unused prices at 7 lower 0.0000274536722213
+7-miss transfer by depth 0.0000035553916518 0.0000096791711047 0.0000141052272850 0.0000127378679868 0.0000078926456665 0.0000029658710824 0.0000004606906335 0.0000000192524044 0.0000000002673978 0.0000000000001920 0.0000000000000000 0.0000000000000000 0.0000000000000000 0.0000000000000000 0.0000000000000000 0.0000000000000000 0.0000000000000000
+7-miss extra deduction lower 0.0000514163854054
+Base payment for a single trit lower 0.0001513953995007
+Single trit with normalization lower 0.0004225549372964
+Base payment on the combined demand lower 0.0008587714731339
+Combined normalization gain lower 0.0007890388579517
+Weighted color requirement lower 0.2193706540225916 threshold 0.2190400000000000
+Total requirement lower 0.6641533781177910 target 0.6637700000000000
+Large-loss price lower 0.0007185353955277
+Old even normalization lower 0.0788806409904906 reserved 0.0787000000000000 even rate in thousandths 816
+New large-loss lower 0.0008397333955277
+Nominal eight-type caps 0.0199868063185018 0.0236440748509088 0.0260175020033229 0.0461053764112422 0.0536393825608723 0.0172126419003768 0.2494733233733966 0.2428660703219962
+Additional shallow vertices 834 old-pair requests 96609 vacancy units 9000
+Later capacities checked 10373 cubic buffer upper 0.0004000955068054 least slack lower -0.0000022098738905 possible excesses 94
+Total after capacity cuts lower 0.6638352733696749 extra retained 0.0066500000000000
+Clipping loss per color upper 0.0003181047481161 available lower 0.2190525492744755
+Vacancy upper 0.0153994839797139 extra anchor capacity upper 0.0000000000000001
+Excess deep anchor capacity upper 0.0000000000000001
+Weighted vertices 16163 requests 5221726 effective price lower 0.0024178546449545
+Request clipping upper 0.0000000004110819
+Ordering by support 0.0421037499675278 0.0203772118652600 0.0262819330294919 0.0149166919810119
+Local pairs 44422 triples 24084 fees upper 0.0005252706031724
+Inherited links 57116 maximum three 1137 before excess charge, grid 1000 fee upper 0.0001717635484994
+Residual pairs 165301 fee upper 0.0003779807973831
+Excess fee upper 0.0000000678342416
+Rounding on old mass upper 0.0000000000000030
+Unaugmented diagonal upper 0.0005022443583295
+Static fee upper 0.0000711922901534 vacancy excess upper 0.0000000000000000
+Inherited color price before pivots lower 0.0007693352131724
+Large loss after signed vacancy guard 0.0007878898201087
+split trit matrix positive integer lower pivots 16163, smallest 7507176135045922, panel width 64, largest congruence factor 131072, pivot sum mod 2^64 9482988218621859774
+The total old assignment bound eliminates the clip at 15
+Common table weighted lower 0.0003342264745260 proxy upper 0.0001090655041779
+Mixed 3 and 5 gross lower 0.0002251609728789
+Joint column payment lower 0.0002251609728789
+Early marked base lower 0.0000367935580342 later base lower 0.0000104322221503 absence reserve 0.0000065325787223 largest room 0.0441719880911797
+Charges per binary depth 0.0000165595337403 0.0000116651499229 0.0000085688743709 0.0000053400513674 0.0000024432589470 0.0000015616536490 0.0000007230716807 0.0000003085974836 0.0000000514091832 0.0000000039390503 0.0000000002407889 0.0000000000000000 0.0000000000000000 0.0000000000000000 0.0000000000000000 0.0000000000000000
+Extra parity requests 248272 constant lower 0.0001539363723006 extension correction upper 0.0000014580365752
+5+7 reserve slack 6 0.7803226762534785
+Reverse-order supports 2031 largest reserve 0.0899130421590925
+Without reordering, copy price lower 0.0000049998257265
+Deep binary-free price lower 0.0000658562247092
+Four possible cutoffs 306 full 306 moved 120
+Prefix price changes 61756 3389 4282
+Prefix constant changes 0.0000158647374464 0.0000011100490075 0.0000006630487607
+Seventh unrestricted 0.0000180755159491 extra after extension 0.0000028774321491 variation charge 0.0000000000000000
+Seventh mark before changes at 5 and 7 0.0000209529480983 first rates 0.0000045106646036 0.0000085136597290 0.0000073981883994 0.0000005243194919
+Additional slope payment at 5 lower 0.0000580567975472
+Additional slope payment at 7 lower 0.0000011259552816
+Fifth credit with protection lower 0.0002082807235509 seventh 0.0000441202609046
+Nominal transfers less protected transfers upper 0.0000079590415331
+Previous upper charge avoided by repricing 0.0000411506308881
+Fifth overlay replacement upper 0.0000000000000000
+Net ternary gain lower 0.0010060320560415
+Combined coefficients through prime 43 upper 1.0000000000000000
+Further odd prime allowances (11, '0.0000105330903735') (13, '0.0000027107111051') (17, '0.0000004177593333') (19, '0.0000000508803477') (23, '0.0000000000000000') (29, '0.0000000000000000') (31, '0.0000000000000000') (37, '0.0000000000000000') (41, '0.0000000000000000')
+Further odd total 0.0000137124411597
+Priced masks per depth 2047 plus one pooled cell per side
+Parity-only cross amount 0.0138908546971555
+Common-neighbor parity payment lower 0.0009700815145717 first contrast cap upper 0.0107926834607295
+Sibling inequalities 731356 shared fee upper 0.0015630722071662
+Depth 3 vertices 16384 active prices [6799623, 4392276, 1998400]
+Constant lower 0.0219157727937470 balance charge upper 0.0001683680062326
+Three-level inequalities 30567 shared fee upper 0.0000788619829444
+Four-word inequalities 18060 shared fee upper 0.0001358946860772
+Compiled signed sets [((3, 2), 141356), ((3, 4), 45466), ((4, 3), 20369), ((4, 5), 11026), ((4, 6), 5454), ((5, 2), 6011), ((5, 4), 1699), ((6, 3), 11740), ((6, 6), 1089)] fee units 1464188078725840
+Additional word terms [364470, 831551, 268603] fee upper 0.0012699807167056
+Digit 3 signed triples 0 fee upper 0.0001589202369120
+Digit 2 signed triples 0 fee upper 0.0006872223717900
+Digit 1 signed triples 0 fee upper 0.0021819484232627
+New parity vertices 2048 extra diagonals 0.0000943695235897
+Shared first matrix, order 18433 original parity coordinates 16384
+Old parity contacts 78499 gross upper 0.0001237419961058 color rebate 1
+Pressure contacts 1 6750446 gross lower 0.0000914384650150 deficit correction upper 0.0000000556384196 additional diagonal upper 0.0000312422036618
+Paid marked signs 1 1015 fee upper 0.0000231218229324
+Compiled signed sets [((3, 1), 131560), ((5, 1), 15946)] fee units 4658568993114232
+Separate parity charges 1 link upper 0.0015552878447064 signed upper 0.0040406644984065
+Pressure contacts 2 6750446 gross lower 0.0001981166810144 deficit correction upper 0.0000001205583235 additional diagonal upper 0.0000592031146855
+Paid marked signs 2 1016 fee upper 0.0000230752414174
+Compiled signed sets [((3, 1), 131440), ((5, 1), 15863)] fee units 4669363129596784
+Separate parity charges 2 link upper 0.0015768707135912 signed upper 0.0040500269193861
+Sibling reduction of initial shortfall 0.0012906308357824
+Ternary target reserves checked 3296
+Linear reserve cost upper 0.0017416058580368 quadratic reserve cost upper 0.0000179077477423
+Potential vacancy charges 0.0001447560965256 rebates 0.0000505018563472
+Variation and reserve joint loss upper 0.0000142516831034
+Deficit adjustment upper 0.0000142516831034
+Early-cell sign room lower 0.3888710825733493
+Auxiliary contrast 1 edges 6756574 gross lower 0.0156941880046171 ordinary diagonal upper 0.0099346855935751 absence correction upper 0.0000018114825156 net before rank lower 0.0057576909285265
+New simultaneous contrast caps upper 0.0060141164464779 0.0117627649753013 0.0117627649753013
+Improved rank charge upper 0.0000880555865809
+Common signed measure, negative part upper 0.0002077140310216 raw parity multiplier 1/4 combined rank upper 0.0000718495760700
+Interval 1 endpoints 0.0000000000000000 0.0042500000000000 total relative to common diagonal upper 0.0056284245976543
+Interval 2 endpoints 0.0042500000000000 0.0060141164464779 total relative to common diagonal upper 0.0056299379016523
+Case split, first charge after pressure upper 0.0056299379016523
+Common portion of interval fees 0.0055959523431129
+Rank charge reduction lower 0.0001083100173603
+Replacement of original tail lower 0.0000422909625020
+Charged gap upper 0.0115582833882738 deduction lower 0.0115585503322064
+Checking the auxiliary first-digit form
+auxiliary parity positive integer lower pivots 16384, smallest 250466350764311865, panel width 64, largest congruence factor 131072, pivot sum mod 2^64 15590724612859781487
+digit1 positive integer lower pivots 18433, smallest 9450929386940231, panel width 64, largest congruence factor 1048576, pivot sum mod 2^64 7639960107244498516
+digit2 positive integer lower pivots 16384, smallest 5707854607786777, panel width 64, largest congruence factor 1048576, pivot sum mod 2^64 11297324110999499457
+digit3 positive integer lower pivots 16384, smallest 7386622294468184, panel width 64, largest congruence factor 1048576, pivot sum mod 2^64 12639305700700110939
+upper parity interval positive integer lower pivots 18433, smallest 13763622597983811, panel width 64, largest congruence factor 1048576, pivot sum mod 2^64 1546131845265752567
+Final endpoint upper 0.9999997330560674
+Final separation lower 0.0000002669439326
+PASS paired old assignments, cutoff 12373 candidate C90 <= 12372

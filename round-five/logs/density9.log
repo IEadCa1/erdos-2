@@ -1,0 +1,6 @@
+Hypothesis: the K=10001 preliminary comparison bounds the total deficit by 6/89
+The concentration statements use that hypothesis. They do not exclude a cover.
+Depth 9 nominal groups 73720 last group includes deeper exponents
+Density multiplier 2 thinning lower 0.0760484367381509 active 61993 lambda 1/2 aggregate excess lower 0.0040498777358337
+Density multiplier 5/2 thinning lower 0.0688343016917556 active 59646 lambda 7/20 aggregate excess lower 0.0002915258238564
+PASS leading-atom inequalities

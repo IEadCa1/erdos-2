@@ -1,0 +1,3 @@
+PASS lean/Adaptive.lean
+PASS lean/Charges.lean
+PASS lean/Markers.lean

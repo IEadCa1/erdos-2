@@ -1,0 +1,14 @@
+Base 2 partitions 261625 raw contact lower 0.0000743183651093
+Cumulative deficit lower 0.0001260506516383
+Base 4 partitions 7508501 raw contact lower 0.0000002160318769
+Cumulative deficit lower 0.0001267834707424
+Base 6 partitions 5715424 raw contact lower 0.0000000014661351
+Cumulative deficit lower 0.0001267859574398
+Base 8 partitions 359502 raw contact lower 0.0000000000341554
+Cumulative deficit lower 0.0001267861891629
+Base 10 partitions 2431 raw contact lower 0.0000000000008455
+Cumulative deficit lower 0.0001267861905971
+Base 12 partitions 1 raw contact lower 0.0000000000000011
+Cumulative deficit lower 0.0001267861906011
+Minimum 12370 old nominal upper 0.1791825610325704 forced even deficit lower 0.0001267861906011
+PASS actual first-assignment constraint. No independent credit on the binary ledger.

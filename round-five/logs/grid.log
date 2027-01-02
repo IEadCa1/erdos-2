@@ -1,0 +1,12 @@
+Adaptive 7-rates for 0..7 survivors 1 1 7/5 7/5 7/5 7/5 7/6 1
+Histograms checked 50388 maximum survivor count not excluded 16
+Worst histogram with at least 17 survivors 1 1 1 1 1 1 1 1 1 1 1 6
+Adaptive upper 12581/12600 common-cap diagnostic lower 211/210
+Necessary pure reciprocal sum from adaptive rule 17/21
+Fractional price test 13 survivors, necessary pure reciprocal sum 71/84
+Pure reciprocal sum 0.7968555424695055 0.7968555424695056 terms 440440418607529505294762532384403922262132
+Column budget 1.3980009199062064 1.3980009199062065 log2 count in 62194 62195
+Singleton budget 0.5980726924954014 0.5980726924954015 log2 count in 1869 1870
+Ordinary reciprocal sum lower 1.0036898726048612 uniform union bound inconclusive
+Adaptive pure-sum shortfall lower 0.0126682670543040
+PASS no assignment covers this finite catalogue. No unrestricted bound here.

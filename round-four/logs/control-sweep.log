@@ -1,0 +1,97 @@
+Full scalar and assignment-dependent allowances at all primes from 5
+Old mass meeting 3 lower 0.1094873435695681
+Digit 2 prime 5 old mean lower in millionths 1000000 prefix allowance lower in trillionths 125781352461
+Digit 3 prime 7 old mean lower in millionths 877167 prefix allowance lower in trillionths 49633803079
+Digit 4 prime 11 old mean lower in millionths 645042 prefix allowance lower in trillionths 20765162513
+Digit 5 prime 13 old mean lower in millionths 445624 prefix allowance lower in trillionths 9352903776
+Digit 6 prime 17 old mean lower in millionths 370560 prefix allowance lower in trillionths 4289053506
+Digit 7 prime 19 old mean lower in millionths 361743 prefix allowance lower in trillionths 2010957613
+Digit 8 prime 23 old mean lower in millionths 192427 prefix allowance lower in trillionths 949773609
+Digit 9 prime 29 old mean lower in millionths 111953 prefix allowance lower in trillionths 453341845
+Digit 10 prime 31 old mean lower in millionths 111687 prefix allowance lower in trillionths 218585158
+Digit 11 prime 37 old mean lower in millionths 111209 prefix allowance lower in trillionths 105653284
+Digit 12 prime 41 old mean lower in millionths 110962 prefix allowance lower in trillionths 51360307
+Digit 13 prime 43 old mean lower in millionths 110862 prefix allowance lower in trillionths 25038531
+Case 1 bias 1 multiplier 0
+odd 1370983 sig 74 roots 224289
+Forward through 97 states 4771506
+Forward through 499 states 21478971
+Forward through 4999 states 26765953
+Forward through 179999 states 50088191
+Charged nodes 50088191 largest layer 582489
+terminal 97813 grid 1792 cap 167706543478916523
+Rate width in millionths 0
+Backward at 49999
+Backward at 4999
+Backward at 997
+Backward at 47
+Terminal constant 4441762179310
+Rate width in millionths 10000
+Backward at 49999
+Backward at 4999
+Backward at 997
+Backward at 47
+Terminal constant 4441762179310
+Rate width in millionths 11500
+Backward at 49999
+Backward at 4999
+Backward at 997
+Backward at 47
+Terminal constant 4441762179310
+  Width 0 price lower 0.7364612076221217 deducted residual lower 0.0143611106381520
+  Width 10000 price lower 0.7239436103521325 deducted residual lower 0.0018435133681627
+  Width 11500 price lower 0.7219131715295493 deducted residual lower -0.0001869254544204
+Case 2 bias 1/2 multiplier 1/10
+odd 1370983 sig 74 roots 223155
+Forward through 97 states 4734771
+Forward through 499 states 21326904
+Forward through 4999 states 26594097
+Forward through 179999 states 49924307
+Charged nodes 49924307 largest layer 576317
+terminal 97813 grid 1792 cap 167706543478916523
+Rate width in millionths 0
+Backward at 49999
+Backward at 4999
+Backward at 997
+Backward at 47
+Terminal constant 4458660284518
+Rate width in millionths 10000
+Backward at 49999
+Backward at 4999
+Backward at 997
+Backward at 47
+Terminal constant 4458660284518
+Rate width in millionths 11500
+Backward at 49999
+Backward at 4999
+Backward at 997
+Backward at 47
+Terminal constant 4458660284518
+  Width 0 price lower 0.7282431799776410 deducted residual lower 0.0170918173506281
+  Width 10000 price lower 0.7153436983449945 deducted residual lower 0.0041923357179816
+  Width 11500 price lower 0.7133026042565745 deducted residual lower 0.0021512416295616
+Width in millionths 0 residual lower 0.0143611106381520
+  With any one free prime 0.0039189563428645
+  From 20000 all primes free 0.0028427007794160
+  From 50000 all primes free 0.0107538238682572
+  From 100000 all primes free 0.0133310479160314
+  First certified free suffix, additional arbitrary layers 0 start 16267
+  First certified free suffix, additional arbitrary layers 1 start 47381
+  Requested residual lower 0.0143611106381520 obstruction YES
+Width in millionths 10000 residual lower 0.0018435133681627
+  With any one free prime -0.0082162003054741
+  From 20000 all primes free -0.0098441944307369
+  From 50000 all primes free -0.0018333498451478
+  From 100000 all primes free 0.0007956420844460
+  First certified free suffix, additional arbitrary layers 0 start 76561
+  First certified free suffix, additional arbitrary layers 1 start not reached
+  Requested residual lower 0.0018435133681627 obstruction YES
+Width in millionths 11500 residual lower -0.0001869254544204
+  With any one free prime -0.0101883111594962
+  From 20000 all primes free -0.0119006610654510
+  From 50000 all primes free -0.0038744076118617
+  From 100000 all primes free -0.0012376709975506
+  First certified free suffix, additional arbitrary layers 0 start not reached
+  First certified free suffix, additional arbitrary layers 1 start not reached
+  Requested residual lower -0.0001869254544204 obstruction NO
+PASS comparison arithmetic only. No lower bound on the minimum-modulus constant follows.

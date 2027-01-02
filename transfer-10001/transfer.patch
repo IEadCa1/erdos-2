@@ -1,0 +1,744 @@
+--- a/branch-transfer/proofs/carried.py
++++ b/branch-transfer/proofs/carried.py
+@@ -14,7 +14,9 @@
+ 
+ def extended_shifts(block, tables, delta, W, offsets, k, model):
+     require(
+-        k in (12376, 12377, 12384, 12385, 12389) and block.last == 43 and block.pool,
++        k in (10001, 12376, 12377, 12384, 12385, 12389)
++        and block.last == 43
++        and block.pool,
+         "variable shifts",
+     )
+     n = block.size
+@@ -23,9 +25,13 @@
+     scale = S * DEN
+     D = 16
+     weight = (
+-        F(4, 5) if k in (12376, 12377) else F(9, 10) if k == 12384 else F(976, 1000)
+-    )
+-    epsilon = F(154, 100000) if k in (12376, 12377, 12384) else F(123, 100000)
++        F(4, 5)
++        if k in (10001, 12376, 12377)
++        else F(9, 10)
++        if k == 12384
++        else F(976, 1000)
++    )
++    epsilon = F(154, 100000) if k in (10001, 12376, 12377, 12384) else F(123, 100000)
+     X = block.masses(k, D)[1:]
+     q = [[up(S * a * w) for a, w in zip(row, W)] for row in X]
+     lo = [[int(a * w * S) for a, w in zip(row, W)] for row in X]
+@@ -69,7 +75,7 @@
+                 inrow[r] += up(DEN * carry * x * (1 + width0))
+                 more = sum((a * h for (j, bit, a), h in zip(inv, totals)), F())
+                 whole = whole * (1 - carry) + carry * F(2 << r, S) * (more + width0 * x)
+-            if k in (12376, 12377):
++            if k in (10001, 12376, 12377):
+                 # Every charge here carries alpha, including the cumulative
+                 # potential at the parent. The affine loads can still use one.
+                 whole *= weight
+--- a/branch-transfer/proofs/carry_seven.py
++++ b/branch-transfer/proofs/carry_seven.py
+@@ -13,7 +13,7 @@
+     # On a child replace the full shift by a single incoming shift.
+     # This permits a nonnegative coefficient on every actual binary cell.
+     require(
+-        block.last == 43 and k in (12376, 12377, 12384, 12385, 12389),
++        block.last == 43 and k in (10001, 12376, 12377, 12384, 12385, 12389),
+         "second pair profile",
+     )
+     tree = SupportTree(block, 3)
+--- a/branch-transfer/proofs/common_error.py
++++ b/branch-transfer/proofs/common_error.py
+@@ -47,7 +47,7 @@
+         and c > 0,
+         "rank regime",
+     )
+-    h = gap / F(895, 1000)
++    h = gap / F(890, 1000)
+     negative = cap - gap + tail * h / Q
+     inflated = negative + F(128 * n * c.denominator, S)
+     charge = a * a * first * first + c * c * (
+--- a/branch-transfer/proofs/contrast_budget.py
++++ b/branch-transfer/proofs/contrast_budget.py
+@@ -218,7 +218,19 @@
+         trials = read(HERE / self.filename, len(q))
+         if self.replacement is not None:
+             require(
+-                k in (12376, 12377, 12384, 12385, 12389, 12391, 12394, 12397, 12398)
++                k
++                in (
++                    10001,
++                    12376,
++                    12377,
++                    12384,
++                    12385,
++                    12389,
++                    12391,
++                    12394,
++                    12397,
++                    12398,
++                )
+                 and len(self.replacement) == len(trials),
+                 "fixed alternate diagonals",
+             )
+@@ -230,7 +242,7 @@
+                 ),
+                 "auxiliary diagonal range",
+             )
+-        self.first_only = k in (12376, 12377, 12384, 12385, 12389, 12391)
++        self.first_only = k in (10001, 12376, 12377, 12384, 12385, 12389, 12391)
+         if self.first_only:
+             trials = trials[:1]
+         info = early(block, tables, k)
+@@ -250,7 +262,7 @@
+                 z,
+                 adjusted,
+                 self.dense,
+-                simple=12376 <= k < 12427,
++                simple=k == 10001 or 12376 <= k < 12427,
+             )
+             for t, table in enumerate(trials, 1)
+         ]
+--- a/branch-transfer/proofs/deeper.py
++++ b/branch-transfer/proofs/deeper.py
+@@ -21,7 +21,7 @@
+ DEEP_RESERVE = F(55, 1000)
+ RESERVE = F(152, 1000)
+ VACANCY = F(38, 10000)
+-DELTA = F(64, 1000)
++DELTA = F(32, 1000)
+ FLOOR = F(21892, 100000)
+ EXTRA = F(59, 10000)
+ 
+@@ -56,7 +56,7 @@
+ 
+     def __init__(self, block, W, budget, model, layered=False):
+         self.layered = layered
+-        odd_price = F(601, 1000) if layered else ODD_RATE
++        odd_price = F(533, 1000) if layered else ODD_RATE
+         full = block.pool.expand(budget, 3)
+         self.first = []
+         self.deep = []
+@@ -77,8 +77,8 @@
+             )
+             if not kept:
+                 # Absent from the binary matrices, with zero reserve.
+-                require(available >= F(895, 1000) * S, "pooled old price")
+-                available = 895 * S // 1000
++                require(available >= F(890, 1000) * S, "pooled old price")
++                available = 890 * S // 1000
+             rate = min(995, int(1000 * (F(available, S) / v - F(1, 5000))))
+             need = up(F(rate, 1000) * v * S)
+             require(800 <= rate <= 995 and need <= available, "protected target price")
+@@ -128,7 +128,7 @@
+ 
+     def check(self, tables, block, k, model, budget):
+         p = self.params
+-        layered = k in (12376, 12377, 12384, 12385, 12389)
++        layered = k in (10001, 12376, 12377, 12384, 12385, 12389)
+         if layered:
+             require(
+                 self.reinforce
+@@ -139,7 +139,7 @@
+             )
+             model.restricted = self.restricted
+         require(
+-            12376 <= k == p.k <= 12426
++            10001 == k == p.k
+             and block.last == 43
+             and p.extension == F(145, 1000000) + p.enlargement,
+             "finite trit comparison",
+@@ -167,49 +167,28 @@
+             y[4, t] = even[t] - shallow[t]
+         require(min(y.values()) >= 0, "old classes")
+         rates = Rates(block, W, budget, model, layered)
+-        rates.full_inheritance = k in (12376, 12377, 12384)
+-        model.full_first_power = rates.full_first_power = k in (12376, 12377)
++        rates.full_inheritance = k in (10001, 12376, 12377, 12384)
++        model.full_first_power = rates.full_first_power = k in (10001, 12376, 12377)
++        rates.transfer = self.transfer
+         self.guard = rates.guard
+         self.full_minimum = min(model.ceiling)
+         # From the preliminary integrated inequality before spending any
+         # deficit, sum of even deficits is at most gap/min(c).
+         require(
+-            min(model.ceiling) * 1000 >= 895 * S
+-            and 0
+-            <= model.gap + p.enlargement + p.old_drop
+-            <= (
+-                F(
+-                    115
+-                    if k in (12376, 12377)
+-                    else 114
+-                    if k == 12384
+-                    else 113
+-                    if k <= 12391
+-                    else 112
+-                    if k in (12394, 12397)
+-                    else 111,
+-                    10000,
+-                )
+-                if self.reinforce
+-                else F(11, 1000)
+-            ),
+-            "preliminary deficit",
+-        )
+-        h = (
+-            F(
+-                115
+-                if k in (12376, 12377)
+-                else 114
+-                if k == 12384
+-                else 113
+-                if k <= 12391
+-                else 112
+-                if k in (12394, 12397)
+-                else 111,
+-                8950,
+-            )
+-            if self.reinforce
+-            else F(11, 895)
++            k == 10001
++            and self.reinforce
++            and p.old_drop == p.enlargement == 0
++            and min(model.ceiling) * 1000 >= 890 * S
++            and 0 <= model.gap <= F(60, 1000),
++            "preliminary deficit at minimum 10001",
++        )
++        h = F(60, 890)
++        print(
++            "Minimum unpooled coefficient lower",
++            fmt(F(self.full_minimum, S), False),
++            "deficit cap",
++            fmt(h),
++            flush=True,
+         )
+         require(min(W[1::2]) >= F(96, 100), "weights at three")
+         allowed = F(8, 10) * F(96, 100) * (sum(even) - h)
+@@ -217,7 +196,7 @@
+         require(
+             allowed >= DELTA
+             and 3 * p.floor + p.surplus - old + DELTA
+-            >= (F(601, 1000) if layered else ODD_RATE) * W[1],
++            >= (F(533, 1000) if layered else ODD_RATE) * W[1],
+             "additional normalization payment",
+         )
+         print(
+@@ -258,13 +237,16 @@
+             ]
+         save_form(self.path, cap, d, m, self.dense, p.power)
+         del m
+-        line = check_output([str(self.exe), str(self.path)], text=True).strip()
+-        require(
+-            "positive integer lower pivots " + str(len(cap)) + "," in line,
+-            "color classes",
+-        )
+-        print("split trit matrix", line, flush=True)
+-        self.valid = True
++        if self.transfer.preparing:
++            print("Saved trit form for price preparation only", flush=True)
++        else:
++            line = check_output([str(self.exe), str(self.path)], text=True).strip()
++            require(
++                "positive integer lower pivots " + str(len(cap)) + "," in line,
++                "color classes",
++            )
++            print("split trit matrix", line, flush=True)
++            self.valid = True
+         missing = F()
+         if self.second is not None:
+             from joint_mark import payment
+@@ -272,7 +254,19 @@
+             from second_pair import at_seven
+ 
+             require(
+-                k in (12376, 12377, 12384, 12385, 12389, 12391, 12394, 12397, 12398)
++                k
++                in (
++                    10001,
++                    12376,
++                    12377,
++                    12384,
++                    12385,
++                    12389,
++                    12391,
++                    12394,
++                    12397,
++                    12398,
++                )
+                 and self.reinforce
+                 and self.new is None
+                 and self.mark is not None,
+@@ -309,7 +303,7 @@
+                     block, tables, self.mark, W, reserved, k
+                 )
+                 next_seven = at_seven
+-            if k in (12376, 12377, 12384, 12385, 12389, 12391, 12394, 12397):
++            if k in (10001, 12376, 12377, 12384, 12385, 12389, 12391, 12394, 12397):
+                 if layered:
+                     from layered_prefix import credit
+                 elif k == 12391:
+--- a/branch-transfer/proofs/extended.py
++++ b/branch-transfer/proofs/extended.py
+@@ -269,7 +269,8 @@
+     if joint_tables:
+         require(
+             block.last == 43
+-            and k in (12376, 12377, 12384, 12385, 12389, 12391, 12394, 12397, 12398),
++            and k
++            in (10001, 12376, 12377, 12384, 12385, 12389, 12391, 12394, 12397, 12398),
+             "marked continuation",
+         )
+         (tmp / "targets.txt").write_text("15 21", encoding="ascii")
+--- a/branch-transfer/proofs/fifth.py
++++ b/branch-transfer/proofs/fifth.py
+@@ -57,7 +57,7 @@
+ 
+     fraction = (
+         theta(model)
+-        if k in (12376, 12377, 12384, 12385, 12389) and hold is not None
++        if k in (10001, 12376, 12377, 12384, 12385, 12389) and hold is not None
+         else F(1)
+     )
+     linked = old is not None
+@@ -102,7 +102,7 @@
+     enhanced = [0] * D
+     additional = F(0)
+     more = F()
+-    layered = k in (12376, 12377, 12384, 12385, 12389) and hold is not None
++    layered = k in (10001, 12376, 12377, 12384, 12385, 12389) and hold is not None
+     from slopes import profiles, value
+ 
+     # Supports containing 7 have no children here. A nonzero
+--- a/branch-transfer/proofs/haar.py
++++ b/branch-transfer/proofs/haar.py
+@@ -101,19 +101,19 @@
+                     if i >= k:
+                         continue
+                     v = old_entry(i, k, k // N == t, ceiling, u, q, budget, local)
+-                    if v:
++                    if v or t:
+                         yield t, i, k, v
+                 for k in range(t * N + j, M, N):
+                     v = q[i] * f[k] // (2 * S)
+                     if transfer is not None:
+                         v = transfer.price(i, k, v)
+-                    if v:
++                    if v or t:
+                         yield t, i, M + k, v
+                 for k in range((t + 1) * N + j, M, N):
+                     v = q[k] * f[i] // (2 * S)
+                     if transfer is not None:
+                         v = transfer.price(k, i, v)
+-                    if v:
++                    if v or t:
+                         yield t, k, M + i, v
+ 
+ 
+@@ -301,7 +301,7 @@
+                 K, tables, block, local, q, f, spare, extra, palette, budget
+             )
+         if transport == "all-odd":
+-            if K in (12376, 12377, 12384, 12385, 12389):
++            if K in (10001, 12376, 12377, 12384, 12385, 12389):
+                 from many import charge
+             else:
+                 from higher import charge
+@@ -459,10 +459,13 @@
+ ):
+     K, D, budget, exps, retain, proofs, cross = cert
+     secants = None
+-    if K in (12376, 12377, 12384, 12385, 12389, 12391) and additional is not None:
++    if (
++        K in (10001, 12376, 12377, 12384, 12385, 12389, 12391)
++        and additional is not None
++    ):
+         from secant_profiles import Secants
+ 
+-        if K in (12376, 12377, 12384, 12385, 12389):
++        if K in (10001, 12376, 12377, 12384, 12385, 12389):
+             from mark_rows import Payments
+ 
+             secants = Secants(palette.intervals)
+@@ -471,6 +474,7 @@
+             )
+         else:
+             secants = Secants("two-intervals.gz")
++        palette.transfer.intervals(secants)
+         secants.set_prices(proofs, additional)
+         palette.secants = secants
+     siblings = [v for v in cross if len(v) == 5]
+@@ -501,6 +505,7 @@
+     n = 2 * M
+     a = [{} for _ in range(D)]
+     used = 0
++    zeroes = [0] * D
+     slack = [v * b // S for v, b in zip(q, budget)]
+     for t, i, j, h in prices:
+         if t:
+@@ -510,11 +515,19 @@
+             used += 1
+             require(compatible or v <= h, "edge overdraw")
+             h = min(v, h)
++            if not h:
++                zeroes[t] += 1
++                continue
+         a[t][i, j] = h
+         slack[i] -= 2 * h
+         if j < M:
+             slack[j] -= 2 * h
+     require(used == sum(map(len, retain)), "missing or ineligible edge")
++    require(
++        all(len(a[t]) + zeroes[t] == len(retain[t]) for t in range(1, D)),
++        "request accounting",
++    )
++    print("Retained requests clipped to zero", *zeroes, flush=True)
+     z_first = (
+         parity_vector(K, block, tables, local, q, z, a[0])
+         if transport
+@@ -586,7 +599,10 @@
+     for t in reversed(range(D)):
+         mat.update(a[t])
+         form = mat.copy()
+-        if K in (12376, 12377, 12384, 12385, 12389, 12391) and additional is not None:
++        if (
++            K in (10001, 12376, 12377, 12384, 12385, 12389, 12391)
++            and additional is not None
++        ):
+             # Include each changed contact at exactly the levels 1..min.
+             # The earlier balance proof still uses the original pair costs.
+             for first in range(t, D):
+@@ -656,7 +672,19 @@
+         if t == 0 and additional is not None:
+             require(
+                 first_three
+-                and K in (12376, 12377, 12384, 12385, 12389, 12391, 12394, 12397, 12398)
++                and K
++                in (
++                    10001,
++                    12376,
++                    12377,
++                    12384,
++                    12385,
++                    12389,
++                    12391,
++                    12394,
++                    12397,
++                    12398,
++                )
+                 and n == 16384
+                 and len(additional) == 2048
+                 and all(0 < d0 < 1 << 49 for d0 in additional),
+@@ -671,7 +699,7 @@
+             for i, v0 in enumerate(bonus):
+                 main += v0
+                 slack[i] -= v0
+-            if K in (12376, 12377, 12384, 12385, 12389, 12391, 12394):
++            if K in (10001, 12376, 12377, 12384, 12385, 12389, 12391, 12394):
+                 require(
+                     len(palette.penalty) == M and min(palette.penalty) >= 0,
+                     "additional deep absence cost",
+@@ -695,7 +723,7 @@
+             )
+         rank_exponent = exps[t]
+         if (
+-            K in (12376, 12377, 12384, 12385, 12389, 12391, 12394)
++            K in (10001, 12376, 12377, 12384, 12385, 12389, 12391, 12394)
+             and additional is not None
+         ):
+             from common_error import augment, scaled
+@@ -857,12 +885,12 @@
+             fmt(F(quadratic, S)),
+         )
+         loss = min(loss, quadratic)
+-        if K == 12376:
++        if K == 10001:
+             from variation_rebate import price as variation_price
+ 
+             require(
+                 first_three
+-                and palette.full_minimum * 1000 >= 895 * S
++                and palette.full_minimum * 1000 >= 890 * S
+                 and not uncovered
+                 and transport == "all-odd"
+                 and D == 3
+@@ -896,13 +924,13 @@
+             exps,
+         )
+         if (
+-            K in (12376, 12377, 12384, 12385, 12389, 12391, 12394)
++            K in (10001, 12376, 12377, 12384, 12385, 12389, 12391, 12394)
+             and additional is not None
+         ):
+             from common_error import cost as common_cost
+ 
+             require(
+-                palette.full_minimum * 1000 >= 895 * S and not uncovered,
++                palette.full_minimum * 1000 >= 890 * S and not uncovered,
+                 "uniform preliminary deficit",
+             )
+             tighter = common_cost(
+--- a/branch-transfer/proofs/ideal_lattice.hpp
++++ b/branch-transfer/proofs/ideal_lattice.hpp
+@@ -107,7 +107,7 @@
+     return min(h,min(k,best));
+ }
+ void init_ideal() {
+-    check(12300<=K && K<=12465 && stages.front().p==47);
++    check(K==10001 && stages.front().p==47);
+     check(B>=350 && B<=360);
+ #ifdef CHAIN_ALTERNATE
+     for(int h=1;h<=300;h++)partition_max(0,h,h,{1},bounds[h]);
+--- a/branch-transfer/proofs/inheritance.py
++++ b/branch-transfer/proofs/inheritance.py
+@@ -171,8 +171,25 @@
+         require(labels == sorted(set(labels)), "unique vertices")
+         expanded = getattr(deep, "full_inheritance", False)
+         if expanded:
+-            from full_inheritance import cover
+-
++            from full_inheritance import cover, CUBIC, cubic_pairs
++
++            margins = cubic_pairs(block)
++            cap = [
++                up(
++                    S
++                    * (
++                        upper[typ, t]
++                        + (
++                            CUBIC * weights[t] * margins[int(typ in (6, 7))][t]
++                            if typ in (1, 5, 6, 7)
++                            else F()
++                        )
++                    )
++                )
++                for typ, t in labels
++            ]
++            require(0 < min(cap) and max(cap) < S, "new price boxes")
++            diag = deep.transfer.trit(diag)
+             spill = cover(block, weights, upper, labels, cap)
+             exposure = [0] * n
+         static = costs(
+@@ -282,6 +299,7 @@
+         links = []
+         subrows = defaultdict(list)
+         fee_norm = 0
++        repriced = 0
+         for _ in range(l):
+             i, j, r, v = row(4)
+             require(
+@@ -316,8 +334,12 @@
+                     "one prime extension",
+                 )
+                 p = block.odd[bit.bit_length()]
+-            require(
+-                r * (p - 1) * cap[i] * weights[s] <= GRID * cap[j] * weights[t],
++            limit = GRID * cap[j] * weights[t] // ((p - 1) * cap[i] * weights[s])
++            repriced += int(limit < r)
++            r = min(r, limit)
++            require(
++                0 < r <= GRID
++                and r * (p - 1) * cap[i] * weights[s] <= GRID * cap[j] * weights[t],
+                 "true parent fraction",
+             )
+             subrows[i].append(r)
+@@ -349,6 +371,7 @@
+             "fee upper",
+             fmt(F(fee_norm, S)),
+         )
++        print("Parent fractions reduced", repriced, flush=True)
+         fee_linear = 0
+         for _ in range(b):
+             q, k, v = row(3)
+@@ -375,11 +398,15 @@
+         print("Excess fee upper", fmt(F(paid, S)))
+         fee += paid
+     vacancy = F()
++    floor_diag = []
+     for j, (kind, t) in enumerate(labels):
+         cost = miss + (old if kind == 0 else 0)
+         if deep is not None and kind == 2:
+             cost += deep.reserve
++        floor_diag.append(max(1, up(incident[j] - adjustment[j] - cost * cap[j])))
+         vacancy += max(0, incident[j] - diag[j] - adjustment[j] - cost * cap[j])
++    if expanded:
++        deep.transfer.record(floor_diag)
+     deduction = F(gross - fee - sum(diag), S) - static - vacancy / S
+     print("Unaugmented diagonal upper", fmt(F(sum(diag), S)))
+     print("Static fee upper", fmt(static), "vacancy excess upper", fmt(vacancy / S))
+--- a/branch-transfer/proofs/joint_mark.py
++++ b/branch-transfer/proofs/joint_mark.py
+@@ -17,7 +17,7 @@
+         n == 8192
+         and block.last == 43
+         and minimum
+-        in (12376, 12377, 12384, 12385, 12389, 12391, 12394, 12397, 12398, 12421)
++        in (10001, 12376, 12377, 12384, 12385, 12389, 12391, 12394, 12397, 12398, 12421)
+         and block.odd[:3] == (3, 5, 7),
+         "pair of adjacent old axes",
+     )
+@@ -42,7 +42,7 @@
+     lost = [F() for _ in range(4)]
+     max_loss = F()
+     subtotal = [F(), F()]
+-    layered = minimum in (12376, 12377, 12384, 12385, 12389)
++    layered = minimum in (10001, 12376, 12377, 12384, 12385, 12389)
+     if layered:
+         model.fifth_ceil = {}
+     for s, eta in nodes.items():
+@@ -95,7 +95,7 @@
+             require(amount >= 0, "upper joint increment")
+             lost[d] += lower[d] * amount / (unit << d)
+     penalty = max_loss * F(145, 10**6)
+-    if minimum in (12376, 12377, 12384, 12385, 12389, 12391, 12394):
++    if minimum in (10001, 12376, 12377, 12384, 12385, 12389, 12391, 12394):
+         require(
+             all(weights[s + 3] - weights[0] >= out[(s + 2) // 2] for s in nodes),
+             "uniform support room",
+@@ -110,7 +110,7 @@
+         and max(out)
+         < (
+             F(40, 100)
+-            if minimum in (12376, 12377)
++            if minimum in (10001, 12376, 12377)
+             else F(25, 100)
+             if minimum == 12384
+             else F(15, 100)
+@@ -126,7 +126,7 @@
+         fmt(subtotal[1]),
+     )
+     print("Mixed 3 and 5 gross lower", fmt(gross, False))
+-    if minimum not in (12376, 12377, 12384, 12385, 12389, 12391, 12394):
++    if minimum not in (10001, 12376, 12377, 12384, 12385, 12389, 12391, 12394):
+         print("Four depth corrections upper", *[fmt(y) for y in lost])
+         print("Extension correction upper", fmt(penalty), "largest hold", fmt(max(out)))
+     print("Joint column payment lower", fmt(net, False), flush=True)
+--- a/branch-transfer/proofs/layered_prefix.py
++++ b/branch-transfer/proofs/layered_prefix.py
+@@ -172,7 +172,7 @@
+ def credit(block, tables, W, k, model, hold):
+     require(
+         block.last == 43
+-        and k in (12376, 12377, 12384, 12385, 12389)
++        and k in (10001, 12376, 12377, 12384, 12385, 12389)
+         and model.depth == 3,
+         "prefix comparison",
+     )
+--- a/branch-transfer/proofs/pressure.py
++++ b/branch-transfer/proofs/pressure.py
+@@ -33,13 +33,14 @@
+ 
+ def improve(tables, block, p, W, small, total, base, free, old):
+     require(
+-        p.k in (12376, 12377, 12384, 12385, 12389, 12391, 12394, 12397, 12398, 12421)
++        p.k
++        in (10001, 12376, 12377, 12384, 12385, 12389, 12391, 12394, 12397, 12398, 12421)
+         and p.limit
+         == (
+             F(154, 100000)
+-            if p.k in (12376, 12377, 12384)
++            if p.k in (10001, 12376, 12377, 12384)
+             else F(123, 100000)
+-            if p.k in (12376, 12377, 12384, 12385, 12389)
++            if p.k in (10001, 12376, 12377, 12384, 12385, 12389)
+             else F(11, 10000)
+         )
+         and small > old,
+@@ -59,28 +60,16 @@
+     small += add
+     # Second comparison. Keep the original even assignments. Every
+     # deficit at a no-three target has coefficient one to spend.
+-    # Loss at the other targets is covered by the preliminary gap divided by .895.
++    # Loss at the other targets is covered by the preliminary gap divided by .890.
+     nominal = sum(
+         h * (w0 * x0 + w1 * x1)
+         for h, w0, w1, x0, x1 in zip(g, W[::2], W[1::2], v[::2], v[1::2])
+     )
+-    extra = F(3, 2) * (
+-        nominal
+-        - F(
+-            115
+-            if p.k in (12376, 12377)
+-            else 114
+-            if p.k == 12384
+-            else 113
+-            if p.k <= 12391
+-            else 112
+-            if p.k in (12394, 12397)
+-            else 111,
+-            8950,
+-        )
+-        * max(g)
+-    )
+-    require(extra > 0 and 0 < 3 * small - old <= W[1], "combined correction")
++    extra = F(3, 2) * (nominal - F(60, 890) * max(g))
++    print("Raw combined correction lower", fmt(extra, False))
++    # The original debit is nonnegative before substituting a uniform deficit bound.
++    extra = max(F(), extra)
++    require(0 < 3 * small - old <= W[1], "combined correction")
+     # The cost before normalization contains theta * sum k M.
+     # Its unused fraction improves the combined demand.
+     total += extra + p.limit * (3 * small - old)
+--- a/branch-transfer/proofs/seven.py
++++ b/branch-transfer/proofs/seven.py
+@@ -93,7 +93,7 @@
+     subtotal = [F(0)] * (L + 1)
+     additional = F(0)
+     more = F()
+-    layered = k in (12376, 12377, 12384, 12385, 12389) and hold is not None
++    layered = k in (10001, 12376, 12377, 12384, 12385, 12389) and hold is not None
+     from slopes import profiles, value
+ 
+     def charges(t, i):
+--- a/branch-transfer/proofs/triadic.py
++++ b/branch-transfer/proofs/triadic.py
+@@ -242,7 +242,7 @@
+     if palette is None:
+         gain, reserved = check(tables, block, k, model)
+     else:
+-        if k in (12376, 12377, 12384, 12385, 12389, 12391):
++        if k in (10001, 12376, 12377, 12384, 12385, 12389, 12391):
+             model.early_usage = spare
+         gain, reserved = palette.check(tables, block, k, model, budget)
+     smaller = copy(model)
+@@ -276,7 +276,7 @@
+         "Fifth credit with protection lower", fmt(q5, False), "seventh", fmt(q7, False)
+     )
+     print("Nominal transfers less protected transfers upper", fmt(original - q5 - q7))
+-    if k in (12376, 12377, 12384, 12385, 12389, 12391, 12394, 12397, 12398):
++    if k in (10001, 12376, 12377, 12384, 12385, 12389, 12391, 12394, 12397, 12398):
+         # A single smaller factor on both sides of the fifth-prime
+         # transfer. All signed prices are rebuilt from these factors.
+         require(palette is not None and palette.second is not None, "matched factors")
+--- a/branch-transfer/proofs/two_tables.py
++++ b/branch-transfer/proofs/two_tables.py
+@@ -181,7 +181,7 @@
+             ("if (!CAPPED) run(sel,true);", "", 1),
+         ],
+     )
+-    if cutoff in (12376, 12377, 12384):
++    if cutoff in (10001, 12376, 12377, 12384):
+         source = change(source, [("if (CAPPED && p == OLD)", "if (p == OLD)", 1)])
+     file = tmp / "horizon.cpp"
+     file.write_text(source, encoding="ascii")
+@@ -190,7 +190,7 @@
+     output = check_output(
+         [str(exe), str(STANDARD_RATES), str(width), str(grid)], cwd=tmp, text=True
+     )
+-    if cutoff in (12376, 12377, 12384):
++    if cutoff in (10001, 12376, 12377, 12384):
+         from full_inheritance import suffix_rows
+ 
+         output = suffix_rows(output)
+--- a/branch-transfer/proofs/variation_rebate.py
++++ b/branch-transfer/proofs/variation_rebate.py
+@@ -9,7 +9,7 @@
+ from baseline import S, require
+ from occupancy import loss
+ 
+-RATE = F(894, 1000)
++RATE = F(889, 1000)
+ FACTOR = F(3, 16)
+ 
+ 

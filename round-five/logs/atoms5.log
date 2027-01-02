@@ -1,0 +1,7 @@
+Binary depth 1 active 8191 violated 3827 loss lower 0.0077413865270090 largest 0.0000755143967939
+Binary depth 2 active 8191 violated 4681 loss lower 0.0099998637181074 largest 0.0001297789247238
+Binary depth 3 active 8191 violated 8185 loss lower 0.0145081009704388 largest 0.0001542573073311
+Binary depth 4 active 8191 violated 8191 loss lower 0.0158152440564884 largest 0.0001689544019557
+Binary depth 5+ active 8192 violated 8192 loss lower 0.0213195947905523 largest 0.0003262267612350
+All violations 33076 conditional shape loss lower 0.0693841900625961
+PASS indivisible old labels versus the specified conditional shapes only.

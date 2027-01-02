@@ -5,3 +5,6 @@ proofs/** -text
 dyadic/** -text
 branch-transfer/** -text
 archive/C90-dyadic-replay.txt -text
+transfer-10001/** -text
+round-four/** -text
+round-five/** -text

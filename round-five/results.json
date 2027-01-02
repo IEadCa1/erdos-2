@@ -1,0 +1,237 @@
+{
+  "problem": "Erdos 2 / C90",
+  "base": "64947a42ae31d60a906257fa3a0606590f4f009f",
+  "candidate_upper": 12369,
+  "independent_mathematical_review": false,
+  "K12370": {
+    "direct": {
+      "endpoint_upper": "0.9999987669318207",
+      "gap_upper": "0.0115703090801792",
+      "deduction_lower": "0.0115715421483584",
+      "orders": [
+        16163,
+        16384,
+        18433,
+        16384,
+        16384,
+        18433
+      ],
+      "log": "new-direct.log"
+    },
+    "alternate": {
+      "endpoint_upper": "0.9999955941511279",
+      "gap_upper": "0.0115769533771347",
+      "deduction_lower": "0.0115813592260067",
+      "orders": [
+        16163,
+        16384,
+        18433,
+        16384,
+        16384,
+        18433
+      ],
+      "log": "new-alt.log"
+    }
+  },
+  "K10001": {
+    "direct": {
+      "endpoint_upper": "1.0484993998255337",
+      "gap_upper": "0.0597008148959217",
+      "deduction_lower": "0.0112014150703879",
+      "orders": [
+        15330,
+        16384,
+        18433,
+        16384,
+        16384,
+        18433
+      ],
+      "log": "repriced-direct.log"
+    },
+    "alternate": {
+      "endpoint_upper": "1.0484918922612141",
+      "gap_upper": "0.0597075977618459",
+      "deduction_lower": "0.0112157055006318",
+      "orders": [
+        15330,
+        16384,
+        18433,
+        16384,
+        16384,
+        18433
+      ],
+      "log": "repriced-alt.log"
+    },
+    "excess_upper": "0.0484918922612141"
+  },
+  "intermediate_K10001": {
+    "direct": {
+      "endpoint_upper": "1.0486725581814696",
+      "gap_upper": "0.0597008148959217",
+      "deduction_lower": "0.0110282567144520",
+      "orders": [
+        15330,
+        16384,
+        18433,
+        16384,
+        16384,
+        18433
+      ],
+      "log": "transfer-direct.log"
+    },
+    "alternate": {
+      "endpoint_upper": "1.0486696183837110",
+      "gap_upper": "0.0597075977618459",
+      "deduction_lower": "0.0110379793781348",
+      "orders": [
+        15330,
+        16384,
+        18433,
+        16384,
+        16384,
+        18433
+      ],
+      "log": "transfer-alt.log"
+    }
+  },
+  "count_inputs": {
+    "weight_scale": "1152921504606846976",
+    "gap_lower": "0.0706467203970574551479654758409419665240",
+    "gap_upper": "0.0706467203970574551479654758409419665241",
+    "census_sha256": "b461984c77c23d30c4a4f263021997737ca86bda42f0892f70c2000e58667ca7",
+    "smooth_prime_cutoff": 31,
+    "smooth_limit": 10000000000000,
+    "short_prime_limit": 749993,
+    "full_prime_limit": 1499977,
+    "rough_prime_minimum": 37,
+    "max_rough_degree": 19,
+    "rough_pattern": "squarefree or one nonlargest prime squared"
+  },
+  "conditional_counts": {
+    "4": {
+      "short_3": {
+        "minimum_rows": 42515589624059,
+        "numerator": "89146266978419672",
+        "k": 210,
+        "denominator": 4,
+        "row_limit": 42000000000000,
+        "endpoint_upper": "0.9999190476619490"
+      },
+      "short_4": {
+        "minimum_rows": 33500066144519,
+        "numerator": "88661665071826920",
+        "k": 209,
+        "denominator": 4
+      },
+      "full_3": {
+        "minimum_rows": 44924245397557,
+        "numerator": "89582280247151738",
+        "k": 210,
+        "denominator": 4,
+        "row_limit": 44000000000000,
+        "endpoint_upper": "0.9998548849271324"
+      },
+      "full_4": {
+        "minimum_rows": 35523912397270,
+        "numerator": "89097337406921360",
+        "k": 209,
+        "denominator": 4
+      }
+    },
+    "8": {
+      "short_3": {
+        "minimum_rows": 44208509493988,
+        "numerator": "89452718209147823",
+        "k": 420,
+        "denominator": 8,
+        "row_limit": 44000000000000,
+        "endpoint_upper": "0.9999672620815927"
+      },
+      "short_4": {
+        "minimum_rows": 34664882640994,
+        "numerator": "88293074506330439",
+        "k": 419,
+        "denominator": 8
+      },
+      "full_3": {
+        "minimum_rows": 46623303862355,
+        "numerator": "89889842682247078",
+        "k": 420,
+        "denominator": 8,
+        "row_limit": 46000000000000,
+        "endpoint_upper": "0.9999021355306249"
+      },
+      "full_4": {
+        "minimum_rows": 36875507090293,
+        "numerator": "88729458372777824",
+        "k": 419,
+        "denominator": 8
+      }
+    },
+    "16": {
+      "short_3": {
+        "minimum_rows": 44892768746656,
+        "numerator": "89576582364706599",
+        "k": 840,
+        "denominator": 16,
+        "row_limit": 44000000000000,
+        "endpoint_upper": "0.9998598270523528"
+      },
+      "short_4": {
+        "minimum_rows": 35445956423875,
+        "numerator": "89080555864886016",
+        "k": 836,
+        "denominator": 16
+      },
+      "full_3": {
+        "minimum_rows": 47310865180362,
+        "numerator": "90014304575480680",
+        "k": 840,
+        "denominator": 16,
+        "row_limit": 47000000000000,
+        "endpoint_upper": "0.9999511912924648"
+      },
+      "full_4": {
+        "minimum_rows": 37477741172193,
+        "numerator": "89517937115811459",
+        "k": 836,
+        "denominator": 16
+      }
+    }
+  },
+  "contact_minima": {
+    "2": "0",
+    "3": "1/16",
+    "4": "1/4",
+    "5": "13/24",
+    "6": "7/8",
+    "7": "21/16",
+    "8": "11/6"
+  },
+  "old_even_deficit_lower": {
+    "10001": "0.0001614287097534",
+    "12370": "0.0001267861906011"
+  },
+  "conditional_marker_test": {
+    "depth": 7,
+    "dyadic_ceiling": "341/64 except exact v2=2",
+    "separate": [
+      "0.0674144221005657",
+      "0.0674144221005658"
+    ],
+    "joint": [
+      "0.0674198600543842",
+      "0.0674198600543843"
+    ],
+    "preliminary_limit": "6/89"
+  },
+  "whole_label_fixed_ledger_lower": "1.0267965771843888",
+  "shared_pair": {
+    "intercept": "5/24",
+    "slope": "15/11",
+    "assignment_checks": 21678336,
+    "triple_gap": "1/72",
+    "five_law_checks": 75287520
+  },
+  "scope": "Count bounds require distinct original rows. The unrestricted target K=10001 remains open in this method."
+}

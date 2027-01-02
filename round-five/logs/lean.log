@@ -1,0 +1,8 @@
+Checking lean/AdaptiveGrid.lean
+PASS lean/AdaptiveGrid.lean
+Checking lean/ColumnBudget.lean
+PASS lean/ColumnBudget.lean
+Checking lean/CrossGrid.lean
+PASS lean/CrossGrid.lean
+Checking lean/Prices.lean
+PASS lean/Prices.lean

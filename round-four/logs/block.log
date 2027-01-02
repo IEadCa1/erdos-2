@@ -1,0 +1,12 @@
+Projected rows 171 lifted moduli distinct, smallest 5011260
+All occupancy checks 705 all root-count profiles 44
+Initial weights uniform robust minimax 32759/32760 surviving leaves 36
+Shared cap at 5 lower 3317/3276
+Shared cap at 7 lower 1115/1092
+Shared cap at 5 7 lower 1115/1092
+Initial weights free robust minimax 773/780 surviving leaves 36
+Shared cap at 5 lower 211/210
+Shared cap at 7 lower 2771/2730
+Shared cap at 5 7 lower 2771/2730
+False transfer regression, true 1 and illegal nested minimum 607/1147
+PASS two adaptive layers on a local projected family only

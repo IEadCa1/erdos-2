@@ -1,0 +1,20 @@
+Mean at later supports containing 3 0.0446456955244044
+Parity constraints, raw 0, adjusted absolute upper 0.0015018988806695
+Ordinary links 36088 charged marked laws by interval 969 959
+Base contacts by depth 6799623 4390382 1967665
+Mandatory reduction of the gross offer on this law 0.0048067558208864
+Other allowances upper including large-loss alternative 0.0013299404030985
+Ledger by_depth binary allowance upper 0.0201163325561675 relaxed endpoint lower 1.0383481052284063
+Ledger unthinned binary allowance upper 0.0316645433463465 relaxed endpoint lower 1.0267998944382273
+PASS direct binary-law obstruction in the stated relaxation only
+Square sums upper 0.0000062404692675 0.0000028638803996 joint second moment upper 0.0007400821545261
+Whole binary tree and first trit, L1 ceiling 27/500 adjusted parity tolerance 1/40
+Old nominal density on each of 24 cells at most 3/4
+Total failure probability below 10^-24
+Raw cell variance upper 0.0001000273205202 with lower bounds on all 24 cells failure below 0.0000027008441933
+Binary allowance upper after selection 0.0316645433463465
+Allowance plus adjusted parity upper 0.0581664422270159 cap lower 0.0599985773841324
+Relaxed endpoint lower with one label per old modulus 1.0267998944382273
+With every raw cell density at least its mean minus .058, endpoint lower 1.0267996944382273
+PASS full nominal old weights, variable conditional shapes and flat later trits
+Later words are fractional. Disjoint first assignments have not been imposed.

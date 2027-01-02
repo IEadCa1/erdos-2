@@ -1,0 +1,6 @@
+Grid 12 by 7 row 4/5 column 7/5 cell 3/5
+Maximum area 17 attained by 6 1 1 1 1 1 1 1 1 1 1 1 singleton cost 3/5
+Mixture (1,1)@4/5 (0,3)@1/5
+Blocked at 18 partitions 229 distinct cuts 134
+Necessary pure reciprocal sum 67/84
+PASS fractional survivor bound on the specified grid

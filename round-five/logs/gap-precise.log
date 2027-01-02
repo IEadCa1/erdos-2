@@ -1,0 +1,18 @@
+Cutoff 10001 small primes 11 extended stages 114144 form direct
+Remainder upper 0.0004425319532284
+Odd roots 2098581 slope upper 8.2434624218600000
+Q lower 0.8124937169741419 odd survival lower 0.9471973973342602
+Finite interval 0.8891664831369458 0.8891739031194267
+Odd baseline with tail upper 0.1219419806082551
+Available coefficient lower 0.8499164017386045
+Gap upper 0.0771227180985131
+Active labels 8192 contacts [607712, 308069, 88550] clipped 0
+Constant lower -0.0033588468976687 absence correction upper 0.0000171869148476
+Mass-weighted expansion upper 0.0079056207666331 error upper 0.0017940521083796 scale 1.0110882860944980
+Actual digit 1 positive integer lower pivots 8192, smallest 101532614594116397, panel width 64, largest congruence factor 262144, pivot sum mod 2^64 14786906641180296284
+Actual digit 2 positive integer lower pivots 8192, smallest 22859755490069329, panel width 64, largest congruence factor 262144, pivot sum mod 2^64 12822244452101620996
+Actual digit 3 positive integer lower pivots 8192, smallest 6662724050108141, panel width 64, largest congruence factor 262144, pivot sum mod 2^64 8649715700279562756
+Joint finite weighted upper 0.8792847186474325 tail upper 0.0004425319532284 avoidance lower 0.8124937169741419
+Gap enclosure 0.0706467203970574551479654758409419665240 0.0706467203970574551479654758409419665241
+Census input SHA256 b461984c77c23d30c4a4f263021997737ca86bda42f0892f70c2000e58667ca7
+PASS direct gap and sweep input only

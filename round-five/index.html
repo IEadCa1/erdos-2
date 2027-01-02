@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>互异模数覆盖系统 · 第五轮</title>
+<style>
+:root{color-scheme:light dark;--ink:CanvasText;--paper:Canvas;--sea:light-dark(#00635f,#72d8c9);--warm:light-dark(#99421b,#ffb181);--soft:color-mix(in srgb,var(--sea) 7%,var(--paper));--gray:color-mix(in srgb,var(--ink) 73%,var(--paper));--line:color-mix(in srgb,var(--ink) 20%,var(--paper));font:16px/1.72 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft Yahei",sans-serif;color:var(--ink);background:var(--paper)}
+*{box-sizing:border-box}body{margin:0}main{max-width:1080px;margin:auto;padding:36px clamp(18px,5vw,64px) 56px}a{color:var(--sea);text-underline-offset:4px}a:hover{text-decoration-thickness:2px}h1,h2,h3,strong,b{font-weight:600}h1{letter-spacing:-.035em;font-size:clamp(1.8rem,5vw,3.2rem);line-height:1.2;margin:.55em 0 .25em}h2{font-size:clamp(1.19rem,3vw,1.54rem);margin:0 0 .6em;letter-spacing:-.02em}h3{font-size:1.05rem;margin:0 0 .3rem}p{margin:.35em 0 .6em}nav,.meta,footer,.actions{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1.2rem;font-size:.88rem}.meta,footer{justify-content:space-between;color:var(--gray)}.meta{border-bottom:1px solid var(--line);padding-bottom:.9rem}.kicker{letter-spacing:.13em;font-weight:600;color:var(--sea);font-size:.8rem}.intro{max-width:43rem;margin:1rem 0;color:var(--gray)}.hero{display:grid;grid-template-columns:minmax(0,.87fr) minmax(0,1.13fr);gap:1.8rem;margin:1.9rem 0 2.3rem}.hero article{border-top:2px solid var(--sea);padding-top:1rem}.number,.long,.exact{font-family:ui-monospace,"SFMono-Regular",Menlo,monospace;font-variant-numeric:tabular-nums;line-height:1.25;letter-spacing:-.045em;margin:.35rem 0 .7rem;overflow-wrap:anywhere}.number{font-size:clamp(2rem,4.4vw,2.95rem);font-weight:600;color:var(--sea)}.long{font-size:clamp(1.34rem,3.1vw,2.05rem);font-weight:600;margin:.6rem 0 1rem}.note,.hero p{font-size:.9rem;color:var(--gray)}.calculator{background:var(--soft);margin:2rem 0;padding:clamp(16px,3.2vw,34px);border-radius:12px}.sheet{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.8rem;align-items:start;margin:1.25rem 0 .75rem}.sheet label,.outputlabel{display:block;font-size:.87rem;color:var(--gray);margin-bottom:.45rem}.exact{font-size:clamp(1.02rem,2.25vw,1.44rem);font-weight:600;letter-spacing:-.025em;line-height:1.55}input,button{font:inherit;color:inherit}input{font-family:ui-monospace,monospace;font-size:1.08rem;width:100%;border:1px solid var(--line);padding:.68rem .75rem;background:var(--paper);border-radius:6px}button{background:var(--paper);border:1px solid var(--line);border-radius:6px;cursor:pointer;min-height:40px;padding:.35rem .62rem}button[aria-pressed=true]{background:var(--sea);color:var(--paper);border-color:var(--sea)}.actions{gap:6px;margin-top:9px}.actions button{font-size:.81rem}.pass{color:var(--sea);font-weight:600}.open{color:var(--warm);font-weight:600}.explain{padding-top:.85rem;border-top:1px solid var(--line);font-size:.9rem}summary{cursor:pointer}details p{max-width:48rem}.methods article{display:grid;grid-template-columns:minmax(170px,1fr) minmax(0,2fr);gap:1.6rem;padding:1.25rem 0;border-top:1px solid var(--line)}.methods p{margin:0}.methods small{font-weight:500;color:var(--gray)}footer{border-top:1px solid var(--line);margin-top:1.6rem;padding-top:1rem}button:focus-visible,input:focus-visible{outline:3px solid var(--sea);outline-offset:2px}
+@media(max-width:720px){main{padding-top:20px}.hero,.sheet,.methods article{grid-template-columns:1fr}.hero{gap:.75rem;margin-top:1.4rem}.sheet{gap:1rem}.methods article{gap:.3rem}.methods h3{margin:0}.exact{font-size:clamp(1rem,4.45vw,1.35rem)}}
+@media print{button,input,nav{display:none}.calculator,.methods article{break-inside:avoid}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="meta"><span class="kicker">ERDŐS 2　/　C90　/　第五轮</span><span>Taiheng Zhou　·　2027 年 1 月 1 日</span></div>
+<h1>互异模数覆盖系统</h1>
+<p class="intro">假设每条同余类的模数都至少为 K，而且两两不同。若它们能覆盖所有整数，归一化比较式必须至少为 1。终值上界严格低于 1，才能排除这个 K。</p>
+<nav><a href="output/pdf/Common-residue-labels.pdf">英文短文 PDF</a><a href="METHODS-ZH.md">中文方法导读</a><a href="TOOLS.md">工具与命令</a><a href="REVIEW.md">复核记录</a></nav>
+</header>
+<div class="hero">
+<article>
+<div class="kicker">不限行数　/　候选上界</div>
+<div class="number">12,369</div>
+<p>假定最小模数至少为 12370，<a href="logs/new-direct.log">直接递推</a>与<a href="logs/new-alt.log">互补递推</a>分别给出 0.9999987669318207 与 0.9999955941511279。数学归约仍需独立审阅。</p>
+</article>
+<article>
+<div class="kicker">不限行数　/　K = 10001</div>
+<div class="long">1.0484918922612141</div>
+<p><a href="logs/repriced-alt.log">比较式上界</a>比上一轮再降 0.0001856175306862。要过线还要削减超过 0.0484918922612141。此数不能解释为实际覆盖的概率。</p>
+</article>
+</div>
+<section class="calculator">
+<h2>加入总行数限制，能走到哪一步？</h2>
+<p>假定所有模数都至少为 10001，本轮的计数证明要求指定族中至少出现 <strong>47,310,865,180,362</strong> 条原始行。下方检验只使用这一档的单行价格。</p>
+<div class="sheet">
+<div>
+<label for="limit">总行数上限，单位为行</label>
+<input id="limit" type="text" inputmode="numeric" value="47000000000000" autocomplete="off" maxlength="24" aria-describedby="group">
+<div class="actions" id="group" role="group" aria-label="示例行数">
+<button data-n="42000000000000">42 万亿</button>
+<button data-n="47000000000000">47 万亿</button>
+<button data-n="47310865180361">临界前一行</button>
+<button data-n="47310865180362">临界行</button>
+</div>
+</div>
+<div aria-live="polite">
+<span class="outputlabel">条件终值上界 · 向上取整</span>
+<output for="limit" id="bound" class="exact"></output>
+<div id="verdict"></div>
+<p class="note" id="gap"></p>
+</div>
+</div>
+<details class="explain">
+<summary>查看计算和适用范围</summary>
+<p>设行数上限为 N。本例显示 1 + G₀ − V + N × 2<sup>−52.5</sup> 的有向上界。G₀ 使用重新计算的 40 位小数上端，V = 90014304575480680 / 2<sup>60</sup>。输入与开方均使用大整数计算。这里的 42 万亿行使用第五轮价格，与此前版本的 42 万亿行数字不同。</p>
+<p>所计模数的 31 光滑部分不超过 10<sup>13</sup>，其余部分有 3 至 19 个不同的素因子，介于 37 与 1,499,977 之间。最多允许一个非最大素因子的指数为二，其余指数为一。没有给任意覆盖系统的总行数设置上限。</p>
+<p><a href="PAIRED_COUNT.md">互补因子证明</a>　<a href="logs/fine16.log">十六分网格原始记录</a>　<a href="logs/gap-precise.log">高精度缺口</a></p>
+</details>
+</section>
+<section class="methods">
+<h2>从一个模 4 座标开始</h2>
+<article>
+<div><h3><a href="examples/contacts.html">同时摆放三组余数</a></h3><small>模 4 × 模 3</small></div>
+<p>任意两组可完全错开，三组一起时最少碰撞 1/16。试着先固定两张表，再加入第三张，看看它为何要付出 1/9。这里要求两边边际各自均匀。</p>
+</article>
+<article>
+<div><h3><a href="examples/grid.html">逐格改变扭曲率</a></h3><small>模 12 × 模 7</small></div>
+<p>改变剩余格的位置，比较共同费率与自适应规则。指定的列预算和单格预算下，17 格就足以排除。允许任意分数价格后，最多只能给 13 格补足一份。</p>
+</article>
+<article>
+<div><h3><a href="ATOMS.md">一个模数只选一个位置</a></h3><small>原子与联合边际</small></div>
+<p>读到 5 个二进制位，指定标记分布所需的缺额已经超出可用总量。另一方面，<a href="ROUNDING.md">只约束总体平衡</a>时，旧价格仍然有反例。差别来自保留了哪些条件。</p>
+</article>
+<article>
+<div><h3><a href="PARTITIONS.md">给真实首次分配计价</a></h3><small>十三个奇素数的共同着色</small></div>
+<p>不假定各组均匀，10001 下也能迫使旧偶数行总缺额至少为 0.0001614287097534。它与主证明已用的接触重叠，不能重复扣减。</p>
+</article>
+</section>
+<footer><span>研究稿　·　OpenAI Codex 协助推导、实现与复算</span><nav><a href="README.md">完整导读</a><a href="results.json">结构化结果</a><a href="lean/ColumnBudget.lean">Lean 核心证明</a></nav></footer>
+</main>
+<script>
+(function(){
+"use strict";
+const id=x=>document.getElementById(x);
+const scale=10n**40n, gap=706467203970574551479654758409419665241n;
+const price=(90014304575480680n*scale)/(1n<<60n), target=47310865180362n;
+const den=1n<<105n;
+const buttons=Array.from(document.querySelectorAll("[data-n]"));
+function bill(n){
+    const num=n*n*scale*scale;
+    let lo=0n,hi=n*scale/(1n<<52n)+1n;
+    while(lo<hi){const m=(lo+hi)>>1n;if(m*m*den>=num)hi=m;else lo=m+1n}
+    return lo;
+}
+function calc(n){return scale+gap-price+bill(n)}
+function show(x,d){
+    const q=(x+(10n**BigInt(40-d))-1n)/(10n**BigInt(40-d));
+    const s=q.toString().padStart(d+1,"0");
+    return s.slice(0,-d)+"."+s.slice(-d);
+}
+if(!(calc(target-1n)<scale&&calc(target)>=scale))throw Error("临界行数校验失败");
+function update(){
+    const value=id("limit").value.replace(/[,\s，]/g,"");
+    const valid=/^[0-9]{1,18}$/.test(value);
+    for(const b of buttons)b.setAttribute("aria-pressed",String(valid&&BigInt(b.dataset.n)===BigInt(value)));
+    if(!valid){
+        id("bound").textContent="—";
+        id("verdict").className="open";
+        id("verdict").textContent="请填入非负整数，最多 18 位。";
+        id("gap").textContent="";
+        return;
+    }
+    const n=BigInt(value),x=calc(n),passed=x<scale;
+    const decimals=(x>scale-10n**28n&&x<scale+10n**28n)?21:16;
+    id("bound").textContent=show(x,decimals);
+    id("verdict").className=passed?"pass":"open";
+    id("verdict").textContent=passed?"严格小于 1，可以排除。":"这档价格没有排除。";
+    id("gap").textContent=passed?"距离必要行数还差 "+(target-n).toLocaleString("zh-CN")+" 行。":"超过或达到必要行数仍不能证明存在覆盖。";
+}
+for(const b of buttons)b.addEventListener("click",()=>{id("limit").value=b.dataset.n;update()});
+id("limit").addEventListener("input",update);
+update();
+})();
+</script></body></html>

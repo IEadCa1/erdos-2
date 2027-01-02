@@ -1,0 +1,11 @@
+Verified base inputs 328 core modules 7 pricing files 15
+Unrestricted cutoff 12370 route alternate
+Checked support coefficients 8192 maximum 1.0000000000000000
+Third power coefficient upper 0.0000000046411914 finite maximum at height 79 knots 6143
+Sieve prime count 98222287 bit sum 2833551430 blocks 39527
+Horizon change upper 0.0001431666440733
+Cubic moment numerator 304818564566950668343119562500 denominator 18014398509481984
+Remainder beyond two billion upper 0.0000003577316863
+Horizon and remainder upper 0.0001435243757596 cap 0.0001436000000000
+Cutoff 12370 small primes 14 extended stages 114141 form discount
+Remainder upper 0.0001960090042803

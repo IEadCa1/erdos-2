@@ -1,0 +1,11 @@
+Weights fixed light counts 0 0 3 3 upper 32759/32760 cuts 28
+Weights fixed light counts 0 1 2 3 upper 32759/32760 cuts 42
+Weights fixed light counts 0 2 2 2 upper 32759/32760 cuts 47
+Weights fixed light counts 1 1 1 3 upper 32759/32760 cuts 51
+Weights fixed light counts 1 1 2 2 upper 32759/32760 cuts 56
+Weights free light counts 0 0 3 3 upper 3139/3276 cuts 28
+Weights free light counts 0 1 2 3 upper 797/819 cuts 40
+Weights free light counts 0 2 2 2 upper 3461/3510 cuts 47
+Weights free light counts 1 1 1 3 upper 797/819 cuts 48
+Weights free light counts 1 1 2 2 upper 773/780 cuts 54
+PASS finite placement cuts, exact count DP and LP dual

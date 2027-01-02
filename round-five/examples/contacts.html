@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>三组余数能否同时错开</title>
+<style>
+:root{color-scheme:light dark;--surface:Canvas;--ink:CanvasText;--muted:color-mix(in srgb,var(--ink) 72%,var(--surface));--tint:color-mix(in srgb,var(--ink) 6%,var(--surface));--teal:light-dark(#006a67,#79e2d8);--orange:light-dark(#cd5721,#ffab69);--line:color-mix(in srgb,var(--ink) 17%,var(--surface));font:16px/1.58 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft Yahei",sans-serif;color:var(--ink);background:var(--surface);font-variant-numeric:tabular-nums}
+*{box-sizing:border-box}body{margin:0}main{max-width:1000px;margin:auto;padding:40px clamp(14px,5vw,56px)}h1{font-size:clamp(1.45rem,4vw,2.15rem);line-height:1.3;letter-spacing:-.03em;margin:.4em 0}h2{font-size:1.02rem;text-align:center;margin:.45rem 0}header small{font-size:.78rem;font-weight:600;letter-spacing:.1em;color:var(--teal)}p{margin:.6em 0;max-width:52em}header p,footer,.line{font-size:.9rem;color:var(--muted)}.options{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.75rem 0 .75rem}button{font:inherit;font-size:.9rem;cursor:pointer;border:none;border-radius:8px;background:var(--tint);padding:.6rem 1rem;color:inherit;min-height:44px}button[aria-pressed=true]{background:var(--teal);color:var(--surface)}button:focus-visible{outline:3px solid var(--orange);outline-offset:2px}button:hover{filter:brightness(.91)}.panels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,3vw,40px);margin:1.2rem 0}.matrix{display:grid;grid-template-columns:1.4rem repeat(3,1fr);gap:4px;align-items:center;text-align:center}.label{font-size:.8rem;color:var(--muted)}.weight{font-size:1.13rem;font-weight:600;line-height:1;display:grid;place-items:center;min-height:46px;background:var(--tint);border-radius:6px}.w1{background:color-mix(in srgb,var(--teal) 16%,var(--surface))}.w2{background:color-mix(in srgb,var(--teal) 35%,var(--surface))}.w3{background:var(--teal);color:var(--surface)}.overlap{background:color-mix(in srgb,var(--orange) 23%,var(--surface));text-decoration:underline;text-underline-offset:4px}.score{display:flex;gap:1rem;align-items:center;justify-content:space-between;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:1rem;margin-top:1rem}.score b{font-size:1.9rem;font-weight:600;color:var(--teal)}.steps{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;margin:1rem 0}.steps input{flex:1 1 180px;accent-color:var(--teal);min-height:30px}.steps[hidden]{display:none}.steps output{font-weight:600;min-width:5rem}footer{margin-top:1.5rem;border-top:1px solid var(--line);padding-top:1rem}a{color:var(--teal)}@media(max-width:630px){main{padding-top:22px}.panels{gap:6px}.matrix{grid-template-columns:1rem repeat(3,minmax(0,1fr));gap:3px}.weight{min-height:36px;font-size:.98rem}.options{gap:6px;margin-top:1rem}.options button{padding:.55rem .64rem;font-size:.82rem}.label{font-size:.7rem}.score{gap:.1rem}.line{font-size:.82rem}.panels h2{font-size:.93rem}}
+</style></head>
+<body><main>
+<header>
+<small>ERDŐS 2　/　模 4 × 模 3</small>
+<h1>三组余数能否同时错开？</h1>
+<p>每张表有 12 份质量。纵向四行分别是模 4 的余数，横向三列是模 3 的余数。每行恰好 3 份，每列恰好 4 份。相同位置对应同一个模 12 余数。</p>
+</header>
+<div class="options" role="group" aria-label="配置选择">
+<button data-case="pair">先让两组错开</button>
+<button data-case="fixed">固定前两组，加第三组</button>
+<button data-case="joint">三组一起安排</button>
+</div>
+<div class="panels" id="panels"></div>
+<div class="line">数字是质量份数，带下划线的位置在至少两组中都有质量。</div>
+<div class="steps" id="steps" hidden>
+<label for="choice">第三组的极点，按碰撞从少到多排列</label>
+<input type="range" id="choice" min="0" max="95" step="1" value="0">
+<output id="index" for="choice">1 / 96</output>
+</div>
+<div aria-live="polite">
+<div class="score"><div><div>两两碰撞概率之和</div><div class="line" id="breakdown"></div></div><b id="score"></b></div>
+<p id="explanation"></p>
+</div>
+<details>
+<summary>数值如何得到</summary>
+<p>两表同一个位置的份数相乘，再把所有位置的结果相加，除以 144，就是从两表各独立抽取一次时同余的概率。三组的得分是三对概率的和。</p>
+<p>固定两表时，第三表的目标是线性的。可以在所有满足行列和的表构成的多面体的极点中找最小值。这个例子恰有 96 个极点，每个极点只有 6 个正格。程序枚举了全部 152,096 个允许重复的无序三元组。</p>
+<p>真实覆盖中的边际未必均匀。该例用来说明为什么只对每一对分别优化会低估共同碰撞。</p>
+</details>
+<footer><a href="../COLLISION.md">定理与证明</a>　·　<a href="../collision.py">有理数程序</a>　·　<a href="grid.html">模 84 自适应实验</a></footer>
+<script>
+(function(){
+"use strict";
+const id=x=>document.getElementById(x);
+const buttons=Array.from(document.querySelectorAll("[data-case]"));
+function dot(a,b){return a.reduce((s,v,i)=>s+v*b[i],0)}
+function gcd(a,b){while(b){const t=a%b;a=b;b=t}return a}
+function frac(n){const d=gcd(n,144);return n===0?"0":n/d+" / "+144/d}
+const units=[];
+for(let i=0;i<=3;i++)for(let j=0;j<=3-i;j++)units.push([i,j,3-i-j]);
+const laws=[];
+for(const a of units)for(const b of units)for(const c of units)for(const d of units){
+    const z=[a,b,c,d].flat();
+    if(z.filter(v=>v>0).length!==6)continue;
+    if([0,1,2].every(j=>a[j]+b[j]+c[j]+d[j]===4))laws.push(z);
+}
+if(laws.length!==96)throw Error("极点数错误");
+const fee=laws.map(x=>laws.map(y=>dot(x,y)));
+let lowest=1e5,triplet=[],seen=0;
+for(let i=0;i<96;i++)for(let j=i;j<96;j++)for(let k=j;k<96;k++){
+    const cost=fee[i][j]+fee[i][k]+fee[j][k];seen++;
+    if(cost<lowest){lowest=cost;triplet=[laws[i],laws[j],laws[k]]}
+}
+const pair=[[3,0,0,0,3,0,1,0,2,0,1,2],[0,1,2,1,0,2,0,3,0,3,0,0]];
+const price=x=>dot(pair[0],x)+dot(pair[1],x);
+const choices=laws.slice().sort((a,b)=>price(a)-price(b));
+if(dot(pair[0],pair[1])!==0||lowest!==9||seen!==152096||price(choices[0])!==16)throw Error("碰撞校验未通过");
+function create(tag,style,content){
+    const el=document.createElement(tag);el.className=style;
+    el.textContent=content;return el;
+}
+function show(mode){
+    const k=Number(id("choice").value);
+    const current=mode==="pair"?pair:mode==="fixed"?[...pair,choices[k]]:triplet;
+    const root=id("panels");
+    root.replaceChildren();
+    root.style.gridTemplateColumns="repeat("+current.length+",minmax(0,1fr))";
+    root.style.maxWidth=current.length===2?"39rem":"100%";
+    for(const [i,X] of current.entries()){
+        const panel=create("section","panel","");
+        panel.appendChild(create("h2","","第 "+(i+1)+" 组"));
+        const board=create("div","matrix","");
+        for(const t of ["",0,1,2])board.appendChild(create("span","label",t));
+        X.forEach((x,j)=>{
+            const r=Math.floor(j/3),c=j%3;
+            if(c===0)board.appendChild(create("span","label",r));
+            const match=x>0&&current.filter(Y=>Y[j]>0).length>1;
+            const mark=create("span","weight w"+x+(match?" overlap":""),x||"·");
+            mark.setAttribute("aria-label","模 4 余 "+r+"，模 3 余 "+c+"，"+x+" 份"+(match?"，与其他组重合":""));
+            board.appendChild(mark);
+        });
+        panel.appendChild(board);root.appendChild(panel);
+    }
+    const terms=[dot(current[0],current[1])];
+    if(current.length===3)terms.push(dot(current[0],current[2]),dot(current[1],current[2]));
+    id("score").textContent=frac(terms.reduce((a,b)=>a+b,0));
+    id("breakdown").textContent="("+terms.join(" + ")+") / 144";
+    id("index").textContent=(k+1)+" / 96";
+    id("steps").hidden=mode!=="fixed";
+    id("explanation").textContent=mode==="pair"?"这两张表没有一个同时占用的位置。单独研究两组时，碰撞概率可以为零。":mode==="fixed"?"固定这两张表后，第三组的最小代价是 16/144，即 1/9。可用滑块检查 96 种极点。":"三组一起选，最小值是 9/144，即 1/16。适当地让前两组相遇，能降低三对的总代价。";
+    for(const button of buttons)button.setAttribute("aria-pressed",String(button.dataset.case===mode));
+}
+for(const b of buttons)b.addEventListener("click",()=>{id("choice").value="0";show(b.dataset.case)});
+id("choice").addEventListener("input",()=>show("fixed"));
+show("joint");
+})();
+</script></main></body></html>

@@ -1,0 +1,7 @@
+Smooth sequence checks 200
+Thinning and supporting line tests 1800
+Mod 12 cut trees and deletion tests 64
+Explicit placements 512 sharp residuals 320
+Sharp grid prices and sign-corruption tests 980
+Signed reserve, trit interpolation checks 102
+PASS independent small cases and corrupted-certificate controls

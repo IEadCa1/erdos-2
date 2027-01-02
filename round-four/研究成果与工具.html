@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Erdős #2 · 第四轮研究与工具</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5ef;color:#1c3041;font:16px/1.75 system-ui,"PingFang SC",sans-serif}main{max-width:1040px;margin:auto;padding:34px 38px 76px}header{border-top:5px solid #203a48;padding-top:18px}small,.tiny{font-size:13px;letter-spacing:.04em;color:#536778}h1,h2,h3{margin:0;line-height:1.32;letter-spacing:-.02em}h1{font-size:clamp(31px,5.2vw,56px);margin:34px 0 12px}h2{font-size:27px;margin-bottom:14px}h3{font-size:18px}p{margin:9px 0 16px}a{color:#006765;text-underline-offset:4px}section{margin-top:42px;padding-top:26px;border-top:1px solid #b6c4c1}b{color:#004f4f}.grid{display:grid;gap:16px;grid-template-columns:1fr 1fr}.lead{display:grid;gap:1px;background:#406369;grid-template-columns:1fr 1fr;margin:29px 0 12px}.lead>div{background:#123d48;color:#fff;padding:23px 26px}.lead strong{display:block;font:500 clamp(30px,4.4vw,48px)/1.4 Georgia,serif;color:#c7f2df}.lead p{font-size:14px;color:#f1f6f5;margin:5px 0}.sheet{padding:21px;background:#fff;border:1px solid #e0e4dc;border-radius:5px}.index{font:14px ui-monospace,monospace;color:#85602a;margin-right:.8em}nav{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:18px}table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:14px;font-variant-numeric:tabular-nums}td,th{padding:10px 9px;border-bottom:1px solid #d9ded6;text-align:right}td:first-child,th:first-child{text-align:left}th{color:#426170;background:#e7ece7}tr:last-child td{color:#005752;font-weight:650}.scroll{overflow:auto}.key{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}button{font:inherit;font-size:14px;cursor:pointer;padding:7px 15px;border-radius:4px;background:#fff;border:1px solid #a7bab9;color:#163d49}button[aria-pressed=true]{background:#006461;border-color:#006461;color:white}output{font:clamp(21px,3.1vw,31px) ui-monospace,monospace;color:#006461;display:block;margin:8px 0;letter-spacing:-.04em}.note{background:#f2e7d3;border-left:4px solid #af7635;padding:13px 18px;font-size:15px;margin:19px 0}.math{font-family:Georgia,serif;font-size:20px}.cyl{display:grid;grid-template-columns:36px repeat(4,1fr);gap:5px;align-items:center;text-align:center}.cyl span{font-size:12px}.cyl i{font-size:15px;background:#e0e7e5;font-style:normal;line-height:40px}.cyl i.l{background:#16716d;color:#fff}.cyl i.off{opacity:.27}pre{background:#142f3e;color:#e4f0eb;padding:16px;overflow:auto;border-radius:5px;font-size:13px}code{font-family:ui-monospace,monospace;font-size:.94em}.row{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.bar{background:#dee6e0;height:15px;border-radius:3px;margin:5px 0 7px;display:flex;overflow:hidden}.bar i{background:#006461}.bar i:nth-child(1){background:#bc813e}.bar i:nth-child(2){background:#7aa2a3}.tool h3{margin-bottom:7px}.tool p{font-size:15px}.tool a{font-size:14px}.paper{display:none}footer{margin-top:44px;border-top:2px solid #1b3a46;padding-top:14px;font-size:13px;color:#536778}
+@media(max-width:720px){main{padding:23px 16px 45px}.grid,.lead{grid-template-columns:1fr}.sheet{padding:16px}.lead>div{padding:15px 18px}h2{font-size:23px}}
+@media print{body{background:white;font-size:11pt}main{padding:0}nav,button,.key{display:none}.paper{display:block}.lead>div{background:#fff;color:#123d48;border:1px solid #779999}.lead strong,.lead p{color:#153e46}tr,.sheet{break-inside:avoid}h2,h3{break-after:avoid}pre{color:#123d48;background:#fff;white-space:pre-wrap}section{margin-top:18px}.scroll{overflow:visible}table{font-size:9pt}}
+</style></head><body><main>
+<header><div class="row"><small>TAIHENG ZHOU　 /　 ERDŐS #2</small><small>第四轮　·　2026.12.31　·　暂停版</small></div>
+<h1>覆盖系统的上界与方法极限</h1>
+<p>一个有限的同余类族覆盖所有整数，模数两两不同且都大于 1。它的最小模数最多能有多大？本轮同时研究了上界本身，以及现有证明框架还容许多大的改进。</p>
+<div class="lead"><div>最小模数的候选上界<strong>12,372</strong><p>原候选上界为 12,375。两条递推都排除了最小模数至少为 12,373 的情形。数学归约待独立审阅。</p></div>
+<div>在 10,001 处的比较上界<strong>1.04867751</strong><p>未加行数限制。目标要求严格小于 1，仍需削减超过 0.0486775097919003。</p></div></div>
+<nav><a href="#proof">一般上界</a><a href="#move">10001 进展</a><a href="#limit">极限检测器</a><a href="#flow">自适应扭曲</a><a href="#files">复用工具</a></nav></header>
+<section id="proof"><h2><span class="index">01</span>为什么得到 12372</h2>
+<p>假设所有模数至少为 <em>K</em>。若覆盖存在，比较式 <span class="math">1 + G − P</span> 必须至少为 1。这里 <em>G</em> 是预估缺口，<em>P</em> 是能同时使用的扣减。在 <em>K</em> = 12373 时，两条路线都给出了严格反证。</p>
+<div class="scroll"><table><thead><tr><th>12373 处</th><th>终值上界</th><th>严格余量下界</th></tr></thead><tbody>
+<tr><td>直接递推</td><td>0.9999997330560674</td><td>0.0000002669439326</td></tr>
+<tr><td>互补递推</td><td>0.9999965718582390</td><td>0.0000034281417610</td></tr></tbody></table></div>
+<p><b>共同分配是关键。</b> 某对旧行在模 2 与模 3 上都相容才有额外收益。先计模 3 的同色收益，再扣除奇偶不同的最坏费用。两侧使用相同的首次分配，把先前多付的一部分费用转回缺额项。</p>
+<div class="note">两条路线各通过六张整数矩阵的主元检查，共用同一数学归约。12370 的新价格在暂停时尚未完成全程核验，不计入上述结论。</div>
+<a href="frontier/JOINT-DEFICITS.md">共同分配的完整推导</a>　<a href="frontier/README.md">中文复算说明</a></section>
+<section id="move"><h2><span class="index">02</span>10001 的缺口缩小了多少</h2>
+<div class="scroll"><table><thead><tr><th>互补递推</th><th>比较上界</th><th>较上一步减少</th></tr></thead><tbody>
+<tr><td>第三轮迁移</td><td>1.0516644238090852</td><td>—</td></tr>
+<tr><td>缺额与对角费用合算</td><td>1.0515737238210052</td><td>0.0000906999880800</td></tr>
+<tr><td>更换早期扭曲率</td><td>1.0515203075213699</td><td>0.0000534162996353</td></tr>
+<tr><td>分别定价不同数位</td><td>1.0486775097919003</td><td>0.0028427977294696</td></tr></tbody></table></div>
+<p><b>按显示值共减少 0.0029869140171849</b>，约填上第三轮剩余缺口的 5.78%。下图显示三步在本轮减少量中的占比。</p>
+<div class="bar" role="img" aria-label="本轮减少量中，对角费用约占3.04%，更换扭曲率约占1.79%，分开定价约占95.18%"><i style="width:3.04%"></i><i style="width:1.79%"></i><i style="flex:1"></i></div>
+<small>赭色为辅助费用，灰蓝为扭曲表，深绿为分开定价。各阶段分别重算，互补与直接两列不能相加。</small>
+<p>这组数字是证明方法给出的比较上界。它不能当作实测覆盖率。早期带 42 万亿行限制的结果也没有加在本表中。</p></section>
+<section id="limit"><h2><span class="index">03</span>先检测一种方法还能走多远</h2>
+<div class="grid"><div class="sheet"><h3>只改原有六组对角费用</h3><output>≤ 0.0000950247230906</output><p>互补递推的理论节省上限。实际已省约 0.00009070。这解释了为什么继续只调这六组数收效很小。</p></div>
+<div class="sheet"><h3>同时放开新方案的秩系数</h3><output>≤ 0.0000182039277921</output><p>固定新扭曲表、接触价格、辅助与三色检验后，四组主对角和指定秩系数还能再省的上限。</p></div></div>
+<h3 style="margin-top:25px">更换整套扭曲率会怎样</h3>
+<p>给每个素数单独选择一个共同基准率。再允许这一层的各个历史在基准之上有一定幅度的差异。选择下方档位，查看已存的整数证书。</p>
+<div class="sheet"><div class="key" id="bands"><button aria-pressed="true">共用</button><button aria-pressed="false">1%</button><button aria-pressed="false">1.10%</button><button aria-pressed="false">1.15%</button></div>
+<div class="tiny">指定比较族的残差下界</div><output id="floor" aria-live="polite">0.0143611106381520</output><div id="explain">在这类比较内仍不能排除 10001。即使另放开任意一个素数层，残差仍至少为 0.0039189563428645。</div>
+<p class="paper">1% 时为 0.0018435133681627，1.10% 时为 0.0004923002605069，1.15% 时为 −0.0001869254544204，最后一档无结论。</p></div>
+<p>13 位见证把 3、5、7 直到 43 的旧奇素数依次与二进制位配对。每条旧行只在指定的一位偏置，另一侧按已经出现的前缀补偿。由此能检验对整类分数标签都成立的证明。</p>
+<div class="note"><b>这是对方法的限制。</b> 正残差不能证明存在覆盖。下界变成负数也不能证明该方法能成功。逐个整模数的限制和其他真实联合条件仍可能改变问题。</div>
+<a href="MARKERS.md">13 位递推</a>　<a href="CONTROLS.md">全程控制</a>　<a href="DIAGONALS.md">矩阵费用</a></section>
+<section id="flow"><h2><span class="index">04</span>保留真实余数，何时值得自适应</h2>
+<p>在局部例子中保留模 4 和模 3 的 12 个单元。每个单元在后续 5 和 7 两个素数上的可用行数不同。下图中 L 有 3 行和 9 行，H 有 4 行和 6 行。前者只读 5，后者同时读 5 与 7。</p>
+<div class="grid"><div class="sheet"><div class="tiny">列为模 4 余数，行为模 3 余数</div><div class="cyl" id="cells"><span></span><span>0</span><span>1</span><span>2</span><span>3</span>
+<span>0</span><i class="l">L</i><i>H</i><i>H</i><i class="l">L</i>
+<span>1</span><i class="l">L</i><i class="l">L</i><i>H</i><i>H</i>
+<span>2</span><i>H</i><i class="l">L</i><i class="l">L</i><i>H</i></div>
+<div class="key" id="weight"><button aria-pressed="true">等权</button><button aria-pressed="false">可选权重</button></div>
+<p id="weights">四个模 4 余数各取 1/4。</p></div>
+<div class="sheet"><h3>两层都允许按历史选择</h3><output id="value" aria-live="polite">32759 / 32760</output>
+<p>初始权重可选时，取前两列各一半，最优值为 <b>773/780</b>。若固定 5 层的共同上限，最低也有 211/210。固定 7 层时至少为 2771/2730。</p></div></div>
+<p>这说明局部判断确实可以跨过 1。该例可以在 171 个互异大模数的同一条纤维上实现。一般覆盖系统未必具有此轮廓，所以没有把这个收益计入 10001 的全局结果。</p>
+<p><b>防止误用。</b> 另一个 31 × 37 的真分割在合法计算下恰为 1。若先把余数重排，再独立选择最优参数，会得到错误的 607/1147。这个反例已经纳入回归测试。</p></section>
+<section id="files"><h2><span class="index">05</span>工具从哪里开始用</h2>
+<div class="grid"><div class="sheet tool"><h3>给定实际标签</h3><p>按历史传递质量，同时输出可行控制和对方的分配。上下两份有理数证书相等，即可验证精确最优值。</p><a href="adaptive.py">adaptive.py</a>　<a href="examples/real_cells.py">最短例子</a></div>
+<div class="sheet tool"><h3>只知道纯行数</h3><p>动态规划找最不利的子节点计数，线性规划只加入违反的割。已与 12,226 个可行计数向量独立比对。</p><a href="counts.py">counts.py</a>　<a href="ADAPTIVE.md">推导</a></div>
+<div class="sheet tool"><h3>检验方法的极限</h3><p>查看价格是否接近理论下限，或者指定需要开放的素数层，从两种偏置分支重新加总。</p><a href="limits.py">limits.py</a>　<a href="ranks.py">ranks.py</a>　<a href="lowbits.py">lowbits.py</a></div>
+<div class="sheet tool"><h3>区分提案与证明</h3><p>数值搜索生成方向、费率或价格。主元、迹、支撑权重和误差界均单独核对。Lean 只形式化部分引理。</p><a href="search/README.md">搜索记录</a>　<a href="lean/Charges.lean">局部证明</a></div></div>
+<pre>python3 -B round-four/examples/real_cells.py
+python3 -B round-four/counts.py
+python3 -B round-four/limits.py --archived --width-ppm 0 --worst 1</pre>
+<a href="TOOLS-ZH.md">完整工具说明</a>　<a href="results.json">数值汇总</a>　<a href="README.md">研究目录</a></section>
+<footer>本地研究整理稿　·　Taiheng Zhou　·　OpenAI Codex 协助推导、实现和核算。页面切换只展示归档结果，不启动计算。文档链接在对应压缩包内使用。</footer></main>
+<script>
+const bounds=[["0.0143611106381520","在这类比较内仍不能排除 10001。即使另放开任意一个素数层，残差仍至少为 0.0039189563428645。"],["0.0018435133681627","即使同一素数上允许 1% 的相对变化，在本比较族中仍有正残差。"],["0.0004923002605069","宽度增至 1.10% 时，这份证书仍能排除本比较族的成功。此档由 GCC 核验。"],["−0.0001869254544204","无结论。这份证书已不足以给出正下界，不能据此认定 1.15% 是临界点。"]];
+function choices(id,fn){const list=[...document.querySelectorAll("#"+id+" button")];list.forEach((el,i)=>el.addEventListener("click",()=>{list.forEach((x,j)=>x.setAttribute("aria-pressed",String(j===i)));fn(i)}))}
+choices("bands",i=>{document.querySelector("#floor").textContent=bounds[i][0];document.querySelector("#explain").textContent=bounds[i][1]});
+choices("weight",i=>{document.querySelectorAll("#cells i").forEach((v,j)=>v.classList.toggle("off",Boolean(i&&j%4>=2)));document.querySelector("#weights").textContent=i?"模 4 的余数 0 和 1 各取 1/2。":"四个模 4 余数各取 1/4。";document.querySelector("#value").textContent=i?"773 / 780":"32759 / 32760"});
+</script></body></html>

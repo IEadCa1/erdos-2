@@ -1,0 +1,11 @@
+Base 2 classes 3 partitions 261625 raw contact lower 0.0000141755877071
+Base 6 classes 7 partitions 5715424 raw contact lower 0.0000000004235174
+Base 10 classes 11 partitions 2431 raw contact lower 0.0000000000001138
+Binary modulus 2 nominal upper 0.0617089890384740 forced deficit lower 0.0000267041373574
+Base 4 classes 5 partitions 7508501 raw contact lower 0.0000000288313445
+Base 12 classes 13 partitions 1 raw contact lower 0.0000000000000019
+Binary modulus 4 nominal upper 0.0435267958234651 forced deficit lower 0.0000001105150212
+Base 8 classes 9 partitions 359502 raw contact lower 0.0000000000160009
+Binary modulus 8 nominal upper 0.0302212552411543 forced deficit lower 0.0000000001242526
+Minimum 10001 binary only lower 0.0000268139786061 all bases lower 0.0000268147766313
+PASS necessary even deficit. This budget overlaps earlier contact tests.

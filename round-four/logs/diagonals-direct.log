@@ -1,0 +1,12 @@
+Form first 18433 14773722 8 current upper 0.0040151679451836 minimum lower 0.0040137370142757 potential saving upper 0.0000014309309078
+Form second 16384 7380816 3 current upper 0.0002844579952781 minimum lower 0.0002842519727872 potential saving upper 0.0000002060224908
+Form third 16384 2378482 5 current upper 0.0000390267778946 minimum lower 0.0000389797271271 potential saving upper 0.0000000470507674
+Form other 18433 14769399 6 current upper 0.0040588940935388 minimum lower 0.0040575890242495 potential saving upper 0.0000013050692892
+Form auxiliary 16384 6756574 2 current upper 0.0125870777085769 minimum lower 0.0118815772982563 potential saving upper 0.0007055004103206
+Form trit 15330 4207991 2 current upper 0.0004498600775772 minimum lower 0.0004494990463676 potential saving upper 0.0000003610312095
+Original endpoint upper 1.0516657440944573
+First contrast lower on all candidate caps 0.0541605272277888
+Maximum savings: parity cases 0.0000921936010915 two upper levels 0.0000006002480511 trit 0.0000003610312095 old deficits 0.0000019104807687
+All six diagonals, improvement at most 0.0000950653611207
+Certified lower endpoint for diagonal-only family 1.0515706787333365
+PASS direct diagonal obstruction at K=10001 (method limit only)

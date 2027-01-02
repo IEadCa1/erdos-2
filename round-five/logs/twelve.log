@@ -1,0 +1,5 @@
+Distinct old moduli 13500 14580 22500 24300 common unit W_{3,5}/24300
+Each separate marginal admits mass 4. Joint maximum 10/3 residues 0 9 10 11
+Joint support profile 0 1 2 3 10/3 11/3 4
+Verified cover of 20736 placement choices by 2916 vertex-cover cuts
+PASS local two-marginal relaxation. This is not a covering exclusion.

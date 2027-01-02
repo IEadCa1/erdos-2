@@ -2,7 +2,34 @@
 
 **Taiheng Zhou** · [IEadCa1](https://github.com/IEadCa1) · Research drafts
 
-## Residue contrasts in distinct covering systems
+## Proposed upper bound of 12369 for the minimum modulus
+
+**Round five · 1 January 2027 · Computer-assisted research draft awaiting independent review**
+
+[中文研究总结](round-five/README.md) · [中文方法导读](round-five/METHODS-ZH.md) · [English methods paper](round-five/output/pdf/Common-residue-labels.pdf) · [Reproduction guide](REPRODUCE.md) · [Downloads](https://github.com/IEadCa1/erdos-2/releases/tag/c90-v5)
+
+For [Erdős problem 2](https://www.erdosproblems.com/2) and [constant 90a](https://teorth.github.io/optimizationproblems/constants/90a.html), the proposed result is that every finite cover of the integers by congruence classes with distinct moduli greater than one has a modulus at most **12369**.
+
+Assuming every modulus is at least 12370, a cover would require the comparison to reach at least one. Both recurrences give a strict separation using the [same deficit argument](round-five/DEFICIT.md).
+
+| Computation at 12370 | Endpoint upper bound | Separation lower bound |
+|---|---:|---:|
+| [Direct](round-five/logs/new-direct.log) | 0.9999987669318207 | 0.0000012330681793 |
+| [Complementary](round-five/logs/new-alt.log) | 0.9999955941511279 | 0.0000044058488721 |
+
+**The target of 10000 remains open here.** At minimum 10001 the best [unrestricted comparison](round-five/PARITY.md) gives **1.0484918922612141**. A [separate count](round-five/PAIRED_COUNT.md) requires at least **47,310,865,180,362** original rows in a specified family. This gives the target for systems of at most 47 trillion rows.
+
+**Methods.** The [mod-12 contact theorem](round-five/COLLISION.md) uses the same labels on the mod-4 and mod-3 projections. Two tables with uniform row and column sums can have disjoint supports. For three such probability tables the minimum total pair agreement is **1/16**. See the [shared-pair inequality](round-five/STABILITY.md), [Lean proof of the marginal bound](round-five/lean/ColumnBudget.lean), and [first-assignment constraints](round-five/PARTITIONS.md). These tools have their own scope. The numerical bound above does not add their overlap estimates a second time.
+
+For a quick check, run `python3 -B round-five/check.py` from the repository root. The [lightweight tools](https://github.com/IEadCa1/erdos-2/releases/download/c90-v5/C90-round-five-tools.zip) include the interactive examples and row-count calculator. Extract the archive and open `round-five/index.html` locally. The [complete offline package](https://github.com/IEadCa1/erdos-2/releases/download/c90-v5/C90-round-five-full.zip) also contains the earlier numerical inputs.
+
+The two recurrences share mathematical reductions. The [verification record](round-five/REVIEW.md) distinguishes integer replays, local Lean proofs and the steps still requiring review. OpenAI Codex assisted with derivations, implementation, testing and writing.
+
+## Earlier work · Fourth round and transfer at 10001
+
+The [third-round transfer](transfer-10001/) recalculates the comparison at 10001. [Round four](round-four/) introduced joint binary and ternary pricing and gave a [proposed upper bound of 12372](round-four/frontier/README.md). Round five completes the 12370 calculation left open in that archive.
+
+## Earlier work · Residue contrasts in distinct covering systems
 
 **30 December 2026 · Proposed upper bound of 12375 for [constant 90a](https://teorth.github.io/optimizationproblems/constants/90a.html) · Unrefereed**
 

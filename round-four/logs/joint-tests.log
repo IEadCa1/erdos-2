@@ -1,0 +1,8 @@
+Joint label arrays 1200 false product test passed
+Signed vacancy inequalities 12474 equalities 1798
+alternate.log cutoff 12375 alternate checked
+direct.log cutoff 12375 direct checked
+k12373-alt.log cutoff 12373 alternate checked
+k12373-direct.log cutoff 12373 direct checked
+The archive check does not run the large arithmetic.
+PASS local checks

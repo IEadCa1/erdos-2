@@ -1,0 +1,10 @@
+Form 1 witness 1 constant 0.0005344771956449 rank coefficient -0.0003554449352478 return coefficient 0.0000000000000000
+Form 2 witness 1 constant 0.0001002171854992 rank coefficient -0.0000942715004372 return coefficient 0.0000000000000000
+Form 2 witness 2 constant 0.0000794705935354 rank coefficient -0.0000520852692579 return coefficient 0.0000000000000000
+Form 3 witness 1 constant 0.0047318634603291 rank coefficient -0.0026450368558022 return coefficient 0.0005484905366606
+Form 3 witness 2 constant 0.0046876201350376 rank coefficient -0.0023567805424981 return coefficient 0.0004770636956864
+Positive mixture terms 5 upper endpoint weight 0.8711656073839473
+Retuned endpoint upper 1.0486804162401401
+Continuous rank and diagonal family lower 1.0486623903141401
+Further savings at most 0.0000180259260000
+PASS direct rank-price obstruction in the specified family

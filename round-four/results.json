@@ -1,0 +1,138 @@
+{
+  "scope": "Erdos #2; C90 upper comparison; local computer-assisted candidate, independent review pending",
+  "stopped": "2026-12-31",
+  "candidate_upper_bound": 12372,
+  "frontier": [
+    {
+      "cutoff": 12375,
+      "route": "direct",
+      "gap_upper": "0.0115513039791212",
+      "deduction_lower": "0.0115584325760232",
+      "endpoint_upper": "0.9999928714030979",
+      "separation_lower": "0.0000071285969021",
+      "source": "frontier/logs/direct.log"
+    },
+    {
+      "cutoff": 12375,
+      "route": "alternate",
+      "gap_upper": "0.0115579481602264",
+      "deduction_lower": "0.0115682386093711",
+      "endpoint_upper": "0.9999897095508552",
+      "separation_lower": "0.0000102904491448",
+      "source": "frontier/logs/alternate.log"
+    },
+    {
+      "cutoff": 12373,
+      "route": "direct",
+      "gap_upper": "0.0115582833882738",
+      "deduction_lower": "0.0115585503322064",
+      "endpoint_upper": "0.9999997330560674",
+      "separation_lower": "0.0000002669439326",
+      "source": "frontier/logs/k12373-direct.log"
+    },
+    {
+      "cutoff": 12373,
+      "route": "alternate",
+      "gap_upper": "0.0115649276607487",
+      "deduction_lower": "0.0115683558025097",
+      "endpoint_upper": "0.9999965718582390",
+      "separation_lower": "0.0000034281417610",
+      "source": "frontier/logs/k12373-alt.log"
+    }
+  ],
+  "cutoff_10001": [
+    {
+      "route": "direct",
+      "variant": "transfer",
+      "endpoint_upper": "1.0516657440944573",
+      "excess_upper": "0.0516657440944573",
+      "reduction_from_previous_display": null
+    },
+    {
+      "route": "direct",
+      "variant": "auxiliary",
+      "endpoint_upper": "1.0515751807932549",
+      "excess_upper": "0.0515751807932549",
+      "reduction_from_previous_display": "0.0000905633012024"
+    },
+    {
+      "route": "direct",
+      "variant": "schedule",
+      "endpoint_upper": "1.0515217412786876",
+      "excess_upper": "0.0515217412786876",
+      "reduction_from_previous_display": "0.0000534395145673"
+    },
+    {
+      "route": "direct",
+      "variant": "ranks",
+      "endpoint_upper": "1.0486804162401401",
+      "excess_upper": "0.0486804162401401",
+      "reduction_from_previous_display": "0.0028413250385475"
+    },
+    {
+      "route": "alternate",
+      "variant": "transfer",
+      "endpoint_upper": "1.0516644238090852",
+      "excess_upper": "0.0516644238090852",
+      "reduction_from_previous_display": null
+    },
+    {
+      "route": "alternate",
+      "variant": "auxiliary",
+      "endpoint_upper": "1.0515737238210052",
+      "excess_upper": "0.0515737238210052",
+      "reduction_from_previous_display": "0.0000906999880800"
+    },
+    {
+      "route": "alternate",
+      "variant": "schedule",
+      "endpoint_upper": "1.0515203075213699",
+      "excess_upper": "0.0515203075213699",
+      "reduction_from_previous_display": "0.0000534162996353"
+    },
+    {
+      "route": "alternate",
+      "variant": "ranks",
+      "endpoint_upper": "1.0486775097919003",
+      "excess_upper": "0.0486775097919003",
+      "reduction_from_previous_display": "0.0028427977294696"
+    }
+  ],
+  "method_bounds": {
+    "diagonals": {
+      "direct": "1.0515706787333365",
+      "alternate": "1.0515693990859945"
+    },
+    "rank-limit": {
+      "direct": "1.0486623903141401",
+      "alternate": "1.0486593058641082"
+    },
+    "population": {
+      "direct": "1.0267998944382273",
+      "alternate": "1.0267965771843888"
+    }
+  },
+  "control_residual_lower_by_width_ppm": {
+    "0": "0.0143611106381520",
+    "10000": "0.0018435133681627",
+    "11000": "0.0004923002605069",
+    "11500": "-0.0001869254544204"
+  },
+  "local_game": {
+    "axes": [
+      4,
+      3,
+      5,
+      7
+    ],
+    "free_binary_weights": "773/780",
+    "uniform_binary_weights": "32759/32760",
+    "shared_at_five_lower": "211/210",
+    "shared_at_seven_lower": "2771/2730"
+  },
+  "pending": {
+    "cutoff": 12370,
+    "unchanged_prices": "1.0000083988145262",
+    "new_prices": "stopped before full verification"
+  }
+}

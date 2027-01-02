@@ -1,0 +1,8 @@
+Balanced vertices 96 type A 24 type B 72
+Balanced contact minima for k=2..8 0 1/16 1/4 13/24 7/8 21/16 11/6
+Keeping the exhibited disjoint pair, best triple contact 1/9
+Three balanced laws, marginal quadratic lower 1/20 sharp 1/16
+Single 4-by-3 table constant 6/5 attained
+Parameter family and exact small-grid oracle agree on the sharp tests
+Sample old groups have cross-gcd 12. No balance assumption on their real labels.
+PASS contact lemma and balanced sharpness checks

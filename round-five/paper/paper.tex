@@ -1,0 +1,238 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{newpxtext,newpxmath}
+\usepackage[scaled=0.95]{sourcesans}
+\usepackage{microtype,graphicx,xcolor,fancyhdr,booktabs}
+\usepackage[left=26mm,right=26mm,top=28mm,bottom=27mm,headheight=14pt,headsep=9mm,footskip=13mm]{geometry}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,pdfauthor={Taiheng Zhou},pdftitle={Quadratic bounds for common residue labels}]{hyperref}
+\definecolor{ink}{HTML}{172F38}
+\definecolor{sea}{HTML}{005D59}
+\definecolor{quiet}{HTML}{49636B}
+\color{ink}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.8pt plus 1pt minus 1pt}
+\renewcommand{\baselinestretch}{1.085}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0.3pt}
+\fancyhead[L]{\sffamily\small\color{sea}COMMON RESIDUE LABELS}
+\fancyhead[R]{\sffamily\small\color{quiet}Covering systems \quad / \quad Erd\H{o}s problem 2}
+\fancyfoot[L]{\sffamily\small\color{quiet}Taiheng Zhou \quad / \quad Research note}
+\fancyfoot[R]{\sffamily\small\color{quiet}\thepage}
+\newcommand{\heading}[2]{\par{\sffamily\bfseries\color{sea}\Large #1\quad #2\par}\vspace{2pt}}
+\newcommand{\lead}[1]{\textbf{\color{sea}#1.}\enspace}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\one}{{\bf 1}}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\supp}{\operatorname{supp}}
+\raggedbottom
+\begin{document}
+
+{\sffamily\bfseries\fontsize{26}{30}\selectfont Quadratic bounds for\\common residue labels\par}
+\vspace{3pt}
+{\sffamily\large Taiheng Zhou\par}
+\vspace{5pt}
+\lead{Abstract} A modulus divisible by 12 specifies a single cell of the product of residues modulo 4 and modulo 3. How much agreement is forced when only the two marginal distributions are available? We give a sharp one-parameter bound for the squared mass of a nonnegative table, use it on weighted graphs, and determine the exact minimum total pair agreement for any number of balanced mod-12 laws. An application to first assignments gives a positive loss without any assumption of balance.
+
+\heading{1}{What a pairwise test misses}
+View a probability law on $\mathbb Z/12\mathbb Z$ as a $4$ by $3$ table. Its entries are indexed by the two remainders. Each cell corresponds to one residue by the Chinese remainder theorem. Write $\ip{X}{Y}=\sum_{ij}X_{ij}Y_{ij}$ for the probability of agreement of independent draws. We call a table balanced when every row sums to $1/4$ and every column to $1/3$.
+
+\begin{center}
+\includegraphics[width=.97\linewidth]{grids.pdf}
+\end{center}
+{\small\color{quiet}\textbf{Figure 1.} Entries are in units of $1/12$. The two left tables have disjoint supports. On the right each pair contributes $3/144$ from the last row, giving $1/16$ in total.\par}
+
+If the disjoint pair on the left is fixed, a third table must pay at least $1/9$. The column minima of the sum of the two integer tables are $1,1,2$. The new table puts four units in each column, at a cost of at least $16/144$. The rows $(0,1,2),(1,0,2),(3,0,0),(0,3,0)$ attain this value.
+
+Optimizing all three choices together gives the strictly smaller value $1/16$. In contrast, minimizing each of the three pair costs on its own gives zero. Section 4 proves the general formula. We begin with an estimate that also applies when the two marginals are far from uniform.
+
+\lead{Application} A covering system is a finite list of congruence classes whose union is all the integers. The problem is to bound the smallest modulus when the moduli are distinct and exceed one. To measure overlap we assign a point to the first class that contains it. A mandatory contact then forces some later class to receive less mass. Sections 5 and 6 quantify this loss.
+
+\newpage
+\heading{2}{A sharp marginal inequality}
+Let $X$ be a nonnegative $b$ by $q$ table with row sums $r$, column sums $c$ and mass $s$. Use the Euclidean norm on vectors and the Frobenius norm on tables.
+
+\lead{Theorem 1} For every $t>0$ put
+\[
+ a=2+1/t,\qquad d=1+t,\qquad
+ A=\frac{t}{(2t+1)(t+1)^2},\qquad B=2tA.
+\]
+Then
+\begin{equation}
+ \norm{X}^2+\frac{s^2}{bA+qB}\ \le\ a\norm{r}^2+d\norm{c}^2 .       \label{eq:table}
+\end{equation}
+For each $t$, the coefficient of $s^2$ is best possible for all $q\le b\le 2q$.
+
+\lead{Proof} Work with the positive cells $x=X_{ij}$. Write $u=x/r_i$ and $v=x/c_j$, and define
+\[
+ f(u,v)=\frac{uv}{av+du-uv},\qquad g(u,v)=f(u,v)-Au .
+\]
+Each nonempty row has $\sum u=1$. We show that each nonempty column has $\sum g\le B$. The derivative of $f$ in $u$ is $av^2/(av+(d-v)u)^2$. The maximum of $g$ on $0\le u\le1$ is attained at the smaller of $1$ and $(2t+1)v/(1+t-v)$. Hence
+\begin{equation}
+ g(u,v)\le
+ \begin{cases}
+ \displaystyle\frac{t^2}{(1+t)^2}\frac{v}{1+t-v},&v\le1/2,\\[5pt]
+ \displaystyle\frac{v}{d+(a-1)v}-A,&v\ge1/2 .
+ \end{cases}                                                       \label{eq:cell}
+\end{equation}
+If all $v\le1/2$, sum the first line with $1+t-v\ge t+1/2$. Otherwise there is a single $v>1/2$. All other shares are at most $1-v$, so their denominators are at least $t+v$. The column costs at most
+\[
+      \frac{v}{d+(a-1)v}-A+
+        \frac{t^2}{(1+t)^2}\frac{1-v}{t+v}=B .
+\]
+Thus $\sum f\le bA+qB$. On the other hand
+\[
+   \sum\frac{x^2}{f}=\sum_{ij}X_{ij}(ar_i+dc_j-X_{ij})
+      =a\norm r^2+d\norm c^2-\norm X^2 .
+\]
+Cauchy--Schwarz applied to $\sum x$ proves \eqref{eq:table}. The zero table is immediate.
+
+For equality use $2q-b$ columns with one occupied row and $b-q$ columns with two. Use each row exactly once. Use $2t+1$ in a column with one entry, and $t+1$ for each entry in a column with two. The column bounds are equalities and $x/f$ is constant. \hfill$\square$
+
+\lead{Example} At $t=1$ on the $4$ by $3$ grid, the coefficient in front of $s^2$ is $6/5$. The following table attains it.
+\[
+ X=\begin{pmatrix}3&0&0\\0&3&0\\0&0&2\\0&0&2\end{pmatrix},
+ \qquad
+ \norm X^2=26,\quad \norm r^2=26,\quad \norm c^2=34 .
+\]
+Indeed $26+(6/5)10^2=3\cdot26+2\cdot34$.
+
+\newpage
+\heading{3}{A graph of admissible comparisons}
+Consider $k$ tables $X_i$ of the same dimensions. We need a lower bound on $\sum_{i<j}w_{ij}\ip{X_i}{X_j}$, where an unavailable pair is assigned weight zero. Write $s_i,r_i,c_i$ for the mass and the two marginals. Set
+\[
+   P_i(x,y)=r_i(x)/q+c_i(y)/b-s_i/(bq),\qquad Z_i=X_i-P_i .
+\]
+Every $Z_i$ has zero row and column sums. It is orthogonal to every $P_j$, with
+\[
+   D_{ij}=\ip{P_i}{P_j}
+       = r_i\cdot r_j/q+c_i\cdot c_j/b-s_i s_j/(bq).
+\]
+
+\lead{Proposition 2} Suppose the symmetric off-diagonal weights $w_{ij}$ have a positive semidefinite completion with diagonal $d_i$. If $K_i\ge\norm{X_i}^2$, then
+\begin{equation}
+ \sum_{i<j} w_{ij}\ip{X_i}{X_j}
+ \ge \sum_{i<j} w_{ij}D_{ij}-\tfrac12\sum_i d_i(K_i-D_{ii}).        \label{eq:graph}
+\end{equation}
+Indeed applying the completed matrix to the vector of residuals at each cell and summing gives $2\sum_{i<j}w_{ij}\ip{Z_i}{Z_j}\ge-\sum_i d_i\norm{Z_i}^2$. Orthogonality proves the claim.
+
+\lead{Choosing the price} In the $4$ by $3$ case let $r^\circ=r-s\one/4$ and $c^\circ=c-s\one/3$. Theorem 1 permits
+\[
+ K=(2+1/t)\norm{r^\circ}^2+(1+t)\norm{c^\circ}^2+
+                  \frac{8t+5}{12(2+3t)}s^2 .
+\]
+One may choose $t$ separately at each vertex. The derivative multiplied by $t^2$ is $-\norm{r^\circ}^2+t^2\norm{c^\circ}^2+s^2t^2/(12(2+3t)^2)$, which is nondecreasing. For a balanced law the limit as $t\downarrow0$ gives $K=5/24$.
+
+For a clique with unit weights take $d_i=1$. Using $t=1$ and retaining only the total mass contribution to $\norm{\sum_i X_i}^2$ gives
+\begin{equation}
+ \sum_{i<j}\ip{X_i}{X_j}+\tfrac32\sum_i\norm{r_i^\circ}^2+
+    \sum_i\norm{c_i^\circ}^2
+ \ge\frac{(\sum_i s_i)^2}{24}-\frac{13}{120}\sum_i s_i^2 .           \label{eq:unbalanced}
+\end{equation}
+For three balanced laws this yields $1/20$. Using $5/24$ instead gives $1/16$.
+
+\lead{Mod-four coordinates} For a vector $r$ in residue order, put $u=r_0+r_2-r_1-r_3$ and $v=(r_0-r_2,r_1-r_3)$. Then $4\norm{r^\circ}^2=u^2+2\norm v^2$. For the three equilateral unit vectors $e_j$ in the plane we have $\norm{\sum_j c_j e_j}^2=3\norm{c^\circ}^2/2$. Thus both penalties in \eqref{eq:unbalanced} use familiar quadratic coordinates.
+
+\lead{Exact prices for small tables} To maximize $\norm X^2$ at fixed marginals, perturb any positive cycle of its bipartite support in alternating directions. By convexity one endpoint is no worse. Iteration leaves a forest. At a leaf, the incident mass equals the smaller of its two current marginal amounts. Recursing over the possible cells, subtracting this amount and memoizing the two sorted residual margins therefore gives the exact maximum.
+
+\newpage
+\heading{4}{Any number of balanced laws}
+\lead{Theorem 3} The minimum $L_k$ of the sum of pair agreements of $k$ balanced probability tables on the mod-12 grid satisfies
+\begin{equation}
+  L_0=L_1=L_2=0,\qquad
+  L_k=\frac{k(2k-5)}{48}+\frac{\one_{\{k=5\}}}{48}
+         \quad(k\ge3).                                             \label{eq:sharp}
+\end{equation}
+
+\lead{Proof} The objective is linear in each table separately. At a minimum, a positive cycle in the bipartite support can be perturbed with alternating signs. Moving to a minimizing endpoint removes an edge. Repeating this for each table gives a minimizing tuple of forests.
+
+Scale each table by 12. Row sums are 3 and column sums are 4. Leaf removal proves integrality. A component with $r$ rows and $c$ columns satisfies $3r=4c$, so the forest is a tree. There are six edges. Each column needs at least two and therefore has exactly two entries.
+
+In type A each column has a 3 and a 1. Three distinct rows contain a 3, leaving one row $(1,1,1)$. In type B one column is $2,2$ and the other two are $3,1$. Two double columns would require four different rows for the entries of size 2 and leave no place for the remaining column. Type B has two split rows, permutations of $(2,1,0)$. The squared energies are 30 and 28.
+
+Let $h$ count type B tables and $S$ be the sum of the scaled tables. Expanding its square gives
+\[
+  144\sum_{i<j}\ip{X_i}{X_j}
+     = 6k^2-15k+h+\tfrac12\sum_{x,y}(S_{xy}-k)^2 .
+\]
+For $k=5$ the two correction terms sum to at least 3. If $S$ is flat, no row can have exactly one split incidence, by reduction modulo 3. At most $h$ rows are therefore split. Each unsplit row requires at least two flat rows of type A, since $5\equiv2\bmod3$. Hence $2(4-h)\le5-h$. If $S$ is nonflat, the integer residual with zero row and column sums has squared norm at least 4. This suffices for $h\ge1$. For $h=0$ the three entries of any residual row are congruent modulo 3, so a nonzero row alone has squared norm at least 6.
+
+\lead{Equality} Figure 1 gives $k=2,3$. For four tables, indexed by $j\bmod4$, put the flat row at $j$ and in row $i\ne j$ put 3 in column $((i-j)\bmod4)-1$. Blocks of three and four both sum to flat tables, and cover all $k\ge6$ by concatenation.
+
+For five tables keep the two cyclic type A tables of Figure 1 with the identity permutation omitted. Add three type B tables indexed by $j\bmod3$. In rows $j,j+1$ put 2 in column $j$ and 1 in column one more than the row index. In row $j+2$ put 3 in column $j+2$. In the fourth row put 3 in column $j+1$. Compute the first three indices modulo 3. The sum is flat with $h=3$. \hfill$\square$
+
+\begin{center}
+\begin{tabular}{rccccccc}
+\toprule
+$k$ & 2 & 3 & 4 & 5 & 6 & 7 & 8\\
+\midrule
+$L_k$ & 0 & $1/16$ & $1/4$ & $13/24$ & $7/8$ & $21/16$ & $11/6$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\newpage
+\heading{5}{From contact to a lost first assignment}
+Fix the initial primes through 43. A row is one congruence class modulo $m$. The old candidates are distinct moduli at least $K$ supported on these primes. The actual system may omit any of them. Use independent uniform prime-power digits, equivalently the uniform law modulo a common multiple for every finite part.
+
+\lead{Scaling} Write $O$ for the old odd primes. For $I\subseteq O$ let $a_I$ be the probability of avoiding actual odd rows supported in $I$. Let $\mu_S$ be the sum of reciprocals of all odd candidates with exact support $S$. Start with $Q_\varnothing=1$ and put
+\[
+ Q_I=Q_{I\setminus\{p\}}-
+     \sum_{p\in S\subseteq I}\mu_S Q_{I\setminus S}\qquad(p\in I).
+\]
+The formula is independent of $p$ by expansion over collections of pairwise disjoint nonempty supports with alternating signs. Suppose all $Q_I$ are positive. The corresponding lower inequality for $a_I$ follows by a union bound over rows involving $p$. For each such row of support $S$ retain only avoidance off $S$, independent of that row. Dividing by $a_{I\setminus\{p\}}$ and inducting over inclusions gives
+$a_I/a_{I\setminus\{p\}}\ge Q_I/Q_{I\setminus\{p\}}$.
+In particular $\lambda=Q_O/a_O$ satisfies $\lambda a_{O\setminus S}\le Q_{O\setminus S}\le1$.
+
+After avoiding the odd rows assign to the first old even hit in increasing binary depth, with fixed ties. Let $x_i$ be the assigned mass scaled by $\lambda$, zero for an omitted row. For odd support $S_i$ put $q_i=Q_{O\setminus S_i}/m_i$ and $\ell_i=q_i-x_i\ge0$. The bound follows by dropping the odd rows that touch $S_i$.
+
+\lead{Proposition 4} Take disjoint families of old even rows of binary depth two meeting 3. For each priced pair of families require the gcd of every cross pair to be 12. Put the $x_i$ into their mod-12 cells, giving a table $X_j$ per family. For prices $0\le w_{jk}\le1$,
+\[
+            \sum_{i\text{ in the families}}\ell_i
+              \ge 12\sum_{j<k}w_{jk}\ip{X_j}{X_k}.
+\]
+
+\lead{Proof} Fix a present target $i$ on its binary cylinder. Earlier selected assignments compatible with it have conditional masses $4x_h$. Overwrite the low odd digits prescribed by $i$, leaving higher digits unchanged. Compatibility sends each of these disjoint inputs to an earlier hit. All avoid the odd rows off $S_i$ both before and after overwriting.
+
+The event of avoiding those odd rows but being unavailable for assignment to $i$ after overwriting is independent of the overwritten digits. Its scaled mass is $\lambda a_{O\setminus S_i}-m_ix_i\le m_i\ell_i$. All selected inputs lie in just one of its three equally likely first trits. Hence $m_i\ell_i\ge12\sum_h x_h$. Multiply by $x_i$ and use $m_ix_i\le1$. The resulting inequality holds for missing targets too. Summation proves the claim. \hfill$\square$
+
+For example, take the three families $12p^e$, $e\ge5$, with $p=5,7,11$. Every cross pair has gcd 12. If their three assigned masses are all $s$ and their two marginals are uniform, Proposition 4 and Theorem 3 force a deficit of at least $3s^2/4$. For actual unequal or unbalanced masses one can apply \eqref{eq:graph} or \eqref{eq:unbalanced} to the same assignment.
+
+\newpage
+\heading{6}{A bound with no marginal assumptions}
+The following use of labels gives a check on models that fill every old vertex. Write $H=\sum\ell_i$, $T=\sum q_i$ over all even candidates. For $b\in\{2,4,6,8,10,12\}$ put $r_b=2^{v_2(b)}$. At base $b$ retain its multiples with nonempty odd support of $m_i/b$. Call those with exact binary factor $r_b$ primary and the others deeper.
+
+Price pairs of disjoint remaining supports with at least one primary row. Their gcd is exactly $b$. Write $C_b$ for the sum of $x_i x_j$ over unordered such pairs agreeing modulo $b$. In the argument on page 5 use the entire obstruction event for a target and all its eligible earlier partners, whose conditional masses are $r_b x_i$. There is no trit factor here. Distinct gcds give disjoint pair lists, so $H\ge\sum_b r_b C_b$.
+
+Add each missing $\ell_i$ uniformly to the $b$ cells and denote the sum of the resulting dot products by $C_b^+$. The increase per pair is $(q_iq_j-x_ix_j)/b$. Since $r_b\le b$, summing the increases with weights $r_b$ costs at most $TH$. Thus
+\[
+                         H\ge\frac{\sum_b r_b C_b^+}{1+T}.
+\]
+
+\lead{Coloring} Independently assign the thirteen odd primes to $k=b+1$ uniform colors. Keep every monochromatic remaining support $S$ in its color and multiply its completed vector by $k^{|S|-1}$. Compare different colors, omitting deeper-deeper pairs. Every disjoint pair has expected multiplier $k(k-1)k^{-|S|-|U|}k^{|S|+|U|-2}=(k-1)/k$.
+
+Within each color aggregate the primary and deeper populations separately. For fixed totals the objective is affine separately in every population, so a minimum puts each on one cell. If all cells have a primary color, one pair shares a cell. Each of those two colors can put its deeper mass on the least loaded other primary color, while the others can use their own cells. If a cell is unused, all deeper masses can use it. Splitting the primary loads as far as possible leaves a triple or two pairs. These cases give the exact minimum using totals alone.
+
+For each nonempty remaining support $S$, both mass sums start at
+\[
+  \frac{Q_{O\setminus(S\cup\supp(b_{\rm odd}))}}{b\prod_{p\in S}(p-1)}.
+\]
+For the deeper class use $\sum_{j\ge1}2^{-j}=1$. Remove the short moduli below $K$ separately. Round the weighted sums down at scale $2^{70}$. The minimum above is increasing in each mass. Average over the partitions into $k$ nonempty blocks with weight $k!/k^{13}$, then multiply by $k/(k-1)$. An empty color allows zero charge.
+
+\begin{center}
+\begin{tabular}{rrr}
+\toprule
+$K$ & Nominal total $T$, upper & Forced deficit $H$, lower\\
+\midrule
+10001 & .1971998148493999 & .0001614287097534\\
+12370 & .1791825610325704 & .0001267861906011\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+{\small\raggedright\color{quiet}\lead{Reproduction} The accompanying \code{collision.py} checks the balanced cases and graph prices. \code{depth\_partitions.py} computes the table by enumerating partitions of the thirteen primes. \code{lean/ColumnBudget.lean} proves Theorem 1 for rational data. The numerical deficits share a budget with other overlap arguments and cannot be added to them without a new allocation. These losses alone do not prove a bound of 10000 for the minimum modulus. OpenAI Codex assisted with the derivations, implementation and tests.\par}
+\end{document}

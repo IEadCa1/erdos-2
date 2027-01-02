@@ -1,6 +1,35 @@
 # Reproduction guide
 
-## Proposed bound 12375, 30 December 2026
+## Proposed bound 12369 and counts at 10001, round five
+
+Use a full checkout or the [offline replay package](https://github.com/IEadCa1/erdos-2/releases/download/c90-v5/C90-round-five-full.zip). Keep the sibling directories together. Use Python 3.10 or later and a C++17 compiler supporting signed 128-bit integers. Set `CXX` to choose Clang or GCC. No third-party Python package or network access is required for the numerical replays.
+
+Run from the root of the checkout or extracted package.
+
+~~~sh
+python3 -B round-five/check.py --cpp --sources
+python3 -B round-five/verify.py --direct
+python3 -B round-five/verify.py
+~~~
+
+The first command checks local examples, submitted inputs, source assembly and recorded arithmetic. The next two regenerate the prime tables and six integer matrix tests for each route at 12370. Expect upper endpoints **0.9999987669318207** and **0.9999955941511279**. See [the proof changes](round-five/DEFICIT.md) and [the earlier joint assignment argument](round-four/frontier/JOINT-DEFICITS.md).
+
+### Separate tests of the target of 10000
+
+~~~sh
+python3 -B round-five/reprice.py --direct
+python3 -B round-five/reprice.py
+python3 -B round-five/gap.py
+C90_COUNT_JOBS=3 python3 -B round-five/fine_count.py --step 16
+~~~
+
+The first two runs verify the [unrestricted estimate](round-five/PARITY.md). Both upper endpoints still exceed one. The third rebuilds the 40-decimal interval used to check the count arithmetic. The last verifies the [bound on original rows](round-five/PAIRED_COUNT.md). At 47 trillion rows its endpoint is **0.9999511912924648**.
+
+Large runs can take tens of minutes or longer and require several GB of memory and scratch space. Run them one at a time. Use `C90_GRID_JOBS=1`, `C90_MATRIX_JOBS=1` and `C90_COUNT_JOBS=1` for serial replays. The optional command `python3 -B round-five/check.py --lean --node` uses Lean 4.37.1 with Std and Node.js for additional local checks. See [all tools](round-five/TOOLS.md) and [the scope of verification](round-five/REVIEW.md).
+
+The root `SHA256SUMS` includes a [manifest of the published source and data](archive/c90-v5-contents.sha256) and a [manifest of release downloads](archive/c90-v5-downloads.sha256). Check the former from the repository root. Check the latter in the directory containing the two downloaded ZIP files and the methods paper.
+
+## Earlier proposed bound 12375, 30 December 2026
 
 The new material is under [branch-transfer](branch-transfer/). Its [English proof map](branch-transfer/RESULT.md) explains what each program checks and where the analytical inputs enter. The adjacent [dyadic](dyadic/) directory supplies earlier source files. From the root of a complete checkout run
 

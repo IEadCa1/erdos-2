@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>模 12 与模 7 的共同余数检验</title>
+<style>
+:root{color-scheme:light dark;--ink:CanvasText;--paper:Canvas;--soft:color-mix(in srgb,var(--ink) 6%,var(--paper));--line:color-mix(in srgb,var(--ink) 16%,var(--paper));--weak:color-mix(in srgb,var(--ink) 73%,var(--paper));--one:light-dark(#005f65,#70ded1);--two:light-dark(#964114,#ffbc92);--tint:color-mix(in srgb,var(--one) 14%,var(--paper));font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft Yahei",sans-serif;font-size:16px;line-height:1.55;background:var(--paper);color:var(--ink);font-variant-numeric:tabular-nums}
+*{box-sizing:border-box}body{margin:0}main{max-width:1110px;margin:auto;padding:32px clamp(14px,4vw,48px) 48px}h1{font-size:clamp(1.55rem,4.3vw,2.24rem);letter-spacing:-.03em;line-height:1.2;margin:.45rem 0 .8rem}h2{font-size:1.15rem;margin:0 0 .5rem}p{margin:.4rem 0;font-size:.94rem}header p{max-width:50rem;color:var(--weak)}small,.kicker{font-size:.8rem;color:var(--weak)}.kicker{color:var(--one);font-weight:600;letter-spacing:.08em}button{font:inherit;color:inherit;background:var(--soft);border:none;border-radius:.5rem;min-height:40px;padding:.35rem .8rem;cursor:pointer}button:focus-visible{outline:3px solid var(--two);outline-offset:2px}button:hover{background:var(--line)}
+section{min-width:0}.picker{display:flex;gap:.45rem;flex-wrap:wrap;margin:1.2rem 0;font-size:.85rem}.picker button[aria-pressed=true]{background:var(--one);color:var(--paper)}.main-grid{display:grid;grid-template-columns:minmax(0,1.16fr) minmax(297px,1fr);gap:clamp(22px,4vw,50px)}.board{display:grid;grid-template-columns:2.1rem repeat(7,minmax(0,1fr)) 3.2rem;gap:4px;align-items:center;text-align:center;font-size:.78rem}.cell{font-size:.9rem;font-weight:500;padding:0;min-height:34px;display:grid;place-items:center;border-radius:5px}.cell[aria-pressed=true]{color:var(--one);background:var(--tint);font-weight:600}.cell[aria-pressed=true]:hover{background:color-mix(in srgb,var(--one) 25%,var(--paper))}.cell[aria-pressed=false]{color:var(--weak);background:var(--soft)}.label{font-size:.8rem;color:var(--weak)}.rate{color:var(--one);font-size:.85rem;font-weight:500}.caption{display:flex;flex-wrap:wrap;gap:.35rem 1rem;margin:12px 0;font-size:.81rem;color:var(--weak)}.number{font-size:1.95rem;line-height:1.3;font-weight:600;letter-spacing:-.02em;margin-right:.45rem}.row{padding:1rem 0;border-top:1px solid var(--line)}.row>div{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between}.answer{font-weight:600;font-size:.87rem}.yes{color:var(--one)}.no{color:var(--two)}.detail{font-size:.85rem;color:var(--weak)}.lead{margin-bottom:1rem;font-size:.95rem}.foot{margin-top:1.4rem;border-top:1px solid var(--line);padding-top:1rem}.foot summary{cursor:pointer;font-weight:500}.foot p{max-width:54rem}.formula{font-family:ui-monospace,monospace;background:var(--soft);padding:.6rem .8rem;border-radius:.4rem;overflow-wrap:anywhere}footer{margin-top:2rem;display:flex;flex-wrap:wrap;justify-content:space-between;font-size:.78rem;color:var(--weak)}a{color:var(--one)}
+@media(max-width:760px){.main-grid{grid-template-columns:1fr;gap:1rem}.board{max-width:570px}.picker{margin:.8rem 0 1.1rem}.cell{min-height:40px}main{padding-top:20px}.row{padding:.7rem 0}.lead{margin-bottom:.6rem}}
+@media(max-width:450px){.board{grid-template-columns:1.5rem repeat(7,minmax(0,1fr)) 2.6rem;gap:3px}.cell{min-height:38px}.rate{font-size:.77rem}.number{font-size:1.64rem}.kicker{letter-spacing:0}.label{font-size:.74rem}}
+@media print{.picker{display:none}.cell[aria-pressed=true]{text-decoration:underline}.main-grid{grid-template-columns:1fr 1fr}.foot{break-inside:avoid}}
+</style>
+</head>
+<body><main id="grid-lab">
+<header>
+<div class="kicker">ERDŐS 2　/　第五轮　/　真实余数实验</div>
+<h1>17 个格子，为什么要分开选扭曲率？</h1>
+<p>固定外部余数后，每行是一个模 12 余数，每列是一个模 7 余数。带数字的格子还需要覆盖，数字是对应的模 84 余数。点格子可以改变它的状态。</p>
+</header>
+<div class="picker" role="group" aria-label="选择剩余格局">
+<button data-mode="aligned">17 格 · 共用首列</button>
+<button data-mode="extreme">17 格 · 计数最坏情形</button>
+<button data-mode="edge">13 格 · 分数边界</button>
+<button data-mode="spread">17 格 · 列分散</button>
+</div>
+<div class="main-grid">
+<section aria-label="可选余数表">
+<h2>模 12 × 模 7</h2>
+<div class="board" id="board"></div>
+<div class="caption"><span>数字　待覆盖</span><span>·　已被纯行覆盖</span><span>末列　该行扭曲率</span></div>
+</section>
+<section aria-live="polite">
+<h2 id="headline">剩余格</h2>
+<div class="lead">整列预算 <strong>7/5</strong>　单格预算 <strong>3/5</strong><br><span class="detail">固定 12 个父格等权，无整行和全表预算。</span></div>
+<div class="row">
+<div>最佳共同上限</div>
+<div><output id="common" class="number"></output><span class="answer" id="cflag"></span></div>
+<div class="detail" id="cap"></div>
+</div>
+<div class="row">
+<div>逐格选择 · 利用列的位置</div>
+<div><output id="adapt" class="number"></output><span class="answer" id="aflag"></span></div>
+<div class="detail" id="heavy"></div>
+</div>
+<div class="row">
+<div>逐格选择 · 只保留每行个数</div>
+<div><output id="coarse" class="number"></output><span class="answer" id="tflag"></span></div>
+<div class="detail">前面三项若严格小于 1，即可排除当前格局。</div>
+</div>
+<div class="row">
+<div>按真实列数最少需要的单格价</div>
+<div><output id="cellCost" class="number"></output><span class="answer" id="sflag"></span></div>
+<div class="detail" id="columns"></div>
+</div>
+</section>
+</div>
+<details class="foot">
+<summary>查看公式、限定条件与全局结论</summary>
+<p>设第 i 行剩余 gᵢ 格。共同上限 c 在每行采用 min(c, 7/gᵢ)。逐格规则在 gᵢ 至多为 1 时采用 1，其他情况采用 min(7/5, 7/gᵢ)。空行没有剩余质量。共同上限的最优值通过分段直线的端点和交点求得。</p>
+<p class="formula">J = 1 + [(7/5) × 最大列权 + (3/5) × 最大格权 − 剩余格总权] / 84</p>
+<p>每个未覆盖格的权就是该行扭曲率。只保留每行个数时，用非空行的扭曲率之和代替最大列权，用 7/5 代替最大格权。在这个较弱的检验中，全部 50,388 种计数向量里，只要总数至少为 17 就能排除。再对外部余数取平均，纯行倒数和必须至少为 17/21。</p>
+<p>最后一项允许整列价格分摊。给剩余数最多的列 1，次多的列 2/5，剩下的价格全部按单格支付。超过 3/5 即排除。只知道剩余个数时，分数价格最多支持 13 格，纯行倒数和必须至少为 71/84。</p>
+<p>这些都是指定预算下的必要条件。显示“未排除”不能证明存在真实覆盖。演示只用于观察，严格比较由所附的有理数程序完成。</p>
+</details>
+<footer><span>Taiheng Zhou　·　数学实验</span><span><a href="../GRID.md">推导与适用条件</a>　<a href="../global_block.py">整数检查程序</a></span></footer>
+<script>
+(function () {
+"use strict";
+const byId = id => document.getElementById(id);
+const board = byId("board"), m = 12, p = 7, col = 7/5, single = 3/5;
+const bits = Array.from({length:m},()=>Array(p).fill(false));
+const cells = [], rates = [];
+function sat(x) {return Math.abs(x-1)<1e-12?1:x}
+function label(s,cls="label") {
+    const e=document.createElement("span");
+    e.textContent=s;e.className=cls;board.appendChild(e);return e;
+}
+function value(row,column) {return row+12*((3*(column-row)%7+7)%7)}
+function counts(){return bits.map(row=>row.filter(Boolean).length)}
+function policy(g){return g.map(n=>n<2?1:Math.min(col,p/n))}
+function scores(g,r) {
+    const levels=Array.from({length:p},(_,j)=>bits.reduce((s,b,i)=>s+(b[j]?r[i]:0),0));
+    const peak=Math.max(...levels);
+    const leaf=Math.max(0,...g.map((n,i)=>n?r[i]:0));
+    const total=g.reduce((a,n,i)=>a+n*r[i],0);
+    const loose=g.reduce((a,n,i)=>a+(n?r[i]*(col-n):0),0);
+    const lines=levels.map(v=>1+(col*v+single*leaf-total)/84);
+    return {cost:sat(Math.max(...lines)),loose:sat(1+(loose+single*col)/84),peak,lines};
+}
+function best(g) {
+    const grid=Array.from(new Set([1,...g.filter(Boolean).map(n=>p/n),p])).sort((a,b)=>a-b);
+    const at=z=>scores(g,g.map(n=>n?Math.min(z,p/n):1));
+    let cap=1,cost=at(1).cost;
+    function test(x){const z=at(x).cost;if (z<cost-1e-13){cost=z;cap=x}}
+    for (let h=1;h<grid.length;h++){
+        const a=grid[h-1],b=grid[h],s=at(a).lines,t=at(b).lines;
+        test(b);
+        for(let i=0;i<p;i++)for(let j=0;j<i;j++){
+            const u=s[i]-s[j],v=t[i]-t[j];
+            if(u*v<0)test(a+(b-a)*u/(u-v));
+        }
+    }
+    return {cap,cost};
+}
+function display(id,value,flag,success){
+    byId(id).textContent=value.toFixed(7);
+    const target=byId(flag);
+    target.textContent=success?"排除":"未排除";
+    target.className="answer "+(success?"yes":"no");
+}
+function draw(mode){
+    const g=counts(),r=policy(g),ad=scores(g,r),ordinary=best(g);
+    const n=g.reduce((a,b)=>a+b,0);
+    const cols=Array.from({length:p},(_,j)=>bits.filter(row=>row[j]).length).sort((a,b)=>b-a);
+    const units=5*(n-cols[0])-2*cols[1];
+    byId("headline").textContent="剩余 "+n+" / 84 格";
+    for(let i=0;i<m;i++)for(let j=0;j<p;j++){
+        const button=cells[i*p+j],on=bits[i][j],res=value(i,j);
+        button.textContent=on?res:"·";button.setAttribute("aria-pressed",String(on));
+        button.setAttribute("aria-label","模 12 余 "+i+"，模 7 余 "+j+"，模 84 余 "+res+(on?"，待覆盖":"，已覆盖"));
+    }
+    for(let i=0;i<m;i++)rates[i].textContent=g[i]===0?"—":r[i]===1?"1":g[i]===6?"7/6":"7/5";
+    display("common",ordinary.cost,"cflag",ordinary.cost<1);
+    display("adapt",ad.cost,"aflag",ad.cost<1);
+    display("coarse",ad.loose,"tflag",ad.loose<1);
+    display("cellCost",units/5,"sflag",units>3);
+    byId("cap").textContent="最优共同上限 c = "+ordinary.cap.toFixed(4);
+    byId("heavy").textContent="最大列权 "+ad.peak.toFixed(4);
+    byId("columns").textContent="各列剩余格数从大到小为 "+cols.join("、");
+    for(const b of document.querySelectorAll("[data-mode]"))b.setAttribute("aria-pressed",String(b.dataset.mode===mode));
+}
+function preset(mode){
+    for(let i=0;i<m;i++){
+        const n=mode==="edge"?(i?1:2):mode==="extreme"?(i===11?6:1):(i>=7?2:1);
+        for(let j=0;j<p;j++)bits[i][j]=((j-(mode==="spread"?i:0)+p*2)%p)<n;
+    }
+    draw(mode);
+}
+label("行");for(let j=0;j<p;j++)label(j);label("费率");
+for(let i=0;i<m;i++){
+    label(i);
+    for(let j=0;j<p;j++){
+        const b=document.createElement("button");b.type="button";b.className="cell";
+        b.addEventListener("click",()=>{bits[i][j]=!bits[i][j];draw("")});
+        cells.push(b);board.appendChild(b);
+    }
+    rates.push(label("","rate"));
+}
+for(const b of document.querySelectorAll("[data-mode]"))b.addEventListener("click",()=>preset(b.dataset.mode));
+preset("aligned");
+})();
+</script></main></body></html>

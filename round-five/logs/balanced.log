@@ -1,0 +1,15 @@
+Feasible trees 96 over 12 congruence positions
+2 laws, multisets 4656, minimum 0/144, minimizers 36
+3 laws, multisets 152096, minimum 9/144, minimizers 8
+4 laws, multisets 3764376, minimum 36/144, minimizers 24
+5 laws, multisets 75287520, minimum 78/144, minimizers 264
+One minimizing five-tuple in numerical mod-12 order
+123321000000
+301003130010
+000201013230
+130000312002
+001030100313
+PASS exact support enumeration through the exceptional case k=5
+Optimal triples partition 24 type-A vertices; next value 11/144
+Two unordered pairs, assignments 21678336, tight 96, minimum integer left side 330
+PASS shared-pair inequality and sharp slope 15/11
